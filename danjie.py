@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V1.82'
+VER = 'V1.83'
 UPDATE_URL = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -30,6 +30,7 @@ PLAY_URL = 'https://ntfy.sh/danjie_play'
 BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm.wav')
 
 CHANGELOG = [
+    ("V1.83", "\u8865\u4e01\uff1a\u8f6e\u56de\u4eea\u5f0f\u505a\u8db3\u2014\u2014\u6210\u529f\u8f6e\u56de\u65f6\u5168\u5c4f\u91d1\u5149\u95ea\u4e00\u4e0b\u3001\u4e2d\u5fc3\u70b8\u5f00\u56db\u5341\u4e8c\u9053\u5149\u70b9\u3001\u4e09\u9053\u91d1\u73af\u6269\u6563\u3001\u5927\u5b57\u300c\u8f6e\u56de\u8f6c\u751f\u300d\u4e0a\u6d6e\u6de1\u51fa\uff0c\u8fc7\u7a0b\u7ea6\u4e00\u79d2\u534a\uff0c\u7ed3\u675f\u624d\u6062\u590d\u64cd\u4f5c\u3002\u8f6e\u56de\u540c\u65f6\u91cd\u7f6e\u57fa\u7840\u6570\u503c\uff1a\u5883\u754c\u3001\u4fee\u4e3a\u3001\u7ecf\u8109\u6bd2\u3001\u7834\u5883\u52a0\u6210\u4e0e\u6dec\u4f53\u52a0\u6210\u5168\u90e8\u5f52\u96f6\uff0c\u53ea\u7559\u4e0b\u8f6e\u56de\u70b9\u6362\u6765\u7684\u6c38\u4e45\u52a0\u6210\uff1b\u8f6e\u56de\u540e\u82e5\u6218\u529b\u4e0d\u8db3\u539f\u56fe\u4f1a\u81ea\u52a8\u9000\u56de\u53ef\u8fdb\u6700\u9ad8\u56fe\u5e76\u63d0\u793a\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ("V1.82", "\u8865\u4e01\uff1a\u5927\u6570\u5355\u4f4d\u8865\u5168\u2014\u2014\u8f7d\u4e4b\u540e\u539f\u672c\u76f4\u63a5\u8df3\u5230\u79d1\u5b66\u8ba1\u6570\uff0c\u73b0\u6309\u53e4\u5236\u8865\u4e0a\u6781\u3001\u6052\u6cb3\u6c99\u3001\u963f\u50e7\u7947\u3001\u90a3\u7531\u4ed6\u3001\u4e0d\u53ef\u601d\u8bae\u3001\u65e0\u91cf\u5927\u6570\uff0c\u5f80\u540e\u624d\u7528\u79d1\u5b66\u8ba1\u6570\uff0c\u754c\u9762\u8bfb\u8d77\u6765\u4ecd\u662f\u4e2d\u6587\u5355\u4f4d\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ("V1.81", "\u8865\u4e01\uff1a\u4fee\u4e09\u4e2a\u771f\u95ee\u9898\u2014\u2014\u5730\u56fe\u4e13\u5c5e\u4e39\uff08\u7384\u51b0\u4e39\u3001\u8d64\u708e\u4e39\u7b49\u56db\u5341\u4f59\u79cd\uff09\u539f\u5148\u6ca1\u767b\u8bb0\u8fdb\u4e39\u836f\u8868\uff0c\u6361\u5230\u4e86\u4e5f\u8fdb\u4e0d\u4e86\u80cc\u5305\u3001\u66f4\u6ca1\u6cd5\u670d\u7528\uff0c\u73b0\u5728\u5168\u90e8\u5165\u8868\u5e76\u6309\u56fe\u7ea7\u5b9a\u4ef7\uff0c\u80cc\u5305\u4e39\u836f\u884c\u6539\u4e3a\u6309\u5b9e\u9645\u6301\u6709\u52a8\u6001\u663e\u793a\uff0c\u4e0d\u518d\u53ea\u5217\u90a3\u516d\u79cd\uff1b\u8054\u673a\u5bf9\u7aef\u62ff\u5230\u5750\u6807\u540e\u88ab\u5224\u81ea\u5df1\u4eba\u76f4\u63a5\u4e22\u5f03\uff0c\u5bfc\u81f4\u540c\u4e00\u53f0\u7535\u8111\u5f00\u4e24\u4e2a\u7a97\u53e3\u4e92\u76f8\u770b\u4e0d\u89c1\uff0c\u73b0\u5df2\u6309\u8fdb\u7a0b\u8eab\u4efd\u533a\u5206\uff0c\u4e24\u4e2a\u7a97\u53e3\u80fd\u5404\u81ea\u770b\u5230\u5bf9\u65b9\uff1b\u542f\u52a8\u65f6\u4e0a\u62a5\u4e00\u6b21\u5728\u7ebf\uff0c\u5b98\u7f51\u9996\u9875\u663e\u793a\u4eca\u65e5\u5f00\u8fc7\u6e38\u620f\u7684\u4eba\u6570\uff08\u6309\u8bbe\u5907\u53bb\u91cd\uff09\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ("V1.80", "\u5927\u66f4\u65b0\uff1a\u5730\u56fe\u95e8\u69db\u6539\u6210\u4e07\u500d\u9636\u68af\u2014\u2014\u6bcf\u5f20\u5730\u56fe\u7684\u8fdb\u5165\u95e8\u69db\u662f\u4e0a\u4e00\u5f20\u7684\u4e00\u4e07\u500d\uff08\u7b2c\u4e8c\u5f20\u516d\u5341\u4e07\uff0c\u7b2c\u4e09\u5f20\u516d\u5341\u4ebf\uff0c\u4ee5\u6b64\u7c7b\u63a8\uff09\uff0c\u602a\u7269\u8840\u91cf\u4e0e\u653b\u51fb\u968f\u95e8\u69db\u540c\u9636\u62ac\u5347\uff0c\u500d\u7387\u4e39\u5806\u51fa\u6765\u7684\u6536\u76ca\u88ab\u95e8\u69db\u5438\u6536\uff0c\u4e0d\u518d\u8ba9\u6570\u503c\u4e71\u98d8\u3002\u914d\u5957\u628a\u8f6e\u56de\u505a\u6210\u957f\u7ebf\u4e3b\u8f74\uff1a\u6bcf\u8f6e\u56de\u4e00\u6b21\u5168\u5c5e\u6027\u4e0e\u8f6e\u56de\u95e8\u69db\u5404\u4e58\u4e00\u4e07\u500d\uff0c\u6b63\u597d\u5bf9\u4e0a\u6bcf\u5f20\u56fe\u4e00\u4e07\u500d\u7684\u95e8\u69db\uff0c\u4e00\u6b21\u8f6e\u56de\u63a8\u8fdb\u4e00\u5f20\u56fe\uff1b\u8f6e\u56de\u95e8\u69db\u663e\u793a\u4e0e\u5b9e\u9645\u6218\u529b\u5c01\u9876\u540c\u6b65\u3002\u6570\u5b57\u663e\u793a\u6269\u5230\u4e07\u5146\u4e4b\u4e0a\u6539\u7528\u79d1\u5b66\u8ba1\u6570\uff0c\u4e0d\u518d\u5237\u4e00\u957f\u4e32\u6570\u5b57\u3002\u8d5b\u5b63\u6d3b\u52a8\uff1a\u672c\u5b63\u8f6e\u56de\u4e0e\u65a9\u5996\u6210\u5c31\u7167\u5e38\u7d2f\u8ba1\uff0c\u65b0\u589e\u4e24\u6761\u8d5b\u5b63\u6210\u5c31\uff08\u8f6e\u56de\u5341\u6b21\u3001\u8f6e\u56de\u4e09\u5341\u6b21\uff0c\u5956\u52b1\u500d\u7387\u4e39\u4e0e\u6df7\u5143\u4e39\uff09\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
@@ -1701,6 +1702,10 @@ class Game:
         self.poison = 0.0
         self.weak = 0
         self.break_ready = 0
+        self.grow = 0.0
+        self.quench_n = 0
+        self.st = self.stats()
+        self.lun_fx()
         self.maxhp = self.stats()[2]
         self.hp = self.maxhp
         self.bld_cd[nm] = 10.0
@@ -1716,6 +1721,70 @@ class Game:
                    "\u6c38\u4e45\u5c5e\u6027 +%d%%\u3000\u7b2c %d \u6b21\u8f6e\u56de" % (self.lun * 3, self.lun_n))
         self.say("\u8f6e\u56de\u5b8c\u6210\uff1a\u5883\u754c\u5f52\u96f6\u3000\u8f6e\u56de\u70b9 +%d\uff08\u7d2f\u8ba1 %d\uff09\u3000\u6c38\u4e45\u5c5e\u6027 +%d%%"
                  % (pts, self.lun, self.lun * 3))
+
+    def lun_fx(self):
+        c = self.cv
+        c.delete('lunfx')
+        cx, cy = W // 2, CY
+        self.fx_parts = []
+        for _ in range(42):
+            a = random.uniform(0, 6.283)
+            sp = random.uniform(130, 430)
+            r = random.uniform(3, 7)
+            it = c.create_oval(cx - r, cy - r, cx + r, cy + r, outline='', tags=('lunfx', 'game'),
+                               fill=random.choice(('#fff4d0', '#ffe08a', '#ffc250', '#fffaf0')))
+            self.fx_parts.append({'id': it, 'x': cx, 'y': cy, 'vx': math.cos(a) * sp,
+                                  'vy': math.sin(a) * sp, 'r': r, 'life': 1.15, 'k': 'dot'})
+        for j in range(3):
+            it = c.create_oval(cx - 20, cy - 20, cx + 20, cy + 20, outline='#ffe07a',
+                               width=3, tags=('lunfx', 'game'))
+            self.fx_parts.append({'id': it, 'x': cx, 'y': cy, 'd': 20.0,
+                                  'life': 1.2 + j * 0.3, 'k': 'ring'})
+        it = c.create_text(cx, cy - 110, text="\u8f6e \u56de \u8f6c \u751f", fill='#fff2c8',
+                           font=(F, 52, 'bold'), tags=('lunfx', 'game'))
+        self.fx_parts.append({'id': it, 'x': cx, 'y': cy - 110, 'life': 1.7, 'k': 'word'})
+        c.tag_raise(it)
+        for _e in range(4):
+            it = c.create_rectangle(0, 0, 0, 0, fill='#ffe6a0', outline='',
+                                    tags=('lunfx', 'game'))
+            self.fx_parts.append({'id': it, 'life': 0.5, 'k': 'edge', 'e': _e})
+        c.tag_raise('lunfx')
+
+    def fx_step(self, dt):
+        c = self.cv
+        keep = []
+        for p in self.fx_parts:
+            p['life'] -= dt
+            if p['life'] <= 0:
+                c.delete(p['id'])
+                continue
+            k = p['k']
+            if k == 'dot':
+                p['x'] += p['vx'] * dt
+                p['y'] += p['vy'] * dt
+                p['vx'] *= 0.93
+                p['vy'] *= 0.93
+                r = p['r'] * max(0.2, p['life'])
+                c.coords(p['id'], p['x'] - r, p['y'] - r, p['x'] + r, p['y'] + r)
+            elif k == 'ring':
+                p['d'] += dt * 620
+                c.coords(p['id'], p['x'] - p['d'], p['y'] - p['d'],
+                         p['x'] + p['d'], p['y'] + p['d'])
+            elif k == 'word':
+                p['y'] -= dt * 34
+                c.coords(p['id'], p['x'], p['y'])
+            elif k == 'edge':
+                th = max(2.0, 30.0 * p['life'] / 0.5)
+                if p['e'] == 0:
+                    c.coords(p['id'], 0, 0, W, th)
+                elif p['e'] == 1:
+                    c.coords(p['id'], 0, H - th, W, H)
+                elif p['e'] == 2:
+                    c.coords(p['id'], 0, 0, th, H)
+                else:
+                    c.coords(p['id'], W - th, 0, W, H)
+            keep.append(p)
+        self.fx_parts = keep
 
     def bld_act(self, nm=None):
         nm = nm or self.near_bld()
@@ -4355,6 +4424,8 @@ class Game:
                 self.save_t = 0.0
                 self.save_game()
             self.render()
+            if getattr(self, 'fx_parts', None):
+                self.fx_step(dt)
             if self.show_char and self.frame % 30 == 0:
                 self.draw_char()
             if self.show_appr and self.frame % 30 == 0:
