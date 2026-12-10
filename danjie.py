@@ -10,11 +10,12 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V1.66'
+VER = 'V1.67'
 UPDATE_URL = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT2 = 'https://ntfy.sh/danjie_v/json?poll=1&since=all'
+SITE_URL = 'https://oevc0vxkg3.doubao.link/app/app_17kpwtp6ap6'
 MIRRORS = ['https://cdn.jsdelivr.net/gh/aohu20/danjie@main/danjie.py',
            'https://fastly.jsdelivr.net/gh/aohu20/danjie@main/danjie.py',
            'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/danjie.py',
@@ -28,6 +29,7 @@ RANK_URL = 'https://ntfy.sh/danjie_rank'
 BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm.wav')
 
 CHANGELOG = [
+    ('V1.67', "\u4e3b\u9875\u65b0\u589e\u300c\u8fdb\u5165\u5b98\u7f51\u300d\u6309\u94ae\uff1a\u4e3b\u83dc\u5355\u4e00\u952e\u6253\u5f00\u4e0b\u8f7d\u9875\u4e0e\u66f4\u65b0\u65e5\u5fd7\uff0c\u6d4f\u89c8\u5668\u9ed8\u8ba4\u6253\u5f00\uff0c\u56fd\u5185\u901a\u9053\u4f18\u5148\uff0c\u4e0d\u5fc5\u81ea\u5df1\u627e\u5730\u5740\u3002\u4e3b\u83dc\u5355\u6309\u94ae\u91cd\u6392\u4e3a\u4e00\u5217\u4e94\u4e2a\uff0c\u7248\u672c\u53f7\u4fe1\u606f\u4e0b\u79fb\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ('V1.66', "\u8865\u4e01\uff1a\u4fee\u6e38\u620f\u5185\u300c\u68c0\u6d4b\u66f4\u65b0\u300d\u4e0b\u8f7d\u5931\u8d25\u2014\u2014\u539f\u5148\u4e0b\u8f7d\u53ea\u8ba4 GitHub \u539f\u59cb\u5730\u5740\uff0c\u56fd\u5185\u7f51\u7edc\u6253\u4e0d\u5f00\u5c31\u6574\u6761\u5931\u8d25\uff1b\u73b0\u5728\u6309\u56fd\u5185 CDN\u3001\u52a0\u901f\u901a\u9053\u3001\u539f\u7ad9\u4f9d\u6b21\u91cd\u8bd5\uff0c\u4efb\u4f55\u4e00\u6761\u901a\u5c31\u80fd\u66f4\u5b8c\u3002\u4e91\u7aef\u6e05\u5355\u4e5f\u5e26\u4e0a\u955c\u50cf\u5217\u8868\uff0c\u65e7\u7248\u68c0\u6d4b\u66f4\u65b0\u540c\u6837\u53d7\u76ca\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ('V1.65', "\u8865\u4e01\uff1a\u6d1e\u5929\u5404\u5c42\u6389\u843d\u5206\u5316\u2014\u2014\u7b2c\u4e8c\u5c42\u8d77\u6389\u300c\u500d\u7387\u4e39\u300d\uff0c\u7b2c\u4e09\u5c42\u540c\u65f6\u6389\u500d\u7387\u4e39\u4e0e\u65b0\u7684\u9ad8\u7ea7\u5c5e\u6027\u4e39\u300c\u6df7\u5143\u4e39\u300d\uff08\u670d\u4e0b\u6c38\u4e45\u57fa\u7840\u5c5e\u6027 +3%\uff0c\u662f\u9020\u5316\u4e39\u7684\u4e09\u500d\uff09\uff1b\u7b2c\u4e09\u5c42\u95e8\u69db\u62ac\u5230\u8f6e\u56de\u4e09\u6b21\u4e14\u5883\u754c\u4e09\u5341\u5c42\u3002\u500d\u7387\u4e39\u4e0e\u6df7\u5143\u4e39\u90fd\u4e0d\u5403\u500d\u7387\u52a0\u6210\uff0c\u907f\u514d\u8d8a\u53e0\u8d8a\u79bb\u8c31\u3002\u6d1e\u5929\u9875\u540c\u6b65\u663e\u793a\u5404\u5c42\u6389\u843d\u4e0e\u95e8\u69db\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ('V1.64', "\u5927\u66f4\u65b0\uff1a\u6389\u843d\u500d\u7387\u6539\u6210\u771f\u6b63\u7684\u517b\u6210\u7ebf\u2014\u2014\u65b0\u589e\u300c\u500d\u7387\u4e39\u300d\uff0c\u6bcf\u9897\u6c38\u4e45 +0.1 \u500d\u6389\u843d\uff0c\u500d\u7387\u8d8a\u9ad8\u7206\u4e39\u4e00\u6b21\u7ed9\u5f97\u8d8a\u591a\uff0c\u5355\u9897\u6570\u503c\u4e0d\u518d\u4e71\u6da8\uff1b\u63a5\u53d6\u500d\u7387\u9760\u5403\u4e39\u800c\u4e0d\u662f\u9760\u56fe\u7ea7\u968f\u673a\u3002\u65b0\u589e\u6d1e\u5929\u526f\u672c\u72ec\u7acb\u9875\u9762\uff1a\u526f\u672c\u4e0d\u518d\u6df7\u5728\u5730\u56fe\u5217\u8868\u91cc\uff0c\u53f3\u4fa7\u300c\u6d1e\u5929\u300d\u6309\u94ae\u5355\u5f00\u4e00\u9875\uff0c\u4e09\u5c42\u95e8\u69db\u3001\u5f00\u653e\u6761\u4ef6\u3001\u8fdb\u5165\u6309\u94ae\u4e00\u76ee\u4e86\u7136\u3002\u5404\u56fe\u602a\u7269\u653b\u51fb\u529b\u968f\u56fe\u7ea7\u62ac\u5347\uff08\u6bcf\u7ea7 +5%\uff09\uff0c\u9ad8\u56fe\u4e0d\u518d\u7ad9\u7740\u786c\u5403\u3002\u529f\u80fd\u56fe\u767e\u5de5\u574a\u5f7b\u5e95\u505c\u5237\u602a\uff1a\u4e0d\u518d\u5237\u5c0f\u602a\u4e0e BOSS\uff0c\u8fdb\u53bb\u5c31\u662f\u7eaf\u574a\u5e02\u3002\u8d5b\u5b63\u6d3b\u52a8\uff1a\u9650\u5b9a\u56fe\u500d\u7387\u4e39\u6389\u7387\u7ffb\u500d\uff1b\u65b0\u589e\u4e09\u6761\u8d5b\u5b63\u6210\u5c31\uff08\u500d\u7387\u4e39\u5341\u9897\u3001\u500d\u7387\u5230\u4e09\u500d\u3001\u6d1e\u5929\u4e09\u5c42\u901a\u5173\uff09\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
@@ -722,11 +724,12 @@ class Game:
         c.create_text(W / 2, H - 34, text="\u65b9\u5411\u952e / WASD \u63a7\u5236\u4e3b\u89d2\u3000\u9f20\u6807\u51b3\u5b9a\u6247\u5f62\u89c6\u91ce\u3000\u6253\u602a\u76f4\u63a5\u7206\u4e39",
                       fill='#6e6a62', font=(F, 11))
 
-        self.mkbtn(W / 2 - 110, 408, 220, 44, "\u5f00\u59cb\u6e38\u620f", 'btn_new', self.cmd_new)
-        self.mkbtn(W / 2 - 110, 460, 220, 38, "\u68c0\u6d4b\u66f4\u65b0", 'btn_upd', self.check_update)
-        self.mkbtn(W / 2 - 110, 506, 220, 38, "\u66f4\u65b0\u65e5\u5fd7", 'btn_log', self.build_log)
-        self.mkbtn(W / 2 - 110, 552, 220, 38, "\u9000\u51fa\u6e38\u620f", 'btn_exit', self.quit)
-        self.mstat = c.create_text(W / 2, 606, text="\u5f53\u524d " + VER + "\u3000\u53ef\u68c0\u6d4b\u4e91\u7aef\u7248\u672c",
+        self.mkbtn(W / 2 - 110, 396, 220, 42, "\u5f00\u59cb\u6e38\u620f", 'btn_new', self.cmd_new)
+        self.mkbtn(W / 2 - 110, 444, 220, 34, "\u68c0\u6d4b\u66f4\u65b0", 'btn_upd', self.check_update)
+        self.mkbtn(W / 2 - 110, 484, 220, 34, "\u8fdb\u5165\u5b98\u7f51", 'btn_site', self.open_site)
+        self.mkbtn(W / 2 - 110, 524, 220, 34, "\u66f4\u65b0\u65e5\u5fd7", 'btn_log', self.build_log)
+        self.mkbtn(W / 2 - 110, 564, 220, 34, "\u9000\u51fa\u6e38\u620f", 'btn_exit', self.quit)
+        self.mstat = c.create_text(W / 2, 614, text="\u5f53\u524d " + VER + "\u3000\u53ef\u68c0\u6d4b\u4e91\u7aef\u7248\u672c",
                                    fill='#6e6a62', font=(F, 10), tags=('menu',))
         self.scene = 'menu'
 
@@ -737,6 +740,15 @@ class Game:
         except Exception:
             self.mstat = c.create_text(W / 2, 606, text=txt, fill=color,
                                        font=(F, 10), tags=('menu',))
+
+    def open_site(self):
+        self.menu_stat("\u6b63\u5728\u6253\u5f00\u5b98\u7f51\u2026", '#c9a24a')
+        try:
+            import webbrowser
+            webbrowser.open(SITE_URL)
+            self.menu_stat("\u5df2\u5728\u6d4f\u89c8\u5668\u6253\u5f00\u5b98\u7f51", '#7fae94')
+        except Exception:
+            self.menu_stat("\u5b98\u7f51\uff1a" + SITE_URL, '#c9a24a')
 
     def check_update(self):
         self.menu_stat("\u6b63\u5728\u8fde\u63a5\u4e91\u7aef\u2026", '#c9a24a')
