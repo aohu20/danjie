@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V1.74'
+VER = 'V1.75'
 UPDATE_URL = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -29,6 +29,7 @@ RANK_URL = 'https://ntfy.sh/danjie_rank'
 BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm.wav')
 
 CHANGELOG = [
+    ('V1.75', "\u8865\u4e01\uff1a\u4fee\u80cc\u5305\u770b\u4e0d\u5230\u500d\u7387\u4e39\u2014\u2014\u6c38\u4e45\u4e39\uff08\u500d\u7387\u4e39/\u9020\u5316\u4e39/\u6df7\u5143\u4e39\uff09\u539f\u5148\u6324\u5728\u666e\u901a\u4e39\u836f\u90a3\u4e00\u884c\u672b\u5c3e\u3001\u8d85\u51fa\u9762\u677f\u5bbd\u5ea6\u88ab\u6324\u51fa\u89c6\u91ce\uff0c\u73b0\u5728\u5355\u72ec\u4e00\u884c\u300c\u6c38\u4e45\u4e39\u300d\u5e76\u5404\u5e26\u4e00\u9897\u53ef\u70b9\u7684\u300c\u670d\u7528\u300d\u6309\u94ae\uff1b\u80cc\u5305\u6253\u5f00\u65f6\u62fe\u5230\u4e39\u836f\u7acb\u5373\u5237\u65b0\uff0c\u4e0d\u7528\u5173\u6389\u518d\u5f00\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ('V1.74', "\u8865\u4e01\uff1a\u4fee\u602a\u7269\u8840\u6761\u663e\u793a\u5f02\u5e38\u2014\u2014\u8840\u6761\u4f4d\u7f6e\u539f\u5148\u6309\u300c\u8840\u91cf\u53d8\u5316\u300d\u7f13\u5b58\uff0c\u602a\u7269\u79fb\u52a8\u65f6\u53ea\u66f4\u65b0\u5e95\u69fd\u3001\u7ea2\u6761\u7559\u5728\u539f\u5730\u62d6\u6210\u4e00\u6761\u6a2a\u7ebf\uff0c\u73b0\u5df2\u6309\u4f4d\u7f6e+\u8840\u91cf\u540c\u65f6\u5237\u65b0\uff0c\u7ea2\u6761\u4e25\u4e1d\u5408\u7f1d\u8ddf\u968f\u602a\u7269\uff1b\u6ee1\u8840\u65f6\u4e0d\u518d\u6302\u4e00\u6761\u65e0\u610f\u4e49\u8840\u6761\uff08\u53d7\u4f24\u624d\u51fa\u73b0\uff09\uff0cBOSS \u8840\u6761\u52a0\u7c97\u4ee5\u4fbf\u533a\u5206\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ('V1.73', "\u8865\u4e01\uff1a\u500d\u7387\u4e39\u6539\u4e3a\u5fc5\u987b\u624b\u52a8\u670d\u7528\u624d\u751f\u6548\u2014\u2014\u4e00\u952e\u670d\u4e39\u4e0d\u518d\u987a\u624b\u541e\u6389\u500d\u7387\u4e39\uff08\u6b64\u524d\u6253\u51fa\u7684\u500d\u7387\u4e39\u4f1a\u88ab\u4e00\u952e\u670d\u4e39\u81ea\u52a8\u5403\u6389\uff0c\u7b49\u4e8e\u6ca1\u7ecf\u73a9\u5bb6\u4f7f\u7528\u5c31\u6da8\u4e86\u500d\u7387\uff09\u3002\u80cc\u5305\u4e39\u836f\u680f\u65b0\u589e\u500d\u7387\u4e39/\u9020\u5316\u4e39/\u6df7\u5143\u4e39\u5e76\u53ef\u76f4\u63a5\u70b9\u51fb\u670d\u7528\uff0c\u89d2\u8272\u9762\u677f\u6389\u843d\u500d\u7387\u6539\u4e3a\u300c\u5df2\u670d N \u9897 \u00b7 \u5305\u5185 M \u9897\u672a\u751f\u6548\u300d\uff0c\u62fe\u53d6\u500d\u7387\u4e39\u65f6\u63d0\u793a\u672a\u670d\u7528\u4e0d\u52a0\u500d\u7387\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ('V1.72', "\u8865\u4e01\uff1a\u65b0\u589e\u672a\u8f6e\u56de\u6218\u529b\u4e0a\u9650\u2014\u2014\u6218\u529b\u5c01\u9876\u4e3a\u8f6e\u56de\u6240\u9700\u6218\u529b\u7684 100 \u500d\uff0c\u8fbe\u5230\u4e0a\u9650\u540e\u6253\u602a\u3001\u5403\u4e39\u4e0d\u518d\u6da8\u6218\u529b\uff08\u663e\u793a\u300c\u5df2\u5c01\u9876\u300d\uff09\uff0c\u5fc5\u987b\u8f6e\u56de\u624d\u80fd\u7ee7\u7eed\u6210\u957f\uff1bO \u952e\u89d2\u8272\u9762\u677f\u65b0\u589e\u6218\u529b\u4e0a\u9650\u4e00\u884c\uff0c\u968f\u65f6\u770b\u5230\u5c01\u9876\u7ebf\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
@@ -1556,6 +1557,13 @@ class Game:
             return
         self.goto_map(dl[k])
 
+    def use_one(self, n):
+        if self.inv.get(n, 0) <= 0:
+            return
+        self.eat(n)
+        if self.bag_open:
+            self.draw_bag()
+
     def use_plain(self):
         for n in ("\u500d\u7387\u4e39", "\u9020\u5316\u4e39", "\u6df7\u5143\u4e39"):
             if self.inv.get(n):
@@ -2563,25 +2571,34 @@ class Game:
                       fill='#d8c68a', anchor='w', font=(F, 11), tags=('bagp',))
         c.create_text(x0 + 18, y0 + 82, text="\u4e39\u836f", fill='#d0a878', anchor='w',
                       font=(F, 11, 'bold'), tags=('bagp',))
-        names = [n for n in ("\u5f15\u6c14\u4e39", "\u805a\u6c14\u4e39", "\u51dd\u5143\u4e39", "\u6d17\u9ad3\u4e39", "\u7834\u5883\u4e39", "\u6dec\u4f53\u4e39",
-                             "\u500d\u7387\u4e39", "\u9020\u5316\u4e39", "\u6df7\u5143\u4e39")
+        names = [n for n in ("\u5f15\u6c14\u4e39", "\u805a\u6c14\u4e39", "\u51dd\u5143\u4e39", "\u6d17\u9ad3\u4e39", "\u7834\u5883\u4e39", "\u6dec\u4f53\u4e39")
                  if self.inv.get(n)]
         c.create_text(x0 + 66, y0 + 82, text=("\u3000".join("%s\u00d7%d" % (n, self.inv[n]) for n in names)
                                               or "\uff08\u7a7a\uff09"),
                       fill=INK, anchor='w', font=(F, 10), tags=('bagp',))
-        plain = [n for n in names if n in ("\u500d\u7387\u4e39", "\u9020\u5316\u4e39", "\u6df7\u5143\u4e39")]
-        if plain:
-            txt = c.create_text(x0 + 470, y0 + 82, anchor='w', fill='#7be0d8',
-                                font=(F, 10, 'bold'), tags=('bagp', 'bgu'))
-            c.itemconfigure(txt, text="\u70b9\u6b64\u670d\u7528\uff1a" + "\u3000".join(plain))
-            c.tag_bind('bgu', '<Button-1>', lambda e: self.use_plain())
-        c.create_text(x0 + 18, y0 + 112, text="\u88c5\u5907\uff08\u70b9\u51fb\u4f69\u6234\uff09", fill='#d0a878', anchor='w',
+        c.create_text(x0 + 18, y0 + 106, text="\u6c38\u4e45\u4e39", fill='#7be0d8', anchor='w',
+                      font=(F, 10, 'bold'), tags=('bagp',))
+        for _j, _pn in enumerate(("\u500d\u7387\u4e39", "\u9020\u5316\u4e39", "\u6df7\u5143\u4e39")):
+            _bx = x0 + 70 + _j * 128
+            _has = self.inv.get(_pn, 0)
+            _bid = 'bgp%d' % _j
+            c.create_rectangle(_bx, y0 + 96, _bx + 120, y0 + 118,
+                               fill='#14201e' if _has else '#12100c',
+                               outline=('#3a7a70' if _has else '#2a2620'), tags=('bagp', _bid))
+            c.create_text(_bx + 8, y0 + 107, text="%s\u00d7%d" % (_pn, _has), anchor='w',
+                          fill=('#7be0d8' if _has else '#6a6458'), font=(F, 9), tags=('bagp', _bid))
+            c.create_text(_bx + 112, y0 + 107, text=("\u670d\u7528" if _has else "\u65e0"), anchor='e',
+                          fill=('#e8d08a' if _has else '#4a453c'), font=(F, 9, 'bold'),
+                          tags=('bagp', _bid))
+            if _has:
+                c.tag_bind(_bid, '<Button-1>', lambda e, _n=_pn: self.use_one(_n))
+        c.create_text(x0 + 18, y0 + 136, text="\u88c5\u5907\uff08\u70b9\u51fb\u4f69\u6234\uff09", fill='#d0a878', anchor='w',
                       font=(F, 11, 'bold'), tags=('bagp',))
         for i in range(12):
             col = i % 2
             row = i // 2
             xx = x0 + 18 + col * 288
-            yy = y0 + 134 + row * 50
+            yy = y0 + 154 + row * 50
             rid = 'bgr%d' % i
             has = i < len(self.bag)
             c.create_rectangle(xx, yy, xx + 272, yy + 42,
@@ -3164,6 +3181,8 @@ class Game:
             self.pill_get += 1
             self.say("\u7206\u4e39\uff1a\u83b7\u5f97\u3010%s\u3011%s%s" % (it['name'], ('x%d' % n) if n > 1 else '',
                                             "\u3000\u672a\u670d\u7528\u4e0d\u52a0\u500d\u7387" if it['name'] == "\u500d\u7387\u4e39" else ''))
+            if self.bag_open:
+                self.draw_bag()
         else:
             eq = it['eq']
             cur = self.equip[eq['slot']]
