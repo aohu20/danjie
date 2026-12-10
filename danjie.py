@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V1.89'
+VER = 'V1.90'
 UPDATE_URL = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -30,6 +30,7 @@ PLAY_URL = 'https://ntfy.sh/danjie_play'
 BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm.wav')
 
 CHANGELOG = [
+    ("V1.90", "\u8865\u4e01\uff1a\u52a0\u4e00\u6761\u62c9\u65b0\u7ebf\u2014\u2014\u9080\u8bf7\u7801\u3002\u8bbe\u7f6e\u9762\u677f\u663e\u793a\u4f60\u81ea\u5df1\u7684\u516b\u4f4d\u9080\u8bf7\u7801\uff0c\u628a\u7801\u53d1\u7ed9\u670b\u53cb\uff0c\u4ed6\u5f00\u5c40\u70b9\u300c\u586b\u9080\u8bf7\u300d\u8f93\u8fdb\u53bb\uff0c\u4f60\u4fe9\u5404\u5f97\u4e00\u9897\u500d\u7387\u4e39\uff1b\u6bcf\u53f0\u673a\u5668\u53ea\u80fd\u7ed1\u4e00\u4e2a\u7801\uff0c\u7ed1\u8fc7\u7684\u4e0d\u80fd\u518d\u6539\uff0c\u9632\u6b62\u4e92\u5237\u3002\u4f60\u8fd9\u8fb9\u70b9\u300c\u9886\u5956\u300d\u5c31\u53bb\u4e91\u7aef\u6570\u4e00\u4e0b\u6709\u51e0\u4e2a\u4eba\u586b\u4e86\u4f60\u7684\u7801\uff0c\u53bb\u91cd\u540e\u6bcf\u6765\u4e00\u4e2a\u4eba\u53d1\u4e00\u9897\u500d\u7387\u4e39\uff0c\u5df2\u9886\u8fc7\u7684\u4e0d\u4f1a\u91cd\u590d\u53d1\u3002\u9080\u8bf7\u7801\u4e0e\u5b58\u6863\u7801\u5206\u5f00\uff0c\u522b\u4eba\u62ff\u5230\u9080\u8bf7\u7801\u63a8\u4e0d\u51fa\u4f60\u7684\u5b58\u6863\uff0c\u4e0d\u4f1a\u88ab\u4eba\u63a5\u7ba1\u8fdb\u5ea6\u3002\u5e27\u7387\u6301\u5e73"),
     ("V1.89", "\u8865\u4e01\uff1a\u6362\u7535\u8111\u627e\u4e0d\u56de\u8fdb\u5ea6\u8fd9\u4e00\u6761\u901a\u4e86\u3002\u539f\u6765\u5b58\u6863\u662f\u6309\u4e00\u53f0\u673a\u5668\u7684\u968f\u673a\u5b58\u6863\u7801\u5b58\u5728\u4e91\u7aef\u7684\uff0c\u6362\u53f0\u7535\u8111\u5c31\u662f\u4e00\u4e2a\u65b0\u7801\uff0c\u4e91\u7aef\u90a3\u4efd\u6839\u672c\u6ca1\u88ab\u95ee\u5230\uff0c\u6240\u4ee5\u770b\u7740\u50cf\u6ca1\u4e0a\u4e91\u3002\u73b0\u5728\u8bbe\u7f6e\u9762\u677f\u76f4\u63a5\u663e\u793a\u672c\u673a\u5b58\u6863\u7801\uff0c\u70b9\u300c\u7ee7\u627f\u300d\u8f93\u5165\u53e6\u4e00\u53f0\u673a\u5668\u7684\u5341\u4f4d\u7801\uff0c\u4e91\u7aef\u90a3\u4efd\u8fdb\u5ea6\u7acb\u523b\u63a5\u7ba1\u8fc7\u6765\uff0c\u9053\u53f7\u5883\u754c\u4e39\u836f\u88c5\u5907\u5168\u8ddf\u7740\u8d70\uff0c\u5f53\u524d\u8fdb\u5ea6\u6309\u63d0\u793a\u88ab\u66ff\u6362\u3001\u4e0d\u53e6\u7559\u5907\u4efd\u3002\u540c\u4e00\u4efd\u5b58\u6863\u7801\u53ef\u4ee5\u53cd\u590d\u7528\uff0c\u4e24\u8fb9\u8f6e\u6d41\u73a9\u4e5f\u4e0d\u4f1a\u4e22\u3002\u5e27\u7387\u6301\u5e73"),
     ("V1.88", "\u8865\u4e01\uff1a\u8f6e\u56de\u540e\u95e8\u69db\u5df2\u88ab\u6298\u5230\u6700\u4f4e\u7684\u4e00\u6279\u8001\u56fe\uff0c\u5730\u56fe\u5217\u8868\u91cc\u4e0d\u518d\u5199\u300c\u95e8\u69db \u516d\u5341\u300d\u8fd9\u79cd\u6ca1\u610f\u4e49\u7684\u6570\uff0c\u76f4\u63a5\u6807\u300c\u63d0\u524d\u89e3\u9501\u300d\uff0c\u4e00\u773c\u5c31\u77e5\u9053\u662f\u8f6e\u56de\u767d\u9001\u7684\u5f00\u8352\u533a\uff1b\u771f\u8981\u6309\u539f\u9636\u68af\u7b97\u4e5f\u8f6e\u4e0d\u5230\u5b83\u4eec\uff0c\u6807\u6e05\u695a\u66f4\u7701\u4e8b\u3002\u4e00\u952e\u670d\u4e39\u6539\u6210\u4e00\u6b21\u5403\u5e72\uff1a\u4e0d\u518d\u53d7\u6bd2\u6027\u4e0a\u9650\u4e0e\u4e09\u767e\u9897\u7684\u5faa\u73af\u4e0a\u9650\u7ea6\u675f\uff0c\u5305\u91cc\u80fd\u5403\u7684\u6309\u6d17\u9ad3\u3001\u6dec\u4f53\u3001\u9020\u5316\u3001\u6df7\u5143\u3001\u4fee\u4e3a\u4e39\u7684\u987a\u5e8f\u4e00\u8def\u5403\u5b8c\uff0c\u53ea\u62a5\u4e00\u6761\u603b\u6570\uff0c\u4e2d\u9014\u4e0d\u518d\u9010\u9897\u5f39\u5b57\u5e55\u4e0e\u98d8\u5b57\uff0c\u4e00\u6b21\u5403\u51e0\u767e\u9897\u4e5f\u4e0d\u4f1a\u5361\u3002\u5e27\u7387\u6301\u5e73"),
     ("V1.87", "\u8865\u4e01\uff1a\u4fee\u8f6e\u56de\u592a\u591a\u4e4b\u540e\u524d\u9762\u4e00\u5927\u7247\u5730\u56fe\u95e8\u69db\u663e\u793a\u4e3a\u96f6\u7684\u95ee\u9898\u2014\u2014\u95e8\u69db\u662f\u6309\u8f6e\u56de\u6b21\u6570\u6574\u9664\u4e00\u4e07\u500d\u6298\u7b97\u7684\uff0c\u8f6e\u56de\u5341\u51e0\u6b21\u4e4b\u540e\u524d\u9762\u5341\u4e5d\u5f20\u56fe\u5168\u88ab\u6574\u9664\u6210\u96f6\uff0c\u770b\u7740\u50cf\u6f0f\u6d1e\uff0c\u4e5f\u786e\u5b9e\u4e22\u4e86\u68af\u5ea6\u3002\u73b0\u5728\u7ed9\u6bcf\u5f20\u56fe\u52a0\u4e86\u968f\u56fe\u5e8f\u9012\u589e\u7684\u95e8\u69db\u4fdd\u5e95\uff08\u7b2c\u4e8c\u5f20\u516d\u5341\u3001\u7b2c\u4e09\u5f20\u4e00\u767e\u4e8c\u2026\u2026\uff09\uff0c\u8f6e\u56de\u518d\u591a\u524d\u9762\u4e5f\u4fdd\u7559\u4e00\u6761\u6e05\u6670\u7684\u9636\u68af\uff0c\u4e0d\u4f1a\u518d\u51fa\u73b0\u4e00\u6392\u96f6\uff1b\u8fd9\u4e9b\u8001\u56fe\u7684\u5b9e\u9645\u5f3a\u5ea6\u4ecd\u7136\u8fdc\u4f4e\u4e8e\u4f60\uff0c\u7167\u6837\u968f\u4fbf\u8fdb\uff0c\u53ea\u662f\u4e0d\u518d\u662f\u4e00\u4e32\u96f6\u3002\u5e27\u7387\u6301\u5e73"),
@@ -1077,6 +1078,8 @@ class Game:
         self.ident_n = 0
         self.pill_get = 0
         self.mul_n = 0
+        self.inv_by = ''
+        self.inv_got = 0
         self.lun_pow = 50000.0
         self.quench_n = 0
         self.sea_op = 0
@@ -1195,6 +1198,8 @@ class Game:
             self.quench_n = max(0, int(d.get('qn', 0)))
             self.pill_get = max(0, int(d.get('pg', 0)))
             self.mul_n = max(0, int(d.get('mn', 0)))
+            self.inv_by = str(d.get('inb') or '')[:8]
+            self.inv_got = max(0, int(d.get('ing', 0)))
             self.lun_pow = max(1.0, float(d.get('lp', 50000) or 50000))
             self.break_ready = max(0, min(5, int(d.get('brk', 0))))
             self.sea_op = max(0, int(d.get('sop', 0)))
@@ -1245,6 +1250,7 @@ class Game:
              'tqd': self.tqd, 'ident': self.ident_n, 'play': round(self.play_t, 1),
              'twf': self.tw_floor, 'achd': self.achd, 'dct': self.dct, 'ddate': self.ddate,
              'ddone': self.ddone, 'name': self.pname, 'sk': self.sv_key,
+             'inb': getattr(self, 'inv_by', ''), 'ing': getattr(self, 'inv_got', 0),
              'ts': round(time.time(), 1),
              'cfg': [1 if self.music_on else 0, 1 if self.auto_eat else 0,
                      1 if self.cone_on else 0]}
@@ -1260,6 +1266,12 @@ class Game:
             self._save_cloud(body, 6)
         else:
             threading.Thread(target=self._save_cloud, args=(body,), daemon=True).start()
+
+    def code_invite(self):
+        return '%08X' % (binascii.crc32((getattr(self, 'sv_key', '') or 'anon').encode()) & 0xffffffff)
+
+    def inv_url(self, code=None):
+        return CLOUD_SAVE + 'danjie_inv_' + (code or self.code_invite())
 
     def sv_url(self, key=None):
         return CLOUD_SAVE + 'danjie_sv_' + ((key or getattr(self, 'sv_key', '')) or 'anon')
@@ -5114,7 +5126,7 @@ class Game:
         c.delete('setp')
         if not self.show_set:
             return
-        x0, y0, w0, h0 = 380, 120, 440, 392
+        x0, y0, w0, h0 = 380, 100, 440, 444
         c.create_rectangle(x0 - 8, y0 - 36, x0 + w0 + 8, y0 + h0, fill='#0e0c09',
                            outline='#8a6b34', width=2, tags=('setp',))
         c.create_text(x0, y0 - 18, text="\u8bbe\u3000\u7f6e", fill=GOLD, anchor='w',
@@ -5160,6 +5172,21 @@ class Game:
                       font=(F, 10, 'bold'), tags=('setp', 'setcode'))
         c.tag_bind('setcode', '<Button-1>', lambda e: self.ask_code())
         yy = y0 + 12 + (len(rows) + 2) * 52
+        c.create_rectangle(x0 + 6, yy, x0 + w0 - 6, yy + 40, fill='#17140f',
+                           outline='#3a2e1a', tags=('setp', 'setinv'))
+        c.create_text(x0 + 20, yy + 20, text="\u9080\u8bf7\u7801 %s" % self.code_invite(), fill='#9fb8a2',
+                      anchor='w', font=(F, 10), tags=('setp', 'setinv'))
+        c.create_rectangle(x0 + w0 - 176, yy + 8, x0 + w0 - 96, yy + 32, fill='#2a2016',
+                           outline='#6a5230', tags=('setp', 'inv1'))
+        c.create_text(x0 + w0 - 136, yy + 20, text="\u586b\u9080\u8bf7", fill='#e8d08a',
+                      font=(F, 9, 'bold'), tags=('setp', 'inv1'))
+        c.create_rectangle(x0 + w0 - 92, yy + 8, x0 + w0 - 16, yy + 32, fill='#2e4a36',
+                           outline='#6a5230', tags=('setp', 'inv2'))
+        c.create_text(x0 + w0 - 54, yy + 20, text="\u9886\u5956", fill='#8ad0a0',
+                      font=(F, 9, 'bold'), tags=('setp', 'inv2'))
+        c.tag_bind('inv1', '<Button-1>', lambda e: self.ask_invite())
+        c.tag_bind('inv2', '<Button-1>', lambda e: self.inv_claim())
+        yy = y0 + 12 + (len(rows) + 3) * 52
         sn, sname, sd = season_info()
         c.create_rectangle(x0 + 6, yy, x0 + w0 - 6, yy + 40, fill='#17140f',
                            outline='#3a2e1a', tags=('setp', 'setver'))
@@ -5171,7 +5198,7 @@ class Game:
         c.create_text(x0 + w0 - 56, yy + 20, text="\u68c0\u6d4b\u66f4\u65b0", fill='#e8d08a',
                       font=(F, 9, 'bold'), tags=('setp', 'setver'))
         c.tag_bind('setver', '<Button-1>', lambda e: self.upd_btn())
-        c.create_text(x0 + 6, y0 + h0 - 16, text="\u5b58\u6863\u6309\u5b58\u6863\u7801\u5b58\u5728\u4e91\u7aef\uff1b\u6362\u7535\u8111\u70b9\u300c\u7ee7\u627f\u300d\u8f93\u7801\u5373\u53ef\u63a5\u7740\u73a9",
+        c.create_text(x0 + 6, y0 + h0 - 16, text="\u5b58\u6863\u7801\u7ba1\u6362\u7535\u8111\uff1b\u628a\u9080\u8bf7\u7801\u7ed9\u65b0\u4eba\uff0c\u4ed6\u586b\u4f60\u7801\u4f60\u4fe9\u5404\u5f97\u500d\u7387\u4e39",
                       fill='#6e6a62', anchor='w', font=(F, 9), tags=('setp',))
         c.tag_raise('setp')
 
@@ -5229,6 +5256,16 @@ class Game:
         c.tag_raise('namep')
 
     def ask_code(self):
+        self.code_mode = 'inherit'
+        self.show_code = True
+        self.code_buf = ''
+        self.draw_code()
+
+    def ask_invite(self):
+        if getattr(self, 'inv_by', ''):
+            self.say("\u5df2\u7ecf\u586b\u8fc7\u9080\u8bf7\u7801 %s\u3000\u4e0d\u80fd\u518d\u586b" % self.inv_by)
+            return
+        self.code_mode = 'invite'
         self.show_code = True
         self.code_buf = ''
         self.draw_code()
@@ -5239,19 +5276,28 @@ class Game:
         x0, y0, w0, h0 = 380, 210, 440, 226
         c.create_rectangle(x0 - 8, y0 - 36, x0 + w0 + 8, y0 + h0, fill='#0e0c09',
                            outline='#8a6b34', width=2, tags=('codep',))
-        c.create_text(x0, y0 - 18, text="\u7ee7 \u627f \u5b58 \u6863", fill=GOLD, anchor='w',
+        inv = getattr(self, 'code_mode', 'inherit') == 'invite'
+        c.create_text(x0, y0 - 18, text=("\u586b \u9080 \u8bf7 \u7801" if inv else "\u7ee7 \u627f \u5b58 \u6863"),
+                      fill=GOLD, anchor='w',
                       font=(F, 13, 'bold'), tags=('codep',))
         c.create_text(x0 + w0, y0 - 18, text="ESC \u53d6\u6d88", fill=DIM, anchor='e',
                       font=(F, 10), tags=('codep',))
-        c.create_text(x0 + 6, y0 + 8, text="\u672c\u673a\u5b58\u6863\u7801 %s" % self.sv_key.upper(),
+        c.create_text(x0 + 6, y0 + 8,
+                      text=("\u6211\u7684\u9080\u8bf7\u7801 %s" % self.code_invite()) if inv
+                      else ("\u672c\u673a\u5b58\u6863\u7801 %s" % self.sv_key.upper()),
                       fill='#9fb8a2', anchor='w', font=(F, 10), tags=('codep',))
         c.create_rectangle(x0 + 40, y0 + 22, x0 + w0 - 40, y0 + 70, fill='#17140f',
                            outline='#6a5230', tags=('codep',))
-        c.create_text(x0 + w0 / 2, y0 + 46, text=(self.code_buf or "\u8f93\u5165\u53e6\u4e00\u53f0\u7535\u8111\u7684\u5b58\u6863\u7801") + "\uff5c",
+        c.create_text(x0 + w0 / 2, y0 + 46,
+                      text=(self.code_buf or ("\u8f93\u5165\u5bf9\u65b9\u7684\u9080\u8bf7\u7801" if inv else "\u8f93\u5165\u53e6\u4e00\u53f0\u7535\u8111\u7684\u5b58\u6863\u7801")) + "\uff5c",
                       fill=INK, font=(F, 15, 'bold'), tags=('codep',))
-        c.create_text(x0 + 6, y0 + 86, text="\u6570\u5b57\u4e0e\u5b57\u6bcd a-f\uff0c\u5171 10 \u4f4d\uff1b\u8f93\u5b8c\u56de\u8f66\u5373\u63a5\u7ba1\u90a3\u4efd\u8fdb\u5ea6",
+        c.create_text(x0 + 6, y0 + 86,
+                      text=("\u516b\u4f4d\u6570\u5b57\u4e0e\u5b57\u6bcd a-f\uff1b\u586b\u4e00\u6b21\u5373\u7ed1\u5b9a\uff0c\u4f60\u4fe9\u5404\u5f97\u4e00\u9897\u500d\u7387\u4e39" if inv
+                            else "\u6570\u5b57\u4e0e\u5b57\u6bcd a-f\uff0c\u5171 10 \u4f4d\uff1b\u8f93\u5b8c\u56de\u8f66\u5373\u63a5\u7ba1\u90a3\u4efd\u8fdb\u5ea6"),
                       fill=DIM, anchor='w', font=(F, 9), tags=('codep',))
-        c.create_text(x0 + 6, y0 + 108, text="\u5f53\u524d\u8fdb\u5ea6\u4f1a\u88ab\u8fd9\u4efd\u5b58\u6863\u66ff\u6362\uff0c\u4e0d\u53e6\u7559\u5907\u4efd",
+        c.create_text(x0 + 6, y0 + 108,
+                      text=("\u6bcf\u53f0\u7535\u8111\u53ea\u80fd\u7ed1\u4e00\u4e2a\u9080\u8bf7\u7801" if inv
+                            else "\u5f53\u524d\u8fdb\u5ea6\u4f1a\u88ab\u8fd9\u4efd\u5b58\u6863\u66ff\u6362\uff0c\u4e0d\u53e6\u7559\u5907\u4efd"),
                       fill='#a07858', anchor='w', font=(F, 9), tags=('codep',))
         c.create_rectangle(x0 + w0 - 150, y0 + h0 - 46, x0 + w0 - 40, y0 + h0 - 16,
                            fill='#2e4a36', outline='#6a5230', tags=('codep', 'cok'))
@@ -5268,6 +5314,9 @@ class Game:
         self.show_code = False
 
     def code_done(self):
+        if getattr(self, 'code_mode', 'inherit') == 'invite':
+            self.invite_done()
+            return
         v = ''.join(ch for ch in (getattr(self, 'code_buf', '') or '').lower()
                     if ch in '0123456789abcdef')[:16]
         if len(v) < 6:
@@ -5295,6 +5344,76 @@ class Game:
         self.save_game()
         self.say("\u5df2\u63a5\u7ba1\u5b58\u6863 %s\u3000\u9053\u53f7 %s\u3000\u5883\u754c %s"
                  % (v.upper(), self.pname, REALM[min(self.tier, len(REALM) - 1)]))
+
+    def invite_done(self):
+        v = ''.join(ch for ch in (getattr(self, 'code_buf', '') or '').upper()
+                    if ch in '0123456789ABCDEF')[:8]
+        if len(v) != 8:
+            self.say("\u9080\u8bf7\u7801\u662f\u516b\u4f4d\u3000\u518d\u6838\u5bf9\u4e00\u4e0b")
+            return
+        if v == self.code_invite():
+            self.say("\u8fd9\u662f\u4f60\u81ea\u5df1\u7684\u9080\u8bf7\u7801\u3000\u586b\u522b\u4eba\u7684\u624d\u7b97")
+            return
+        if getattr(self, 'inv_by', ''):
+            self.say("\u5df2\u7ecf\u586b\u8fc7\u9080\u8bf7\u7801 %s" % self.inv_by)
+            return
+        me = '%08X' % (binascii.crc32((getattr(self, 'sv_key', '') or 'anon').encode()) & 0xffffffff)
+        body = json.dumps({'id': me, 'n': self.pname}).encode('utf-8')
+        try:
+            req = urllib.request.Request(self.inv_url(v), data=body, method='POST',
+                                         headers={'User-Agent': 'curl/8.0',
+                                                  'Content-Type': 'application/json'})
+            urllib.request.urlopen(req, timeout=8).read()
+        except Exception:
+            self.say("\u7f51\u7edc\u6ca1\u901a\u3000\u7a0d\u540e\u518d\u586b\u9080\u8bf7\u7801")
+            return
+        self.inv_by = v
+        self.inv['\u500d\u7387\u4e39'] = self.inv.get('\u500d\u7387\u4e39', 0) + 1
+        self.st = self.stats()
+        self.code_close()
+        self.toast("\u9080 \u8bf7 \u5df2 \u7ed1 \u5b9a", "\u53cc\u65b9\u5404\u5f97\u500d\u7387\u4e39 \u00d71", "\u62db\u4f60\u7684\u4eba\u80fd\u9886\u5230\u5956\u52b1")
+        self.say("\u5df2\u7ed1\u5b9a\u9080\u8bf7\u7801 %s\u3000\u83b7\u5f97\u500d\u7387\u4e39 \u00d71" % v)
+        self.save_game()
+
+    def inv_claim(self):
+        self.say("\u6b63\u5728\u4e91\u7aef\u6570\u4f60\u62db\u6765\u7684\u4eba\u2026")
+        threading.Thread(target=self._claim_bg, daemon=True).start()
+
+    def _claim_bg(self):
+        try:
+            req = urllib.request.Request(self.inv_url() + '/json?poll=1&since=all',
+                                         headers={'User-Agent': 'curl/8.0'})
+            raw = urllib.request.urlopen(req, timeout=8).read().decode('utf-8', 'ignore')
+        except Exception:
+            self.root.after(0, lambda: self.say("\u4e91\u7aef\u4e0d\u901a\u3000\u7a0d\u540e\u518d\u9886"))
+            return
+        ids = set()
+        for ln in raw.splitlines():
+            try:
+                m = json.loads(ln)
+            except Exception:
+                continue
+            if m.get('event') == 'message' and m.get('message'):
+                try:
+                    ids.add(str(json.loads(m['message']).get('id') or '')[:16])
+                except Exception:
+                    pass
+        n = len([i for i in ids if i])
+        self.root.after(0, lambda: self._claim_done(n))
+
+    def _claim_done(self, n):
+        got = max(0, int(getattr(self, 'inv_got', 0)))
+        add = min(30, max(0, n - got))
+        self.inv_got = max(got, n)
+        if add <= 0:
+            self.say("\u6682\u65e0\u53ef\u9886\u7684\u9080\u8bf7\u5956\u52b1\u3000\u5df2\u9886 %d \u4eba" % got)
+            return
+        self.inv['\u500d\u7387\u4e39'] = self.inv.get('\u500d\u7387\u4e39', 0) + add
+        self.st = self.stats()
+        self.toast("\u9080 \u8bf7 \u5956 \u52b1", "\u500d\u7387\u4e39 \u00d7%d" % add, "\u7d2f\u8ba1\u62db\u6765 %d \u4eba" % n)
+        self.say("\u9886\u5230\u9080\u8bf7\u5956\u52b1\uff1a\u500d\u7387\u4e39 \u00d7%d\u3000\u7d2f\u8ba1 %d \u4eba" % (add, n))
+        self.save_game()
+        self.draw_set()
 
     def name_pick(self, v):
         self.name_buf = v
