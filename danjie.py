@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V1.70'
+VER = 'V1.71'
 UPDATE_URL = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -29,6 +29,7 @@ RANK_URL = 'https://ntfy.sh/danjie_rank'
 BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm.wav')
 
 CHANGELOG = [
+    ('V1.71', "\u8865\u4e01\uff1a\u4fee\u4e24\u4e2a\u771f\u95ee\u9898\u2014\u2014\u5207\u56fe\u540e\u4e3b\u89d2\u6d88\u5931\uff08\u91cd\u5efa\u573a\u666f\u65f6\u4e3b\u89d2\u5750\u6807\u53ea\u521d\u59cb\u5316\u4e00\u6b21\uff0c\u6362\u56fe\u540e\u4e0d\u518d\u843d\u4f4d\uff0c\u73b0\u5df2\u6bcf\u6b21\u91cd\u5efa\u90fd\u91cd\u65b0\u843d\u4f4d\uff09\uff1b\u8f6e\u56de\u6216\u8bfb\u6863\u540e\u80fd\u7559\u5728\u6218\u529b\u4e0d\u8db3\u7684\u65e7\u5730\u56fe\uff08\u8fdb\u5165\u5224\u5b9a\u53ea\u62e6\u4e3b\u52a8\u6362\u56fe\uff0c\u8bfb\u6863\u4e0e\u8f6e\u56de\u7ed5\u8fc7\uff0c\u73b0\u5df2\u7edf\u4e00\u6309\u6218\u529b/\u8f6e\u56de\u6b21\u6570/\u5883\u754c/\u8d5b\u5b63\u56db\u9053\u95e8\u69db\u6821\u9a8c\uff0c\u4e0d\u8db3\u81ea\u52a8\u9000\u56de\u53ef\u8fdb\u5165\u7684\u6700\u9ad8\u56fe\u5e76\u63d0\u793a\uff09\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ('V1.70', "\u8865\u4e01\uff1a\u5403\u4e39\u6536\u76ca\u642c\u8fdb O \u952e\u89d2\u8272\u9762\u677f\u2014\u2014\u76f4\u63a5\u5217\u51fa\u5f53\u524d\u670d\u4e39\u6536\u76ca\u500d\u6570\uff08\u57fa\u7840 1 \u500d + \u8f6e\u56de\u70b9\u6bcf\u70b9 5%\uff09\u3001\u6bd2\u6297\u4e0a\u9650\u4e0e\u5f53\u524d\u6bd2\u6027\u767e\u5206\u6bd4\uff0c\u5403\u4e39\u524d\u5148\u770b\u6e05\u8fd9\u4e00\u9897\u80fd\u5403\u5230\u591a\u5c11\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ('V1.69', "\u8865\u4e01\uff1a\u8f6e\u56de\u6539\u4e3a\u6309\u6218\u529b\u5224\u5b9a\u2014\u2014\u4e0d\u518d\u8981\u6c42\u91d1\u4e39\u5883\u754c\uff0c\u7b2c\u4e00\u6b21\u8f6e\u56de\u9700\u6218\u529b\u4e94\u4e07\uff0c\u4e4b\u540e\u6bcf\u8f6e\u56de\u4e00\u6b21\u95e8\u69db\u4e58\u4e94\u5343\u500d\uff08\u4e0a\u4e00\u6b21\u95e8\u69db \u00d75000\uff09\uff1b\u8f6e\u56de\u53f0\u4f1a\u663e\u793a\u5f53\u524d\u6240\u9700\u6218\u529b\u4e0e\u4f60\u7684\u6218\u529b\u5dee\u8ddd\uff0c\u8fbe\u4e0d\u5230\u5c31\u63d0\u793a\u5dee\u591a\u5c11\u3002\u95e8\u69db\u5b58\u5165\u5b58\u6863\uff0c\u8bfb\u6863\u4e0d\u91cd\u7f6e\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ('V1.68', "\u8865\u4e01\uff1a\u4fee\u300c\u4e0b\u8f7d\u6210\u529f\u5374\u8fd8\u662f\u65e7\u7248\u300d\u2014\u2014\u955c\u50cf\u7f13\u5b58\u53ef\u80fd\u8fd8\u6302\u7740\u4e0a\u4e00\u7248\uff0c\u73b0\u5728\u4e0b\u5b8c\u5148\u6838\u5bf9\u5305\u5185\u7248\u672c\u53f7\uff0c\u6bd4\u4e91\u7aef\u4f4e\u5c31\u81ea\u52a8\u6362\u4e0b\u4e00\u6761\u901a\u9053\uff0c\u4e0d\u518d\u628a\u65e7\u5305\u5f53\u65b0\u7248\u88c5\u4e0a\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
@@ -876,6 +877,10 @@ class Game:
             self.say("\u79bb\u7ebf %s\u3000\u4e39\u5143 +%s\u3000\u4e39\u836f %d \u9897\u3000\u6dec\u4f53 +%.2f%%"
                      % (o['txt'], fmtn(o['yuan']), sum(o['pills'].values()),
                         o['grow'] * 100))
+        if getattr(self, 'map_fixed', 0):
+            self.map_fixed = 0
+            self.say("\u5b58\u6863\u6240\u5728\u5730\u56fe\u6761\u4ef6\u4e0d\u8db3\u3000\u5df2\u9000\u56de\u53ef\u8fdb\u5165\u7684\u6700\u9ad8\u56fe\uff1a%s"
+                     % MAPS[self.map_i]['name'])
         self.world_ready = True
         self.st = self.stats()
         self.bkey = None
@@ -1110,9 +1115,11 @@ class Game:
                 self.music_on = bool(cfg[0])
                 self.auto_eat = bool(cfg[1])
                 self.cone_on = bool(cfg[2])
+            self.map_fixed = 0
             if MAPS[self.map_i].get('season') and \
                     MAPS[self.map_i]['season'] != season_info()[1]:
                 self.map_i = 0
+            self.map_fixed = 1 if self.fix_map() else 0
             self.sea_tick()
             self.maxhp = self.stats()[2]
             self.hp = self.maxhp
@@ -1276,6 +1283,11 @@ class Game:
             time.sleep(0.6)
 
     def build_world(self):
+        self.me_fixed = False
+        self.cone_aim = None
+        self.spr_key = None
+        self.off_cache = None
+        self.nb_key = None
         c = self.cv
         m = MAPS[self.map_i]
         c.create_rectangle(0, 0, W, H, fill=m['bg'], outline='', tags=('game',))
@@ -1598,6 +1610,7 @@ class Game:
             return
         self.lun_ok = 0.0
         self.lun_pow = self.lun_pow * 5000.0
+        keep = self.map_i
         pts = 1 + self.tier // 10
         pts = max(1, int(round(pts * getattr(self, 'sea_mul', 1.1))))
         self.lun += pts
@@ -1613,6 +1626,13 @@ class Game:
         self.maxhp = self.stats()[2]
         self.hp = self.maxhp
         self.bld_cd[nm] = 10.0
+        self.st = self.stats()
+        if self.fix_map():
+            self.say("\u8f6e\u56de\u540e\u6218\u529b\u4e0d\u8db3\u539f\u56fe\u3000\u5df2\u9000\u56de\uff1a%s" % MAPS[self.map_i]['name'])
+            if self.map_i != keep:
+                self.enemies = []
+                self.items = []
+                self.build_world()
         self.save_game()
         self.toast("\u8f6e \u56de \u8f6c \u751f", "\u8f6e\u56de\u70b9 +%d\u3000\u5171 %d \u70b9" % (pts, self.lun),
                    "\u6c38\u4e45\u5c5e\u6027 +%d%%\u3000\u7b2c %d \u6b21\u8f6e\u56de" % (self.lun * 3, self.lun_n))
@@ -2314,24 +2334,44 @@ class Game:
                 it['dmg'] += round(0.012 * mult, 3)
         return it
 
+    def map_gate(self, i):
+        m = MAPS[i]
+        if self.power() < m['req']:
+            return "\u6218\u529b\u4e0d\u8db3\uff1a%s \u9700 %s" % (m['name'], fmtn(m['req']))
+        if m.get('lun_req') and self.lun_n < m['lun_req']:
+            return "%s \u9700\u8f6e\u56de %d \u6b21\u624d\u80fd\u8fdb\u3000\u5f53\u524d %d \u6b21" % (m['name'], m['lun_req'], self.lun_n)
+        if m.get('tier_need') and self.tier < m['tier_need'] - 1:
+            return "%s \u9700\u5883\u754c\u7b2c %d \u5c42\u3000\u5f53\u524d\u7b2c %d \u5c42" % (m['name'], m['tier_need'], self.tier + 1)
+        if not self.sea_open(i):
+            sn2, nm2, d2 = season_info()
+            return ("%s \u662f %s \u9650\u5b9a\u56fe\u3000\u672c\u5b63 %s \u53ea\u5269 %d \u5929\uff0c\u9519\u8fc7\u7b49\u4e0b\u5b63"
+                    % (m['name'], m['season'], nm2, d2))
+        return ''
+
+    def fix_map(self):
+        self.st = self.stats()
+        if not self.map_gate(self.map_i):
+            return False
+        best = 0
+        for k in range(len(MAPS)):
+            if MAPS[k].get('dg') or MAPS[k].get('func') or k == TOWER_I:
+                continue
+            if not self.map_gate(k):
+                best = k
+        self.map_i = best
+        self.px, self.py = WORLD_W // 2, WORLD_H // 2
+        self.maxhp = self.stats()[2]
+        self.hp = min(self.hp, self.maxhp)
+        return True
+
     def goto_map(self, i):
         if i == self.map_i:
             return
         self.st = self.stats()
         m = MAPS[i]
-        if self.power() < m['req']:
-            self.say("\u6218\u529b\u4e0d\u8db3\uff1a%s \u9700 %s" % (m['name'], fmtn(m['req'])))
-            return
-        if m.get('lun_req') and self.lun_n < m['lun_req']:
-            self.say("%s \u9700\u8f6e\u56de %d \u6b21\u624d\u80fd\u8fdb\u3000\u5f53\u524d %d \u6b21" % (m['name'], m['lun_req'], self.lun_n))
-            return
-        if m.get('tier_need') and self.tier < m['tier_need'] - 1:
-            self.say("%s \u9700\u5883\u754c\u7b2c %d \u5c42\u3000\u5f53\u524d\u7b2c %d \u5c42" % (m['name'], m['tier_need'], self.tier + 1))
-            return
-        if not self.sea_open(i):
-            sn2, nm2, d2 = season_info()
-            self.say("%s \u662f %s \u9650\u5b9a\u56fe\u3000\u672c\u5b63 %s \u53ea\u5269 %d \u5929\uff0c\u9519\u8fc7\u7b49\u4e0b\u5b63"
-                     % (m['name'], m['season'], nm2, d2))
+        bad = self.map_gate(i)
+        if bad:
+            self.say(bad)
             return
         self.map_i = i
         if m.get('season') and self.sea_days >= 27:
