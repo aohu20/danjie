@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V1.91'
+VER = 'V1.92'
 UPDATE_URL = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -30,6 +30,7 @@ PLAY_URL = 'https://ntfy.sh/danjie_play'
 BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm.wav')
 
 CHANGELOG = [
+    ("V1.92", "\u8865\u4e01\uff1a\u5730\u56fe\u8be6\u60c5\u9875\u591a\u4e00\u6761\u300c\u4e0b\u4e00\u7ad9\u300d\u6307\u5f15\uff0c\u8fb9\u6846\u91cc\u76f4\u63a5\u5199\u6e05\u4e0b\u4e00\u5f20\u80fd\u8fdb\u7684\u56fe\u53eb\u4ec0\u4e48\u3001\u8981\u591a\u5c11\u6218\u529b\u3001\u8fd8\u5dee\u591a\u5c11\uff1b\u5168\u90e8\u5730\u56fe\u90fd\u5f00\u540e\u81ea\u52a8\u6539\u6210\u8f6e\u56de\u63d0\u793a\uff0c\u544a\u8bc9\u4f60\u79bb\u4e0b\u4e00\u6b21\u8f6e\u56de\u8fd8\u5dee\u591a\u5c11\u6218\u529b\u3002\u5e95\u90e8\u300c\u4e16\u754c\u5728\u7ebf\u300d\u6539\u6210\u771f\u6b63\u7684\u5168\u4e16\u754c\u4eba\u6570\uff0c\u526f\u672c\u4e0e\u901a\u5929\u5854\u91cc\u7684\u4eba\u4e5f\u7b97\u8fdb\u6765\uff0c\u4e0d\u518d\u53ea\u6570\u5217\u8868\u91cc\u7684\u56fe\u3002\u5e27\u7387\u6301\u5e73"),
     ("V1.91", "\u8865\u4e01\uff1a\u5730\u56fe\u8be6\u60c5\u9875\u6bcf\u5f20\u56fe\u540e\u9762\u591a\u4e00\u5217\u300c\u5728\u7ebf N \u4eba\u300d\u2014\u2014\u6309\u4e16\u754c\u9891\u9053\u91cc\u4e8c\u5341\u79d2\u5185\u8fd8\u6d3b\u7740\u7684\u8eab\u5f71\u9010\u56fe\u7edf\u8ba1\uff0c\u81ea\u5df1\u6240\u5728\u7684\u90a3\u5f20\u56fe\u628a\u4f60\u7b97\u4e0a\uff0c\u9875\u9762\u5f00\u7740\u65f6\u6bcf\u79d2\u81ea\u52a8\u5237\u65b0\uff0c\u4e0d\u7528\u9000\u51fa\u53bb\u91cd\u770b\u4e00\u773c\uff1b\u5e95\u90e8\u90a3\u884c\u540c\u65f6\u7ed9\u51fa\u300c\u4e16\u754c\u5728\u7ebf\u300d\u603b\u6570\uff0c\u4eba\u591a\u7684\u56fe\u4e00\u773c\u5c31\u80fd\u770b\u51fa\u6765\uff0c\u60f3\u53bb\u51d1\u70ed\u95f9\u6216\u8005\u5728\u51b7\u95e8\u56fe\u5b89\u7a33\u5237\u4e39\u90fd\u80fd\u81ea\u5df1\u6311\u3002\u5e27\u7387\u6301\u5e73"),
     ("V1.90", "\u8865\u4e01\uff1a\u52a0\u4e00\u6761\u62c9\u65b0\u7ebf\u2014\u2014\u9080\u8bf7\u7801\u3002\u8bbe\u7f6e\u9762\u677f\u663e\u793a\u4f60\u81ea\u5df1\u7684\u516b\u4f4d\u9080\u8bf7\u7801\uff0c\u628a\u7801\u53d1\u7ed9\u670b\u53cb\uff0c\u4ed6\u5f00\u5c40\u70b9\u300c\u586b\u9080\u8bf7\u300d\u8f93\u8fdb\u53bb\uff0c\u4f60\u4fe9\u5404\u5f97\u4e00\u9897\u500d\u7387\u4e39\uff1b\u6bcf\u53f0\u673a\u5668\u53ea\u80fd\u7ed1\u4e00\u4e2a\u7801\uff0c\u7ed1\u8fc7\u7684\u4e0d\u80fd\u518d\u6539\uff0c\u9632\u6b62\u4e92\u5237\u3002\u4f60\u8fd9\u8fb9\u70b9\u300c\u9886\u5956\u300d\u5c31\u53bb\u4e91\u7aef\u6570\u4e00\u4e0b\u6709\u51e0\u4e2a\u4eba\u586b\u4e86\u4f60\u7684\u7801\uff0c\u53bb\u91cd\u540e\u6bcf\u6765\u4e00\u4e2a\u4eba\u53d1\u4e00\u9897\u500d\u7387\u4e39\uff0c\u5df2\u9886\u8fc7\u7684\u4e0d\u4f1a\u91cd\u590d\u53d1\u3002\u9080\u8bf7\u7801\u4e0e\u5b58\u6863\u7801\u5206\u5f00\uff0c\u522b\u4eba\u62ff\u5230\u9080\u8bf7\u7801\u63a8\u4e0d\u51fa\u4f60\u7684\u5b58\u6863\uff0c\u4e0d\u4f1a\u88ab\u4eba\u63a5\u7ba1\u8fdb\u5ea6\u3002\u5e27\u7387\u6301\u5e73"),
     ("V1.89", "\u8865\u4e01\uff1a\u6362\u7535\u8111\u627e\u4e0d\u56de\u8fdb\u5ea6\u8fd9\u4e00\u6761\u901a\u4e86\u3002\u539f\u6765\u5b58\u6863\u662f\u6309\u4e00\u53f0\u673a\u5668\u7684\u968f\u673a\u5b58\u6863\u7801\u5b58\u5728\u4e91\u7aef\u7684\uff0c\u6362\u53f0\u7535\u8111\u5c31\u662f\u4e00\u4e2a\u65b0\u7801\uff0c\u4e91\u7aef\u90a3\u4efd\u6839\u672c\u6ca1\u88ab\u95ee\u5230\uff0c\u6240\u4ee5\u770b\u7740\u50cf\u6ca1\u4e0a\u4e91\u3002\u73b0\u5728\u8bbe\u7f6e\u9762\u677f\u76f4\u63a5\u663e\u793a\u672c\u673a\u5b58\u6863\u7801\uff0c\u70b9\u300c\u7ee7\u627f\u300d\u8f93\u5165\u53e6\u4e00\u53f0\u673a\u5668\u7684\u5341\u4f4d\u7801\uff0c\u4e91\u7aef\u90a3\u4efd\u8fdb\u5ea6\u7acb\u523b\u63a5\u7ba1\u8fc7\u6765\uff0c\u9053\u53f7\u5883\u754c\u4e39\u836f\u88c5\u5907\u5168\u8ddf\u7740\u8d70\uff0c\u5f53\u524d\u8fdb\u5ea6\u6309\u63d0\u793a\u88ab\u66ff\u6362\u3001\u4e0d\u53e6\u7559\u5907\u4efd\u3002\u540c\u4e00\u4efd\u5b58\u6863\u7801\u53ef\u4ee5\u53cd\u590d\u7528\uff0c\u4e24\u8fb9\u8f6e\u6d41\u73a9\u4e5f\u4e0d\u4f1a\u4e22\u3002\u5e27\u7387\u6301\u5e73"),
@@ -4694,7 +4695,7 @@ class Game:
         if not self.show_info:
             return
         x0, y0, w0 = 150, 100, 900
-        vis = 19
+        vis = 18
         h0 = 44 + vis * 23 + 40
         self.mapi_geo = (x0, y0, w0, vis, h0)
         c.create_rectangle(x0 - 8, y0 - 36, x0 + w0 + 8, y0 + h0, fill='#0e0c09',
@@ -4703,6 +4704,8 @@ class Game:
                       font=(F, 13, 'bold'), tags=('mapi',))
         c.create_text(x0 + w0, y0 - 18, text="K \u5173\u95ed\u3000\u6eda\u8f6e\u7ffb\u9875\u3000\u70b9\u884c\u4f20\u9001\u3000\u5171 %d \u56fe"
                       % len([k for k in range(len(MAPS)) if not MAPS[k].get('dg')]), fill=DIM, anchor='e', font=(F, 10), tags=('mapi',))
+        self.mnext = c.create_text(x0 + 12, y0 + 16, text='', fill='#e8d08a',
+                                   anchor='w', font=(F, 10, 'bold'), tags=('mapi',))
         self.mapi_off = 0
         self.mcnt = {}
         self.mapi_draw()
@@ -4722,7 +4725,7 @@ class Game:
                 break
             i = rows[off + k]
             mp = MAPS[i]
-            yy = y0 + 24 + k * 23
+            yy = y0 + 40 + k * 23
             ok = pw >= mp['req']
             here = i == self.map_i
             colr = '#e8d08a' if here else (INK if ok else '#7b6a5a')
@@ -4741,7 +4744,7 @@ class Game:
             if mp.get('pill'):
                 c.create_text(x0 + 470, yy, text="\u4e13\u5c5e\u4e39 " + mp['pill'], fill='#9fb8a2',
                               anchor='w', font=(F, 9), tags=('mapi', 'marow', rid))
-            oid = c.create_text(x0 + 560, yy, text='', fill='#7fae94', anchor='w',
+            oid = c.create_text(x0 + 572, yy, text='', fill='#7fae94', anchor='w',
                                 font=(F, 9), tags=('mapi', 'marow', rid))
             self.mcnt[i] = oid
             if mp.get('tower'):
@@ -4790,6 +4793,33 @@ class Game:
             n += 1
         return n
 
+    def map_world_n(self):
+        cut = time.time() - 20
+        n = 1
+        for v in list(getattr(self, 'peers', {}).values()):
+            if v.get('t', 0) >= cut:
+                n += 1
+        return n
+
+    def map_next(self):
+        pw = self.power()
+        lun = self.lun_n
+        for i in range(len(MAPS)):
+            m = MAPS[i]
+            if m.get('dg') or m.get('func') or m.get('tower'):
+                continue
+            if m.get('season') and not self.sea_open(i):
+                continue
+            if m.get('lun_req', 0) and lun < m['lun_req']:
+                return "\u4e0b\u4e00\u7ad9 %s\u3000\u9700\u8f6e\u56de %d \u6b21\u3000\u5f53\u524d %d \u6b21" % (m['name'], m['lun_req'], lun)
+            if pw < m['req']:
+                return "\u4e0b\u4e00\u7ad9 %s\u3000\u9700\u6218\u529b %s\u3000\u8fd8\u5dee %s" % (m['name'], fmtn(m['req']),
+                                                         fmtn(max(0, m['req'] - pw)))
+        if pw < self.lun_pow:
+            return "\u5168\u56fe\u5df2\u5f00\u3000\u8f6e\u56de\u9700\u6218\u529b %s\u3000\u8fd8\u5dee %s" % (fmtn(self.lun_pow),
+                                                         fmtn(max(0, self.lun_pow - pw)))
+        return "\u5168\u56fe\u5df2\u5f00\u3000\u6218\u529b\u591f\u8f6e\u56de\u3000\u53bb\u8f6e\u56de\u53f0\u518d\u4e0a\u4e00\u9636"
+
     def mapi_counts(self):
         if not getattr(self, 'show_info', False):
             return
@@ -4797,12 +4827,9 @@ class Game:
         if not ids:
             return
         c = self.cv
-        tot = 0
         for i, oid in ids.items():
-            n = self.map_online(i)
-            tot += n
             try:
-                c.itemconfigure(oid, text="\u5728\u7ebf %d \u4eba" % n)
+                c.itemconfigure(oid, text="\u5728\u7ebf %d \u4eba" % self.map_online(i))
             except Exception:
                 return
         fid = getattr(self, 'mfoot', None)
@@ -4810,7 +4837,13 @@ class Game:
             try:
                 c.itemconfigure(fid, text="\u7b2c %d - %d \u56fe\u3000\u5f53\u524d\u6218\u529b %s\u3000\u4e16\u754c\u5728\u7ebf %d \u4eba\u3000\uff0a\u4e39\u56fe G \u770b\u573a\u666f"
                                 % (self.mapi_off + 1, min(len(ids), self.mapi_off + len(ids)),
-                                   fmtn(self.power()), tot))
+                                   fmtn(self.power()), self.map_world_n()))
+            except Exception:
+                pass
+        nid = getattr(self, 'mnext', None)
+        if nid:
+            try:
+                c.itemconfigure(nid, text=self.map_next())
             except Exception:
                 pass
 
