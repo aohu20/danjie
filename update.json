@@ -1,1 +1,54 @@
-{"ver": "V1.90", "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py", "notes": "V1.90 补丁：新增邀请码，填码双方各得倍率丹，可一键领邀请奖励", "mirrors": ["https://cdn.jsdelivr.net/gh/aohu20/danjie@main/danjie.py", "https://fastly.jsdelivr.net/gh/aohu20/danjie@main/danjie.py", "https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/danjie.py", "https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/danjie.py"], "history": [{"ver": "V1.89", "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py", "notes": "V1.89 补丁：设置面板显示本机存档码，点「继承」输另一台机器的码即可接管云端进度，解决换电脑看不到存档"}, {"ver": "V1.88", "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py", "notes": "V1.88 补丁：轮回折到保底的老图标「提前解锁」；一键服丹一次吃干不设上限、不再逐颗弹字幕"}, {"ver": "V1.87", "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py", "notes": "V1.87 补丁：轮回多次后前段地图门槛全变零已修，每图加随图序递增的门槛保底"}, {"ver": "V1.86", "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py", "notes": "V1.86 补丁：伤害改为比例减伤，被怪打不再恒定掉一血；每击最低百分之一血、最高半血防秒；前期怪强度补下限"}, {"ver": "V1.85", "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py", "notes": "V1.85 补丁：轮回真重置，属性境界修为淬体全清零；轮回点每个 +3% 全属性真正生效；地图门槛与怪物随轮回次数等比折算，重置后仍能继续推图"}, {"ver": "V1.84", "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py", "notes": "V1.84 补丁：无量与大数拆成两个单位；大数之后按华严经数目续二十级，到高出 10^152，再往上才科学计数"}, {"ver": "V1.83", "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py", "notes": "V1.83 补丁：轮回加特效（边框金光、四十二道光点、三道金环、轮回转生大字）；轮回同时重置淬体与破境等基础数值，只保留轮回点永久加成"}, {"ver": "V1.82", "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py", "notes": "V1.82 补丁：大数单位补全，载之后接极、恒河沙、阿僧祇、那由他、不可思议、无量大数，再往后才用科学计数"}], "exe": "https://github.com/aohu20/danjie/releases/latest/download/danjie.exe"}
+{
+ "ver": "V1.91",
+ "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
+ "notes": "地图详情页每张图后面多一列在线人数：按世界频道二十秒内还活跃的身影逐图统计，自己所在那张图把你算上，页面开着时每秒自动刷新；底部同时给出世界在线总数。想去热闹的图凑一把，或挑冷门图安稳刷丹，一眼就能选。帧率持平。",
+ "mirrors": [
+  "https://cdn.jsdelivr.net/gh/aohu20/danjie@main/danjie.py",
+  "https://fastly.jsdelivr.net/gh/aohu20/danjie@main/danjie.py",
+  "https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
+  "https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/danjie.py"
+ ],
+ "history": [
+  {
+   "ver": "V1.90",
+   "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
+   "notes": "V1.90 补丁：新增邀请码，填码双方各得倍率丹，可一键领邀请奖励"
+  },
+  {
+   "ver": "V1.89",
+   "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
+   "notes": "V1.89 补丁：设置面板显示本机存档码，点「继承」输另一台机器的码即可接管云端进度，解决换电脑看不到存档"
+  },
+  {
+   "ver": "V1.88",
+   "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
+   "notes": "V1.88 补丁：轮回折到保底的老图标「提前解锁」；一键服丹一次吃干不设上限、不再逐颗弹字幕"
+  },
+  {
+   "ver": "V1.87",
+   "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
+   "notes": "V1.87 补丁：轮回多次后前段地图门槛全变零已修，每图加随图序递增的门槛保底"
+  },
+  {
+   "ver": "V1.86",
+   "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
+   "notes": "V1.86 补丁：伤害改为比例减伤，被怪打不再恒定掉一血；每击最低百分之一血、最高半血防秒；前期怪强度补下限"
+  },
+  {
+   "ver": "V1.85",
+   "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
+   "notes": "V1.85 补丁：轮回真重置，属性境界修为淬体全清零；轮回点每个 +3% 全属性真正生效；地图门槛与怪物随轮回次数等比折算，重置后仍能继续推图"
+  },
+  {
+   "ver": "V1.84",
+   "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
+   "notes": "V1.84 补丁：无量与大数拆成两个单位；大数之后按华严经数目续二十级，到高出 10^152，再往上才科学计数"
+  },
+  {
+   "ver": "V1.83",
+   "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
+   "notes": "V1.83 补丁：轮回加特效（边框金光、四十二道光点、三道金环、轮回转生大字）；轮回同时重置淬体与破境等基础数值，只保留轮回点永久加成"
+  }
+ ],
+ "exe": "https://github.com/aohu20/danjie/releases/latest/download/danjie.exe"
+}
