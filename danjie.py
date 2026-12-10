@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V1.71'
+VER = 'V1.72'
 UPDATE_URL = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -29,6 +29,7 @@ RANK_URL = 'https://ntfy.sh/danjie_rank'
 BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm.wav')
 
 CHANGELOG = [
+    ('V1.72', "\u8865\u4e01\uff1a\u65b0\u589e\u672a\u8f6e\u56de\u6218\u529b\u4e0a\u9650\u2014\u2014\u6218\u529b\u5c01\u9876\u4e3a\u8f6e\u56de\u6240\u9700\u6218\u529b\u7684 100 \u500d\uff0c\u8fbe\u5230\u4e0a\u9650\u540e\u6253\u602a\u3001\u5403\u4e39\u4e0d\u518d\u6da8\u6218\u529b\uff08\u663e\u793a\u300c\u5df2\u5c01\u9876\u300d\uff09\uff0c\u5fc5\u987b\u8f6e\u56de\u624d\u80fd\u7ee7\u7eed\u6210\u957f\uff1bO \u952e\u89d2\u8272\u9762\u677f\u65b0\u589e\u6218\u529b\u4e0a\u9650\u4e00\u884c\uff0c\u968f\u65f6\u770b\u5230\u5c01\u9876\u7ebf\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ('V1.71', "\u8865\u4e01\uff1a\u4fee\u4e24\u4e2a\u771f\u95ee\u9898\u2014\u2014\u5207\u56fe\u540e\u4e3b\u89d2\u6d88\u5931\uff08\u91cd\u5efa\u573a\u666f\u65f6\u4e3b\u89d2\u5750\u6807\u53ea\u521d\u59cb\u5316\u4e00\u6b21\uff0c\u6362\u56fe\u540e\u4e0d\u518d\u843d\u4f4d\uff0c\u73b0\u5df2\u6bcf\u6b21\u91cd\u5efa\u90fd\u91cd\u65b0\u843d\u4f4d\uff09\uff1b\u8f6e\u56de\u6216\u8bfb\u6863\u540e\u80fd\u7559\u5728\u6218\u529b\u4e0d\u8db3\u7684\u65e7\u5730\u56fe\uff08\u8fdb\u5165\u5224\u5b9a\u53ea\u62e6\u4e3b\u52a8\u6362\u56fe\uff0c\u8bfb\u6863\u4e0e\u8f6e\u56de\u7ed5\u8fc7\uff0c\u73b0\u5df2\u7edf\u4e00\u6309\u6218\u529b/\u8f6e\u56de\u6b21\u6570/\u5883\u754c/\u8d5b\u5b63\u56db\u9053\u95e8\u69db\u6821\u9a8c\uff0c\u4e0d\u8db3\u81ea\u52a8\u9000\u56de\u53ef\u8fdb\u5165\u7684\u6700\u9ad8\u56fe\u5e76\u63d0\u793a\uff09\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ('V1.70', "\u8865\u4e01\uff1a\u5403\u4e39\u6536\u76ca\u642c\u8fdb O \u952e\u89d2\u8272\u9762\u677f\u2014\u2014\u76f4\u63a5\u5217\u51fa\u5f53\u524d\u670d\u4e39\u6536\u76ca\u500d\u6570\uff08\u57fa\u7840 1 \u500d + \u8f6e\u56de\u70b9\u6bcf\u70b9 5%\uff09\u3001\u6bd2\u6297\u4e0a\u9650\u4e0e\u5f53\u524d\u6bd2\u6027\u767e\u5206\u6bd4\uff0c\u5403\u4e39\u524d\u5148\u770b\u6e05\u8fd9\u4e00\u9897\u80fd\u5403\u5230\u591a\u5c11\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ('V1.69', "\u8865\u4e01\uff1a\u8f6e\u56de\u6539\u4e3a\u6309\u6218\u529b\u5224\u5b9a\u2014\u2014\u4e0d\u518d\u8981\u6c42\u91d1\u4e39\u5883\u754c\uff0c\u7b2c\u4e00\u6b21\u8f6e\u56de\u9700\u6218\u529b\u4e94\u4e07\uff0c\u4e4b\u540e\u6bcf\u8f6e\u56de\u4e00\u6b21\u95e8\u69db\u4e58\u4e94\u5343\u500d\uff08\u4e0a\u4e00\u6b21\u95e8\u69db \u00d75000\uff09\uff1b\u8f6e\u56de\u53f0\u4f1a\u663e\u793a\u5f53\u524d\u6240\u9700\u6218\u529b\u4e0e\u4f60\u7684\u6218\u529b\u5dee\u8ddd\uff0c\u8fbe\u4e0d\u5230\u5c31\u63d0\u793a\u5dee\u591a\u5c11\u3002\u95e8\u69db\u5b58\u5165\u5b58\u6863\uff0c\u8bfb\u6863\u4e0d\u91cd\u7f6e\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
@@ -2164,6 +2165,8 @@ class Game:
                 ("\u4e39\u5143", fmtn(self.yuan)), ("\u6dec\u4f53\u52a0\u6210", '+%.2f%%' % (self.grow * 100)),
                 ("\u8d5b\u5b63\u52a0\u6210", '+%.1f%%' % (self.sea_buff * 100)),
                 ("\u6389\u843d\u500d\u7387", "x%.1f\u3000\u500d\u7387\u4e39 %d \u9897" % (self.rate(), self.mul_n)),
+                ("\u6218\u529b\u4e0a\u9650", ("%s\u3000\u5df2\u5c01\u9876\uff0c\u9700\u8f6e\u56de" if self.raw_power() >= self.pow_cap()
+                              else '%s') % fmtn(self.pow_cap())),
                 ("\u5403\u4e39\u6536\u76ca", "x%.2f\u3000\u8f6e\u56de %d \u70b9 \u00d75%%" % (1 + 0.05 * self.lun, self.lun)),
                 ("\u6bd2\u6297", "%d%%\u3000\u4e0a\u9650 %d" % (int(100 * self.poison / max(1, poison_cap(self.tier))),
                                             poison_cap(self.tier))),
@@ -2292,11 +2295,17 @@ class Game:
         self.dmgk = dmg
         return int(atk), int(df), int(hp), p
 
-    def power(self):
+    def pow_cap(self):
+        return int(getattr(self, 'lun_pow', 50000.0) * 100)
+
+    def raw_power(self):
         atk, df, hp, pr = self.st
         lv = sum(it['lv'] for it in self.equip if it)
         return int(atk * 9 + df * 7 + hp * 0.45 + self.tier * 110 + self.yuan * 0.4
                    + lv * 12 + self.crit * 1000 + self.drain * 900 + self.dmgk * 1400)
+
+    def power(self):
+        return min(self.raw_power(), self.pow_cap())
 
     def score(self, it):
         m = (1 + it['lv'] * 0.06) * (1 + self.set_bonus())
@@ -2337,6 +2346,9 @@ class Game:
     def map_gate(self, i):
         m = MAPS[i]
         if self.power() < m['req']:
+            if self.raw_power() >= self.pow_cap():
+                return ("\u6218\u529b\u5df2\u5c01\u9876 %s\u3000\u9700\u8f6e\u56de\u624d\u80fd\u518d\u6da8\uff1a%s \u9700 %s"
+                        % (fmtn(self.pow_cap()), m['name'], fmtn(m['req'])))
             return "\u6218\u529b\u4e0d\u8db3\uff1a%s \u9700 %s" % (m['name'], fmtn(m['req']))
         if m.get('lun_req') and self.lun_n < m['lun_req']:
             return "%s \u9700\u8f6e\u56de %d \u6b21\u624d\u80fd\u8fdb\u3000\u5f53\u524d %d \u6b21" % (m['name'], m['lun_req'], self.lun_n)
