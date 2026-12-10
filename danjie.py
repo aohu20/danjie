@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V1.68'
+VER = 'V1.69'
 UPDATE_URL = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -29,6 +29,7 @@ RANK_URL = 'https://ntfy.sh/danjie_rank'
 BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm.wav')
 
 CHANGELOG = [
+    ('V1.69', "\u8865\u4e01\uff1a\u8f6e\u56de\u6539\u4e3a\u6309\u6218\u529b\u5224\u5b9a\u2014\u2014\u4e0d\u518d\u8981\u6c42\u91d1\u4e39\u5883\u754c\uff0c\u7b2c\u4e00\u6b21\u8f6e\u56de\u9700\u6218\u529b\u4e94\u4e07\uff0c\u4e4b\u540e\u6bcf\u8f6e\u56de\u4e00\u6b21\u95e8\u69db\u4e58\u4e94\u5343\u500d\uff08\u4e0a\u4e00\u6b21\u95e8\u69db \u00d75000\uff09\uff1b\u8f6e\u56de\u53f0\u4f1a\u663e\u793a\u5f53\u524d\u6240\u9700\u6218\u529b\u4e0e\u4f60\u7684\u6218\u529b\u5dee\u8ddd\uff0c\u8fbe\u4e0d\u5230\u5c31\u63d0\u793a\u5dee\u591a\u5c11\u3002\u95e8\u69db\u5b58\u5165\u5b58\u6863\uff0c\u8bfb\u6863\u4e0d\u91cd\u7f6e\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ('V1.68', "\u8865\u4e01\uff1a\u4fee\u300c\u4e0b\u8f7d\u6210\u529f\u5374\u8fd8\u662f\u65e7\u7248\u300d\u2014\u2014\u955c\u50cf\u7f13\u5b58\u53ef\u80fd\u8fd8\u6302\u7740\u4e0a\u4e00\u7248\uff0c\u73b0\u5728\u4e0b\u5b8c\u5148\u6838\u5bf9\u5305\u5185\u7248\u672c\u53f7\uff0c\u6bd4\u4e91\u7aef\u4f4e\u5c31\u81ea\u52a8\u6362\u4e0b\u4e00\u6761\u901a\u9053\uff0c\u4e0d\u518d\u628a\u65e7\u5305\u5f53\u65b0\u7248\u88c5\u4e0a\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ('V1.67', "\u4e3b\u9875\u65b0\u589e\u300c\u8fdb\u5165\u5b98\u7f51\u300d\u6309\u94ae\uff1a\u4e3b\u83dc\u5355\u4e00\u952e\u6253\u5f00\u4e0b\u8f7d\u9875\u4e0e\u66f4\u65b0\u65e5\u5fd7\uff0c\u6d4f\u89c8\u5668\u9ed8\u8ba4\u6253\u5f00\uff0c\u56fd\u5185\u901a\u9053\u4f18\u5148\uff0c\u4e0d\u5fc5\u81ea\u5df1\u627e\u5730\u5740\u3002\u4e3b\u83dc\u5355\u6309\u94ae\u91cd\u6392\u4e3a\u4e00\u5217\u4e94\u4e2a\uff0c\u7248\u672c\u53f7\u4fe1\u606f\u4e0b\u79fb\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ('V1.66', "\u8865\u4e01\uff1a\u4fee\u6e38\u620f\u5185\u300c\u68c0\u6d4b\u66f4\u65b0\u300d\u4e0b\u8f7d\u5931\u8d25\u2014\u2014\u539f\u5148\u4e0b\u8f7d\u53ea\u8ba4 GitHub \u539f\u59cb\u5730\u5740\uff0c\u56fd\u5185\u7f51\u7edc\u6253\u4e0d\u5f00\u5c31\u6574\u6761\u5931\u8d25\uff1b\u73b0\u5728\u6309\u56fd\u5185 CDN\u3001\u52a0\u901f\u901a\u9053\u3001\u539f\u7ad9\u4f9d\u6b21\u91cd\u8bd5\uff0c\u4efb\u4f55\u4e00\u6761\u901a\u5c31\u80fd\u66f4\u5b8c\u3002\u4e91\u7aef\u6e05\u5355\u4e5f\u5e26\u4e0a\u955c\u50cf\u5217\u8868\uff0c\u65e7\u7248\u68c0\u6d4b\u66f4\u65b0\u540c\u6837\u53d7\u76ca\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
@@ -976,6 +977,7 @@ class Game:
         self.ident_n = 0
         self.pill_get = 0
         self.mul_n = 0
+        self.lun_pow = 50000.0
         self.quench_n = 0
         self.sea_op = 0
         self.sea_rk = 0
@@ -1093,6 +1095,7 @@ class Game:
             self.quench_n = max(0, int(d.get('qn', 0)))
             self.pill_get = max(0, int(d.get('pg', 0)))
             self.mul_n = max(0, int(d.get('mn', 0)))
+            self.lun_pow = max(1.0, float(d.get('lp', 50000) or 50000))
             self.sea_op = max(0, int(d.get('sop', 0)))
             self.sea_rk = max(0, int(d.get('srk', 0)))
             self.play_t = max(0.0, float(d.get('play', 0)))
@@ -1126,7 +1129,7 @@ class Game:
              'bag': self.bag, 'equip': self.equip, 'grow': self.grow,
              'boss': sorted(self.boss_kill), 'sea_no': self.sea_no or 0, 'sea': self.sea,
              'qn': self.quench_n, 'pg': self.pill_get, 'sop': self.sea_op, 'srk': self.sea_rk,
-             'mn': self.mul_n,
+             'mn': self.mul_n, 'lp': self.lun_pow,
              'sea_kill': self.sea_kill, 'sea_boss': self.sea_boss, 'sea_dg': self.sea_dg,
              'sea_tw': self.sea_tw, 'sea_claim': self.sea_claim, 'pets': self.pets,
              'pet': self.pet, 'dgc': self.dg_clear, 'tw': self.tw_best,
@@ -1578,16 +1581,22 @@ class Game:
         if self.bld_cd.get(nm, 0.0) > 0:
             self.say("%s\u3000\u8fd8\u9700\u7b49 %.0f \u79d2" % (nm, self.bld_cd[nm]))
             return
-        if self.tier < 19:
-            self.say("\u8f6e\u56de\u9700\u91d1\u4e39\u5883\u754c\uff08\u7b2c 20 \u5c42\uff09\u3000\u5f53\u524d\u7b2c %d \u5c42" % (self.tier + 1))
+        if self.power() < self.lun_pow:
+            self.say("\u8f6e\u56de\u9700\u6218\u529b %s\u3000\u5f53\u524d %s\u3000\u8fd8\u5dee %s"
+                     % (fmtn(self.lun_pow), fmtn(self.power()),
+                        fmtn(max(0, self.lun_pow - self.power()))))
             return
         now = time.time()
         if now - getattr(self, 'lun_ok', 0.0) > 4.0:
             self.lun_ok = now
-            self.toast("\u8f6e \u56de \u53f0", "\u518d\u6309\u4e00\u6b21 F \u786e\u8ba4\u8f6e\u56de", "\u5883\u754c\u5f52\u96f6\u3000\u4fdd\u7559\u4e39\u5143\u4e39\u836f\u3000\u6298\u7b97\u6c38\u4e45\u5c5e\u6027")
+            self.toast("\u8f6e \u56de \u53f0", "\u518d\u6309\u4e00\u6b21 F \u786e\u8ba4\u8f6e\u56de",
+                       "\u9700\u6218\u529b %s\u3000\u5883\u754c\u5f52\u96f6\u3000\u8f6e\u56de\u70b9 +%d"
+                       % (fmtn(self.lun_pow), max(1, int(round((1 + self.tier // 10)
+                                                              * getattr(self, 'sea_mul', 1.1))))))
             self.say("\u8f6e\u56de\u4f1a\u91cd\u7f6e\u5883\u754c\u4e0e\u4fee\u4e3a\u30004 \u79d2\u5185\u518d\u6309\u4e00\u6b21 F \u786e\u8ba4")
             return
         self.lun_ok = 0.0
+        self.lun_pow = self.lun_pow * 5000.0
         pts = 1 + self.tier // 10
         pts = max(1, int(round(pts * getattr(self, 'sea_mul', 1.1))))
         self.lun += pts
