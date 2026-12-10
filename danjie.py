@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V1.75'
+VER = 'V1.76'
 UPDATE_URL = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -29,6 +29,7 @@ RANK_URL = 'https://ntfy.sh/danjie_rank'
 BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm.wav')
 
 CHANGELOG = [
+    ("V1.76", "\u8865\u4e01\uff1a\u4fee\u7834\u5883\u4e39\u52a0\u6210\u4e22\u5931\u2014\u2014\u670d\u7834\u5883\u4e39\u6512\u7684\u63d0\u5347\u7a81\u7834\u6210\u529f\u7387\u8ba1\u6570\u539f\u5148\u4e0d\u5165\u6863\uff0c\u91cd\u5f00\u6216\u8bfb\u6863\u5373\u5f52\u96f6\uff0c\u7b49\u4e8e\u767d\u5403\uff1b\u73b0\u5728\u968f\u5b58\u6863\u4fdd\u7559\uff0c\u5e76\u5728 O \u952e\u89d2\u8272\u9762\u677f\u663e\u793a\u7834\u5883\u52a0\u6210\uff08x/3\uff0c\u7a81\u7834\u6210\u529f\u7387 +5%/\u5c42\uff09\u3002\u7a81\u7834\u5931\u8d25\u4e0d\u518d\u6beb\u65e0\u53cd\u9988\uff0c\u4f1a\u76f4\u63a5\u8bf4\u660e\u672c\u6b21\u5931\u8d25\u4e0e\u4fee\u4e3a\u6e05\u9000\u3002\u8bbe\u7f6e\u9762\u677f\u65b0\u589e\u7248\u672c\u4e0e\u8d5b\u5b63\u4fe1\u606f\u884c\uff08\u7248\u672c\u53f7\u3001\u7b2c\u51e0\u5b63\u3001\u5269\u4f59\u5929\u6570\uff09\u5e76\u5e26\u68c0\u6d4b\u66f4\u65b0\u6309\u94ae\uff0c\u73a9\u7740\u4e5f\u80fd\u67e5\u65b0\u7248\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ('V1.75', "\u8865\u4e01\uff1a\u4fee\u80cc\u5305\u770b\u4e0d\u5230\u500d\u7387\u4e39\u2014\u2014\u6c38\u4e45\u4e39\uff08\u500d\u7387\u4e39/\u9020\u5316\u4e39/\u6df7\u5143\u4e39\uff09\u539f\u5148\u6324\u5728\u666e\u901a\u4e39\u836f\u90a3\u4e00\u884c\u672b\u5c3e\u3001\u8d85\u51fa\u9762\u677f\u5bbd\u5ea6\u88ab\u6324\u51fa\u89c6\u91ce\uff0c\u73b0\u5728\u5355\u72ec\u4e00\u884c\u300c\u6c38\u4e45\u4e39\u300d\u5e76\u5404\u5e26\u4e00\u9897\u53ef\u70b9\u7684\u300c\u670d\u7528\u300d\u6309\u94ae\uff1b\u80cc\u5305\u6253\u5f00\u65f6\u62fe\u5230\u4e39\u836f\u7acb\u5373\u5237\u65b0\uff0c\u4e0d\u7528\u5173\u6389\u518d\u5f00\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ('V1.74', "\u8865\u4e01\uff1a\u4fee\u602a\u7269\u8840\u6761\u663e\u793a\u5f02\u5e38\u2014\u2014\u8840\u6761\u4f4d\u7f6e\u539f\u5148\u6309\u300c\u8840\u91cf\u53d8\u5316\u300d\u7f13\u5b58\uff0c\u602a\u7269\u79fb\u52a8\u65f6\u53ea\u66f4\u65b0\u5e95\u69fd\u3001\u7ea2\u6761\u7559\u5728\u539f\u5730\u62d6\u6210\u4e00\u6761\u6a2a\u7ebf\uff0c\u73b0\u5df2\u6309\u4f4d\u7f6e+\u8840\u91cf\u540c\u65f6\u5237\u65b0\uff0c\u7ea2\u6761\u4e25\u4e1d\u5408\u7f1d\u8ddf\u968f\u602a\u7269\uff1b\u6ee1\u8840\u65f6\u4e0d\u518d\u6302\u4e00\u6761\u65e0\u610f\u4e49\u8840\u6761\uff08\u53d7\u4f24\u624d\u51fa\u73b0\uff09\uff0cBOSS \u8840\u6761\u52a0\u7c97\u4ee5\u4fbf\u533a\u5206\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ('V1.73', "\u8865\u4e01\uff1a\u500d\u7387\u4e39\u6539\u4e3a\u5fc5\u987b\u624b\u52a8\u670d\u7528\u624d\u751f\u6548\u2014\u2014\u4e00\u952e\u670d\u4e39\u4e0d\u518d\u987a\u624b\u541e\u6389\u500d\u7387\u4e39\uff08\u6b64\u524d\u6253\u51fa\u7684\u500d\u7387\u4e39\u4f1a\u88ab\u4e00\u952e\u670d\u4e39\u81ea\u52a8\u5403\u6389\uff0c\u7b49\u4e8e\u6ca1\u7ecf\u73a9\u5bb6\u4f7f\u7528\u5c31\u6da8\u4e86\u500d\u7387\uff09\u3002\u80cc\u5305\u4e39\u836f\u680f\u65b0\u589e\u500d\u7387\u4e39/\u9020\u5316\u4e39/\u6df7\u5143\u4e39\u5e76\u53ef\u76f4\u63a5\u70b9\u51fb\u670d\u7528\uff0c\u89d2\u8272\u9762\u677f\u6389\u843d\u500d\u7387\u6539\u4e3a\u300c\u5df2\u670d N \u9897 \u00b7 \u5305\u5185 M \u9897\u672a\u751f\u6548\u300d\uff0c\u62fe\u53d6\u500d\u7387\u4e39\u65f6\u63d0\u793a\u672a\u670d\u7528\u4e0d\u52a0\u500d\u7387\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
@@ -743,6 +744,8 @@ class Game:
 
     def menu_stat(self, txt, color='#8fa89a'):
         c = self.cv
+        if getattr(self, 'scene', '') != 'menu':
+            self.say(txt)
         try:
             c.itemconfigure(self.mstat, text=txt, fill=color)
         except Exception:
@@ -1106,6 +1109,7 @@ class Game:
             self.pill_get = max(0, int(d.get('pg', 0)))
             self.mul_n = max(0, int(d.get('mn', 0)))
             self.lun_pow = max(1.0, float(d.get('lp', 50000) or 50000))
+            self.break_ready = max(0, min(5, int(d.get('brk', 0))))
             self.sea_op = max(0, int(d.get('sop', 0)))
             self.sea_rk = max(0, int(d.get('srk', 0)))
             self.play_t = max(0.0, float(d.get('play', 0)))
@@ -1141,7 +1145,7 @@ class Game:
              'bag': self.bag, 'equip': self.equip, 'grow': self.grow,
              'boss': sorted(self.boss_kill), 'sea_no': self.sea_no or 0, 'sea': self.sea,
              'qn': self.quench_n, 'pg': self.pill_get, 'sop': self.sea_op, 'srk': self.sea_rk,
-             'mn': self.mul_n, 'lp': self.lun_pow,
+             'mn': self.mul_n, 'lp': self.lun_pow, 'brk': self.break_ready,
              'sea_kill': self.sea_kill, 'sea_boss': self.sea_boss, 'sea_dg': self.sea_dg,
              'sea_tw': self.sea_tw, 'sea_claim': self.sea_claim, 'pets': self.pets,
              'pet': self.pet, 'dgc': self.dg_clear, 'tw': self.tw_best,
@@ -2179,29 +2183,30 @@ class Game:
                 ("\u5438\u8840", '%.1f%%' % (self.drain * 100)), ("\u4f24\u5bb3\u52a0\u6210", '+%.1f%%' % (self.dmgk * 100)),
                 ("\u4e39\u5143", fmtn(self.yuan)), ("\u6dec\u4f53\u52a0\u6210", '+%.2f%%' % (self.grow * 100)),
                 ("\u8d5b\u5b63\u52a0\u6210", '+%.1f%%' % (self.sea_buff * 100)),
-                ("\u6389\u843d\u500d\u7387", "x%.1f\u3000\u5df2\u670d %d \u9897%s"
-                 % (self.rate(), self.mul_n,
-                    ("\u3000\u5305\u5185 %d \u9897\u672a\u751f\u6548" % self.inv["\u500d\u7387\u4e39"])
-                    if self.inv.get("\u500d\u7387\u4e39") else '')),
-                ("\u6218\u529b\u4e0a\u9650", ("%s\u3000\u5df2\u5c01\u9876\uff0c\u9700\u8f6e\u56de" if self.raw_power() >= self.pow_cap()
-                              else '%s') % fmtn(self.pow_cap())),
-                ("\u5403\u4e39\u6536\u76ca", "x%.2f\u3000\u8f6e\u56de %d \u70b9 \u00d75%%" % (1 + 0.05 * self.lun, self.lun)),
+                ("\u6389\u843d\u500d\u7387", "x%.1f\u3000\u670d%d\u3000\u5305%d"
+                 % (self.rate(), self.mul_n, self.inv.get("\u500d\u7387\u4e39", 0))),
+                ("\u7834\u5883\u52a0\u6210", "%d/3\u3000+%d%%"
+                 % (min(3, self.break_ready), 5 * min(3, self.break_ready))),
+                ("\u6218\u529b\u4e0a\u9650", "%s%s" % (fmtn(self.pow_cap()),
+                                     "\uff08\u5c01\u9876\uff09" if self.raw_power() >= self.pow_cap() else '')),
+                ("\u5403\u4e39\u6536\u76ca", "x%.2f\u3000\u8f6e\u56de%d\u70b9" % (1 + 0.05 * self.lun, self.lun)),
                 ("\u6bd2\u6297", "%d%%\u3000\u4e0a\u9650 %d" % (int(100 * self.poison / max(1, poison_cap(self.tier))),
                                             poison_cap(self.tier))),
                 ("\u7ecf\u8109\u6bd2", '%d / %d' % (self.poison, poison_cap(self.tier))),
                 ("\u5f3a\u5ea6", '%d%%' % int(pr * 100)),
-                ("\u6240\u5728\u5730\u56fe", "%s\uff08\u7b2c%d\u7ea7\uff09" % (MAPS[self.map_i]['name'], self.map_i + 1)),
+                ("\u6240\u5728\u5730\u56fe", "%s %d\u7ea7" % (MAPS[self.map_i]['name'], self.map_i + 1)),
                 ("\u5f53\u524d\u8d5b\u5b63", "%s\u3000\u4f59 %d \u5929" % (self.sea_nm or season_info()[1], self.sea_days)),
                 ("\u7075\u5ba0", pet_txt),
                 ("\u4efb\u52a1\u8fdb\u5ea6", '%d / %d' % (len(self.tqd), len(TASKS))),
-                ("\u6218\u7ee9", "\u65a9 %s \u00b7 \u7206 %s \u00b7 \u670d %s" % (fmtn(self.kills), fmtn(self.drops),
-                                               fmtn(self.eaten))),
+                ("\u6218\u7ee9", "\u65a9%s\u00b7\u7206%s" % (fmtn(self.kills), fmtn(self.drops))),
                 ("\u6700\u9ad8\u5854\u5c42", "\u7b2c %d \u5c42" % self.tw_best),
                 ("\u5b58\u7eed\u65f6\u957f", self.play_txt())]
+        half = (len(rows) + 1) // 2
         for i, (k, v) in enumerate(rows):
-            ry = y0 + 88 + i * 21
-            c.create_text(lx, ry, text=k, fill=DIM, anchor='w', font=(F, 9), tags=('charp',))
-            c.create_text(lx + 96, ry, text=v, fill=INK, anchor='w', font=(F, 10),
+            cx = lx if i < half else lx + 226
+            ry = y0 + 88 + (i % half) * 21
+            c.create_text(cx, ry, text=k, fill=DIM, anchor='w', font=(F, 9), tags=('charp',))
+            c.create_text(cx + 88, ry, text=v, fill=INK, anchor='w', font=(F, 9),
                           tags=('charp',))
         rx = x0 + 470
         c.create_text(rx, y0 + 4, text="\u88c5 \u5907", fill=GOLD, anchor='w', font=(F, 12, 'bold'),
@@ -3255,7 +3260,7 @@ class Game:
             return True
         e, p, col = PILLS[name]
         if name == "\u7834\u5883\u4e39":
-            self.break_ready += 1
+            self.break_ready = min(5, self.break_ready + 1)
         self.exp += int(e * lm * (0.7 if self.poison / poison_cap(self.tier) >= 0.7 else 1))
         self.poison = max(0, min(poison_cap(self.tier), self.poison + p))
         self.eaten += 1
@@ -3305,7 +3310,8 @@ class Game:
             self.texts.append({'x': self.px, 'y': self.py, 'id': tid, 't': 1.6, 'still': True})
         else:
             self.exp = int(req * 0.7)
-            self.say("\u7a81\u7834\u5931\u8d25\uff0c\u4fee\u4e3a\u6e05\u9000\u4e09\u6210")
+            self.toast("\u7a81 \u7834 \u5931 \u8d25", "\u4fee\u4e3a\u6e05\u9000\u4e09\u6210", "\u7834\u5883\u52a0\u6210\u5df2\u7528\u6389\uff0c\u518d\u6512\u51e0\u9897\u7834\u5883\u4e39")
+            self.say("\u7a81\u7834\u5931\u8d25\uff0c\u4fee\u4e3a\u6e05\u9000\u4e09\u6210\uff08\u7834\u5883\u52a0\u6210\u5df2\u6d88\u8017\uff09")
 
     def melt(self):
         for lo, hi in (("\u51dd\u5143\u4e39", "\u7834\u5883\u4e39"), ("\u805a\u6c14\u4e39", "\u51dd\u5143\u4e39"), ("\u5f15\u6c14\u4e39", "\u805a\u6c14\u4e39")):
@@ -4868,7 +4874,7 @@ class Game:
         c.delete('setp')
         if not self.show_set:
             return
-        x0, y0, w0, h0 = 380, 140, 440, 278
+        x0, y0, w0, h0 = 380, 140, 440, 336
         c.create_rectangle(x0 - 8, y0 - 36, x0 + w0 + 8, y0 + h0, fill='#0e0c09',
                            outline='#8a6b34', width=2, tags=('setp',))
         c.create_text(x0, y0 - 18, text="\u8bbe\u3000\u7f6e", fill=GOLD, anchor='w',
@@ -4903,9 +4909,26 @@ class Game:
         c.create_text(x0 + w0 - 56, yy + 20, text="\u6539\u540d", fill='#e8d08a',
                       font=(F, 10, 'bold'), tags=('setp', 'setname'))
         c.tag_bind('setname', '<Button-1>', lambda e: self.ask_name())
+        yy = y0 + 12 + (len(rows) + 1) * 52
+        sn, sname, sd = season_info()
+        c.create_rectangle(x0 + 6, yy, x0 + w0 - 6, yy + 40, fill='#17140f',
+                           outline='#3a2e1a', tags=('setp', 'setver'))
+        c.create_text(x0 + 20, yy + 20, anchor='w', fill=INK, font=(F, 10),
+                      text="\u7248\u672c %s\u3000\u7b2c%d\u5b63\u00b7%s\u3000\u4f59 %d \u5929" % (VER, sn, sname, sd),
+                      tags=('setp', 'setver'))
+        c.create_rectangle(x0 + w0 - 96, yy + 8, x0 + w0 - 16, yy + 32, fill='#2a2016',
+                           outline='#6a5230', tags=('setp', 'setver'))
+        c.create_text(x0 + w0 - 56, yy + 20, text="\u68c0\u6d4b\u66f4\u65b0", fill='#e8d08a',
+                      font=(F, 9, 'bold'), tags=('setp', 'setver'))
+        c.tag_bind('setver', '<Button-1>', lambda e: self.upd_btn())
         c.create_text(x0 + 6, y0 + h0 - 16, text="\u6210\u5c31\u4e0e\u5b58\u6863\u81ea\u52a8\u4e0a\u4f20\u4e91\u7aef\uff1b\u5f00\u6e38\u620f\u5148\u8bfb\u4e91\u7aef\u5b58\u6863",
                       fill='#6e6a62', anchor='w', font=(F, 9), tags=('setp',))
         c.tag_raise('setp')
+
+    def upd_btn(self):
+        self.say("\u6b63\u5728\u8fde\u63a5\u4e91\u7aef\u67e5\u8be2\u7248\u672c\u2026")
+        self.check_update()
+        self.draw_set()
 
     def set_flip(self, key, cmd=None):
         if cmd:
