@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V1.76'
+VER = 'V1.77'
 UPDATE_URL = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -29,6 +29,7 @@ RANK_URL = 'https://ntfy.sh/danjie_rank'
 BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm.wav')
 
 CHANGELOG = [
+    ("V1.77", "\u8865\u4e01\uff1a\u500d\u7387\u4e39\u6539\u4e3a\u6bcf\u9897 +1 \u500d\u6389\u843d\u2014\u2014\u539f\u5148\u6bcf\u9897\u53ea\u6709 +0.1 \u500d\uff0c\u5403\u4e8c\u5341\u9897\u624d\u7ffb\u4e00\u500d\uff0c\u73b0\u5728\u4e00\u9897\u9876\u8fc7\u53bb\u5341\u9897\uff0c\u6389\u843d\u500d\u7387\u6309\u6574\u6570\u500d\u8d70\uff0c\u6570\u503c\u4e00\u773c\u80fd\u770b\u61c2\u3002\u65b0\u589e\u5c0f\u5c4f\u81ea\u9002\u5e94\uff1a\u542f\u52a8\u65f6\u6309\u5c4f\u5e55\u5206\u8fa8\u7387\u81ea\u52a8\u7b49\u6bd4\u7f29\u653e\u6574\u4e2a\u753b\u9762\uff08\u6700\u4f4e 0.5 \u500d\uff09\uff0c1366x768 \u7b14\u8bb0\u672c\u4e0e\u5c0f\u7a97\u53e3\u90fd\u80fd\u5b8c\u6574\u663e\u793a\uff08\u7f29\u653e\u6700\u4f4e 0.65 \u500d\uff09\uff0c\u4e0d\u518d\u88ab\u88c1\u6389\u53f3\u680f\u548c\u5e95\u680f\uff1b\u5927\u5c4f\u4fdd\u6301\u539f\u5c3a\u5bf8\u4e0d\u7f29\u653e\uff0c\u5e27\u7387\u4e0d\u53d7\u5f71\u54cd\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ("V1.76", "\u8865\u4e01\uff1a\u4fee\u7834\u5883\u4e39\u52a0\u6210\u4e22\u5931\u2014\u2014\u670d\u7834\u5883\u4e39\u6512\u7684\u63d0\u5347\u7a81\u7834\u6210\u529f\u7387\u8ba1\u6570\u539f\u5148\u4e0d\u5165\u6863\uff0c\u91cd\u5f00\u6216\u8bfb\u6863\u5373\u5f52\u96f6\uff0c\u7b49\u4e8e\u767d\u5403\uff1b\u73b0\u5728\u968f\u5b58\u6863\u4fdd\u7559\uff0c\u5e76\u5728 O \u952e\u89d2\u8272\u9762\u677f\u663e\u793a\u7834\u5883\u52a0\u6210\uff08x/3\uff0c\u7a81\u7834\u6210\u529f\u7387 +5%/\u5c42\uff09\u3002\u7a81\u7834\u5931\u8d25\u4e0d\u518d\u6beb\u65e0\u53cd\u9988\uff0c\u4f1a\u76f4\u63a5\u8bf4\u660e\u672c\u6b21\u5931\u8d25\u4e0e\u4fee\u4e3a\u6e05\u9000\u3002\u8bbe\u7f6e\u9762\u677f\u65b0\u589e\u7248\u672c\u4e0e\u8d5b\u5b63\u4fe1\u606f\u884c\uff08\u7248\u672c\u53f7\u3001\u7b2c\u51e0\u5b63\u3001\u5269\u4f59\u5929\u6570\uff09\u5e76\u5e26\u68c0\u6d4b\u66f4\u65b0\u6309\u94ae\uff0c\u73a9\u7740\u4e5f\u80fd\u67e5\u65b0\u7248\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ('V1.75', "\u8865\u4e01\uff1a\u4fee\u80cc\u5305\u770b\u4e0d\u5230\u500d\u7387\u4e39\u2014\u2014\u6c38\u4e45\u4e39\uff08\u500d\u7387\u4e39/\u9020\u5316\u4e39/\u6df7\u5143\u4e39\uff09\u539f\u5148\u6324\u5728\u666e\u901a\u4e39\u836f\u90a3\u4e00\u884c\u672b\u5c3e\u3001\u8d85\u51fa\u9762\u677f\u5bbd\u5ea6\u88ab\u6324\u51fa\u89c6\u91ce\uff0c\u73b0\u5728\u5355\u72ec\u4e00\u884c\u300c\u6c38\u4e45\u4e39\u300d\u5e76\u5404\u5e26\u4e00\u9897\u53ef\u70b9\u7684\u300c\u670d\u7528\u300d\u6309\u94ae\uff1b\u80cc\u5305\u6253\u5f00\u65f6\u62fe\u5230\u4e39\u836f\u7acb\u5373\u5237\u65b0\uff0c\u4e0d\u7528\u5173\u6389\u518d\u5f00\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ('V1.74', "\u8865\u4e01\uff1a\u4fee\u602a\u7269\u8840\u6761\u663e\u793a\u5f02\u5e38\u2014\u2014\u8840\u6761\u4f4d\u7f6e\u539f\u5148\u6309\u300c\u8840\u91cf\u53d8\u5316\u300d\u7f13\u5b58\uff0c\u602a\u7269\u79fb\u52a8\u65f6\u53ea\u66f4\u65b0\u5e95\u69fd\u3001\u7ea2\u6761\u7559\u5728\u539f\u5730\u62d6\u6210\u4e00\u6761\u6a2a\u7ebf\uff0c\u73b0\u5df2\u6309\u4f4d\u7f6e+\u8840\u91cf\u540c\u65f6\u5237\u65b0\uff0c\u7ea2\u6761\u4e25\u4e1d\u5408\u7f1d\u8ddf\u968f\u602a\u7269\uff1b\u6ee1\u8840\u65f6\u4e0d\u518d\u6302\u4e00\u6761\u65e0\u610f\u4e49\u8840\u6761\uff08\u53d7\u4f24\u624d\u51fa\u73b0\uff09\uff0cBOSS \u8840\u6761\u52a0\u7c97\u4ee5\u4fbf\u533a\u5206\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
@@ -637,9 +638,20 @@ class Game:
         self.root.title("\u4e39\u52ab " + VER)
         self.root.resizable(False, False)
         self.root.configure(bg='#14110e')
-        self.cv = tk.Canvas(self.root, width=W, height=H, bg='#20261f',
-                            highlightthickness=0)
+        try:
+            sc = min(1.0, (self.root.winfo_screenwidth() - 40.0) / W,
+                     (self.root.winfo_screenheight() - 100.0) / H)
+        except Exception:
+            sc = 1.0
+        if '--fit' in sys.argv:
+            sc = 0.7
+        if sc < 0.65:
+            sc = 0.65
+        self.sc = round(sc, 4)
+        self.cv = tk.Canvas(self.root, width=int(W * self.sc), height=int(H * self.sc),
+                            bg='#20261f', highlightthickness=0)
         self.cv.pack()
+        self.fit_cv()
         self.keys = set()
         self.mx, self.my = W / 2, CY - 200
         self.scene = 'menu'
@@ -3084,9 +3096,31 @@ class Game:
     def on_up(self, e):
         self.keys.discard(e.keysym.lower())
 
+    def fit_cv(self):
+        sc = self.sc
+        if sc > 0.999:
+            return
+        cv = self.cv
+        for nm in ('create_line', 'create_rectangle', 'create_oval', 'create_polygon',
+                   'create_arc', 'create_text', 'create_image', 'create_window',
+                   'create_bitmap'):
+            setattr(cv, nm, self._sc_fn(getattr(cv, nm), sc))
+        cv.coords = self._sc_fn(cv.coords, sc)
+
+    def _sc_fn(self, orig, sc):
+        def fn(*a, **k):
+            if 'font' in k:
+                try:
+                    f = tuple(k['font'])
+                    k['font'] = tuple([f[0], max(5, int(round(f[1] * sc)))] + list(f[2:]))
+                except Exception:
+                    pass
+            return orig(*[v * sc for v in a], **k)
+        return fn
+
     def on_move(self, e):
         self.act_t = 0.0
-        self.mx, self.my = e.x, e.y
+        self.mx, self.my = e.x / self.sc, e.y / self.sc
 
     def mark_spring(self, on):
         if self.spring_state == on:
@@ -3126,7 +3160,7 @@ class Game:
         c.tag_raise('pl')
 
     def rate(self):
-        r = 1.0 + 0.1 * self.mul_n
+        r = 1.0 + 1.0 * self.mul_n
         if self.sea_days >= 27:
             r += 0.2
         return r
@@ -3243,8 +3277,8 @@ class Game:
         if name == "\u500d\u7387\u4e39":
             self.mul_n += 1
             self.st = self.stats()
-            self.toast("\u500d \u7387 \u4e39", "\u6389\u843d\u500d\u7387 +0.1", "\u5f53\u524d x%.1f" % self.rate())
-            self.say("\u670d\u4e0b\u500d\u7387\u4e39\u3000\u6389\u843d\u500d\u7387 +0.1\u3000\u5f53\u524d x%.1f" % self.rate())
+            self.toast("\u500d \u7387 \u4e39", "\u6389\u843d\u500d\u7387 +1", "\u5f53\u524d x%.0f" % self.rate())
+            self.say("\u670d\u4e0b\u500d\u7387\u4e39\u3000\u6389\u843d\u500d\u7387 +1\u3000\u5f53\u524d x%.0f" % self.rate())
             return True
         if name == "\u6dec\u4f53\u4e39":
             self.grow += 0.005 * lm
