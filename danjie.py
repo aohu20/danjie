@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V1.72'
+VER = 'V1.74'
 UPDATE_URL = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -29,6 +29,8 @@ RANK_URL = 'https://ntfy.sh/danjie_rank'
 BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm.wav')
 
 CHANGELOG = [
+    ('V1.74', "\u8865\u4e01\uff1a\u4fee\u602a\u7269\u8840\u6761\u663e\u793a\u5f02\u5e38\u2014\u2014\u8840\u6761\u4f4d\u7f6e\u539f\u5148\u6309\u300c\u8840\u91cf\u53d8\u5316\u300d\u7f13\u5b58\uff0c\u602a\u7269\u79fb\u52a8\u65f6\u53ea\u66f4\u65b0\u5e95\u69fd\u3001\u7ea2\u6761\u7559\u5728\u539f\u5730\u62d6\u6210\u4e00\u6761\u6a2a\u7ebf\uff0c\u73b0\u5df2\u6309\u4f4d\u7f6e+\u8840\u91cf\u540c\u65f6\u5237\u65b0\uff0c\u7ea2\u6761\u4e25\u4e1d\u5408\u7f1d\u8ddf\u968f\u602a\u7269\uff1b\u6ee1\u8840\u65f6\u4e0d\u518d\u6302\u4e00\u6761\u65e0\u610f\u4e49\u8840\u6761\uff08\u53d7\u4f24\u624d\u51fa\u73b0\uff09\uff0cBOSS \u8840\u6761\u52a0\u7c97\u4ee5\u4fbf\u533a\u5206\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
+    ('V1.73', "\u8865\u4e01\uff1a\u500d\u7387\u4e39\u6539\u4e3a\u5fc5\u987b\u624b\u52a8\u670d\u7528\u624d\u751f\u6548\u2014\u2014\u4e00\u952e\u670d\u4e39\u4e0d\u518d\u987a\u624b\u541e\u6389\u500d\u7387\u4e39\uff08\u6b64\u524d\u6253\u51fa\u7684\u500d\u7387\u4e39\u4f1a\u88ab\u4e00\u952e\u670d\u4e39\u81ea\u52a8\u5403\u6389\uff0c\u7b49\u4e8e\u6ca1\u7ecf\u73a9\u5bb6\u4f7f\u7528\u5c31\u6da8\u4e86\u500d\u7387\uff09\u3002\u80cc\u5305\u4e39\u836f\u680f\u65b0\u589e\u500d\u7387\u4e39/\u9020\u5316\u4e39/\u6df7\u5143\u4e39\u5e76\u53ef\u76f4\u63a5\u70b9\u51fb\u670d\u7528\uff0c\u89d2\u8272\u9762\u677f\u6389\u843d\u500d\u7387\u6539\u4e3a\u300c\u5df2\u670d N \u9897 \u00b7 \u5305\u5185 M \u9897\u672a\u751f\u6548\u300d\uff0c\u62fe\u53d6\u500d\u7387\u4e39\u65f6\u63d0\u793a\u672a\u670d\u7528\u4e0d\u52a0\u500d\u7387\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ('V1.72', "\u8865\u4e01\uff1a\u65b0\u589e\u672a\u8f6e\u56de\u6218\u529b\u4e0a\u9650\u2014\u2014\u6218\u529b\u5c01\u9876\u4e3a\u8f6e\u56de\u6240\u9700\u6218\u529b\u7684 100 \u500d\uff0c\u8fbe\u5230\u4e0a\u9650\u540e\u6253\u602a\u3001\u5403\u4e39\u4e0d\u518d\u6da8\u6218\u529b\uff08\u663e\u793a\u300c\u5df2\u5c01\u9876\u300d\uff09\uff0c\u5fc5\u987b\u8f6e\u56de\u624d\u80fd\u7ee7\u7eed\u6210\u957f\uff1bO \u952e\u89d2\u8272\u9762\u677f\u65b0\u589e\u6218\u529b\u4e0a\u9650\u4e00\u884c\uff0c\u968f\u65f6\u770b\u5230\u5c01\u9876\u7ebf\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ('V1.71', "\u8865\u4e01\uff1a\u4fee\u4e24\u4e2a\u771f\u95ee\u9898\u2014\u2014\u5207\u56fe\u540e\u4e3b\u89d2\u6d88\u5931\uff08\u91cd\u5efa\u573a\u666f\u65f6\u4e3b\u89d2\u5750\u6807\u53ea\u521d\u59cb\u5316\u4e00\u6b21\uff0c\u6362\u56fe\u540e\u4e0d\u518d\u843d\u4f4d\uff0c\u73b0\u5df2\u6bcf\u6b21\u91cd\u5efa\u90fd\u91cd\u65b0\u843d\u4f4d\uff09\uff1b\u8f6e\u56de\u6216\u8bfb\u6863\u540e\u80fd\u7559\u5728\u6218\u529b\u4e0d\u8db3\u7684\u65e7\u5730\u56fe\uff08\u8fdb\u5165\u5224\u5b9a\u53ea\u62e6\u4e3b\u52a8\u6362\u56fe\uff0c\u8bfb\u6863\u4e0e\u8f6e\u56de\u7ed5\u8fc7\uff0c\u73b0\u5df2\u7edf\u4e00\u6309\u6218\u529b/\u8f6e\u56de\u6b21\u6570/\u5883\u754c/\u8d5b\u5b63\u56db\u9053\u95e8\u69db\u6821\u9a8c\uff0c\u4e0d\u8db3\u81ea\u52a8\u9000\u56de\u53ef\u8fdb\u5165\u7684\u6700\u9ad8\u56fe\u5e76\u63d0\u793a\uff09\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ('V1.70', "\u8865\u4e01\uff1a\u5403\u4e39\u6536\u76ca\u642c\u8fdb O \u952e\u89d2\u8272\u9762\u677f\u2014\u2014\u76f4\u63a5\u5217\u51fa\u5f53\u524d\u670d\u4e39\u6536\u76ca\u500d\u6570\uff08\u57fa\u7840 1 \u500d + \u8f6e\u56de\u70b9\u6bcf\u70b9 5%\uff09\u3001\u6bd2\u6297\u4e0a\u9650\u4e0e\u5f53\u524d\u6bd2\u6027\u767e\u5206\u6bd4\uff0c\u5403\u4e39\u524d\u5148\u770b\u6e05\u8fd9\u4e00\u9897\u80fd\u5403\u5230\u591a\u5c11\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
@@ -1554,6 +1556,15 @@ class Game:
             return
         self.goto_map(dl[k])
 
+    def use_plain(self):
+        for n in ("\u500d\u7387\u4e39", "\u9020\u5316\u4e39", "\u6df7\u5143\u4e39"):
+            if self.inv.get(n):
+                self.eat(n)
+                if self.bag_open:
+                    self.draw_bag()
+                return
+        self.say("\u5305\u91cc\u6ca1\u6709\u53ef\u7528\u670d\u7684\u4e39\u836f")
+
     def eat_all(self):
         n = 0
         for _ in range(300):
@@ -1561,10 +1572,6 @@ class Game:
             ratio = self.poison / cap if cap else 0.0
             if ratio > 0.62 and self.inv.get("\u6d17\u9ad3\u4e39"):
                 self.eat("\u6d17\u9ad3\u4e39")
-                n += 1
-                continue
-            if self.inv.get("\u500d\u7387\u4e39"):
-                self.eat("\u500d\u7387\u4e39")
                 n += 1
                 continue
             if self.inv.get("\u6dec\u4f53\u4e39"):
@@ -2164,7 +2171,10 @@ class Game:
                 ("\u5438\u8840", '%.1f%%' % (self.drain * 100)), ("\u4f24\u5bb3\u52a0\u6210", '+%.1f%%' % (self.dmgk * 100)),
                 ("\u4e39\u5143", fmtn(self.yuan)), ("\u6dec\u4f53\u52a0\u6210", '+%.2f%%' % (self.grow * 100)),
                 ("\u8d5b\u5b63\u52a0\u6210", '+%.1f%%' % (self.sea_buff * 100)),
-                ("\u6389\u843d\u500d\u7387", "x%.1f\u3000\u500d\u7387\u4e39 %d \u9897" % (self.rate(), self.mul_n)),
+                ("\u6389\u843d\u500d\u7387", "x%.1f\u3000\u5df2\u670d %d \u9897%s"
+                 % (self.rate(), self.mul_n,
+                    ("\u3000\u5305\u5185 %d \u9897\u672a\u751f\u6548" % self.inv["\u500d\u7387\u4e39"])
+                    if self.inv.get("\u500d\u7387\u4e39") else '')),
                 ("\u6218\u529b\u4e0a\u9650", ("%s\u3000\u5df2\u5c01\u9876\uff0c\u9700\u8f6e\u56de" if self.raw_power() >= self.pow_cap()
                               else '%s') % fmtn(self.pow_cap())),
                 ("\u5403\u4e39\u6536\u76ca", "x%.2f\u3000\u8f6e\u56de %d \u70b9 \u00d75%%" % (1 + 0.05 * self.lun, self.lun)),
@@ -2553,11 +2563,18 @@ class Game:
                       fill='#d8c68a', anchor='w', font=(F, 11), tags=('bagp',))
         c.create_text(x0 + 18, y0 + 82, text="\u4e39\u836f", fill='#d0a878', anchor='w',
                       font=(F, 11, 'bold'), tags=('bagp',))
-        names = [n for n in ("\u5f15\u6c14\u4e39", "\u805a\u6c14\u4e39", "\u51dd\u5143\u4e39", "\u6d17\u9ad3\u4e39", "\u7834\u5883\u4e39", "\u6dec\u4f53\u4e39")
+        names = [n for n in ("\u5f15\u6c14\u4e39", "\u805a\u6c14\u4e39", "\u51dd\u5143\u4e39", "\u6d17\u9ad3\u4e39", "\u7834\u5883\u4e39", "\u6dec\u4f53\u4e39",
+                             "\u500d\u7387\u4e39", "\u9020\u5316\u4e39", "\u6df7\u5143\u4e39")
                  if self.inv.get(n)]
         c.create_text(x0 + 66, y0 + 82, text=("\u3000".join("%s\u00d7%d" % (n, self.inv[n]) for n in names)
                                               or "\uff08\u7a7a\uff09"),
                       fill=INK, anchor='w', font=(F, 10), tags=('bagp',))
+        plain = [n for n in names if n in ("\u500d\u7387\u4e39", "\u9020\u5316\u4e39", "\u6df7\u5143\u4e39")]
+        if plain:
+            txt = c.create_text(x0 + 470, y0 + 82, anchor='w', fill='#7be0d8',
+                                font=(F, 10, 'bold'), tags=('bagp', 'bgu'))
+            c.itemconfigure(txt, text="\u70b9\u6b64\u670d\u7528\uff1a" + "\u3000".join(plain))
+            c.tag_bind('bgu', '<Button-1>', lambda e: self.use_plain())
         c.create_text(x0 + 18, y0 + 112, text="\u88c5\u5907\uff08\u70b9\u51fb\u4f69\u6234\uff09", fill='#d0a878', anchor='w',
                       font=(F, 11, 'bold'), tags=('bagp',))
         for i in range(12):
@@ -3145,7 +3162,8 @@ class Game:
             n = max(1, int(it.get('mul', 1)))
             self.inv[it['name']] = self.inv.get(it['name'], 0) + n
             self.pill_get += 1
-            self.say("\u7206\u4e39\uff1a\u83b7\u5f97\u3010%s\u3011%s" % (it['name'], ('x%d' % n) if n > 1 else ''))
+            self.say("\u7206\u4e39\uff1a\u83b7\u5f97\u3010%s\u3011%s%s" % (it['name'], ('x%d' % n) if n > 1 else '',
+                                            "\u3000\u672a\u670d\u7528\u4e0d\u52a0\u500d\u7387" if it['name'] == "\u500d\u7387\u4e39" else ''))
         else:
             eq = it['eq']
             cur = self.equip[eq['slot']]
@@ -4052,10 +4070,20 @@ class Game:
                 c.coords(e['e1'], sx - rr * 0.6, sy - rr * 0.55, sx - rr * 0.22, sy - rr * 0.16)
                 c.coords(e['e2'], sx + rr * 0.22, sy - rr * 0.55, sx + rr * 0.6, sy - rr * 0.16)
                 c.coords(e['bb'], sx - rr - 6, sy - rr - 16, sx + rr + 6, sy - rr - 12)
-            hw = round(max(0, e['hp'] / e['max']) * (rr * 2 + 12), 1)
-            if e.get('hw') != hw:
-                e['hw'] = hw
-                c.coords(e['b'], sx - rr - 6, sy - rr - 16, sx - rr - 6 + hw, sy - rr - 12)
+                e.pop('hk', None)
+            hw = round(max(0.0, min(1.0, e['hp'] / e['max'])) * (rr * 2 + 12), 1)
+            bh = 6 if e.get('boss') or e.get('iboss') else 4
+            bv = 0 if e['hp'] >= e['max'] else 1
+            if e.get('bv') != bv:
+                e['bv'] = bv
+                c.itemconfigure(e['bb'], state=('hidden' if bv == 0 else 'normal'))
+                c.itemconfigure(e['b'], state=('hidden' if bv == 0 else 'normal'))
+            bx, by = sx - rr - 6, sy - rr - 16 - (bh - 4)
+            hk = (hw, round(bx), round(by), bh)
+            if e.get('hk') != hk:
+                e['hk'] = hk
+                c.coords(e['bb'], bx, by, bx + rr * 2 + 12, by + bh)
+                c.coords(e['b'], bx, by, bx + hw, by + bh)
 
         for it in self.items:
             sx, sy = it['x'] + offx, it['y'] + offy
