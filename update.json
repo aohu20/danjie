@@ -1,7 +1,7 @@
 {
- "ver": "V1.91",
+ "ver": "V1.92",
  "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
- "notes": "地图详情页每张图后面多一列在线人数：按世界频道二十秒内还活跃的身影逐图统计，自己所在那张图把你算上，页面开着时每秒自动刷新；底部同时给出世界在线总数。想去热闹的图凑一把，或挑冷门图安稳刷丹，一眼就能选。帧率持平。",
+ "notes": "地图详情页新增「下一站」指引：直接写明下一张可进图的名称、所需战力与还差多少；全图解锁后自动切换为轮回提示。底部「世界在线」改为真实全世界人数，副本与通天塔中玩家一并计入。帧率持平。",
  "mirrors": [
   "https://cdn.jsdelivr.net/gh/aohu20/danjie@main/danjie.py",
   "https://fastly.jsdelivr.net/gh/aohu20/danjie@main/danjie.py",
@@ -9,6 +9,11 @@
   "https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/danjie.py"
  ],
  "history": [
+  {
+   "ver": "V1.91",
+   "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
+   "notes": "地图详情页每张图后面多一列在线人数：按世界频道二十秒内还活跃的身影逐图统计，自己所在那张图把你算上，页面开着时每秒自动刷新；底部同时给出世界在线总数。想去热闹的图凑一把，或挑冷门图"
+  },
   {
    "ver": "V1.90",
    "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
@@ -43,11 +48,6 @@
    "ver": "V1.84",
    "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
    "notes": "V1.84 补丁：无量与大数拆成两个单位；大数之后按华严经数目续二十级，到高出 10^152，再往上才科学计数"
-  },
-  {
-   "ver": "V1.83",
-   "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
-   "notes": "V1.83 补丁：轮回加特效（边框金光、四十二道光点、三道金环、轮回转生大字）；轮回同时重置淬体与破境等基础数值，只保留轮回点永久加成"
   }
  ],
  "exe": "https://github.com/aohu20/danjie/releases/latest/download/danjie.exe"
