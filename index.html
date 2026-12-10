@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>丹劫 · 吃丹修仙 / 传奇打宝</title>
+<style>
+body{margin:0;background:#0b0d10;color:#e8e6e1;font-family:"Microsoft YaHei","PingFang SC",sans-serif;line-height:1.75}
+.bar{position:sticky;top:0;background:rgba(11,13,16,.9);border-bottom:1px solid #2a3340;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.logo{font-size:20px;letter-spacing:4px;color:#e6b45a;font-weight:700}
+.chip{font-size:12px;color:#f3d79a;border:1px solid #4a3b22;background:#20190f;border-radius:99px;padding:2px 10px}
+.wrap{max-width:960px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:clamp(40px,7vw,76px);margin:0 0 6px;letter-spacing:6px;background:linear-gradient(180deg,#fff5e0,#e6b45a 60%,#9a6b26);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#98a2b0;letter-spacing:2px;margin-bottom:24px}
+a.btn{display:inline-block;padding:14px 30px;border-radius:10px;text-decoration:none;font-weight:700;margin:0 10px 10px 0}
+.main{background:linear-gradient(180deg,#f3d79a,#e6b45a);color:#20160a}
+.ghost{border:1px solid #2a3340;color:#e8e6e1;background:#141a21}
+p.hint{color:#7d8798;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:26px 0}
+.card{background:#151b23;border:1px solid #2a3340;border-radius:12px;padding:18px}
+.card b{display:block;color:#f3d79a;margin-bottom:6px}
+.card span{font-size:14px;color:#aab4c2}
+h2{font-size:20px;color:#fff0cd;letter-spacing:2px;margin:36px 0 10px;border-top:1px solid #2a3340;padding-top:26px}
+.log{border-left:2px solid #2b3541;margin-left:6px;padding-left:20px}
+.log div{margin-bottom:14px}
+.log h3{margin:0;font-size:15px;color:#ffeac2}
+.log p{margin:2px 0 0;font-size:14px;color:#9fa9b7}
+kbd{background:#1d2530;border:1px solid #3a4759;border-radius:5px;padding:1px 6px;font-size:12px;color:#f3d79a}
+</style>
+</head>
+<body>
+<div class="bar"><span class="logo">丹劫</span><span class="chip" id="ver">V1.29</span></div>
+<div class="wrap">
+<h1>丹劫</h1>
+<div class="sub">吃丹修仙 · 传奇打宝</div>
+<a class="btn main" id="dl" href="https://github.com/aohu20/danjie/releases/latest/download/danjie.py">下载最新版</a>
+<a class="btn ghost" href="https://filebin.net/danjieupd/danjie.py">国内备用下载</a>
+<p class="hint">单文件，不需要安装第三方库；Windows 装过 Python 3.8 以上即可双击运行。</p>
+<div class="grid">
+<div class="card"><b>57 张地图</b><span>每张图有自己的专属丹药与特色建筑，走近按 F 互动。</span></div>
+<div class="card"><b>85 层境界</b><span>引气到大罗，再到仙君、仙王、仙帝、道祖。</span></div>
+<div class="card"><b>轮回转生</b><span>金丹之后可在百工坊轮回台转生，每点轮回永久 +3% 属性。</span></div>
+<div class="card"><b>赛季轮换</b><span>每 30 天一季，限定图随赛季开合，配赛季活动与成就。</span></div>
+</div>
+<h2>更新日志</h2>
+<div class="log" id="log"><div><h3>V1.29</h3><p>新增轮回台、地图详情上下滑动、57 图特色建筑、赛季成就两条。</p></div></div>
+<h2>怎么玩</h2>
+<p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动　<kbd>E</kbd> 背包　<kbd>T</kbd> 装备　<kbd>O</kbd> 角色　<kbd>K</kbd> 地图　<kbd>G</kbd> 丹图　<kbd>N</kbd> 赛季　<kbd>P</kbd> 灵宠　<kbd>C</kbd> 秘境　<kbd>V</kbd> 通天塔　<kbd>Y</kbd> 鉴定　<kbd>F</kbd> 建筑互动　<kbd>H</kbd> 挂机</p>
+<p class="hint">存档自动同步云端，换电脑打开直接续上；重下覆盖旧文件不会丢档。</p>
+</div>
+<script>
+fetch('https://cdn.jsdelivr.net/gh/aohu20/danjie@main/update.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+ if(!d||!d.ver)return;
+ document.getElementById('ver').textContent=d.ver;
+ document.getElementById('dl').href=d.url||document.getElementById('dl').href;
+ const L=document.getElementById('log');L.innerHTML='';
+ const add=(v,n,cls)=>{const e=document.createElement('div');const h=document.createElement('h3');h.textContent=v;const p=document.createElement('p');p.textContent=n||'';e.appendChild(h);e.appendChild(p);L.appendChild(e);};
+ add(d.ver,d.notes);(d.history||[]).forEach(h=>add(h.ver,h.notes));
+}).catch(()=>{});
+</script>
+</body>
+</html>
