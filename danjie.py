@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V1.84'
+VER = 'V1.85'
 UPDATE_URL = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -30,6 +30,7 @@ PLAY_URL = 'https://ntfy.sh/danjie_play'
 BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm.wav')
 
 CHANGELOG = [
+    ("V1.85", "\u8865\u4e01\uff1a\u8f6e\u56de\u73b0\u5728\u662f\u771f\u91cd\u7f6e\u2014\u2014\u653b\u9632\u6c14\u8840\u3001\u5883\u754c\u3001\u4fee\u4e3a\u3001\u6dec\u4f53\u3001\u7834\u5883\u5168\u56de\u5230\u521d\u59cb\uff0c\u4e0a\u4e00\u7248\u6211\u56fe\u7701\u4e8b\u7ed9\u5c5e\u6027\u4e58\u4e86\u4e00\u4e07\u500d\uff0c\u770b\u7740\u50cf\u6ca1\u91cd\u7f6e\uff0c\u8fd9\u7248\u5f7b\u5e95\u62ff\u6389\uff1b\u8f6e\u56de\u70b9\u6bcf\u4e2a +3% \u5168\u5c5e\u6027\u8fd9\u56de\u771f\u6b63\u751f\u6548\uff08\u4e4b\u524d\u53ea\u5728\u63d0\u793a\u6587\u5b57\u91cc\u5199\u7740\uff0c\u5b9e\u9645\u6ca1\u52a0\uff09\u3002\u914d\u5957\u628a\u5730\u56fe\u95e8\u69db\u6539\u6210\u6309\u8f6e\u56de\u6b21\u6570\u7b49\u6bd4\u6298\u7b97\uff1a\u6bcf\u8f6e\u56de\u4e00\u6b21\uff0c\u6240\u6709\u5730\u56fe\u7684\u95e8\u69db\u4e0e\u602a\u7269\u8840\u91cf\u653b\u51fb\u540c\u65f6\u964d\u4e00\u4e07\u500d\uff0c\u6240\u4ee5\u91cd\u7f6e\u540e\u7167\u6837\u80fd\u4e00\u8def\u5f80\u4e0a\u63a8\uff0c\u4e0d\u4f1a\u5361\u6b7b\u5728\u7b2c\u4e8c\u5f20\u56fe\u3002\u8f6e\u56de\u95e8\u69db\u6bcf\u8f6e\u56de\u4e58\u4e00\u767e\uff0c\u5c01\u9876\u5341\u56db\u6b21\u65b9\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ("V1.84", "\u8865\u4e01\uff1a\u5927\u6570\u5355\u4f4d\u7ea0\u6b63\u4e0e\u6269\u7f16\u2014\u2014\u65e0\u91cf\u4e0e\u5927\u6570\u672c\u662f\u4e24\u4e2a\u5355\u4f4d\uff08\u65e0\u91cf 10^68\u3001\u5927\u6570 10^72\uff09\uff0c\u4e0a\u4e00\u7248\u9519\u5e76\u6210\u300c\u65e0\u91cf\u5927\u6570\u300d\uff0c\u73b0\u62c6\u5f00\u5404\u5f52\u5404\u4f4d\uff1b\u5e76\u5728\u5927\u6570\u4e4b\u540e\u6309\u300a\u534e\u4e25\u7ecf\u300b\u6570\u76ee\u4f53\u7cfb\u7eed\u4e0a\u4e8c\u5341\u7ea7\uff08\u9891\u5a46\u7f57\u3001\u77dc\u7faf\u7f57\u3001\u9891\u8dcb\u7f57\u3001\u963f\u520d\u5a46\u3001\u6bd7\u5a46\u8bc3\u3001\u56a9\u50e7\u4f3d\u3001\u6bd7\u8d61\u5a46\u3001\u6bd7\u76db\u4f3d\u3001\u6bd7\u7d20\u9640\u3001\u6bd7\u5a46\u5e95\u3001\u79f0\u91cf\u3001\u4e00\u6301\u3001\u5f02\u8def\u3001\u98a0\u5012\u3001\u4e09\u672b\u8036\u3001\u6bd7\u7779\u7f57\u3001\u595a\u5a46\u7f57\u3001\u4f3a\u5bdf\u3001\u5468\u5e7f\u3001\u9ad8\u51fa\uff0c\u5230 10^152\uff09\uff0c\u6bcf\u7ea7\u4e07\u8fdb\uff0c\u518d\u5f80\u4e0a\u624d\u8f6c\u79d1\u5b66\u8ba1\u6570\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ("V1.83", "\u8865\u4e01\uff1a\u8f6e\u56de\u4eea\u5f0f\u505a\u8db3\u2014\u2014\u6210\u529f\u8f6e\u56de\u65f6\u5168\u5c4f\u91d1\u5149\u95ea\u4e00\u4e0b\u3001\u4e2d\u5fc3\u70b8\u5f00\u56db\u5341\u4e8c\u9053\u5149\u70b9\u3001\u4e09\u9053\u91d1\u73af\u6269\u6563\u3001\u5927\u5b57\u300c\u8f6e\u56de\u8f6c\u751f\u300d\u4e0a\u6d6e\u6de1\u51fa\uff0c\u8fc7\u7a0b\u7ea6\u4e00\u79d2\u534a\uff0c\u7ed3\u675f\u624d\u6062\u590d\u64cd\u4f5c\u3002\u8f6e\u56de\u540c\u65f6\u91cd\u7f6e\u57fa\u7840\u6570\u503c\uff1a\u5883\u754c\u3001\u4fee\u4e3a\u3001\u7ecf\u8109\u6bd2\u3001\u7834\u5883\u52a0\u6210\u4e0e\u6dec\u4f53\u52a0\u6210\u5168\u90e8\u5f52\u96f6\uff0c\u53ea\u7559\u4e0b\u8f6e\u56de\u70b9\u6362\u6765\u7684\u6c38\u4e45\u52a0\u6210\uff1b\u8f6e\u56de\u540e\u82e5\u6218\u529b\u4e0d\u8db3\u539f\u56fe\u4f1a\u81ea\u52a8\u9000\u56de\u53ef\u8fdb\u6700\u9ad8\u56fe\u5e76\u63d0\u793a\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ("V1.82", "\u8865\u4e01\uff1a\u5927\u6570\u5355\u4f4d\u8865\u5168\u2014\u2014\u8f7d\u4e4b\u540e\u539f\u672c\u76f4\u63a5\u8df3\u5230\u79d1\u5b66\u8ba1\u6570\uff0c\u73b0\u6309\u53e4\u5236\u8865\u4e0a\u6781\u3001\u6052\u6cb3\u6c99\u3001\u963f\u50e7\u7947\u3001\u90a3\u7531\u4ed6\u3001\u4e0d\u53ef\u601d\u8bae\u3001\u65e0\u91cf\u5927\u6570\uff0c\u5f80\u540e\u624d\u7528\u79d1\u5b66\u8ba1\u6570\uff0c\u754c\u9762\u8bfb\u8d77\u6765\u4ecd\u662f\u4e2d\u6587\u5355\u4f4d\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
@@ -349,12 +350,28 @@ for _k, _i in enumerate(_lad):
     MAPS[_i]['atk'] = max(MAPS[_i]['atk'], int(MAPS[_i]['req'] * 0.04))
 _dgn = [i for i, m in enumerate(MAPS) if m.get('dg')]
 for _k, _i in enumerate(_dgn):
-    _lm = 10000 ** int(MAPS[_i].get('lun_req', 0) or 0)
+    _lm = 100 ** int(MAPS[_i].get('lun_req', 0) or 0)
     MAPS[_i]['req'] = 0
     MAPS[_i]['hp'] = int(MAPS[_i]['hp'] * _lm)
     MAPS[_i]['atk'] = int(MAPS[_i]['atk'] * _lm)
 
 TOWER_I = [i for i, m in enumerate(MAPS) if m.get('tower')][0]
+BASE_MAP = [(m['req'], m['hp'], m['atk']) for m in MAPS]
+
+
+def apply_lun_scale(lun_n):
+    d = 10000 ** int(lun_n)
+    for _i, _m in enumerate(MAPS):
+        if _m.get('func') or _m.get('tower') or _m.get('dg'):
+            continue
+        r0, hp0, atk0 = BASE_MAP[_i]
+        if not r0:
+            _m['req'] = 0
+            continue
+        r = int(r0 // d)
+        _m['req'] = r
+        _m['hp'] = max(1, int(r * 0.25))
+        _m['atk'] = max(1, int(r * 0.04))
 for _m in MAPS:
     _m['pool'] = POOL_XY
     _m['build'] = [((POOL_XY[0] - 120, POOL_XY[1] - 84, 240, 168, "\u6302\u673a\u6c60") if nm == "\u6302\u673a\u6c60"
@@ -950,6 +967,8 @@ class Game:
         self.scene = 'play'
         self.last = time.time()
         self.t0 = time.time()
+        apply_lun_scale(self.lun_n)
+        self.st = self.stats()
         self.net_start()
         if not self.shot:
             threading.Thread(target=self.play_ping, daemon=True).start()
@@ -1697,12 +1716,13 @@ class Game:
             self.say("\u8f6e\u56de\u4f1a\u91cd\u7f6e\u5883\u754c\u4e0e\u4fee\u4e3a\u30004 \u79d2\u5185\u518d\u6309\u4e00\u6b21 F \u786e\u8ba4")
             return
         self.lun_ok = 0.0
-        self.lun_pow = self.lun_pow * 10000.0
+        self.lun_pow = min(1e14, self.lun_pow * 100.0)
         keep = self.map_i
         pts = 1 + self.tier // 10
         pts = max(1, int(round(pts * getattr(self, 'sea_mul', 1.1))))
         self.lun += pts
         self.lun_n += 1
+        apply_lun_scale(self.lun_n)
         self.rank_push()
         self.sea_lun = getattr(self, 'sea_lun', 0) + 1
         self.sea_lun_use = getattr(self, 'sea_lun_use', 0) + 1
@@ -2409,7 +2429,7 @@ class Game:
         else:
             f = 1.5 ** (t - 16)
             batk, bdf, bhp = 44 * f, 19 * f, 820 * f
-        lm = 10000.0 ** self.lun_n
+        lm = 1.0 + 0.03 * getattr(self, 'lun', 0)
         atk, df, hp = batk * lm, bdf * lm, bhp * lm
         crit = drain = dmg = 0.0
         for it in self.equip:
@@ -3260,7 +3280,7 @@ class Game:
     def spawn(self, idx=None, boss=False, at=None):
         m = MAPS[self.map_i]
         lvf = 1.0 + 0.05 * m.get('ti', self.mtier())
-        tlm = 10000.0 ** self.lun_n if m.get('tower') else 1.0
+        tlm = 1.0 + 0.5 * self.lun_n if m.get('tower') else 1.0
         if boss:
             x, y = m['boss_pt']
             name, col = m['boss']
