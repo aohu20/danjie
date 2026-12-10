@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V1.80'
+VER = 'V1.81'
 UPDATE_URL = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -26,9 +26,11 @@ SAVE_PATH = os.path.join(BASE, 'danjie_save.json')
 CLOUD_SAVE = 'https://ntfy.sh/'
 WORLD_URL = 'https://ntfy.sh/danjie_world'
 RANK_URL = 'https://ntfy.sh/danjie_rank'
+PLAY_URL = 'https://ntfy.sh/danjie_play'
 BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm.wav')
 
 CHANGELOG = [
+    ("V1.81", "\u8865\u4e01\uff1a\u4fee\u4e09\u4e2a\u771f\u95ee\u9898\u2014\u2014\u5730\u56fe\u4e13\u5c5e\u4e39\uff08\u7384\u51b0\u4e39\u3001\u8d64\u708e\u4e39\u7b49\u56db\u5341\u4f59\u79cd\uff09\u539f\u5148\u6ca1\u767b\u8bb0\u8fdb\u4e39\u836f\u8868\uff0c\u6361\u5230\u4e86\u4e5f\u8fdb\u4e0d\u4e86\u80cc\u5305\u3001\u66f4\u6ca1\u6cd5\u670d\u7528\uff0c\u73b0\u5728\u5168\u90e8\u5165\u8868\u5e76\u6309\u56fe\u7ea7\u5b9a\u4ef7\uff0c\u80cc\u5305\u4e39\u836f\u884c\u6539\u4e3a\u6309\u5b9e\u9645\u6301\u6709\u52a8\u6001\u663e\u793a\uff0c\u4e0d\u518d\u53ea\u5217\u90a3\u516d\u79cd\uff1b\u8054\u673a\u5bf9\u7aef\u62ff\u5230\u5750\u6807\u540e\u88ab\u5224\u81ea\u5df1\u4eba\u76f4\u63a5\u4e22\u5f03\uff0c\u5bfc\u81f4\u540c\u4e00\u53f0\u7535\u8111\u5f00\u4e24\u4e2a\u7a97\u53e3\u4e92\u76f8\u770b\u4e0d\u89c1\uff0c\u73b0\u5df2\u6309\u8fdb\u7a0b\u8eab\u4efd\u533a\u5206\uff0c\u4e24\u4e2a\u7a97\u53e3\u80fd\u5404\u81ea\u770b\u5230\u5bf9\u65b9\uff1b\u542f\u52a8\u65f6\u4e0a\u62a5\u4e00\u6b21\u5728\u7ebf\uff0c\u5b98\u7f51\u9996\u9875\u663e\u793a\u4eca\u65e5\u5f00\u8fc7\u6e38\u620f\u7684\u4eba\u6570\uff08\u6309\u8bbe\u5907\u53bb\u91cd\uff09\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ("V1.80", "\u5927\u66f4\u65b0\uff1a\u5730\u56fe\u95e8\u69db\u6539\u6210\u4e07\u500d\u9636\u68af\u2014\u2014\u6bcf\u5f20\u5730\u56fe\u7684\u8fdb\u5165\u95e8\u69db\u662f\u4e0a\u4e00\u5f20\u7684\u4e00\u4e07\u500d\uff08\u7b2c\u4e8c\u5f20\u516d\u5341\u4e07\uff0c\u7b2c\u4e09\u5f20\u516d\u5341\u4ebf\uff0c\u4ee5\u6b64\u7c7b\u63a8\uff09\uff0c\u602a\u7269\u8840\u91cf\u4e0e\u653b\u51fb\u968f\u95e8\u69db\u540c\u9636\u62ac\u5347\uff0c\u500d\u7387\u4e39\u5806\u51fa\u6765\u7684\u6536\u76ca\u88ab\u95e8\u69db\u5438\u6536\uff0c\u4e0d\u518d\u8ba9\u6570\u503c\u4e71\u98d8\u3002\u914d\u5957\u628a\u8f6e\u56de\u505a\u6210\u957f\u7ebf\u4e3b\u8f74\uff1a\u6bcf\u8f6e\u56de\u4e00\u6b21\u5168\u5c5e\u6027\u4e0e\u8f6e\u56de\u95e8\u69db\u5404\u4e58\u4e00\u4e07\u500d\uff0c\u6b63\u597d\u5bf9\u4e0a\u6bcf\u5f20\u56fe\u4e00\u4e07\u500d\u7684\u95e8\u69db\uff0c\u4e00\u6b21\u8f6e\u56de\u63a8\u8fdb\u4e00\u5f20\u56fe\uff1b\u8f6e\u56de\u95e8\u69db\u663e\u793a\u4e0e\u5b9e\u9645\u6218\u529b\u5c01\u9876\u540c\u6b65\u3002\u6570\u5b57\u663e\u793a\u6269\u5230\u4e07\u5146\u4e4b\u4e0a\u6539\u7528\u79d1\u5b66\u8ba1\u6570\uff0c\u4e0d\u518d\u5237\u4e00\u957f\u4e32\u6570\u5b57\u3002\u8d5b\u5b63\u6d3b\u52a8\uff1a\u672c\u5b63\u8f6e\u56de\u4e0e\u65a9\u5996\u6210\u5c31\u7167\u5e38\u7d2f\u8ba1\uff0c\u65b0\u589e\u4e24\u6761\u8d5b\u5b63\u6210\u5c31\uff08\u8f6e\u56de\u5341\u6b21\u3001\u8f6e\u56de\u4e09\u5341\u6b21\uff0c\u5956\u52b1\u500d\u7387\u4e39\u4e0e\u6df7\u5143\u4e39\uff09\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ("V1.78", "\u8865\u4e01\uff1a\u7ed9\u65b0\u624b\u4e00\u5904\u7a33\u5b9a\u7684\u500d\u7387\u6765\u6e90\u2014\u2014\u767e\u5de5\u574a\uff08\u8fdb\u95e8\u95e8\u69db\u4e3a\u96f6\uff0c\u5f00\u5c40\u5c31\u80fd\u8fdb\uff09\u65b0\u589e\u5efa\u7b51\u300c\u500d\u7387\u9f9b\u300d\uff0c\u6309 F \u53d6\u4e00\u9897\u500d\u7387\u4e39\uff0c\u968f\u673a\u51b7\u5374\u7ea6\u4e24\u5206\u534a\uff1b\u53ea\u5728\u9996\u8f6e\u8f6e\u56de\u524d\u4f9b\u7ed9\uff0c\u670d\u6ee1\u4e94\u9897\u5373\u6b62\uff0c\u8001\u73a9\u5bb6\u4e0d\u80fd\u53cd\u590d\u5237\u3002\u53d6\u4e39\u63d0\u793a\u4f1a\u5199\u6e05\u5df2\u670d\u51e0\u9897\u3001\u5f53\u524d\u500d\u7387\u591a\u5c11\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ("V1.77", "\u8865\u4e01\uff1a\u500d\u7387\u4e39\u6539\u4e3a\u6bcf\u9897 +1 \u500d\u6389\u843d\u2014\u2014\u539f\u5148\u6bcf\u9897\u53ea\u6709 +0.1 \u500d\uff0c\u5403\u4e8c\u5341\u9897\u624d\u7ffb\u4e00\u500d\uff0c\u73b0\u5728\u4e00\u9897\u9876\u8fc7\u53bb\u5341\u9897\uff0c\u6389\u843d\u500d\u7387\u6309\u6574\u6570\u500d\u8d70\uff0c\u6570\u503c\u4e00\u773c\u80fd\u770b\u61c2\u3002\u65b0\u589e\u5c0f\u5c4f\u81ea\u9002\u5e94\uff1a\u542f\u52a8\u65f6\u6309\u5c4f\u5e55\u5206\u8fa8\u7387\u81ea\u52a8\u7b49\u6bd4\u7f29\u653e\u6574\u4e2a\u753b\u9762\uff08\u6700\u4f4e 0.5 \u500d\uff09\uff0c1366x768 \u7b14\u8bb0\u672c\u4e0e\u5c0f\u7a97\u53e3\u90fd\u80fd\u5b8c\u6574\u663e\u793a\uff08\u7f29\u653e\u6700\u4f4e 0.65 \u500d\uff09\uff0c\u4e0d\u518d\u88ab\u88c1\u6389\u53f3\u680f\u548c\u5e95\u680f\uff1b\u5927\u5c4f\u4fdd\u6301\u539f\u5c3a\u5bf8\u4e0d\u7f29\u653e\uff0c\u5e27\u7387\u4e0d\u53d7\u5f71\u54cd\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
@@ -371,6 +373,12 @@ for _i, _m in enumerate(MAPS):
 PILLS["\u9020\u5316\u4e39"] = (0, 0, '#ffe28a')
 PILLS["\u500d\u7387\u4e39"] = (0, 0, '#7be0d8')
 PILLS["\u6df7\u5143\u4e39"] = (0, 0, '#d8a0ff')
+for _i, _mm in enumerate(MAPS):
+    _pn = _mm.get('pill')
+    if _pn and _pn not in PILLS:
+        _ti = int(_mm.get('ti', _i))
+        PILLS[_pn] = (int(240 * (1.9 ** _ti)), int(20 * (1.4 ** _ti)), '#9ad8ff')
+        YUAN.setdefault(_pn, max(1, int(2 * (1.3 ** _ti))))
 
 PILL_T = {}
 for _i, _mm in enumerate(MAPS):
@@ -930,6 +938,8 @@ class Game:
         self.last = time.time()
         self.t0 = time.time()
         self.net_start()
+        if not self.shot:
+            threading.Thread(target=self.play_ping, daemon=True).start()
         self.save_game()
         self.music_start()
 
@@ -1316,7 +1326,7 @@ class Game:
                         continue
                     if not d.get('id') or d['id'] == self.pid:
                         continue
-                        self.peers[d['id']] = {'x': d.get('x', 0), 'y': d.get('y', 0),
+                    self.peers[d['id']] = {'x': d.get('x', 0), 'y': d.get('y', 0),
                                            'm': d.get('m', 0), 't': time.time()}
                 cut = time.time() - 20
                 for k in [k for k, v in self.peers.items() if v['t'] < cut]:
@@ -2624,8 +2634,8 @@ class Game:
                       fill='#d8c68a', anchor='w', font=(F, 11), tags=('bagp',))
         c.create_text(x0 + 18, y0 + 82, text="\u4e39\u836f", fill='#d0a878', anchor='w',
                       font=(F, 11, 'bold'), tags=('bagp',))
-        names = [n for n in ("\u5f15\u6c14\u4e39", "\u805a\u6c14\u4e39", "\u51dd\u5143\u4e39", "\u6d17\u9ad3\u4e39", "\u7834\u5883\u4e39", "\u6dec\u4f53\u4e39")
-                 if self.inv.get(n)]
+        names = [n for n in PILLS if self.inv.get(n)
+                 and n not in ("\u500d\u7387\u4e39", "\u9020\u5316\u4e39", "\u6df7\u5143\u4e39")][:12]
         c.create_text(x0 + 66, y0 + 82, text=("\u3000".join("%s\u00d7%d" % (n, self.inv[n]) for n in names)
                                               or "\uff08\u7a7a\uff09"),
                       fill=INK, anchor='w', font=(F, 10), tags=('bagp',))
@@ -4669,6 +4679,17 @@ class Game:
         self.rank_push()
         self.rank_pull()
         self.draw_rank()
+
+    def play_ping(self):
+        try:
+            body = json.dumps({'id': getattr(self, 'sv_key', 'x')[:16],
+                               'v': VER}).encode()
+            urllib.request.urlopen(urllib.request.Request(
+                PLAY_URL, data=body, method='PUT',
+                headers={'User-Agent': 'curl/8.0', 'Content-Type': 'application/json'}),
+                timeout=6).read()
+        except Exception:
+            pass
 
     def rank_push(self):
         try:
