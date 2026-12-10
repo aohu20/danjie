@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V1.77'
+VER = 'V1.80'
 UPDATE_URL = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -29,6 +29,8 @@ RANK_URL = 'https://ntfy.sh/danjie_rank'
 BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm.wav')
 
 CHANGELOG = [
+    ("V1.80", "\u5927\u66f4\u65b0\uff1a\u5730\u56fe\u95e8\u69db\u6539\u6210\u4e07\u500d\u9636\u68af\u2014\u2014\u6bcf\u5f20\u5730\u56fe\u7684\u8fdb\u5165\u95e8\u69db\u662f\u4e0a\u4e00\u5f20\u7684\u4e00\u4e07\u500d\uff08\u7b2c\u4e8c\u5f20\u516d\u5341\u4e07\uff0c\u7b2c\u4e09\u5f20\u516d\u5341\u4ebf\uff0c\u4ee5\u6b64\u7c7b\u63a8\uff09\uff0c\u602a\u7269\u8840\u91cf\u4e0e\u653b\u51fb\u968f\u95e8\u69db\u540c\u9636\u62ac\u5347\uff0c\u500d\u7387\u4e39\u5806\u51fa\u6765\u7684\u6536\u76ca\u88ab\u95e8\u69db\u5438\u6536\uff0c\u4e0d\u518d\u8ba9\u6570\u503c\u4e71\u98d8\u3002\u914d\u5957\u628a\u8f6e\u56de\u505a\u6210\u957f\u7ebf\u4e3b\u8f74\uff1a\u6bcf\u8f6e\u56de\u4e00\u6b21\u5168\u5c5e\u6027\u4e0e\u8f6e\u56de\u95e8\u69db\u5404\u4e58\u4e00\u4e07\u500d\uff0c\u6b63\u597d\u5bf9\u4e0a\u6bcf\u5f20\u56fe\u4e00\u4e07\u500d\u7684\u95e8\u69db\uff0c\u4e00\u6b21\u8f6e\u56de\u63a8\u8fdb\u4e00\u5f20\u56fe\uff1b\u8f6e\u56de\u95e8\u69db\u663e\u793a\u4e0e\u5b9e\u9645\u6218\u529b\u5c01\u9876\u540c\u6b65\u3002\u6570\u5b57\u663e\u793a\u6269\u5230\u4e07\u5146\u4e4b\u4e0a\u6539\u7528\u79d1\u5b66\u8ba1\u6570\uff0c\u4e0d\u518d\u5237\u4e00\u957f\u4e32\u6570\u5b57\u3002\u8d5b\u5b63\u6d3b\u52a8\uff1a\u672c\u5b63\u8f6e\u56de\u4e0e\u65a9\u5996\u6210\u5c31\u7167\u5e38\u7d2f\u8ba1\uff0c\u65b0\u589e\u4e24\u6761\u8d5b\u5b63\u6210\u5c31\uff08\u8f6e\u56de\u5341\u6b21\u3001\u8f6e\u56de\u4e09\u5341\u6b21\uff0c\u5956\u52b1\u500d\u7387\u4e39\u4e0e\u6df7\u5143\u4e39\uff09\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
+    ("V1.78", "\u8865\u4e01\uff1a\u7ed9\u65b0\u624b\u4e00\u5904\u7a33\u5b9a\u7684\u500d\u7387\u6765\u6e90\u2014\u2014\u767e\u5de5\u574a\uff08\u8fdb\u95e8\u95e8\u69db\u4e3a\u96f6\uff0c\u5f00\u5c40\u5c31\u80fd\u8fdb\uff09\u65b0\u589e\u5efa\u7b51\u300c\u500d\u7387\u9f9b\u300d\uff0c\u6309 F \u53d6\u4e00\u9897\u500d\u7387\u4e39\uff0c\u968f\u673a\u51b7\u5374\u7ea6\u4e24\u5206\u534a\uff1b\u53ea\u5728\u9996\u8f6e\u8f6e\u56de\u524d\u4f9b\u7ed9\uff0c\u670d\u6ee1\u4e94\u9897\u5373\u6b62\uff0c\u8001\u73a9\u5bb6\u4e0d\u80fd\u53cd\u590d\u5237\u3002\u53d6\u4e39\u63d0\u793a\u4f1a\u5199\u6e05\u5df2\u670d\u51e0\u9897\u3001\u5f53\u524d\u500d\u7387\u591a\u5c11\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ("V1.77", "\u8865\u4e01\uff1a\u500d\u7387\u4e39\u6539\u4e3a\u6bcf\u9897 +1 \u500d\u6389\u843d\u2014\u2014\u539f\u5148\u6bcf\u9897\u53ea\u6709 +0.1 \u500d\uff0c\u5403\u4e8c\u5341\u9897\u624d\u7ffb\u4e00\u500d\uff0c\u73b0\u5728\u4e00\u9897\u9876\u8fc7\u53bb\u5341\u9897\uff0c\u6389\u843d\u500d\u7387\u6309\u6574\u6570\u500d\u8d70\uff0c\u6570\u503c\u4e00\u773c\u80fd\u770b\u61c2\u3002\u65b0\u589e\u5c0f\u5c4f\u81ea\u9002\u5e94\uff1a\u542f\u52a8\u65f6\u6309\u5c4f\u5e55\u5206\u8fa8\u7387\u81ea\u52a8\u7b49\u6bd4\u7f29\u653e\u6574\u4e2a\u753b\u9762\uff08\u6700\u4f4e 0.5 \u500d\uff09\uff0c1366x768 \u7b14\u8bb0\u672c\u4e0e\u5c0f\u7a97\u53e3\u90fd\u80fd\u5b8c\u6574\u663e\u793a\uff08\u7f29\u653e\u6700\u4f4e 0.65 \u500d\uff09\uff0c\u4e0d\u518d\u88ab\u88c1\u6389\u53f3\u680f\u548c\u5e95\u680f\uff1b\u5927\u5c4f\u4fdd\u6301\u539f\u5c3a\u5bf8\u4e0d\u7f29\u653e\uff0c\u5e27\u7387\u4e0d\u53d7\u5f71\u54cd\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ("V1.76", "\u8865\u4e01\uff1a\u4fee\u7834\u5883\u4e39\u52a0\u6210\u4e22\u5931\u2014\u2014\u670d\u7834\u5883\u4e39\u6512\u7684\u63d0\u5347\u7a81\u7834\u6210\u529f\u7387\u8ba1\u6570\u539f\u5148\u4e0d\u5165\u6863\uff0c\u91cd\u5f00\u6216\u8bfb\u6863\u5373\u5f52\u96f6\uff0c\u7b49\u4e8e\u767d\u5403\uff1b\u73b0\u5728\u968f\u5b58\u6863\u4fdd\u7559\uff0c\u5e76\u5728 O \u952e\u89d2\u8272\u9762\u677f\u663e\u793a\u7834\u5883\u52a0\u6210\uff08x/3\uff0c\u7a81\u7834\u6210\u529f\u7387 +5%/\u5c42\uff09\u3002\u7a81\u7834\u5931\u8d25\u4e0d\u518d\u6beb\u65e0\u53cd\u9988\uff0c\u4f1a\u76f4\u63a5\u8bf4\u660e\u672c\u6b21\u5931\u8d25\u4e0e\u4fee\u4e3a\u6e05\u9000\u3002\u8bbe\u7f6e\u9762\u677f\u65b0\u589e\u7248\u672c\u4e0e\u8d5b\u5b63\u4fe1\u606f\u884c\uff08\u7248\u672c\u53f7\u3001\u7b2c\u51e0\u5b63\u3001\u5269\u4f59\u5929\u6570\uff09\u5e76\u5e26\u68c0\u6d4b\u66f4\u65b0\u6309\u94ae\uff0c\u73a9\u7740\u4e5f\u80fd\u67e5\u65b0\u7248\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ('V1.75', "\u8865\u4e01\uff1a\u4fee\u80cc\u5305\u770b\u4e0d\u5230\u500d\u7387\u4e39\u2014\u2014\u6c38\u4e45\u4e39\uff08\u500d\u7387\u4e39/\u9020\u5316\u4e39/\u6df7\u5143\u4e39\uff09\u539f\u5148\u6324\u5728\u666e\u901a\u4e39\u836f\u90a3\u4e00\u884c\u672b\u5c3e\u3001\u8d85\u51fa\u9762\u677f\u5bbd\u5ea6\u88ab\u6324\u51fa\u89c6\u91ce\uff0c\u73b0\u5728\u5355\u72ec\u4e00\u884c\u300c\u6c38\u4e45\u4e39\u300d\u5e76\u5404\u5e26\u4e00\u9897\u53ef\u70b9\u7684\u300c\u670d\u7528\u300d\u6309\u94ae\uff1b\u80cc\u5305\u6253\u5f00\u65f6\u62fe\u5230\u4e39\u836f\u7acb\u5373\u5237\u65b0\uff0c\u4e0d\u7528\u5173\u6389\u518d\u5f00\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
@@ -297,7 +299,7 @@ MAPS.append({'name': "\u767e\u5de5\u574a", 'req': 0, 'func': True, 'ti': 0, 'hp'
                        (980, 880, 200, 140, "\u60ac\u8d4f\u680f"), (1660, 880, 200, 140, "\u4ed3\u5e93"),
                        (2320, 900, 200, 140, "\u7075\u5ba0\u680f"), (400, 1560, 220, 150, "\u529f\u6cd5\u7891"),
                        (1120, 1540, 200, 140, "\u5ba2\u6808"), (1820, 1560, 200, 140, "\u5546\u4f1a"),
-                       (2480, 1560, 200, 140, "\u5360\u661f\u53f0"), (700, 2080, 200, 140, "\u796d\u575b"),
+                       (2480, 1560, 200, 140, "\u5360\u661f\u53f0"), (2760, 1200, 200, 140, "\u500d\u7387\u9f9b"), (700, 2080, 200, 140, "\u796d\u575b"),
                        (1500, 2080, 200, 140, "\u5b9d\u9601"), (2200, 2080, 200, 140, "\u64c2\u53f0"),
                        (2700, 2080, 200, 140, "\u8f6e\u56de\u53f0")]})
 DGM = [
@@ -332,12 +334,20 @@ for _d in DGM:
     MAPS.append(_d)
 
 _lad = [i for i, m in enumerate(MAPS)
-        if not (m.get('func') or m.get('tower') or m.get('season') or m.get('dg'))]
+        if not (m.get('func') or m.get('tower') or m.get('dg'))]
 for _k, _i in enumerate(_lad):
-    MAPS[_i]['req'] = int(60 * (1.62 ** _k))
+    if _k == 0:
+        MAPS[_i]['req'] = 0
+        continue
+    MAPS[_i]['req'] = int(60 * (10000 ** (_k - 1)))
+    MAPS[_i]['hp'] = max(MAPS[_i]['hp'], int(MAPS[_i]['req'] * 0.25))
+    MAPS[_i]['atk'] = max(MAPS[_i]['atk'], int(MAPS[_i]['req'] * 0.04))
 _dgn = [i for i, m in enumerate(MAPS) if m.get('dg')]
 for _k, _i in enumerate(_dgn):
-    MAPS[_i]['req'] = int(1200 * (40 ** _k))
+    _lm = 10000 ** int(MAPS[_i].get('lun_req', 0) or 0)
+    MAPS[_i]['req'] = 0
+    MAPS[_i]['hp'] = int(MAPS[_i]['hp'] * _lm)
+    MAPS[_i]['atk'] = int(MAPS[_i]['atk'] * _lm)
 
 TOWER_I = [i for i, m in enumerate(MAPS) if m.get('tower')][0]
 for _m in MAPS:
@@ -388,7 +398,7 @@ BLD_ACT = [("\u6302\u673a\u6c60", "\u5f00\u5173\u6302\u673a"), ("\u4e39\u623f", 
            ("\u5c71\u95e8\u7891", "\u53c2\u609f\u4fee\u4e3a"), ("\u8bb8\u613f\u4e95", "\u7597\u4f24"), ("\u7075\u7530", "\u91c7\u4e39"),
            ("\u85cf\u5b9d\u6d1e", "\u638f\u4e39\u5143"), ("\u8bd5\u5251\u77f3", "\u53ec\u8bd5\u70bc"), ("\u7948\u661f\u53f0", "\u6362\u8d5b\u5b63\u70b9"),
            ("\u8001\u6811\u836b", "\u7597\u4f24"), ("\u4e39\u971e\u7089", "\u7194\u4e39"), ("\u5996\u9aa8\u5806", "\u7206\u4e39"),
-           ("\u9759\u5fc3\u6d1e", "\u6dec\u4f53"), ("\u5c42\u95e8", "\u8fdb\u4e0b\u4e00\u5c42")]
+           ("\u9759\u5fc3\u6d1e", "\u6dec\u4f53"), ("\u5c42\u95e8", "\u8fdb\u4e0b\u4e00\u5c42"), ("\u500d\u7387\u9f9b", "\u53d6\u500d\u7387\u4e39")]
 PETS = [("\u7075\u72d0", '#e8a0c0', 'crit', 0.02), ("\u7384\u9f9f", '#6ec878', 'hp', 0.03),
         ("\u8d64\u96c0", '#f0825a', 'atk', 0.03), ("\u767d\u6cfd", '#d8f0f8', 'df', 0.035),
         ("\u9752\u9e3e", '#7ad0e8', 'drain', 0.02), ("\u706b\u51e4", '#f05a3a', 'dmg', 0.02),
@@ -416,7 +426,9 @@ SEA_ACH = [("\u65a9\u5996\u4e09\u5341", 30, 'sea_kill', ('yuan', 40)),
            ("\u8f6e\u56de\u4e00\u6b21", 1, 'sea_lun', ('pill', "\u7834\u5883\u4e39", 2)),
            ("\u8f6e\u56de\u53f0\u53c2\u609f 5 \u6b21", 5, 'sea_lun_use', ('yuan', 150)),
            ("\u526f\u672c\u5f97\u9020\u5316\u4e39 3 \u9897", 3, 'sea_zao', ('yuan', 200)),
-           ("\u526f\u672c\u901a\u5173 5 \u6b21", 5, 'sea_dg', ('pill', "\u7834\u5883\u4e39", 2))]
+           ("\u526f\u672c\u901a\u5173 5 \u6b21", 5, 'sea_dg', ('pill', "\u7834\u5883\u4e39", 2)),
+           ("\u8f6e\u56de\u5341\u6b21", 10, 'sea_lun', ('pill', "\u500d\u7387\u4e39", 3)),
+           ("\u8f6e\u56de\u4e09\u5341\u6b21", 30, 'sea_lun', ('pill', "\u6df7\u5143\u4e39", 2))]
 TASKS = [('k30', "\u521d\u5165\u4ed9\u9014 \u65a9\u5996\u4e09\u5341", 'kills', 30, ('yuan', 60)),
          ('k300', "\u9752\u4e91\u8840\u6218 \u65a9\u5996\u4e09\u767e", 'kills', 300, ('pill', "\u51dd\u5143\u4e39", 3)),
          ('k3000', "\u6a2a\u626b\u5343\u519b \u65a9\u5996\u4e09\u5343", 'kills', 3000, ('yuan', 600)),
@@ -505,6 +517,14 @@ DIM = '#8e8e88'
 F = 'Microsoft YaHei'
 
 
+def fmts(v):
+    s = fmtn(v)
+    if '\u00d710^' in s:
+        m, e = s.split('\u00d710^')
+        return '%s\u00d710^%s' % (('%.1f' % float(m)).rstrip('0').rstrip('.'), e)
+    return s
+
+
 def fmtn(v):
     try:
         v = float(v)
@@ -519,10 +539,13 @@ def fmtn(v):
         for unit, base in (("\u8f7d", 1e44), ("\u6b63", 1e40), ("\u6da7", 1e36), ("\u6c9f", 1e32),
                            ("\u7a70", 1e28), ("\u79ed", 1e24), ("\u5793", 1e20), ("\u4eac", 1e16),
                            ("\u5146", 1e12), ("\u4ebf", 1e8), ("\u4e07", 1e4)):
-            if v >= base:
+            if v >= base and v / base < 10000:
                 t = ('%.2f' % (v / base)).rstrip('0').rstrip('.')
                 out = t + unit
                 break
+        else:
+            e = int(math.log10(v)) // 4 * 4
+            out = '%.2f\u00d710^%d' % (v / (10.0 ** e), e)
     return ('-' if neg else '') + out
 
 
@@ -1395,7 +1418,7 @@ class Game:
         c.create_rectangle(606, 32, 816, 46, fill='#2f2b26', outline='', tags=('game',))
         self.bar_h = c.create_rectangle(606, 32, 606, 46, fill='#c8463c', outline='', tags=('game',))
         self.t_h = c.create_text(826, 39, text='', fill=INK, anchor='w', font=(F, 10), tags=('game',))
-        self.t_atk = c.create_text(806, 68, text='', fill=INK, anchor='e',
+        self.t_atk = c.create_text(1180, 44, text='', fill=INK, anchor='e',
                                    font=(F, 11, 'bold'), tags=('game',))
 
         px0 = W - 300
@@ -1504,6 +1527,16 @@ class Game:
 
     def bld_use(self):
         self.sea_bld = getattr(self, 'sea_bld', 0) + 1
+
+    def newbie_mul(self, nm):
+        if self.lun_n > 0 or self.mul_n >= 5:
+            self.say("%s\u3000\u65b0\u624b\u4f9b\u5949\u5df2\u9886\u5b8c\uff08\u9650\u9996\u8f6e\u8f6e\u56de\u524d\uff0c\u670d\u6ee1 5 \u9897\u4e3a\u6b62\uff09" % nm)
+            return
+        self.inv["\u500d\u7387\u4e39"] = self.inv.get("\u500d\u7387\u4e39", 0) + 1
+        self.bld_cd[nm] = 150.0
+        self.bld_use()
+        self.say("%s\u3000\u53d6\u5230\u3010\u500d\u7387\u4e39\u3011\u00d71\u3000\u670d\u4e0b\u6389\u843d\u500d\u7387 +1\uff08\u5df2\u670d %d \u9897\uff0c\u5f53\u524d x%.0f\uff09"
+                 % (nm, self.mul_n, self.rate()))
 
     def sig_act(self, nm, kd):
         t = self.mtier()
@@ -1641,7 +1674,7 @@ class Game:
             self.say("\u8f6e\u56de\u4f1a\u91cd\u7f6e\u5883\u754c\u4e0e\u4fee\u4e3a\u30004 \u79d2\u5185\u518d\u6309\u4e00\u6b21 F \u786e\u8ba4")
             return
         self.lun_ok = 0.0
-        self.lun_pow = self.lun_pow * 5000.0
+        self.lun_pow = self.lun_pow * 10000.0
         keep = self.map_i
         pts = 1 + self.tier // 10
         pts = max(1, int(round(pts * getattr(self, 'sea_mul', 1.1))))
@@ -1691,6 +1724,8 @@ class Game:
             return
         if "\u6302\u673a\u6c60" in nm:
             self.toggle_idle()
+        elif "\u500d\u7387\u9f9b" in nm:
+            self.newbie_mul(nm)
         elif "\u4e39\u623f" in nm:
             self.melt_all()
         elif "\u4f20\u9001\u9635" in nm:
@@ -2283,7 +2318,8 @@ class Game:
         else:
             f = 1.5 ** (t - 16)
             batk, bdf, bhp = 44 * f, 19 * f, 820 * f
-        atk, df, hp = batk, bdf, bhp
+        lm = 10000.0 ** self.lun_n
+        atk, df, hp = batk * lm, bdf * lm, bhp * lm
         crit = drain = dmg = 0.0
         for it in self.equip:
             if not it:
@@ -3133,17 +3169,18 @@ class Game:
     def spawn(self, idx=None, boss=False, at=None):
         m = MAPS[self.map_i]
         lvf = 1.0 + 0.05 * m.get('ti', self.mtier())
+        tlm = 10000.0 ** self.lun_n if m.get('tower') else 1.0
         if boss:
             x, y = m['boss_pt']
             name, col = m['boss']
-            hp = m['hp'] * 8
-            atk = m['atk'] * 3 * lvf
+            hp = m['hp'] * 8 * tlm
+            atk = m['atk'] * 3 * lvf * tlm
             rr = 26
         else:
             x, y = at if at else m['pts'][idx]
             name, col = m['mob']
-            hp = m['hp']
-            atk = m['atk'] * lvf
+            hp = m['hp'] * tlm
+            atk = m['atk'] * lvf * tlm
             rr = 13
         c = self.cv
         e = {'x': x, 'y': y, 'hp': hp, 'max': hp, 'tier': self.mtier(), 'atk': atk,
@@ -4242,7 +4279,7 @@ class Game:
         atk, df, mh, pr = self.st
         self.hud(self.t_realm, text="%s \u00b7 %s \u00b7 %s\u3000\u6218\u529b %s"
                  % (self.pname, MAPS[self.map_i]['name'],
-                    REALM[min(self.tier, len(REALM) - 1)], fmtn(self.power())))
+                    REALM[min(self.tier, len(REALM) - 1)], fmts(self.power())))
         req = exp_req(self.tier)
         self.cnum('be', (66, 82, 66 + 240 * min(1, self.exp / req), 92), self.bar_exp)
         self.hud(self.t_exp, text='%s / %s' % (fmtn(self.exp), fmtn(req)))
@@ -4254,7 +4291,7 @@ class Game:
                  else ("\u7ecf\u8109\u6de4\u5835 \u653b-15%" if pr >= 0.7 else ''))
         self.cnum('bh', (606, 32, 606 + 210 * max(0, self.hp) / mh, 46), self.bar_h)
         self.hud(self.t_h, text='%s / %s' % (fmtn(max(0, self.hp)), fmtn(mh)))
-        self.hud(self.t_atk, text="\u653b %s\u3000\u9632 %s" % (fmtn(atk), fmtn(df)))
+        self.hud(self.t_atk, text="\u653b %s\u3000\u9632 %s" % (fmts(atk), fmts(df)))
         self.hud(self.t_stat, text="\u51fb\u6740 %s \u00b7 \u7206\u4e39 %s \u00b7 \u670d\u4e39 %s"
                  % (fmtn(self.kills), fmtn(self.drops), fmtn(self.eaten)))
         for i, it in enumerate(self.log_items):
