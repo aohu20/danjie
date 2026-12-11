@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.19'
+VER = 'V2.20'
 UPDATE_URL = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -36,6 +36,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+    ("V2.20", "\u8865\u4e01\uff1a\u4fee\u57fa\u7840\u5c5e\u6027\u4e0a\u9650\u5728\u9ad8\u8f6e\u56de\u6b21\u6570\u65f6\u6574\u6570\u4e58\u6d6e\u70b9\u6ea2\u51fa\u4f1a\u5d29\uff08\u6539\u4e3a\u7eaf\u6574\u6570\u8ba1\u7b97\uff09\uff1b\u65b0\u589e X \u952e\u300c\u5386\u7ec3\u6218\u7ee9\u300d\u9762\u677f\uff0c\u6c47\u603b\u51fb\u6740\u3001\u6389\u843d\u3001\u670d\u4e39\u3001\u8f6e\u56de\u3001PVP\u3001\u574a\u5e02\u3001\u5728\u7ebf\u4e0e\u6302\u673a\u65f6\u957f\uff1b\u5e27\u7387\u4e0d\u56de\u9000\u3002"),
     ("V2.19", "\u8865\u4e01\uff1a\u7075\u5ba0\u6280\u80fd\u73b0\u5728\u4f1a\u6253\u771f\u4eba\u4e0e\u6563\u4fee\uff08\u4ee5\u524d\u53ea\u8ba4\u91ce\u5996\uff0c\u540c\u4fee\u7ad9\u65c1\u8fb9\u6253\u4e0d\u7740\uff09\uff1b\u4e39\u56fe\u6539\u6210\u6574\u56fe\u94fa\u6ee1\u3001\u4e0d\u518d\u4ee5\u73a9\u5bb6\u4e3a\u4e2d\u5fc3\u8ddf\u7740\u8dd1\uff0c\u5e76\u753b\u51fa\u6563\u4fee\uff08\u6a59\u70b9\uff09\u4e0e\u5176\u4ed6\u540c\u4fee\uff08\u84dd\u70b9\uff09\uff0c\u9875\u811a\u663e\u793a\u5728\u7ebf\u4e0e\u6218\u529b\u3002"),
     ("V2.18", "\u8865\u4e01\uff1a\u4fee F \u952e\u62fe\u4e0d\u4e86\u88c5\u5907\uff08\u62fe\u53d6\u51fd\u6570\u53ea\u8ba4\u4e39\u836f\uff0c\u5730\u4e0a\u7684\u88c5\u5907\u53ea\u80fd\u8e29\u7740\u81ea\u52a8\u62ff\uff09\uff0c\u73b0\u5728\u4e39\u836f\u88c5\u5907\u4e00\u8d77\u62fe \u5e76\u5206\u522b\u8ba1\u6570\uff1b\u65b0\u589e\u5de6\u4fa7\u300c\u5730\u4e0a\u6218\u5229\u54c1\u300d\u6846\uff0c\u5b9e\u65f6\u5217\u51fa\u8eab\u8fb9\u6389\u843d\u7684\u540d\u79f0\u3001\u6570\u91cf\u4e0e\u8ddd\u79bb\uff1b\u8f6e\u56de\u4e0a\u9650\u63d0\u5230 100 \u6b21\uff0c\u6bcf\u6b21\u95e8\u69db\u4e3a\u4e0a\u6b21\u7684 25000 \u500d\uff0c\u5230\u9876\u63d0\u793a\u4e0d\u53ef\u8f6e\u56de\uff1b\u6218\u529b\u786c\u4e0a\u9650\u53d6\u6d88\uff0c\u6539\u4e3a\u300c\u57fa\u7840\u5c5e\u6027\u4e0a\u9650\u300d\u2014\u2014\u57fa\u7840\u5c5e\u6027\u5230\u9876\u53ea\u5403\u5c5e\u6027\u4e39\u80fd\u9876\u5f00\uff08\u6bcf\u9897 +2% \u4e0a\u9650\uff09\uff0c\u88c5\u5907\u52a0\u7684\u5c5e\u6027\u4e0d\u53d7\u8fd9\u4e2a\u4e0a\u9650\u9650\u5236\uff1b\u4fee\u5730\u56fe\u9875\uff08K\uff09\u4e0d\u663e\u793a\u5728\u7ebf\u4eba\u6570\uff0c\u73b0\u5728\u663e\u793a\u672c\u56fe/\u4e16\u754c\u4eba\u6570\u4e0e\u6218\u529b\u3002"),
     ("V2.17", "\u8865\u4e01\uff1a\u5b98\u7f51\u642c\u5bb6\u2014\u2014\u6e38\u620f\u5185\u300c\u5b98\u7f51\u300d\u6309\u94ae\u6539\u6307\u65b0\u5efa\u7684\u5b98\u7f51\u9875\uff0c\u65e7\u7f51\u5740\u4e0d\u518d\u4f7f\u7528\uff1b\u9875\u9762\u542b\u4e0b\u8f7d\u5165\u53e3\u3001\u73a9\u6cd5\u8bf4\u660e\u3001\u4e0a\u624b\u6b65\u9aa4\u4e0e\u66f4\u65b0\u65e5\u5fd7\u3002"),
@@ -898,6 +899,7 @@ class Game:
         self.newmap_shot = ('--newmap' in sys.argv)
         self.log_shot = 1 if ('--log' in sys.argv) else 0
         self.fol_shot = ('--folio' in sys.argv)
+        self.stat_shot = ('--stat' in sys.argv)
         self.upd_test = ('--upd' in sys.argv)
         if '--install' in sys.argv:
             try:
@@ -1314,6 +1316,7 @@ class Game:
         self.rank_rows = []
         self.rank_t = 0.0
         self.show_rank = False
+        self.show_stat = False
         self.show_dg = False
         self.sea_mn = 0
         self.sea_rate = 10
@@ -1997,6 +2000,7 @@ class Game:
         for k in ('show_map', 'bag_open', 'eq_open', 'show_help', 'show_info', 'show_set',
                   'show_task', 'show_char', 'show_appr', 'show_rank', 'show_folio',
                   'show_season', 'show_pet', 'show_lot', 'show_ev', 'show_dg', 'show_code',
+                  'show_stat',
                   'show_name'):
             if getattr(self, k, False):
                 return True
@@ -3444,8 +3448,8 @@ class Game:
         return int(atk), int(df), int(hp), p
 
     def base_cap(self):
-        return int(getattr(self, 'lun_pow', 50000.0) * 100
-                   * (1 + 0.02 * getattr(self, 'bcp', 0)))
+        lp = int(getattr(self, 'lun_pow', 50000))
+        return lp * 100 + lp * 2 * getattr(self, 'bcp', 0)
 
     def raw_power(self):
         atk, df, hp, pr = self.st
@@ -4236,6 +4240,9 @@ class Game:
             if getattr(self, 'show_rank', False):
                 self.toggle_rank()
                 return
+            if getattr(self, 'show_stat', False):
+                self.toggle_stat()
+                return
             if getattr(self, 'show_dg', False):
                 self.toggle_dgmap()
                 return
@@ -4299,6 +4306,9 @@ class Game:
             return
         if k == 'n':
             self.toggle_season()
+            return
+        if k == 'x':
+            self.toggle_stat()
             return
         if k == 'p':
             self.toggle_pet()
@@ -5866,6 +5876,25 @@ class Game:
             if self.bld_shot and self.frame == 60:
                 print('near', self.near_bld(), 'act', self.bld_tip(self.near_bld() or 'x'))
                 self.bld_act()
+            if self.stat_shot and self.frame == 50:
+                self.kills = 1287
+                self.drops = 642
+                self.pill_get = 903
+                self.mul_n = 5
+                self.quench_n = 12
+                self.lun = 34
+                self.lun_n = 3
+                self.sea_pvp = 17
+                self.pvp_dead = 2
+                self.sea_bld = 21
+                self.idle_t = 1234.0
+                self.yuan = 18880
+                self.toggle_stat()
+            if self.stat_shot and self.frame >= 110:
+                self.draw_stat()
+                self.snapshot('shot_stat.png')
+                self.quit()
+                return
             if self.fol_shot and self.frame == 40:
                 self.mk = {m['mob'][0]: 260 for m in MAPS[:14] if m.get('mob')}
                 self.mk.update({m['boss'][0]: 22 for m in MAPS[:6] if m.get('boss')})
@@ -6387,6 +6416,54 @@ class Game:
         c.tag_bind('rku', '<Button-1>', lambda e: (self.rank_pull(), self.draw_rank()))
         c.create_text(x0 + 130, by + 10, text="\u699c\u6309\u8f6e\u56de\u70b9\u6570\u6392\uff0c\u4e0d\u6bd4\u88c5\u5907", fill=DIM, anchor='w',
                       font=(F, 9), tags=('rankp',))
+
+    def _dur(self, sec):
+        sec = int(max(0, sec))
+        h = sec // 3600
+        m = sec // 60 % 60
+        if h:
+            return "%d \u65f6 %d \u5206" % (h, m)
+        return "%d \u5206 %d \u79d2" % (m, sec % 60)
+
+    def toggle_stat(self):
+        self.show_stat = not getattr(self, 'show_stat', False)
+        self.draw_stat()
+
+    def draw_stat(self):
+        c = self.cv
+        c.delete('statp')
+        if not getattr(self, 'show_stat', False):
+            return
+        rows = [
+            ("\u51fb\u6740\u5996\u517d", fmtn(self.kills)),
+            ("\u6389\u843d\u4e39\u836f", fmtn(self.drops)),
+            ("\u670d\u4e39\u603b\u6570", fmtn(self.pill_get)),
+            ("\u500d\u7387\u4e39", str(self.mul_n)),
+            ("\u6dec\u4f53\u6b21\u6570", str(self.quench_n)),
+            ("\u8f6e\u56de\u6b21\u6570", "%d / %d" % (self.lun_n, LUN_MAX)),
+            ("\u8f6e\u56de\u70b9", fmtn(self.lun)),
+            ("PVP \u51fa\u624b", str(self.sea_pvp)),
+            ("\u88ab\u51fb\u5012", str(self.pvp_dead)),
+            ("\u574a\u5e02\u4e92\u52a8", str(self.sea_bld)),
+            ("\u5728\u7ebf\u65f6\u957f", self._dur(time.time() - self.t0)),
+            ("\u6302\u673a\u65f6\u957f", self._dur(self.idle_t)),
+            ("\u4e39\u5143", fmtn(self.yuan)),
+        ]
+        x0, y0, w0 = 400, 128, 400
+        h0 = 64 + 28 * len(rows)
+        c.create_rectangle(x0 - 12, y0 - 30, x0 + w0 + 12, y0 + h0, fill='#0e0c09',
+                           outline='#8a6b34', width=2, tags=('statp',))
+        c.create_text(x0, y0 - 12, text="\u5386 \u7ec3 \u6218 \u7ee9", fill=GOLD, anchor='w',
+                      font=(F, 13, 'bold'), tags=('statp',))
+        c.create_text(x0 + w0, y0 - 12, text="ESC \u5173\u95ed", fill=DIM, anchor='e',
+                      font=(F, 10), tags=('statp',))
+        yy = y0 + 18
+        for lab, val in rows:
+            c.create_text(x0 + 8, yy, text=lab, fill='#d0a878', anchor='w', font=(F, 10),
+                           tags=('statp',))
+            c.create_text(x0 + w0 - 8, yy, text=val, fill=INK, anchor='e', font=(F, 10),
+                          tags=('statp',))
+            yy += 28
 
     def toggle_season(self):
         self.show_season = not self.show_season
@@ -7022,7 +7099,7 @@ if __name__ == '__main__':
     os.makedirs(BASE, exist_ok=True)
     SHOT_ARGS = ('--shot', '--map', '--eq', '--bag', '--idle', '--pause', '--help',
                  '--net', '--mapi', '--task', '--char', '--pnum', '--bld',
-                 '--appr', '--newmap', '--folio')
+                 '--appr', '--newmap', '--folio', '--stat')
     Game(shot=any(a in sys.argv for a in SHOT_ARGS)).root.mainloop()
 
 
