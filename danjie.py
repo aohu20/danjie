@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.25'
+VER = 'V2.26'
 UPDATE_URL = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -38,6 +38,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+    ("V2.26", "\u79fb\u9664\u4e45\u672a\u64cd\u4f5c\u81ea\u52a8\u8fdb\u5165\u6302\u673a\uff0cH \u952e\u624b\u52a8\u6302\u673a\u4fdd\u7559\uff1b\u5176\u4f59\u6cbf\u7528 V2.25\u3002"),
     ("V2.25", "\u8f6e\u56de\u70b9\u53ea\u52a0\u6210\u5403\u4e39\u6536\u76ca\uff0c\u4e0d\u518d\u76f4\u63a5\u653e\u5927\u653b\u9632\u8840\uff1b\u4fdd\u7559\u88c5\u5907\u4f24\u5bb3\u52a0\u6210\u6e05\u7a7a\uff1b\u5176\u4f59\u6cbf\u7528 V2.24\u3002"),
     ("V2.24", "\u8f6e\u56de\u540e\u6e05\u7a7a\u88c5\u5907\u4f24\u5bb3\u52a0\u6210\uff0c\u66b4\u51fb\u4e0e\u5438\u8840\u4fdd\u7559\uff1b\u5176\u4f59\u6cbf\u7528 V2.23\u3002"),
     ("V2.23", "\u65b0\u589e60\u4e2a\u4fee\u4e3a\u5883\u754c\u4e0e100\u4e2a\u6bb5\u4f4d\uff1b\u4fee\u590dK\u56fe\u7ffb\u9875\u56fe\u53f7\u4e0e\u5728\u7ebf\u4eba\u6570\u62c6\u5206\uff1b\u7075\u5ba0\u53ea\u6253\u5996\u517d\u3001AI\u5f52\u5c5e\u62fe\u53d6\uff1b\u65e0\u6781\u9b54\u4e39\uff1b\u5feb\u6377\u952e\u9762\u677f\u6ed1\u52a8\uff1b\u5e27\u7387\u4e0d\u56de\u9000\u3002"),
@@ -4887,13 +4888,6 @@ class Game:
             self.stop_t -= dt
             dt *= 0.35
         self.act_t += dt
-        if (self.act_t > 60 and not self.idle and not self.inst
-                and not MAPS[self.map_i].get('tower')
-                and not MAPS[self.map_i].get('func')
-                and not (self.bag_open or self.eq_open or self.show_season
-                         or self.show_pet or getattr(self, 'show_set', False))):
-            self.toggle_idle()
-            self.say("\u4e45\u672a\u64cd\u4f5c\uff0c\u81ea\u52a8\u8fdb\u5165\u6302\u673a")
         self.sea_t += dt
         if self.sea_t >= 1.0:
             self.sea_t = 0.0
