@@ -10,12 +10,12 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.16'
+VER = 'V2.19'
 UPDATE_URL = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT2 = 'https://ntfy.sh/danjie_v/json?poll=1&since=all'
-SITE_URL = 'https://oevc0vxkg3.doubao.link/app/app_17kpwtp6ap6'
+SITE_URL = 'https://4mq8hzvgdf155.doubao.link/app/app_17ksr9bwzct'
 MIRRORS = ['https://cdn.jsdelivr.net/gh/aohu20/danjie@main/danjie.py',
            'https://fastly.jsdelivr.net/gh/aohu20/danjie@main/danjie.py',
            'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/danjie.py',
@@ -36,6 +36,9 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+    ("V2.19", "\u8865\u4e01\uff1a\u7075\u5ba0\u6280\u80fd\u73b0\u5728\u4f1a\u6253\u771f\u4eba\u4e0e\u6563\u4fee\uff08\u4ee5\u524d\u53ea\u8ba4\u91ce\u5996\uff0c\u540c\u4fee\u7ad9\u65c1\u8fb9\u6253\u4e0d\u7740\uff09\uff1b\u4e39\u56fe\u6539\u6210\u6574\u56fe\u94fa\u6ee1\u3001\u4e0d\u518d\u4ee5\u73a9\u5bb6\u4e3a\u4e2d\u5fc3\u8ddf\u7740\u8dd1\uff0c\u5e76\u753b\u51fa\u6563\u4fee\uff08\u6a59\u70b9\uff09\u4e0e\u5176\u4ed6\u540c\u4fee\uff08\u84dd\u70b9\uff09\uff0c\u9875\u811a\u663e\u793a\u5728\u7ebf\u4e0e\u6218\u529b\u3002"),
+    ("V2.18", "\u8865\u4e01\uff1a\u4fee F \u952e\u62fe\u4e0d\u4e86\u88c5\u5907\uff08\u62fe\u53d6\u51fd\u6570\u53ea\u8ba4\u4e39\u836f\uff0c\u5730\u4e0a\u7684\u88c5\u5907\u53ea\u80fd\u8e29\u7740\u81ea\u52a8\u62ff\uff09\uff0c\u73b0\u5728\u4e39\u836f\u88c5\u5907\u4e00\u8d77\u62fe \u5e76\u5206\u522b\u8ba1\u6570\uff1b\u65b0\u589e\u5de6\u4fa7\u300c\u5730\u4e0a\u6218\u5229\u54c1\u300d\u6846\uff0c\u5b9e\u65f6\u5217\u51fa\u8eab\u8fb9\u6389\u843d\u7684\u540d\u79f0\u3001\u6570\u91cf\u4e0e\u8ddd\u79bb\uff1b\u8f6e\u56de\u4e0a\u9650\u63d0\u5230 100 \u6b21\uff0c\u6bcf\u6b21\u95e8\u69db\u4e3a\u4e0a\u6b21\u7684 25000 \u500d\uff0c\u5230\u9876\u63d0\u793a\u4e0d\u53ef\u8f6e\u56de\uff1b\u6218\u529b\u786c\u4e0a\u9650\u53d6\u6d88\uff0c\u6539\u4e3a\u300c\u57fa\u7840\u5c5e\u6027\u4e0a\u9650\u300d\u2014\u2014\u57fa\u7840\u5c5e\u6027\u5230\u9876\u53ea\u5403\u5c5e\u6027\u4e39\u80fd\u9876\u5f00\uff08\u6bcf\u9897 +2% \u4e0a\u9650\uff09\uff0c\u88c5\u5907\u52a0\u7684\u5c5e\u6027\u4e0d\u53d7\u8fd9\u4e2a\u4e0a\u9650\u9650\u5236\uff1b\u4fee\u5730\u56fe\u9875\uff08K\uff09\u4e0d\u663e\u793a\u5728\u7ebf\u4eba\u6570\uff0c\u73b0\u5728\u663e\u793a\u672c\u56fe/\u4e16\u754c\u4eba\u6570\u4e0e\u6218\u529b\u3002"),
+    ("V2.17", "\u8865\u4e01\uff1a\u5b98\u7f51\u642c\u5bb6\u2014\u2014\u6e38\u620f\u5185\u300c\u5b98\u7f51\u300d\u6309\u94ae\u6539\u6307\u65b0\u5efa\u7684\u5b98\u7f51\u9875\uff0c\u65e7\u7f51\u5740\u4e0d\u518d\u4f7f\u7528\uff1b\u9875\u9762\u542b\u4e0b\u8f7d\u5165\u53e3\u3001\u73a9\u6cd5\u8bf4\u660e\u3001\u4e0a\u624b\u6b65\u9aa4\u4e0e\u66f4\u65b0\u65e5\u5fd7\u3002"),
     ("V2.16", "\u8865\u4e01\uff1a\u4fee\u597d\u6392\u884c\u699c\u2014\u2014\u6b64\u524d\u6253\u5f00\u6392\u884c\u699c\u65f6\u53d6\u9519\u5b57\u6bb5\u76f4\u63a5\u62a5\u9519\uff0c\u81ea\u5df1\u7684\u540d\u5b57\u4e5f\u4ece\u4e0d\u4e0a\u699c\uff0c\u73b0\u5728\u80fd\u6b63\u5e38\u4e0a\u699c\u5e76\u663e\u793a\u540d\u6b21\uff1b\u4fee\u597d\u51fa\u5854\u6f0f\u6d1e\u2014\u2014\u5728\u901a\u5929\u5854\u6216\u79d8\u5883\u91cc\u7528\u5730\u56fe\u8be6\u60c5\u7684\u300c\u53bb\u4e0b\u4e00\u7ad9\uff0f\u53bb\u6700\u9ad8\u56fe\u300d\u4f20\u9001\uff0c\u526f\u672c\u72b6\u6001\u4f1a\u88ab\u5e26\u51fa\u5854\u5916\uff0c\u91ce\u5916\u4ece\u6b64\u4e0d\u518d\u5237\u602a\uff0c\u73b0\u5728\u4f20\u9001\u65f6\u81ea\u52a8\u7ed3\u7b97\u526f\u672c\uff1b\u65b0\u589e\u5996\u8c31\uff08L \u952e\uff09\u2014\u2014\u6309\u5996\u7edf\u8ba1\u65a9\u6740\u6570\uff0c\u6bcf\u53ea\u5996\u5341\uff0f\u4e94\u5341\uff0f\u4e8c\u767e\uff0f\u516b\u767e\u65a9\u5404\u5f97\u4e39\u5143\uff0c\u516b\u767e\u65a9\u989d\u5916\u6dec\u4f53 +0.5%\uff0c\u9762\u677f\u53ef\u770b\u5b8c\u6210\u5ea6\u3001\u8fdb\u5ea6\u6761\u4e0e\u4e0b\u4e00\u6863\u76ee\u6807\uff0c\u52a8\u4f5c\u6761\u4e5f\u52a0\u4e86\u5165\u53e3\uff1b\u5730\u56fe\u8be6\u60c5\u7684\u5728\u7ebf\u4eba\u6570\u6539\u4e3a\u53d8\u5316\u624d\u5237\u65b0\uff0c\u5e27\u8c03\u5ea6\u6309\u5b9e\u9645\u8017\u65f6\u8865\u8db3\u5341\u516d\u6beb\u79d2\uff0c\u5168\u573a\u666f\u771f\u673a\u5e27\u7387\u4e0d\u56de\u9000\u3002"),
     ("V2.15", "\u5927\u66f4\u65b0\u00b7\u4e39\u9053\u9769\u65b0\uff1a\u5220\u9664\u4e39\u706b\uff0c\u6539\u4e3a\u5e38\u9a7b\u300c\u7075\u5149\u300d\u2014\u2014\u82b1\u516b\u767e\u4e39\u5143\u89e3\u9501\uff0c\u653b\u51fb\u81ea\u52a8\u89e6\u53d1\u8303\u56f4\u4f24\u5bb3\uff0c\u670d\u4e39\u6536\u76ca +25%\uff0c\u51b7\u5374\u5341\u4e8c\u79d2\uff0c\u5f00\u5173\u4e0e\u5012\u8ba1\u65f6\u90fd\u663e\u793a\u5728\u5e95\u90e8\u52a8\u4f5c\u6761\u3002\u670d\u4e39\u4e0d\u518d\u6512\u4fee\u4e3a\uff0c\u6240\u6709\u4e39\u836f\u5165\u53e3\u5373\u52a0\u6c38\u4e45\u57fa\u7840\u5c5e\u6027\uff08\u653b\u51fb/\u9632\u5fa1/\u6c14\u8840\uff09\uff0c\u5883\u754c\u6539\u4e3a\u5bf9\u6807\u6218\u529b\u81ea\u52a8\u664b\u5347\uff0c\u6218\u529b\u591f\u5c31\u5f53\u573a\u7834\u5883\u5e76\u6ee1\u8840\uff1b\u602a\u4f24\u53bb\u6389\u6bcf\u4e0b\u81f3\u5c11\u767e\u5206\u4e4b\u4e00\u7684\u4fdd\u5e95\uff0c\u6539\u4e3a\u6309\u56fe\u7ea7\u63d0\u9ad8\u5c0f\u602a\u653b\u51fb\uff0c\u9ad8\u56fe\u7ad9\u6869\u4f1a\u66f4\u75bc\u3002\u4e00\u952e\u670d\u4e39\u9002\u914d\u5168\u90e8\u4e39\u836f\uff08\u542b\u500d\u7387\u4e39\u4e0e\u5404\u56fe\u4e13\u5c5e\u4e39\uff09\uff0c\u5168\u7a0b\u4e0d\u5f39\u5b57\u5e55\u53ea\u7559\u4e00\u6761\u6c47\u603b\u3002\u9274\u5b9a\u53f0\u91cd\u505a\uff1a\u4e0a\u534a\u5c4f\u5355\u5217\u5df2\u7a7f\u6234\u516d\u4ef6\uff0c\u4e0b\u534a\u5c4f\u80cc\u5305\u516b\u4ef6\uff0c\u70b9\u88c5\u5907\u770b\u8be6\u60c5\u3001\u70b9\u8bcd\u6761\u5c55\u5f00\u6548\u679c\u8bf4\u660e\u3002\u53f3\u4fa7\u4e8b\u4ef6\u680f\u53ef\u70b9\u5f00\u4e8b\u4ef6\u7c3f\uff0c\u5341\u516d\u884c\u4e00\u9875\u6eda\u8f6e\u7ffb\u9875\u3002\u65b0\u589e\u4e09\u5957\u968f\u56fe\u5207\u6362\u7684\u80cc\u666f\u66f2\uff08\u6e05\u5fc3/\u6218\u610f/\u5e7d\u51a5\uff09\u4e0e\u547d\u4e2d\u3001\u62fe\u4e39\u3001\u7834\u5883\u3001\u5012\u5730\u3001\u62bd\u5956\u7b49\u97f3\u6548\uff0c\u53ef\u5728\u8bbe\u7f6e\u91cc\u5355\u72ec\u5173\u95ed\u3002\u5341\u56db\u53ea\u7075\u5ba0\u5404\u6709\u72ec\u95e8\u6280\u80fd\uff08\u6251\u6740\u3001\u707c\u70e7\u3001\u56de\u8840\u3001\u51cf\u4f24\u3001\u52a0\u66b4\u51fb\u3001\u5410\u4e39\u5143\u3001\u6e05\u4e39\u6bd2\uff09\uff0c\u9762\u677f\u5199\u660e\u6548\u679c\u3002\u65b0\u589e\u4e39\u5143\u62bd\u5956\u6d3b\u52a8\uff1a\u5355\u62bd\u4e24\u767e\u3001\u5341\u8fde\u4e00\u5343\u516b\uff0c\u5956\u6c60\u542b\u500d\u7387\u4e39\u3002\u5012\u5730\u6539\u4e3a\u4e39\u836f\u5c3d\u6570\u7206\u843d\u539f\u5730\uff0c\u6309 F \u6361\u56de\uff0c\u4e0d\u518d\u88ab\u9644\u8fd1\u6563\u4fee\u541e\u6389\u3002\u4e09\u5c0a\u6563\u4fee\u6539\u4e3a\u88ab\u6253\u624d\u8fd8\u624b\uff0c\u6309\u5e8f\u9010\u56fe\u5de1\u903b\u3001\u6bcf\u56fe\u4e00\u4e2a\u65f6\u8fb0\uff0c\u5728\u7ebf\u4eba\u6570\u628a\u5b83\u4eec\u7b97\u8fdb\u53bb\u3002\u4fee\u597d\u6ca1\u6309 F \u4e5f\u4f1a\u81ea\u52a8\u5438\u4e39\u7684\u95ee\u9898\uff0c\u73b0\u5728\u53ea\u6709\u6302\u673a\u624d\u81ea\u52a8\u62fe\u53d6\u3002\u8d5b\u5b63\u6d3b\u52a8\u6362\u70bc\u4f53\u5b63\uff1a\u5168\u670d\u670d\u4e39\u6536\u76ca \u00d71.2\uff0c\u65b0\u589e\u7075\u5149\u521d\u542f\u3001\u7075\u5149\u8361\u5996\u4e8c\u767e\u3001\u62bd\u5956\u4e8c\u5341\u6b21\u3001\u672c\u5b63\u670d\u4e39\u4e94\u767e\u56db\u6761\u8d5b\u5b63\u6210\u5c31\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ("V2.05", "\u8865\u4e01\uff1a\u628a\u754c\u9762\u91cc\u7684\u82f1\u6587\u7f29\u5199\u79f0\u547c\u6539\u6210\u4e2d\u6587\u300c\u6563\u4fee\u300d\uff0c\u5de1\u903b\u3001\u4e70\u4e39\u3001\u88ab\u51fb\u5012\u7b49\u63d0\u793a\u4e0e\u66f4\u65b0\u8bf4\u660e\u4e0d\u518d\u51fa\u73b0\u82f1\u6587\uff1b\u73a9\u6cd5\u4e0e V2.04 \u5b8c\u5168\u4e00\u81f4\uff0c\u5e27\u7387\u6301\u5e73"),
@@ -602,6 +605,8 @@ def season_info():
     end = datetime.date(2026, 1, 1) + datetime.timedelta(days=n * 30)
     return n, ["\u9752\u6728", "\u8d64\u708e", "\u91d1\u6208", "\u7384\u6c34", "\u9ec4\u571f"][(n - 1) % 5], max(0, (end - d).days)
 
+LUN_MAX = 100
+LUN_STEP = 25000
 GOLD = '#f5cd5f'
 SCN = {'tree': "\u5bc6\u6797", 'rock': "\u5ca9\u8c37", 'lava': "\u708e\u539f", 'water': "\u6c34\u6cfd"}
 INK = '#e8e4d8'
@@ -619,9 +624,22 @@ def fmts(v):
 
 def fmtn(v):
     try:
+        iv = int(v)
+    except Exception:
+        iv = None
+    if iv is not None:
+        av = iv if iv >= 0 else -iv
+        if av > 10 ** 300:
+            sg = str(av)
+            e = len(sg) - 1
+            m = sg[0] + '.' + (sg[1:3] if len(sg) > 2 else sg[1:2])
+            return ('-' if iv < 0 else '') + m + '\u00d710^' + str(e)
+    try:
         v = float(v)
     except Exception:
         return str(v)
+    if v != v or v in (float('inf'), float('-inf')):
+        return '\u65e0\u91cf'
     neg = v < 0
     v = abs(v)
     if v < 10000:
@@ -1288,6 +1306,8 @@ class Game:
         self.inv_by = ''
         self.inv_got = 0
         self.lun_pow = 50000.0
+        self.bcp = 0
+        self.base_full = False
         self.quench_n = 0
         self.sea_op = 0
         self.sea_rk = 0
@@ -1417,7 +1437,12 @@ class Game:
             self.mul_n = max(0, int(d.get('mn', 0)))
             self.inv_by = str(d.get('inb') or '')[:8]
             self.inv_got = max(0, int(d.get('ing', 0)))
-            self.lun_pow = max(1.0, float(d.get('lp', 50000) or 50000))
+            try:
+                _lp = int(d.get('lp', 50000) or 50000)
+            except Exception:
+                _lp = 50000
+            self.lun_pow = max(50000, _lp)
+            self.bcp = max(0, int(d.get('bcp', 0) or 0))
             self.break_ready = max(0, min(5, int(d.get('brk', 0))))
             self.sea_op = max(0, int(d.get('sop', 0)))
             self.sea_rk = max(0, int(d.get('srk', 0)))
@@ -1464,7 +1489,7 @@ class Game:
              'lot': getattr(self, 'lot_n', 0),
              'boss': sorted(self.boss_kill), 'sea_no': self.sea_no or 0, 'sea': self.sea,
              'qn': self.quench_n, 'pg': self.pill_get, 'sop': self.sea_op, 'srk': self.sea_rk,
-             'mn': self.mul_n, 'lp': self.lun_pow, 'brk': self.break_ready,
+             'mn': self.mul_n, 'lp': self.lun_pow, 'bcp': getattr(self, 'bcp', 0), 'brk': self.break_ready,
              'sea_kill': self.sea_kill, 'sea_boss': self.sea_boss, 'sea_dg': self.sea_dg,
              'sea_tw': self.sea_tw, 'sea_claim': self.sea_claim, 'pets': self.pets,
              'pet': self.pet, 'dgc': self.dg_clear, 'tw': self.tw_best,
@@ -1773,6 +1798,18 @@ class Game:
                  % (kname or '\u540c\u4fee', len(loot)))
         self.toast("\u88ab \u4eba \u6253 \u5012", (kname or '\u540c\u4fee') + " \u6536\u8d70\u4f60\u7684\u4e39\u836f", "\u539f\u5730\u6ee1\u8840\u590d\u6d3b")
 
+    def pvp_dmg(self, k, v, dmg, col='#ffd166', tag=''):
+        try:
+            self.outq.append((json.dumps({'to': k, 'from': getattr(self, 'pid', ''),
+                                          'by': self.pname, 'dmg': dmg}).encode(), PVP_URL))
+        except Exception:
+            pass
+        self.sea_pvp = getattr(self, 'sea_pvp', 0) + 1
+        self.spark(v['x'], v['y'], 3, col)
+        tid = self.cv.create_text(0, 0, text=((tag + ' ') if tag else '') + fmtn(dmg),
+                                  fill=col, font=(F, 10, 'bold'), tags=('game',))
+        self.texts.append({'x': v['x'], 'y': v['y'] - 20, 'id': tid, 't': 0.7})
+
     def pvp_attack(self):
         tgt = None
         for k, v in list(getattr(self, 'peers', {}).items()):
@@ -1902,8 +1939,9 @@ class Game:
 
     def pickup_near(self, rad=180):
         got = 0
+        geq = 0
         for it in self.items[:]:
-            if it['kind'] != 'pill':
+            if it['kind'] not in ('pill', 'eq'):
                 continue
             if it.get('lock', 0) > time.time():
                 continue
@@ -1911,13 +1949,113 @@ class Game:
                 continue
             self.items.remove(it)
             self.cv.delete(it['id'])
+            if it['kind'] == 'eq':
+                geq += 1
             self.pickup(it)
             got += 1
             if got >= 40:
                 break
+        self.gl_sig = None
         if got:
-            self.say("\u62fe\u53d6\u4e39\u836f \u00d7%d" % got)
+            part = []
+            if got - geq:
+                part.append("\u4e39\u836f \u00d7%d" % (got - geq))
+            if geq:
+                part.append("\u88c5\u5907 \u00d7%d" % geq)
+            self.say("\u62fe\u53d6 " + "\u3000".join(part))
         return got
+
+    def gl_build(self):
+        c = self.cv
+        self.gl_bg = c.create_rectangle(0, 0, 0, 0, fill='#0b0a08', outline='#3a2e1a',
+                                        width=1, tags=('glbox',), state='hidden')
+        self.gl_t = c.create_text(0, 0, text="\u5730\u4e0a\u6218\u5229\u54c1",
+                                  fill='#c8a04a', anchor='w', font=(F, 10, 'bold'),
+                                  tags=('glbox',), state='hidden')
+        self.gl_k = c.create_text(0, 0, text="F \u62fe\u53d6", fill='#7fae94', anchor='e',
+                                  font=(F, 9), tags=('glbox',), state='hidden')
+        self.gl_ln = c.create_line(0, 0, 0, 0, fill='#2e2318', tags=('glbox',), state='hidden')
+        self.gl_row = []
+        for _ in range(7):
+            o = c.create_oval(0, 0, 0, 0, fill='#ffffff', outline='', tags=('glbox',),
+                              state='hidden')
+            n = c.create_text(0, 0, text='', fill='#ddd5c6', anchor='w', font=(F, 9),
+                              tags=('glbox',), state='hidden')
+            d = c.create_text(0, 0, text='', fill='#8a8175', anchor='e', font=(F, 8),
+                              tags=('glbox',), state='hidden')
+            self.gl_row.append([o, n, d])
+        self.gl_vis = False
+
+    def gl_hide(self):
+        if getattr(self, 'gl_vis', False):
+            self.gl_vis = False
+            self.gl_sig = None
+            for w in [self.gl_bg, self.gl_t, self.gl_k, self.gl_ln] + [w for r in self.gl_row for w in r]:
+                self.cv.itemconfigure(w, state='hidden')
+
+    def gl_busy(self):
+        for k in ('show_map', 'bag_open', 'eq_open', 'show_help', 'show_info', 'show_set',
+                  'show_task', 'show_char', 'show_appr', 'show_rank', 'show_folio',
+                  'show_season', 'show_pet', 'show_lot', 'show_ev', 'show_dg', 'show_code',
+                  'show_name'):
+            if getattr(self, k, False):
+                return True
+        return self.scene != 'play'
+
+    def draw_gl(self):
+        if not getattr(self, 'gl_row', None):
+            self.gl_build()
+        if not getattr(self, 'items', None) or self.gl_busy():
+            self.gl_hide()
+            return
+        lst = []
+        for it in self.items:
+            d = math.hypot(it['x'] - self.px, it['y'] - self.py)
+            if it['kind'] == 'pill':
+                nm = it['name']
+                n = max(1, int(it.get('mul', 1)))
+                col = PILLS.get(nm, (0, 0, '#ffffff'))[2]
+            else:
+                eq = it['eq']
+                nm = QUAL[eq['q']][0] + "\u00b7" + EQUIP_N[eq['slot']]
+                n = 1
+                col = QUAL[eq['q']][1]
+            lst.append((d, nm, n, col))
+        if not lst:
+            self.gl_hide()
+            return
+        lst.sort(key=lambda t: t[0])
+        lst = lst[:7]
+        sig = tuple((int(t[0] // 14), t[1], t[2]) for t in lst)
+        if sig == getattr(self, 'gl_sig', None) and getattr(self, 'gl_vis', False):
+            return
+        self.gl_sig = sig
+        c = self.cv
+        x0 = 14
+        x1 = x0 + 188
+        y0 = HUD + 12
+        hh = 40 + len(lst) * 21
+        c.coords(self.gl_bg, x0, y0, x1, y0 + hh)
+        c.coords(self.gl_t, x0 + 10, y0 + 15)
+        c.coords(self.gl_k, x1 - 10, y0 + 15)
+        c.coords(self.gl_ln, x0 + 8, y0 + 28, x1 - 8, y0 + 28)
+        for k, (d, nm, n, col) in enumerate(lst):
+            yy = y0 + 42 + k * 21
+            o, t1, t2 = self.gl_row[k]
+            c.coords(o, x0 + 11, yy - 3, x0 + 17, yy + 3)
+            c.itemconfigure(o, fill=col, state='normal')
+            c.coords(t1, x0 + 25, yy)
+            c.itemconfigure(t1, text=(nm + ("\u00d7%d" % n if n > 1 else ''))[:13], state='normal')
+            c.coords(t2, x1 - 10, yy)
+            c.itemconfigure(t2, text="%d\u4e08" % max(1, int(d / 12.0)), state='normal')
+        for k in range(len(lst), 7):
+            for w in self.gl_row[k]:
+                c.itemconfigure(w, state='hidden')
+        for w in (self.gl_bg, self.gl_t, self.gl_k, self.gl_ln):
+            c.itemconfigure(w, state='normal')
+        if not getattr(self, 'gl_vis', False):
+            c.tag_raise('glbox')
+        self.gl_vis = True
 
     def ai_spawn(self, i):
         st = self.ai_bot[i]
@@ -2276,6 +2414,9 @@ class Game:
             self.say("\u6ca1\u6709\u53ef\u670d\u7684\u4e39\u836f\u3000\u5148\u53bb\u6253\u602a\u6216\u91c7\u6458")
 
     def lun_act(self, nm):
+        if self.lun_n >= LUN_MAX:
+            self.say("\u8f6e\u56de\u5df2\u5230\u4e0a\u9650 %d \u6b21\u3000\u4e0d\u53ef\u518d\u8f6e\u56de" % LUN_MAX)
+            return
         if self.bld_cd.get(nm, 0.0) > 0:
             self.say("%s\u3000\u8fd8\u9700\u7b49 %.0f \u79d2" % (nm, self.bld_cd[nm]))
             return
@@ -2288,13 +2429,15 @@ class Game:
         if now - getattr(self, 'lun_ok', 0.0) > 4.0:
             self.lun_ok = now
             self.toast("\u8f6e \u56de \u53f0", "\u518d\u6309\u4e00\u6b21 F \u786e\u8ba4\u8f6e\u56de",
-                       "\u9700\u6218\u529b %s\u3000\u5883\u754c\u5f52\u96f6\u3000\u8f6e\u56de\u70b9 +%d"
-                       % (fmtn(self.lun_pow), max(1, int(round((1 + self.tier // 10)
-                                                              * getattr(self, 'sea_mul', 1.1))))))
+                       "\u9700\u6218\u529b %s\u3000\u5883\u754c\u5f52\u96f6\u3000\u8f6e\u56de\u70b9 +%d\u3000\u7b2c %d/%d \u6b21"
+                       % (fmtn(self.lun_pow),
+                          max(1, int(round((1 + self.tier // 10)
+                                           * getattr(self, 'sea_mul', 1.1)))),
+                          self.lun_n + 1, LUN_MAX))
             self.say("\u8f6e\u56de\u4f1a\u91cd\u7f6e\u5883\u754c\u3001\u670d\u4e39\u57fa\u7840\u4e0e\u4e39\u836f\u30004 \u79d2\u5185\u518d\u6309\u4e00\u6b21 F \u786e\u8ba4")
             return
         self.lun_ok = 0.0
-        self.lun_pow = min(1e14, self.lun_pow * 100.0)
+        self.lun_pow = int(self.lun_pow) * LUN_STEP
         keep = self.map_i
         pts = 1 + self.tier // 10
         pts = max(1, int(round(pts * getattr(self, 'sea_mul', 1.1))))
@@ -2325,9 +2468,9 @@ class Game:
                 self.build_world()
         self.save_game()
         self.toast("\u8f6e \u56de \u8f6c \u751f", "\u8f6e\u56de\u70b9 +%d\u3000\u5171 %d \u70b9" % (pts, self.lun),
-                   "\u6c38\u4e45\u5c5e\u6027 +%d%%\u3000\u7b2c %d \u6b21\u8f6e\u56de" % (self.lun * 3, self.lun_n))
-        self.say("\u8f6e\u56de\u5b8c\u6210\uff1a\u5883\u754c\u5f52\u96f6\u3000\u8f6e\u56de\u70b9 +%d\uff08\u7d2f\u8ba1 %d\uff09\u3000\u6c38\u4e45\u5c5e\u6027 +%d%%"
-                 % (pts, self.lun, self.lun * 3))
+                   "\u6c38\u4e45\u5c5e\u6027 +%d%%\u3000\u7b2c %d/%d \u6b21\u8f6e\u56de" % (self.lun * 3, self.lun_n, LUN_MAX))
+        self.say("\u8f6e\u56de\u5b8c\u6210\uff1a\u5883\u754c\u5f52\u96f6\u3000\u8f6e\u56de\u70b9 +%d\uff08\u7d2f\u8ba1 %d\uff09\u3000\u6c38\u4e45\u5c5e\u6027 +%d%%\u3000\u4e0b\u6b21\u9700\u6218\u529b %s"
+                 % (pts, self.lun, self.lun * 3, fmtn(int(self.lun_pow) * LUN_STEP)))
 
     def lun_fx(self):
         c = self.cv
@@ -3148,8 +3291,9 @@ class Game:
                 ("\u670d\u4e39\u57fa\u7840", "\u653b+%s \u9632+%s \u8840+%s"
                  % (fmtn(getattr(self, 'fatk', 0)), fmtn(getattr(self, 'fdf', 0)),
                     fmtn(getattr(self, 'fhp', 0)))),
-                ("\u6218\u529b\u4e0a\u9650", "%s%s" % (fmtn(self.pow_cap()),
-                                     "\uff08\u5c01\u9876\uff09" if self.raw_power() >= self.pow_cap() else '')),
+                ("\u57fa\u7840\u5c5e\u6027\u4e0a\u9650", "%s%s" % (fmtn(self.base_cap()),
+                                     "\uff08\u5df2\u5c01\u9876\uff0c\u53ea\u80fd\u5403\u5c5e\u6027\u4e39\uff09"
+                                     if getattr(self, 'base_full', False) else '')),
                 ("\u5403\u4e39\u6536\u76ca", "x%.2f\u3000\u8f6e\u56de%d\u70b9" % (1 + 0.05 * self.lun, self.lun)),
                 ("\u6bd2\u6297", "%d%%\u3000\u4e0a\u9650 %d" % (int(100 * self.poison / max(1, poison_cap(self.tier))),
                                             poison_cap(self.tier))),
@@ -3233,10 +3377,11 @@ class Game:
             f = 1.5 ** (t - 16)
             batk, bdf, bhp = 44 * f, 19 * f, 820 * f
         lm = 1.0 + 0.03 * getattr(self, 'lun', 0)
-        atk, df, hp = batk * lm, bdf * lm, bhp * lm
-        atk += getattr(self, 'fatk', 0)
-        df += getattr(self, 'fdf', 0)
-        hp += getattr(self, 'fhp', 0)
+        atk0, df0, hp0 = batk * lm, bdf * lm, bhp * lm
+        atk0 += getattr(self, 'fatk', 0)
+        df0 += getattr(self, 'fdf', 0)
+        hp0 += getattr(self, 'fhp', 0)
+        eA = eD = eH = 0.0
         crit = drain = dmg = 0.0
         if getattr(self, 'crit_t', 0.0) > 0:
             crit += self.crit_buff
@@ -3244,19 +3389,32 @@ class Game:
             if not it:
                 continue
             m = (1 + it['lv'] * 0.06) * (1 + sb)
-            atk += it['atk'] * m
-            df += it['df'] * m
-            hp += it['hp'] * m
+            eA += it['atk'] * m
+            eD += it['df'] * m
+            eH += it['hp'] * m
             crit += it['crit'] * (1 + it['lv'] * 0.05)
             drain += it['drain'] * (1 + it['lv'] * 0.05)
             dmg += it['dmg'] * (1 + it['lv'] * 0.05)
         g = (1 + self.grow) * (1 + getattr(self, 'sea_buff', 0.0)) * \
             (1 + 0.03 * getattr(self, 'lun', 0))
-        atk *= g
+        atk0 *= g
+        df0 *= g
+        hp0 *= g
+        cap = self.base_cap()
+        bv = atk0 * 9 + df0 * 7 + hp0 * 0.45
+        if bv > cap:
+            self.base_full = True
+            k = cap / bv
+            atk0 *= k
+            df0 *= k
+            hp0 *= k
+        else:
+            self.base_full = False
+        atk = atk0 + eA * g
+        df = df0 + eD * g
+        hp = hp0 + eH * g
         if getattr(self, 'weak', 0) > 0:
             atk *= 0.9
-        df *= g
-        hp *= g
         if self.pet and self.pets.get(self.pet):
             lv = self.pets[self.pet]
             for pn, pc, pk, pp in PETS:
@@ -3285,8 +3443,9 @@ class Game:
         self.dmgk = dmg
         return int(atk), int(df), int(hp), p
 
-    def pow_cap(self):
-        return int(getattr(self, 'lun_pow', 50000.0) * 100)
+    def base_cap(self):
+        return int(getattr(self, 'lun_pow', 50000.0) * 100
+                   * (1 + 0.02 * getattr(self, 'bcp', 0)))
 
     def raw_power(self):
         atk, df, hp, pr = self.st
@@ -3295,7 +3454,7 @@ class Game:
                    + lv * 12 + self.crit * 1000 + self.drain * 900 + self.dmgk * 1400)
 
     def power(self):
-        return min(self.raw_power(), self.pow_cap())
+        return self.raw_power()
 
     def score(self, it):
         m = (1 + it['lv'] * 0.06) * (1 + self.set_bonus())
@@ -3336,9 +3495,9 @@ class Game:
     def map_gate(self, i):
         m = MAPS[i]
         if self.power() < m['req']:
-            if self.raw_power() >= self.pow_cap():
-                return ("\u6218\u529b\u5df2\u5c01\u9876 %s\u3000\u9700\u8f6e\u56de\u624d\u80fd\u518d\u6da8\uff1a%s \u9700 %s"
-                        % (fmtn(self.pow_cap()), m['name'], fmtn(m['req'])))
+            if getattr(self, 'base_full', False):
+                return ("\u57fa\u7840\u5c5e\u6027\u5df2\u5230\u4e0a\u9650 %s\u3000\u53ea\u80fd\u5403\u5c5e\u6027\u4e39\u6216\u8f6e\u56de\uff1a%s \u9700 %s"
+                        % (fmtn(self.base_cap()), m['name'], fmtn(m['req'])))
             return "\u6218\u529b\u4e0d\u8db3\uff1a%s \u9700 %s" % (m['name'], fmtn(m['req']))
         if m.get('lun_req') and self.lun_n < m['lun_req']:
             return "%s \u9700\u8f6e\u56de %d \u6b21\u624d\u80fd\u8fdb\u3000\u5f53\u524d %d \u6b21" % (m['name'], m['lun_req'], self.lun_n)
@@ -3903,25 +4062,32 @@ class Game:
         self.m_bosst = c.create_text(0, 0, text="\u738b", fill='#ffd166', font=(F, 8, 'bold'),
                                      tags=('map',))
         self.m_spr = c.create_oval(0, 0, 0, 0, outline='#b06ae0', dash=(3, 3), tags=('map',))
+        self.m_ai = [c.create_oval(0, 0, 0, 0, fill='#e07a4a', outline='', tags=('map',))
+                    for _ in range(8)]
+        self.m_pg = [c.create_oval(0, 0, 0, 0, fill='#6cbae8', outline='#dff2ff', tags=('map',))
+                    for _ in range(6)]
         self.m_sprt = c.create_text(0, 0, text="\u6cc9", fill='#c9a2f0', font=(F, 8, 'bold'),
                                     tags=('map',))
         lst = "\u3000".join('%s%d %s %d' % ("\u2605" if i == self.map_i else '', i + 1,
                                        MAPS[i]['name'], MAPS[i]['req']) for i in range(3))
         c.create_text(x0 + 6, y0 + mh - 44, text=lst, fill='#c8b478', anchor='w',
                       font=(F, 9), tags=('map',))
-        c.create_text(x0 + 6, y0 + mh - 22, text="\u7eff \u4f60\u3000\u7ea2 \u5996\u3000\u9ec4 \u6389\u843d\u3000\u6846 \u5efa\u7b51\u3000\u738b BOSS\u3000\u7d2b \u5996\u6c14\u6cc9",
+        self.m_ont = c.create_text(x0 + 6, y0 + mh - 66, text='', fill='#9fd8b4',
+                                   anchor='w', font=(F, 9), tags=('map',))
+        self.m_ont_txt = None
+        c.create_text(x0 + 6, y0 + mh - 22, text="\u7eff \u4f60\u3000\u7ea2 \u5996\u3000\u9ec4 \u6389\u843d\u3000\u6846 \u5efa\u7b51\u3000\u738b BOSS\u3000\u7d2b \u5996\u6c14\u6cc9\u3000\u6a59 \u6563\u4fee\u3000\u84dd \u540c\u4fee",
                       fill=DIM, anchor='w', font=(F, 9), tags=('map',))
         cx, cy = x0 + mw / 2, y0 + mh / 2
         self.update_map()
 
     def update_map(self):
         c = self.cv
+        self.map_online_txt()
         x0, y0 = self.mx0, self.my0
         mw, mh = self.mw, self.mh
-        s = mw / MAP_VIEW
-        ox = x0 + mw / 2 - self.px * s
-        oy = y0 + mh / 2 - self.py * s
-        cx, cy = x0 + mw / 2, y0 + mh / 2
+        s = min(mw / WORLD_W, mh / WORLD_H)
+        ox = x0 + (mw - WORLD_W * s) / 2
+        oy = y0 + (mh - WORLD_H * s) / 2
 
         def put(dot, wx, wy, r):
             dx, dy = ox + wx * s, oy + wy * s
@@ -3964,10 +4130,23 @@ class Game:
             c.coords(self.m_boss, -40, -40, -40, -40)
             c.coords(self.m_bosst, -40, -40)
 
-        c.coords(self.m_pl, cx - 8, cy - 8, cx + 8, cy + 8)
+        put(self.m_pl, self.px, self.py, 8)
         for i, dot in enumerate(self.m_en):
             if i < len(self.enemies):
                 put(dot, self.enemies[i]['x'], self.enemies[i]['y'], 4)
+            else:
+                c.coords(dot, -30, -30, -30, -30)
+        adots = [e for e in self.enemies if e.get('ai') is not None]
+        for i, dot in enumerate(self.m_ai):
+            if i < len(adots):
+                put(dot, adots[i]['x'], adots[i]['y'], 4)
+            else:
+                c.coords(dot, -30, -30, -30, -30)
+        pgs = [(k, v) for k, v in list(getattr(self, 'peers', {}).items())
+               if v.get('m') == self.map_i and time.time() - v['t'] < 12][:6]
+        for i, dot in enumerate(self.m_pg):
+            if i < len(pgs):
+                put(dot, pgs[i][1]['x'], pgs[i][1]['y'], 4)
             else:
                 c.coords(dot, -30, -30, -30, -30)
         for i, dot in enumerate(self.m_dr):
@@ -4273,21 +4452,46 @@ class Game:
         atk = self.st[0]
         near = [e for e in self.enemies
                 if math.hypot(e['x'] - self.px, e['y'] - self.py) < 430]
-        if kind in ('nuke', 'aoe') and not near:
+        pnear = []
+        for _k, _v in list(getattr(self, 'peers', {}).items()):
+            if _v.get('m') != self.map_i or time.time() - _v['t'] > 12:
+                continue
+            _d = math.hypot(_v['x'] - self.px, _v['y'] - self.py)
+            if _d < 430:
+                pnear.append((_d, _k, _v))
+        if kind in ('nuke', 'aoe') and not near and not pnear:
             return False
         if kind == 'heal' and self.hp > self.maxhp * 0.55 and self.poison < 5:
             return False
         mult = 1.0 + 0.05 * lv
         if kind == 'nuke':
-            t = min(near, key=lambda v: math.hypot(v['x'] - self.px, v['y'] - self.py))
             d = max(1, int(atk * val * mult))
-            t['hp'] -= d
-            t['hit'] = 0.15
-            t['aggro'] = 1
-            tid = self.cv.create_text(0, 0, text="%s %s" % (nm, fmtn(d)), fill='#ffd166',
-                                      font=(F, 10, 'bold'), tags=('game',))
-            self.texts.append({'x': t['x'], 'y': t['y'] - 26, 'id': tid, 't': 0.8})
-            self.spark(t['x'], t['y'], 6, '#ffd166')
+            best = None
+            if near:
+                _e = min(near, key=lambda v: math.hypot(v['x'] - self.px, v['y'] - self.py))
+                best = (math.hypot(_e['x'] - self.px, _e['y'] - self.py), 0, _e)
+            if pnear:
+                _pd, _pk, _pv = min(pnear, key=lambda z: z[0])
+                if best is None or _pd < best[0]:
+                    best = (_pd, 1, (_pk, _pv))
+            if best is None:
+                return False
+            if best[1] == 0:
+                t = best[2]
+                t['hp'] -= d
+                t['hit'] = 0.15
+                t['aggro'] = 1
+                ex, ey = t['x'], t['y']
+                tid = self.cv.create_text(0, 0, text="%s %s" % (nm, fmtn(d)), fill='#ffd166',
+                                          font=(F, 10, 'bold'), tags=('game',))
+            else:
+                _pk, _pv = best[2]
+                ex, ey = _pv['x'], _pv['y']
+                self.pvp_dmg(_pk, _pv, d, '#ffd166', nm)
+                tid = self.cv.create_text(0, 0, text="%s %s" % (nm, fmtn(d)), fill='#ffd166',
+                                          font=(F, 10, 'bold'), tags=('game',))
+            self.texts.append({'x': ex, 'y': ey - 26, 'id': tid, 't': 0.8})
+            self.spark(ex, ey, 6, '#ffd166')
         elif kind == 'aoe':
             d = max(1, int(atk * val * mult))
             n = 0
@@ -4296,6 +4500,10 @@ class Game:
                     e['hp'] -= d
                     e['hit'] = 0.15
                     e['aggro'] = 1
+                    n += 1
+            for _pd, _pk, _pv in pnear:
+                if _pd < 240:
+                    self.pvp_dmg(_pk, _pv, d, '#ff9a5c', nm)
                     n += 1
             self.spark(self.px, self.py, 14, '#ff9a5c')
             tid = self.cv.create_text(0, 0, text="%s %s\u00d7%d" % (nm, fmtn(d), n),
@@ -4398,10 +4606,11 @@ class Game:
                 self.sea_zao = getattr(self, 'sea_zao', 0) + 1
             else:
                 self.quench_n += 1
+            self.bcp = getattr(self, 'bcp', 0) + 1
             self.st = self.stats()
             if not getattr(self, '_silent', False):
                 self.toast(name, "\u6c38\u4e45\u57fa\u7840\u5c5e\u6027 +%.2f%%" % (g * 100),
-                           "\u8f6e\u56de\u52a0\u6210 +%d%%" % int((lm - 1) * 100))
+                           "\u8f6e\u56de\u52a0\u6210 +%d%%\u3000\u57fa\u7840\u5c5e\u6027\u4e0a\u9650 +2%%" % int((lm - 1) * 100))
                 self.say("\u670d\u4e0b%s\u3000\u6c38\u4e45\u57fa\u7840\u5c5e\u6027 +%.2f%%" % (name, g * 100))
             return True
         fa, fd, fh = pill_flat(name)
@@ -5597,6 +5806,8 @@ class Game:
                 self.save_t = 0.0
                 self.save_game()
             self.render()
+            if self.frame % 6 == 0:
+                self.draw_gl()
             if getattr(self, 'fx_parts', None):
                 self.fx_step(dt)
             if self.show_char and self.frame % 30 == 0:
@@ -5894,6 +6105,20 @@ class Game:
         self.mapi_counts()
         c.tag_raise('mapi')
 
+    def map_online_txt(self):
+        oid = getattr(self, 'm_ont', None)
+        if not oid:
+            return
+        t = "\u5728\u7ebf %d \u4eba\u3000\u4e16\u754c %d \u4eba\u3000\u6218\u529b %s\u3000\u65e5\u60ac\u8d4f %d \u56fe" % (
+            self.map_online(self.map_i), self.map_world_n(), fmtn(self.power()),
+            len(self.bdn))
+        if t != getattr(self, 'm_ont_txt', None):
+            self.m_ont_txt = t
+            try:
+                self.cv.itemconfigure(oid, text=t)
+            except Exception:
+                pass
+
     def map_online(self, i):
         cut = time.time() - 20
         n = 0
@@ -5956,6 +6181,8 @@ class Game:
     def map_next(self):
         pw = self.power()
         lun = self.lun_n
+        if lun >= LUN_MAX and pw >= MAPS[len(MAPS) - 1]['req']:
+            return "\u8f6e\u56de\u5df2\u81f3\u4e0a\u9650 %d \u6b21\u3000\u4e0d\u53ef\u518d\u8f6e\u56de" % LUN_MAX
         for i in range(len(MAPS)):
             m = MAPS[i]
             if m.get('dg') or m.get('func') or m.get('tower'):
@@ -5968,8 +6195,8 @@ class Game:
                 return "\u4e0b\u4e00\u7ad9 %s\u3000\u9700\u6218\u529b %s\u3000\u8fd8\u5dee %s" % (m['name'], fmtn(m['req']),
                                                          fmtn(max(0, m['req'] - pw)))
         if pw < self.lun_pow:
-            return "\u5168\u56fe\u5df2\u5f00\u3000\u8f6e\u56de\u9700\u6218\u529b %s\u3000\u8fd8\u5dee %s" % (fmtn(self.lun_pow),
-                                                         fmtn(max(0, self.lun_pow - pw)))
+            return "\u5168\u56fe\u5df2\u5f00\u3000\u8f6e\u56de\u9700\u6218\u529b %s\u3000\u8fd8\u5dee %s\u3000\u7b2c %d/%d \u6b21" % (fmtn(self.lun_pow),
+                                                         fmtn(max(0, self.lun_pow - pw)), self.lun_n + 1, LUN_MAX)
         return "\u5168\u56fe\u5df2\u5f00\u3000\u6218\u529b\u591f\u8f6e\u56de\u3000\u53bb\u8f6e\u56de\u53f0\u518d\u4e0a\u4e00\u9636"
 
     def mapi_counts(self):
