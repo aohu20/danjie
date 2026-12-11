@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.21'
+VER = 'V2.22'
 UPDATE_URL = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -21,6 +21,8 @@ MIRRORS = ['https://cdn.jsdelivr.net/gh/aohu20/danjie@main/danjie.py',
            'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/danjie.py',
            'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/danjie.py',
            'https://github.com/aohu20/danjie/releases/latest/download/danjie.py']
+DEFAULT_BIND = {'pickup':'f','bag':'e','map':'g','info':'k','eatall':'q','eatq':'z','idle':'h','folio':'l','task':'j','char':'o','appr':'y','eq':'t','season':'n','stat':'x','pet':'p','dg':'c','tw':'v'}
+BIND_LABEL = {'pickup': '\u62fe\u53d6', 'bag': '\u80cc\u5305', 'map': '\u4e39\u56fe', 'info': '\u5730\u56fe\u8be6\u60c5', 'eatall': '\u4e00\u952e\u670d\u4e39', 'eatq': '\u5feb\u6377\u670d\u4e39', 'idle': '\u6302\u673a', 'folio': '\u5996\u8c31', 'task': '\u60ac\u8d4f', 'char': '\u89d2\u8272', 'appr': '\u9274\u5b9a', 'eq': '\u88c5\u5907', 'season': '\u8d5b\u5b63', 'stat': '\u6218\u7ee9', 'pet': '\u7075\u5ba0', 'dg': '\u6d1e\u5929', 'tw': '\u901a\u5929\u5854'}
 HDR = {'User-Agent': 'curl/8.0', 'Accept': '*/*'}
 SAVE_PATH = os.path.join(BASE, 'danjie_save.json')
 CLOUD_SAVE = 'https://ntfy.sh/'
@@ -36,7 +38,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
-    ("V2.21", "\u8865\u4e01\uff1a\u8f6e\u56de\u65f6\u6e05\u7a7a\u8eab\u4e0a\u6240\u6709\u4e39\u836f\uff1b\u7075\u5ba0\u53ea\u8f85\u52a9\u653b\u51fb\u91ce\u5916\u5996\u517d\uff1b\u73a9\u5bb6\u4e0e AI \u6563\u4fee\u4e0d\u518d\u81ea\u52a8\u53cd\u51fb\uff0c\u53ea\u6709\u9f20\u6807\u5de6\u952e\u70b9\u9009\u624d\u51fa\u624b\uff1bF \u952e\u5408\u5e76\u540c\u540d\u4e39\u836f\u4e14\u540c\u4e00\u4e39\u836f\u4e00\u6b21\u6700\u591a\u62fe\u53d6 300 \u9897\u3001\u4f59\u91cf\u7559\u5728\u5730\u4e0a\uff1b\u4fee\u590d K \u5730\u56fe\u8be6\u60c5\u9875\u91cd\u5f00\u6216\u7ffb\u9875\u540e\u5728\u7ebf\u4eba\u6570\u7a7a\u767d\uff1b\u9644\u8fd1\u6218\u5229\u54c1\u9ad8\u4eae\u5e76\u53ea\u663e\u793a\u8eab\u8fb9\u7269\u54c1\uff1b\u4e39\u56fe\u6253\u5f00\u65f6\u6e38\u620f\u7ee7\u7eed\u8fd0\u884c\u4e0d\u6682\u505c\uff1b\u5e27\u7387\u4e0d\u56de\u9000\u3002"),
+    ("V2.22", "\u8865\u4e01\uff1aQ \u952e\u6539\u4e3a\u4e00\u952e\u670d\u4e39\uff1b\u65b0\u589e\u5feb\u6377\u952e\u81ea\u5b9a\u4e49\u9762\u677f\uff08\u52a8\u4f5c\u680f\u300c\u5feb\u6377\u952e\u300d\u5165\u53e3\uff0c\u70b9\u9009\u52a8\u4f5c\u540e\u6309\u65b0\u952e\u7ed1\u5b9a\uff0c\u53ef\u4e00\u952e\u6062\u590d\u9ed8\u8ba4\uff09\uff1b\u5176\u4f59\u6cbf\u7528 V2.21\uff1b\u5e27\u7387\u4e0d\u56de\u9000\u3002"),
     ("V2.20", "\u8865\u4e01\uff1a\u4fee\u57fa\u7840\u5c5e\u6027\u4e0a\u9650\u5728\u9ad8\u8f6e\u56de\u6b21\u6570\u65f6\u6574\u6570\u4e58\u6d6e\u70b9\u6ea2\u51fa\u4f1a\u5d29\uff08\u6539\u4e3a\u7eaf\u6574\u6570\u8ba1\u7b97\uff09\uff1b\u65b0\u589e X \u952e\u300c\u5386\u7ec3\u6218\u7ee9\u300d\u9762\u677f\uff0c\u6c47\u603b\u51fb\u6740\u3001\u6389\u843d\u3001\u670d\u4e39\u3001\u8f6e\u56de\u3001PVP\u3001\u574a\u5e02\u3001\u5728\u7ebf\u4e0e\u6302\u673a\u65f6\u957f\uff1b\u5e27\u7387\u4e0d\u56de\u9000\u3002"),
     ("V2.19", "\u8865\u4e01\uff1a\u7075\u5ba0\u6280\u80fd\u73b0\u5728\u4f1a\u6253\u771f\u4eba\u4e0e\u6563\u4fee\uff08\u4ee5\u524d\u53ea\u8ba4\u91ce\u5996\uff0c\u540c\u4fee\u7ad9\u65c1\u8fb9\u6253\u4e0d\u7740\uff09\uff1b\u4e39\u56fe\u6539\u6210\u6574\u56fe\u94fa\u6ee1\u3001\u4e0d\u518d\u4ee5\u73a9\u5bb6\u4e3a\u4e2d\u5fc3\u8ddf\u7740\u8dd1\uff0c\u5e76\u753b\u51fa\u6563\u4fee\uff08\u6a59\u70b9\uff09\u4e0e\u5176\u4ed6\u540c\u4fee\uff08\u84dd\u70b9\uff09\uff0c\u9875\u811a\u663e\u793a\u5728\u7ebf\u4e0e\u6218\u529b\u3002"),
     ("V2.18", "\u8865\u4e01\uff1a\u4fee F \u952e\u62fe\u4e0d\u4e86\u88c5\u5907\uff08\u62fe\u53d6\u51fd\u6570\u53ea\u8ba4\u4e39\u836f\uff0c\u5730\u4e0a\u7684\u88c5\u5907\u53ea\u80fd\u8e29\u7740\u81ea\u52a8\u62ff\uff09\uff0c\u73b0\u5728\u4e39\u836f\u88c5\u5907\u4e00\u8d77\u62fe \u5e76\u5206\u522b\u8ba1\u6570\uff1b\u65b0\u589e\u5de6\u4fa7\u300c\u5730\u4e0a\u6218\u5229\u54c1\u300d\u6846\uff0c\u5b9e\u65f6\u5217\u51fa\u8eab\u8fb9\u6389\u843d\u7684\u540d\u79f0\u3001\u6570\u91cf\u4e0e\u8ddd\u79bb\uff1b\u8f6e\u56de\u4e0a\u9650\u63d0\u5230 100 \u6b21\uff0c\u6bcf\u6b21\u95e8\u69db\u4e3a\u4e0a\u6b21\u7684 25000 \u500d\uff0c\u5230\u9876\u63d0\u793a\u4e0d\u53ef\u8f6e\u56de\uff1b\u6218\u529b\u786c\u4e0a\u9650\u53d6\u6d88\uff0c\u6539\u4e3a\u300c\u57fa\u7840\u5c5e\u6027\u4e0a\u9650\u300d\u2014\u2014\u57fa\u7840\u5c5e\u6027\u5230\u9876\u53ea\u5403\u5c5e\u6027\u4e39\u80fd\u9876\u5f00\uff08\u6bcf\u9897 +2% \u4e0a\u9650\uff09\uff0c\u88c5\u5907\u52a0\u7684\u5c5e\u6027\u4e0d\u53d7\u8fd9\u4e2a\u4e0a\u9650\u9650\u5236\uff1b\u4fee\u5730\u56fe\u9875\uff08K\uff09\u4e0d\u663e\u793a\u5728\u7ebf\u4eba\u6570\uff0c\u73b0\u5728\u663e\u793a\u672c\u56fe/\u4e16\u754c\u4eba\u6570\u4e0e\u6218\u529b\u3002"),
@@ -1284,6 +1286,9 @@ class Game:
         self.show_help = False
         self.show_info = False
         self.show_set = False
+        self.bind = dict(DEFAULT_BIND)
+        self.show_keys = False
+        self.key_act = None
         self.show_task = False
         self.show_char = False
         self.show_appr = False
@@ -1395,6 +1400,12 @@ class Game:
             self.poison = max(0, int(d.get('poison', 0)))
             self.inv = {k: int(v) for k, v in d.get('inv', {}).items()
                         if (k in PILLS or k == "\u6dec\u4f53\u4e39") and int(v) > 0}
+            bd = d.get('bd')
+            if isinstance(bd, dict):
+                for a in DEFAULT_BIND:
+                    v = bd.get(a)
+                    if isinstance(v, str) and len(v) == 1 and v.isalnum():
+                        self.bind[a] = v.lower()
             self.yuan = max(0, int(d.get('yuan', 0)))
             self.kills = int(d.get('kills', 0))
             self.drops = int(d.get('drops', 0))
@@ -1509,7 +1520,7 @@ class Game:
              'lun': getattr(self, 'lun', 0), 'lun_n': getattr(self, 'lun_n', 0),
              'tqd': self.tqd, 'ident': self.ident_n, 'play': round(self.play_t, 1),
              'twf': self.tw_floor, 'achd': self.achd, 'dct': self.dct, 'ddate': self.ddate,
-             'ddone': self.ddone, 'bdn': self.bdn, 'name': self.pname, 'sk': self.sv_key,
+             'ddone': self.ddone, 'bdn': self.bdn, 'name': self.pname, 'sk': self.sv_key, 'bd': dict(self.bind),
              'inb': getattr(self, 'inv_by', ''), 'ing': getattr(self, 'inv_got', 0),
              'mk': self.mk, 'mkc': self.mkc,
              'ts': round(time.time(), 1),
@@ -2071,7 +2082,7 @@ class Game:
         for k in ('show_map', 'bag_open', 'eq_open', 'show_help', 'show_info', 'show_set',
                   'show_task', 'show_char', 'show_appr', 'show_rank', 'show_folio',
                   'show_season', 'show_pet', 'show_lot', 'show_ev', 'show_dg', 'show_code',
-                  'show_stat',
+                  'show_stat', 'show_keys',
                   'show_name'):
             if getattr(self, k, False):
                 return True
@@ -3745,6 +3756,7 @@ class Game:
                  ("\u6682\u505c", '', self.toggle_pause), ("\u4e00\u952e\u7194\u4e39", '', self.melt_all),
                  ("\u5206\u89e3\u5f31\u88c5", '', self.scrap_all), ("\u4e00\u952e\u670d\u4e39", '', self.eat_all),
                  ("\u7075\u5149 \u672a\u89e3\u9501", '', self.ling_act),
+                 ("\u5feb\u6377\u952e", 'U', self.toggle_keys),
                  ("\u5996\u8c31", 'L', self.toggle_folio)]
         bw, bh, gap = 84, 26, 6
         x, y = 20, H - 88
@@ -4271,6 +4283,14 @@ class Game:
                     self.name_buf = (getattr(self, 'name_buf', '') or '') + k.upper()
                     self.draw_name()
             return
+        if getattr(self, 'key_act', None):
+            if k != 'escape' and len(k) == 1 and k.isalnum():
+                self.set_bind(self.key_act, k)
+            self.key_act = None
+            self.save_game()
+            if getattr(self, 'show_keys', False):
+                self.draw_keys()
+            return
         if k == 'escape':
             if getattr(self, 'log_open', None) is not None and self.scene == 'log':
                 self.log_close()
@@ -4290,6 +4310,9 @@ class Game:
                 return
             if getattr(self, 'show_folio', False):
                 self.toggle_folio()
+                return
+            if getattr(self, 'show_keys', False):
+                self.toggle_keys()
                 return
             if self.show_set:
                 self.toggle_set()
@@ -4331,12 +4354,12 @@ class Game:
             return
         if self.scene != 'play':
             return
-        if k in ('m', 'g'):
+        if k == self.kof('map') or k == 'm':
             self.toggle_map()
             return
         if self.show_map:
             return
-        if k == 'k' and self.scene == 'play':
+        if k == self.kof('info') and self.scene == 'play':
             self.toggle_info()
             return
         if k == 'space':
@@ -4346,52 +4369,53 @@ class Game:
         if k in ('w', 'a', 's', 'd', 'up', 'down', 'left', 'right') and self.idle:
             self.idle = False
             self.say("\u9000\u51fa\u6302\u673a")
-        if k == 'f':
+        if k == self.kof('pickup'):
             if self.pickup_near(180):
                 return
             if self.ai_trade():
                 return
             self.bld_act()
             return
-        if k == 'e':
+        if k == self.kof('bag'):
             self.toggle_bag()
             return
-        if k == 'q':
-            self.melt()
-        if k == 'h':
+        if k == self.kof('eatall'):
+            self.eat_all()
+            return
+        if k == self.kof('idle'):
             self.toggle_idle()
             return
-        if k == 'k':
+        if k == self.kof('info'):
             self.toggle_info()
             return
-        if k == 'j':
+        if k == self.kof('task'):
             self.toggle_task()
             return
-        if k == 'l':
+        if k == self.kof('folio'):
             self.toggle_folio()
             return
-        if k == 'o':
+        if k == self.kof('char'):
             self.toggle_char()
             return
-        if k == 'y':
+        if k == self.kof('appr'):
             self.toggle_appraise()
             return
-        if k == 't':
+        if k == self.kof('eq'):
             self.toggle_eq()
             return
-        if k == 'n':
+        if k == self.kof('season'):
             self.toggle_season()
             return
-        if k == 'x':
+        if k == self.kof('stat'):
             self.toggle_stat()
             return
-        if k == 'p':
+        if k == self.kof('pet'):
             self.toggle_pet()
             return
-        if k == 'c':
+        if k == self.kof('dg'):
             self.cmd_dg()
             return
-        if k == 'v':
+        if k == self.kof('tw'):
             self.cmd_tw()
             return
         if k == 'i' and self.bag_open:
@@ -4399,7 +4423,7 @@ class Game:
             return
         if self.eq_open or self.bag_open:
             return
-        if k == 'z':
+        if k == self.kof('eatq'):
             for n in ("\u51dd\u5143\u4e39", "\u805a\u6c14\u4e39", "\u5f15\u6c14\u4e39"):
                 if self.inv.get(n):
                     self.eat(n)
@@ -5304,7 +5328,7 @@ class Game:
         self.show_appr = False
         self.show_task = False
         self.show_char = False
-        for tg in ('mapi', 'seap', 'bagp', 'eqp', 'appp', 'taskp', 'charp', 'setp'):
+        for tg in ('mapi', 'seap', 'bagp', 'eqp', 'appp', 'taskp', 'charp', 'setp', 'keyp'):
             self.cv.delete(tg)
         self.idle = False
         self.enemies = []
@@ -6821,6 +6845,64 @@ class Game:
         self.draw_lot()
         if self.bag_open:
             self.draw_bag()
+
+    def kof(self, a):
+        return self.bind.get(a) or DEFAULT_BIND[a]
+
+    def set_bind(self, a, k):
+        k = k.lower()
+        for oa in list(self.bind):
+            if self.bind.get(oa) == k:
+                self.bind[oa] = DEFAULT_BIND[oa]
+        self.bind[a] = k
+
+    def toggle_keys(self):
+        self.show_keys = not getattr(self, 'show_keys', False)
+        if self.show_keys:
+            self.show_set = False
+        self.draw_keys()
+
+    def draw_keys(self):
+        c = self.cv
+        c.delete('keyp')
+        if not getattr(self, 'show_keys', False):
+            return
+        acts = list(BIND_LABEL.keys())
+        x0, y0, w0, h0 = 360, 86, 480, 58 + len(acts) * 40
+        c.create_rectangle(x0 - 8, y0 - 36, x0 + w0 + 8, y0 + h0, fill='#0e0c09',
+                           outline='#8a6b34', width=2, tags=('keyp',))
+        c.create_text(x0, y0 - 18, text="\u5feb\u6377\u952e", fill=GOLD, anchor='w',
+                      font=(F, 13, 'bold'), tags=('keyp',))
+        c.create_text(x0 + w0, y0 - 18, text="ESC \u5173\u95ed\u3000\u70b9\u884c\u540e\u6309\u65b0\u952e",
+                      fill=DIM, anchor='e', font=(F, 10), tags=('keyp',))
+        for i, a in enumerate(acts):
+            yy = y0 + 12 + i * 40
+            rid = 'keyr%d' % i
+            c.create_rectangle(x0 + 6, yy, x0 + w0 - 6, yy + 32, fill='#17140f',
+                               outline='#3a2e1a', tags=('keyp', rid))
+            c.create_text(x0 + 20, yy + 16, text=BIND_LABEL[a], fill=INK, anchor='w',
+                          font=(F, 11), tags=('keyp', rid))
+            cap = "\u6309\u65b0\u952e\u2026" if self.key_act == a else self.kof(a).upper()
+            c.create_text(x0 + w0 - 24, yy + 16, text=cap, fill='#e8d08a', anchor='e',
+                          font=(F, 11, 'bold'), tags=('keyp', rid))
+            c.tag_bind(rid, '<Button-1>', lambda e, aa=a: self.pick_bind(aa))
+        yy = y0 + 12 + len(acts) * 40
+        c.create_rectangle(x0 + 6, yy, x0 + w0 - 6, yy + 32, fill='#2a2016',
+                           outline='#6a5230', tags=('keyp', 'keyreset'))
+        c.create_text(x0 + w0 / 2, yy + 16, text="\u6062\u590d\u9ed8\u8ba4\u6309\u952e",
+                      fill='#e8d08a', anchor='center', font=(F, 10, 'bold'), tags=('keyp', 'keyreset'))
+        c.tag_bind('keyreset', '<Button-1>', lambda e: self.reset_bind())
+        c.tag_raise('keyp')
+
+    def pick_bind(self, a):
+        self.key_act = a
+        self.draw_keys()
+
+    def reset_bind(self):
+        self.bind = dict(DEFAULT_BIND)
+        self.key_act = None
+        self.save_game()
+        self.draw_keys()
 
     def toggle_set(self):
         self.show_set = not self.show_set
