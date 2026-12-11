@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.22'
+VER = 'V2.23'
 UPDATE_URL = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -38,7 +38,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
-    ("V2.22", "\u8865\u4e01\uff1aQ \u6539\u4e00\u952e\u670d\u4e39\uff1b\u65b0\u589e\u5feb\u6377\u952e\u81ea\u5b9a\u4e49\u9762\u677f\uff1bF \u6bcf\u6b21\u53ea\u62fe\u6700\u8fd1\u4e00\u5806\u3001\u6bcf\u5806\u6700\u591a 300 \u9897\uff1b\u5176\u4f59\u6cbf\u7528 V2.21\uff1b\u5e27\u7387\u4e0d\u56de\u9000\u3002"),
+    ("V2.23", "\u65b0\u589e60\u4e2a\u4fee\u4e3a\u5883\u754c\u4e0e100\u4e2a\u6bb5\u4f4d\uff1b\u4fee\u590dK\u56fe\u7ffb\u9875\u56fe\u53f7\u4e0e\u5728\u7ebf\u4eba\u6570\u62c6\u5206\uff1b\u7075\u5ba0\u53ea\u6253\u5996\u517d\u3001AI\u5f52\u5c5e\u62fe\u53d6\uff1b\u65e0\u6781\u9b54\u4e39\uff1b\u5feb\u6377\u952e\u9762\u677f\u6ed1\u52a8\uff1b\u5e27\u7387\u4e0d\u56de\u9000\u3002"),
     ("V2.20", "\u8865\u4e01\uff1a\u4fee\u57fa\u7840\u5c5e\u6027\u4e0a\u9650\u5728\u9ad8\u8f6e\u56de\u6b21\u6570\u65f6\u6574\u6570\u4e58\u6d6e\u70b9\u6ea2\u51fa\u4f1a\u5d29\uff08\u6539\u4e3a\u7eaf\u6574\u6570\u8ba1\u7b97\uff09\uff1b\u65b0\u589e X \u952e\u300c\u5386\u7ec3\u6218\u7ee9\u300d\u9762\u677f\uff0c\u6c47\u603b\u51fb\u6740\u3001\u6389\u843d\u3001\u670d\u4e39\u3001\u8f6e\u56de\u3001PVP\u3001\u574a\u5e02\u3001\u5728\u7ebf\u4e0e\u6302\u673a\u65f6\u957f\uff1b\u5e27\u7387\u4e0d\u56de\u9000\u3002"),
     ("V2.19", "\u8865\u4e01\uff1a\u7075\u5ba0\u6280\u80fd\u73b0\u5728\u4f1a\u6253\u771f\u4eba\u4e0e\u6563\u4fee\uff08\u4ee5\u524d\u53ea\u8ba4\u91ce\u5996\uff0c\u540c\u4fee\u7ad9\u65c1\u8fb9\u6253\u4e0d\u7740\uff09\uff1b\u4e39\u56fe\u6539\u6210\u6574\u56fe\u94fa\u6ee1\u3001\u4e0d\u518d\u4ee5\u73a9\u5bb6\u4e3a\u4e2d\u5fc3\u8ddf\u7740\u8dd1\uff0c\u5e76\u753b\u51fa\u6563\u4fee\uff08\u6a59\u70b9\uff09\u4e0e\u5176\u4ed6\u540c\u4fee\uff08\u84dd\u70b9\uff09\uff0c\u9875\u811a\u663e\u793a\u5728\u7ebf\u4e0e\u6218\u529b\u3002"),
     ("V2.18", "\u8865\u4e01\uff1a\u4fee F \u952e\u62fe\u4e0d\u4e86\u88c5\u5907\uff08\u62fe\u53d6\u51fd\u6570\u53ea\u8ba4\u4e39\u836f\uff0c\u5730\u4e0a\u7684\u88c5\u5907\u53ea\u80fd\u8e29\u7740\u81ea\u52a8\u62ff\uff09\uff0c\u73b0\u5728\u4e39\u836f\u88c5\u5907\u4e00\u8d77\u62fe \u5e76\u5206\u522b\u8ba1\u6570\uff1b\u65b0\u589e\u5de6\u4fa7\u300c\u5730\u4e0a\u6218\u5229\u54c1\u300d\u6846\uff0c\u5b9e\u65f6\u5217\u51fa\u8eab\u8fb9\u6389\u843d\u7684\u540d\u79f0\u3001\u6570\u91cf\u4e0e\u8ddd\u79bb\uff1b\u8f6e\u56de\u4e0a\u9650\u63d0\u5230 100 \u6b21\uff0c\u6bcf\u6b21\u95e8\u69db\u4e3a\u4e0a\u6b21\u7684 25000 \u500d\uff0c\u5230\u9876\u63d0\u793a\u4e0d\u53ef\u8f6e\u56de\uff1b\u6218\u529b\u786c\u4e0a\u9650\u53d6\u6d88\uff0c\u6539\u4e3a\u300c\u57fa\u7840\u5c5e\u6027\u4e0a\u9650\u300d\u2014\u2014\u57fa\u7840\u5c5e\u6027\u5230\u9876\u53ea\u5403\u5c5e\u6027\u4e39\u80fd\u9876\u5f00\uff08\u6bcf\u9897 +2% \u4e0a\u9650\uff09\uff0c\u88c5\u5907\u52a0\u7684\u5c5e\u6027\u4e0d\u53d7\u8fd9\u4e2a\u4e0a\u9650\u9650\u5236\uff1b\u4fee\u5730\u56fe\u9875\uff08K\uff09\u4e0d\u663e\u793a\u5728\u7ebf\u4eba\u6570\uff0c\u73b0\u5728\u663e\u793a\u672c\u56fe/\u4e16\u754c\u4eba\u6570\u4e0e\u6218\u529b\u3002"),
@@ -134,6 +134,68 @@ REALM += ["\u6563\u4ed9\u521d\u671f", "\u6563\u4ed9\u4e2d\u671f", "\u6563\u4ed9\
 REALM += ["\u4ed9\u541b\u521d\u671f", "\u4ed9\u541b\u4e2d\u671f", "\u4ed9\u541b\u540e\u671f", "\u4ed9\u541b\u5706\u6ee1", "\u4ed9\u738b\u521d\u671f", "\u4ed9\u738b\u4e2d\u671f",
           "\u4ed9\u738b\u540e\u671f", "\u4ed9\u738b\u5706\u6ee1", "\u4ed9\u5e1d\u521d\u671f", "\u4ed9\u5e1d\u4e2d\u671f", "\u4ed9\u5e1d\u540e\u671f", "\u4ed9\u5e1d\u5706\u6ee1",
           "\u9053\u7956\u521d\u671f", "\u9053\u7956\u4e2d\u671f", "\u9053\u7956\u540e\u671f", "\u9053\u7956\u5706\u6ee1"]
+REALM += [
+         "\u9e3f\u8499\u521d\u671f",
+         "\u9e3f\u8499\u4e2d\u671f",
+         "\u9e3f\u8499\u540e\u671f",
+         "\u9e3f\u8499\u5706\u6ee1",
+         "\u592a\u521d\u521d\u671f",
+         "\u592a\u521d\u4e2d\u671f",
+         "\u592a\u521d\u540e\u671f",
+         "\u592a\u521d\u5706\u6ee1",
+         "\u6df7\u6c8c\u521d\u671f",
+         "\u6df7\u6c8c\u4e2d\u671f",
+         "\u6df7\u6c8c\u540e\u671f",
+         "\u6df7\u6c8c\u5706\u6ee1",
+         "\u65e0\u6781\u521d\u671f",
+         "\u65e0\u6781\u4e2d\u671f",
+         "\u65e0\u6781\u540e\u671f",
+         "\u65e0\u6781\u5706\u6ee1",
+         "\u5143\u59cb\u521d\u671f",
+         "\u5143\u59cb\u4e2d\u671f",
+         "\u5143\u59cb\u540e\u671f",
+         "\u5143\u59cb\u5706\u6ee1",
+         "\u592a\u4e0a\u521d\u671f",
+         "\u592a\u4e0a\u4e2d\u671f",
+         "\u592a\u4e0a\u540e\u671f",
+         "\u592a\u4e0a\u5706\u6ee1",
+         "\u592a\u6e05\u521d\u671f",
+         "\u592a\u6e05\u4e2d\u671f",
+         "\u592a\u6e05\u540e\u671f",
+         "\u592a\u6e05\u5706\u6ee1",
+         "\u7389\u6e05\u521d\u671f",
+         "\u7389\u6e05\u4e2d\u671f",
+         "\u7389\u6e05\u540e\u671f",
+         "\u7389\u6e05\u5706\u6ee1",
+         "\u4e0a\u6e05\u521d\u671f",
+         "\u4e0a\u6e05\u4e2d\u671f",
+         "\u4e0a\u6e05\u540e\u671f",
+         "\u4e0a\u6e05\u5706\u6ee1",
+         "\u900d\u9065\u521d\u671f",
+         "\u900d\u9065\u4e2d\u671f",
+         "\u900d\u9065\u540e\u671f",
+         "\u900d\u9065\u5706\u6ee1",
+         "\u4e0d\u673d\u521d\u671f",
+         "\u4e0d\u673d\u4e2d\u671f",
+         "\u4e0d\u673d\u540e\u671f",
+         "\u4e0d\u673d\u5706\u6ee1",
+         "\u9020\u5316\u521d\u671f",
+         "\u9020\u5316\u4e2d\u671f",
+         "\u9020\u5316\u540e\u671f",
+         "\u9020\u5316\u5706\u6ee1",
+         "\u592a\u865a\u521d\u671f",
+         "\u592a\u865a\u4e2d\u671f",
+         "\u592a\u865a\u540e\u671f",
+         "\u592a\u865a\u5706\u6ee1",
+         "\u7d2b\u5e9c\u521d\u671f",
+         "\u7d2b\u5e9c\u4e2d\u671f",
+         "\u7d2b\u5e9c\u540e\u671f",
+         "\u7d2b\u5e9c\u5706\u6ee1",
+         "\u7384\u9ec4\u521d\u671f",
+         "\u7384\u9ec4\u4e2d\u671f",
+         "\u7384\u9ec4\u540e\u671f",
+         "\u7384\u9ec4\u5706\u6ee1"]
+RANK = ["\u4fee\u771f\u8005\u7b2c" + str(i + 1) + "\u9636" for i in range(100)]
 
 PILLS = {
     "\u5f15\u6c14\u4e39": (15, 3, '#6ec878'),
@@ -143,6 +205,8 @@ PILLS = {
     "\u7834\u5883\u4e39": (0, 10, '#f0825a'),
     "\u6dec\u4f53\u4e39": (0, 0, '#e8b84a'),
 }
+WUJI = "\u65e0\u6781\u9b54\u4e39"
+PILLS[WUJI] = (0, 0, '#ff7ad9')
 QUAL = [("\u51e1", '#cdcdcd', 1.0), ("\u7075", '#6ec878', 1.35),
         ("\u5b9d", '#5aaaf0', 1.85), ("\u4ed9", '#b478eb', 2.4),
         ("\u795e", '#eba050', 3.2)]
@@ -212,7 +276,7 @@ for _e in EXTRA:
 SLOTN = ["\u6b66\u5668", "\u8863\u670d", "\u5934\u76d4", "\u9879\u94fe", "\u624b\u956f", "\u6212\u6307"]
 EQUIP_N = ["\u5251", "\u7532", "\u76d4", "\u94fe", "\u956f", "\u6212"]
 YUAN = {"\u5f15\u6c14\u4e39": 2, "\u805a\u6c14\u4e39": 5, "\u51dd\u5143\u4e39": 12, "\u6d17\u9ad3\u4e39": 3, "\u7834\u5883\u4e39": 6,
-        "\u6dec\u4f53\u4e39": 18}
+        "\u6dec\u4f53\u4e39": 18, WUJI: 30}
 
 POOL_XY = (700, 1900)
 PAL = [('#1b2430', '#161e27', '#232f3c', '#2a3946', '#3c5262', '#7aa8c0', '#0f161c', '#d0e4f0'),
@@ -904,6 +968,7 @@ class Game:
         self.log_shot = 1 if ('--log' in sys.argv) else 0
         self.fol_shot = ('--folio' in sys.argv)
         self.stat_shot = ('--stat' in sys.argv)
+        self.keys_shot = ('--keys' in sys.argv)
         self.upd_test = ('--upd' in sys.argv)
         if '--install' in sys.argv:
             try:
@@ -1941,8 +2006,11 @@ class Game:
                 has = self.enemies[-1]
             if has is None:
                 continue
+            own = 'ai%d' % i
             for it in self.items[:]:
                 if it['kind'] != 'pill' or now - it.get('t', 0) < 0.1:
+                    continue
+                if it.get('own') != own:
                     continue
                 if math.hypot(it['x'] - has['x'], it['y'] - has['y']) > 90:
                     continue
@@ -2992,6 +3060,7 @@ class Game:
         c.create_text(x0 + 4, sy, text="\u6218 \u7ee9", fill=GOLD, anchor='w', font=(F, 11, 'bold'),
                       tags=('taskp',))
         rows = [("\u9053\u53f7", self.pname), ("\u5883\u754c", REALM[min(self.tier, len(REALM) - 1)]),
+                ("\u6bb5\u4f4d", RANK[min(self.tier, len(RANK) - 1)]),
                 ("\u6218\u529b", fmtn(self.power())), ("\u603b\u51fb\u6740", fmtn(self.kills)),
                 ("\u7206\u4e39", fmtn(self.drops)), ("\u670d\u4e39", fmtn(self.eaten)),
                 ("\u9274\u5b9a", fmtn(self.ident_n)),
@@ -4506,7 +4575,7 @@ class Game:
         base = int(r)
         return base + (1 if random.random() < r - base else 0)
 
-    def drop(self, x, y, tier, name):
+    def drop(self, x, y, tier, name, owner=None):
         k = random.random()
         if self.play_t < 90 and self.drops < 3:
             k = k * 0.3
@@ -4537,7 +4606,7 @@ class Game:
             oid = self.cv.create_oval(0, 0, 0, 0, fill=PILLS[pill][2], outline='#ffffff',
                                       width=1, tags=('game',))
             self.items.append({'x': x, 'y': y, 'kind': 'pill', 'name': pill, 'mul': mul,
-                               'id': oid, 't': time.time()})
+                               'id': oid, 't': time.time(), 'own': owner})
             self.drops += 1
             return
         if k < 0.96:
@@ -4679,13 +4748,13 @@ class Game:
             if not getattr(self, '_silent', False):
                 self.say("\u670d\u4e0b\u6d17\u9ad3\u4e39\u3000\u4e39\u6bd2 -%d" % int(45 * lm * mult))
             return True
-        if name in ("\u9020\u5316\u4e39", "\u6df7\u5143\u4e39", "\u6dec\u4f53\u4e39"):
-            base = {"\u9020\u5316\u4e39": 0.01, "\u6df7\u5143\u4e39": 0.03, "\u6dec\u4f53\u4e39": 0.005}[name]
+        if name in ("\u9020\u5316\u4e39", "\u6df7\u5143\u4e39", "\u6dec\u4f53\u4e39", WUJI):
+            base = {"\u9020\u5316\u4e39": 0.01, "\u6df7\u5143\u4e39": 0.03, "\u6dec\u4f53\u4e39": 0.005, WUJI: 0.02}[name]
             g = base * lm * mult
             self.grow += g
             if name == "\u9020\u5316\u4e39":
                 self.sea_zao = getattr(self, 'sea_zao', 0) + 1
-            else:
+            elif name != WUJI:
                 self.quench_n += 1
             self.bcp = getattr(self, 'bcp', 0) + 1
             self.st = self.stats()
@@ -4972,8 +5041,9 @@ class Game:
             px0 = getattr(self, 'pet_x', self.px)
             py0 = getattr(self, 'pet_y', self.py)
             tgt = None
-            if self.enemies:
-                tgt = min(self.enemies, key=lambda v: math.hypot(v['x'] - px0, v['y'] - py0))
+            cands = [e for e in self.enemies if e.get('ai') is None]
+            if cands:
+                tgt = min(cands, key=lambda v: math.hypot(v['x'] - px0, v['y'] - py0))
                 if math.hypot(tgt['x'] - px0, tgt['y'] - py0) > 560:
                     tgt = None
             if tgt:
@@ -5062,7 +5132,7 @@ class Game:
                 st = self.ai_bot[e['ai']]
                 st['t'] = time.time() + 45
                 for _k in range(3):
-                    self.drop(e['x'], e['y'], self.mtier(), st['name'])
+                    self.drop(e['x'], e['y'], self.mtier(), st['name'], owner='ai%d' % e['ai'])
                 self.say("\u6563\u4fee\u3010%s\u3011\u88ab\u4f60\u6253\u5012\u3000\u7206\u51fa\u4e39\u836f \u00d73" % st['name'])
                 continue
             self.kills += 1
@@ -5076,12 +5146,13 @@ class Game:
                     self.sea += 40
                     self.yuan += int(80 * self.sea_mul)
                     self.pet_gain()
+                    self.inv[WUJI] = self.inv.get(WUJI, 0) + 1
                     for _k in range(3):
                         it = self.make_eq(random.choice([2, 3, 3, 4]), self.map_i,
                                           random.randrange(6))
                         self.to_bag(it)
                     self.inst_clear()
-                    self.say("\u79d8\u5883\u901a\u5173\uff01\u4e39\u5143 +80\u3001\u5b9d\u5668 \u00d73\u3001\u7075\u5ba0 +1")
+                    self.say("\u79d8\u5883\u901a\u5173\uff01\u4e39\u5143 +80\u3001\u5b9d\u5668 \u00d73\u3001\u7075\u5ba0 +1\u3001\u65e0\u6781\u9b54\u4e39 \u00d71")
                 else:
                     self.tw_floor += 1
                     self.tw_best = max(self.tw_best, self.tw_floor)
@@ -5801,6 +5872,8 @@ class Game:
             self.sea_scroll(dv)
         elif getattr(self, 'show_folio', False):
             self.folio_scroll(dv)
+        elif getattr(self, 'show_keys', False):
+            self.keys_scroll(dv)
         elif getattr(self, 'show_map', False) or getattr(self, 'show_info', False):
             self.mapi_scroll(dv)
 
@@ -5926,6 +5999,12 @@ class Game:
                 self.toggle_info()
             if self.info_shot and self.frame >= 120:
                 self.snapshot('shot_mapi.png')
+                self.quit()
+                return
+            if self.keys_shot and self.frame == 60:
+                self.toggle_keys()
+            if self.keys_shot and self.frame >= 120:
+                self.snapshot('shot_keys.png')
                 self.quit()
                 return
             if self.task_shot and self.frame == 70:
@@ -6135,6 +6214,9 @@ class Game:
         c.tag_bind('mgo2', '<Button-1>', lambda e: self.map_jump(0))
         self.mapi_off = 0
         self.mcnt = {}
+        self.mcnt_txt = {}
+        self.mfoot_txt = None
+        self.mnext_txt = None
         self.mapi_draw()
         self.mapi_counts()
         c.tag_raise('mapi')
@@ -6145,6 +6227,7 @@ class Game:
         x0, y0, w0, vis, h0 = self.mapi_geo
         rows = [k for k in range(len(MAPS)) if not MAPS[k].get('dg')]
         n = len(rows)
+        self.mapi_total = n
         off = max(0, min(getattr(self, 'mapi_off', 0), max(0, n - vis)))
         self.mapi_off = off
         pw = self.power()
@@ -6239,12 +6322,25 @@ class Game:
         return n
 
     def map_world_n(self):
+        me, pe, ai = self.world_split()
+        return me + pe + ai
+
+    def world_split(self):
         cut = time.time() - 20
-        n = 1 + len(getattr(self, 'ai_bot', []))
+        pe = 0
         for v in list(getattr(self, 'peers', {}).values()):
             if v.get('t', 0) >= cut:
-                n += 1
-        return n
+                pe += 1
+        return 1, pe, len(getattr(self, 'ai_bot', []))
+
+    def map_split(self, i):
+        cut = time.time() - 20
+        pe = 0
+        for v in list(getattr(self, 'peers', {}).values()):
+            if v.get('t', 0) >= cut and v.get('m') == i:
+                pe += 1
+        ai = sum(1 for st in getattr(self, 'ai_bot', []) if st.get('map') == i)
+        return (1 if i == self.map_i else 0), pe, ai
 
     def map_best(self):
         pw = self.power()
@@ -6314,22 +6410,34 @@ class Game:
         c = self.cv
         for i, oid in ids.items():
             try:
-                txt = "\u5728\u7ebf %d \u4eba" % self.map_online(i)
-                c.itemconfigure(oid, text=txt)
+                me, pe, ai = self.map_split(i)
+                txt = "\u5728\u7ebf %d \u4eba" % (me + pe + ai)
+                if self.mcnt_txt.get(i) != txt:
+                    c.itemconfigure(oid, text=txt)
+                    self.mcnt_txt[i] = txt
             except Exception:
                 return
         fid = getattr(self, 'mfoot', None)
         if fid:
             try:
-                c.itemconfigure(fid, text="\u7b2c %d - %d \u56fe\u3000\u6218\u529b %s\u3000\u5728\u7ebf %d \u4eba\u3000\u4eca\u65e5\u60ac\u8d4f %d \u56fe"
-                                % (self.mapi_off + 1, min(len(ids), self.mapi_off + len(ids)),
-                                   fmtn(self.power()), self.map_world_n(), len(self.bdn)))
+                total = getattr(self, 'mapi_total', len(ids))
+                vis = self.mapi_geo[3] if getattr(self, 'mapi_geo', None) else len(ids)
+                end = min(total, self.mapi_off + vis)
+                _, pe, ai = self.world_split()
+                txt = "\u7b2c %d - %d \u56fe\u3000\u6218\u529b %s\u3000\u5728\u7ebf %d \u4eba\u3000\u540c\u4fee%d\u3000\u6563\u4fee%d\u3000\u60ac\u8d4f %d \u56fe" % (
+                    self.mapi_off + 1, end, fmtn(self.power()), self.map_world_n(), pe, ai, len(self.bdn))
+                if self.mfoot_txt != txt:
+                    c.itemconfigure(fid, text=txt)
+                    self.mfoot_txt = txt
             except Exception:
                 pass
         nid = getattr(self, 'mnext', None)
         if nid:
             try:
-                c.itemconfigure(nid, text=self.map_next())
+                txt = self.map_next()
+                if self.mnext_txt != txt:
+                    c.itemconfigure(nid, text=txt)
+                    self.mnext_txt = txt
             except Exception:
                 pass
 
@@ -6859,6 +6967,15 @@ class Game:
         self.show_keys = not getattr(self, 'show_keys', False)
         if self.show_keys:
             self.show_set = False
+            self.keys_off = 0
+        self.draw_keys()
+
+    def keys_scroll(self, dv):
+        if not getattr(self, 'show_keys', False):
+            return
+        total = len(BIND_LABEL)
+        vis = 12
+        self.keys_off = max(0, min(getattr(self, 'keys_off', 0) + dv, max(0, total - vis)))
         self.draw_keys()
 
     def draw_keys(self):
@@ -6867,16 +6984,19 @@ class Game:
         if not getattr(self, 'show_keys', False):
             return
         acts = list(BIND_LABEL.keys())
-        x0, y0, w0, h0 = 360, 86, 480, 58 + len(acts) * 40
+        vis = 12
+        off = max(0, min(getattr(self, 'keys_off', 0), max(0, len(acts) - vis)))
+        self.keys_off = off
+        x0, y0, w0, h0 = 360, 86, 480, 58 + vis * 40 + 44
         c.create_rectangle(x0 - 8, y0 - 36, x0 + w0 + 8, y0 + h0, fill='#0e0c09',
                            outline='#8a6b34', width=2, tags=('keyp',))
         c.create_text(x0, y0 - 18, text="\u5feb\u6377\u952e", fill=GOLD, anchor='w',
                       font=(F, 13, 'bold'), tags=('keyp',))
-        c.create_text(x0 + w0, y0 - 18, text="ESC \u5173\u95ed\u3000\u70b9\u884c\u540e\u6309\u65b0\u952e",
+        c.create_text(x0 + w0, y0 - 18, text="ESC \u5173\u95ed\u3000\u6ed1\u52a8\u9009\u9879\u3000\u70b9\u884c\u6309\u952e",
                       fill=DIM, anchor='e', font=(F, 10), tags=('keyp',))
-        for i, a in enumerate(acts):
-            yy = y0 + 12 + i * 40
-            rid = 'keyr%d' % i
+        for k, a in enumerate(acts[off:off + vis]):
+            yy = y0 + 12 + k * 40
+            rid = 'keyr%d' % (off + k)
             c.create_rectangle(x0 + 6, yy, x0 + w0 - 6, yy + 32, fill='#17140f',
                                outline='#3a2e1a', tags=('keyp', rid))
             c.create_text(x0 + 20, yy + 16, text=BIND_LABEL[a], fill=INK, anchor='w',
@@ -6885,7 +7005,7 @@ class Game:
             c.create_text(x0 + w0 - 24, yy + 16, text=cap, fill='#e8d08a', anchor='e',
                           font=(F, 11, 'bold'), tags=('keyp', rid))
             c.tag_bind(rid, '<Button-1>', lambda e, aa=a: self.pick_bind(aa))
-        yy = y0 + 12 + len(acts) * 40
+        yy = y0 + h0 - 38
         c.create_rectangle(x0 + 6, yy, x0 + w0 - 6, yy + 32, fill='#2a2016',
                            outline='#6a5230', tags=('keyp', 'keyreset'))
         c.create_text(x0 + w0 / 2, yy + 16, text="\u6062\u590d\u9ed8\u8ba4\u6309\u952e",
@@ -7230,7 +7350,7 @@ if __name__ == '__main__':
     os.makedirs(BASE, exist_ok=True)
     SHOT_ARGS = ('--shot', '--map', '--eq', '--bag', '--idle', '--pause', '--help',
                  '--net', '--mapi', '--task', '--char', '--pnum', '--bld',
-                 '--appr', '--newmap', '--folio', '--stat')
+                 '--appr', '--newmap', '--folio', '--stat', '--keys')
     Game(shot=any(a in sys.argv for a in SHOT_ARGS)).root.mainloop()
 
 
