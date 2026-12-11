@@ -1,7 +1,7 @@
 {
- "ver": "V1.94",
+ "ver": "V2.04",
  "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
- "notes": "修破境成功后攻击不涨：突破后属性缓存未刷新，战力卡住不动，现在当场重算并报出新战力。新增每日悬赏：每张图镇守 BOSS 当天首杀额外奖励丹元与该图专属丹，按天重置，地图页底部显示今日已破数量。帧率持平。",
+ "notes": "大更新：新增乱斗与同修对战，被打倒丹药全爆；三尊 AI 散修按战力巡图、抢丹囤丹、可花丹元赎回；通天塔互不可见；世界聊天频道上线；F 键就地拾丹、挂机自动捡；更新日志点击看详情；赛季面板改滑动。帧率持平。",
  "mirrors": [
   "https://cdn.jsdelivr.net/gh/aohu20/danjie@main/danjie.py",
   "https://fastly.jsdelivr.net/gh/aohu20/danjie@main/danjie.py",
@@ -9,6 +9,11 @@
   "https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/danjie.py"
  ],
  "history": [
+  {
+   "ver": "V1.94",
+   "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
+   "notes": "修破境成功后攻击不涨：突破后属性缓存未刷新，战力卡住不动，现在当场重算并报出新战力。新增每日悬赏：每张图镇守 BOSS 当天首杀额外奖励丹元与该图专属丹，按天重置，地图页底部显示今"
+  },
   {
    "ver": "V1.93",
    "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
@@ -43,11 +48,6 @@
    "ver": "V1.87",
    "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
    "notes": "V1.87 补丁：轮回多次后前段地图门槛全变零已修，每图加随图序递增的门槛保底"
-  },
-  {
-   "ver": "V1.86",
-   "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
-   "notes": "V1.86 补丁：伤害改为比例减伤，被怪打不再恒定掉一血；每击最低百分之一血、最高半血防秒；前期怪强度补下限"
   }
  ],
  "exe": "https://github.com/aohu20/danjie/releases/latest/download/danjie.exe"
