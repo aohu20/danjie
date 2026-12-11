@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.26'
+VER = 'V2.27'
 UPDATE_URL = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -38,6 +38,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+    ("V2.27", "\u4fee\u590d\u672a\u6309\u9f20\u6807\u5de6\u952e\u4e5f\u4f1a\u81ea\u52a8\u653b\u51fb\u7684\u95ee\u9898\uff1b\u73a9\u5bb6\u653b\u51fb\u6539\u4e3a\u4ec5\u5de6\u952e\u89e6\u53d1\uff0c\u70b9\u51fb\u53ef\u9009\u4e2d\u9644\u8fd1\u5996\u517d\u6216\u6563\u4fee\u3002"),
     ("V2.26", "\u79fb\u9664\u4e45\u672a\u64cd\u4f5c\u81ea\u52a8\u8fdb\u5165\u6302\u673a\uff0cH \u952e\u624b\u52a8\u6302\u673a\u4fdd\u7559\uff1b\u5176\u4f59\u6cbf\u7528 V2.25\u3002"),
     ("V2.25", "\u8f6e\u56de\u70b9\u53ea\u52a0\u6210\u5403\u4e39\u6536\u76ca\uff0c\u4e0d\u518d\u76f4\u63a5\u653e\u5927\u653b\u9632\u8840\uff1b\u4fdd\u7559\u88c5\u5907\u4f24\u5bb3\u52a0\u6210\u6e05\u7a7a\uff1b\u5176\u4f59\u6cbf\u7528 V2.24\u3002"),
     ("V2.24", "\u8f6e\u56de\u540e\u6e05\u7a7a\u88c5\u5907\u4f24\u5bb3\u52a0\u6210\uff0c\u66b4\u51fb\u4e0e\u5438\u8840\u4fdd\u7559\uff1b\u5176\u4f59\u6cbf\u7528 V2.23\u3002"),
@@ -1910,23 +1911,28 @@ class Game:
         best = None
         bd = 1e18
         for e in self.enemies:
-            if e.get('ai') is None:
-                continue
             d = math.hypot(e['x'] - self.px, e['y'] - self.py)
             da = abs((math.atan2(e['y'] - self.py, e['x'] - self.px) - self.aim + math.pi)
                      % (2 * math.pi) - math.pi)
             if da < 0.8 and d < 190 and d < bd:
                 bd, best = d, e
         if best is not None:
-            base = ((atk - best['tier'] * 2) * (1 + self.dmgk) * random.uniform(0.95, 1.05))
-            if random.random() < self.crit:
+            base = ((atk - best['tier'] * 2) * (1 + min(0.6, self.combo * 0.03))
+                    * (1 + self.dmgk) * random.uniform(0.95, 1.05))
+            crit = random.random() < self.crit
+            if crit:
                 base *= 2
             dmg = max(1, int(base))
             best['hp'] -= dmg
             best['hit'] = 0.15
             best['aggro'] = 1
             self.sfx('hit')
-            self.spark(best['x'], best['y'], 5, '#ffd166')
+            self.shake = min(13.0, self.shake + (8.0 if crit else 3.4))
+            self.spark(best['x'], best['y'], 5 if crit else 2, '#ffd166' if crit else '#ffe0a0')
+            if self.drain > 0 and self.hp < self.maxhp:
+                before = self.hp
+                self.hp = min(self.maxhp, self.hp + dmg * self.drain)
+                self.hsum += self.hp - before
             tid = self.cv.create_text(0, 0, text=fmtn(dmg), fill='#ffd166',
                                       font=(F, 10, 'bold'), tags=('game',))
             self.texts.append({'x': best['x'], 'y': best['y'] - 18, 'id': tid, 't': 0.7})
@@ -4993,48 +4999,6 @@ class Game:
             self.sync_realm()
         if self.weak > 0:
             self.weak = max(0.0, self.weak - dt)
-        self.atk_timer += dt
-        if self.atk_timer > 0.45 and (self.enemies or getattr(self, 'peers', None)):
-            self.atk_timer = 0
-            near = None
-            best = 999
-            for e in self.enemies:
-                if e.get('ai') is not None:
-                    continue
-                d = math.hypot(e['x'] - self.px, e['y'] - self.py)
-                da = abs((math.atan2(e['y'] - self.py, e['x'] - self.px) - self.aim + math.pi)
-                         % (2 * math.pi) - math.pi)
-                if da < 0.62 and d < 160 and d < best:
-                    best = d
-                    near = e
-            if near:
-                base = ((atk - near['tier'] * 2) * (1 + min(0.6, self.combo * 0.03))
-                        * (1 + self.dmgk) * random.uniform(0.95, 1.05))
-                crit = random.random() < self.crit
-                if crit:
-                    base *= 2
-                dmg = max(1, int(base))
-                near['hp'] -= dmg
-                near['hit'] = 0.15
-                near['aggro'] = 1
-                self.sfx('hit')
-                self.shake = min(13.0, self.shake + (8.0 if crit else 3.4))
-                self.spark(near['x'], near['y'], 5 if crit else 2,
-                           '#ffd166' if crit else '#ffe0a0')
-                if near['hp'] <= 0:
-                    self.shake = min(16.0, self.shake + 4.5)
-                    self.spark(near['x'], near['y'], 11, near.get('col', '#e8d08a'))
-                    self.stop_t = 0.05
-                if self.drain > 0 and self.hp < self.maxhp:
-                    before = self.hp
-                    self.hp = min(self.maxhp, self.hp + dmg * self.drain)
-                    self.hsum += self.hp - before
-                tid = self.cv.create_text(0, 0, text=(fmtn(dmg) if not crit
-                                                     else "\u66b4 " + fmtn(dmg)),
-                                          fill=('#ffd166' if crit else '#ffeab4'),
-                                          font=(F, 11 if crit else 10, 'bold'), tags=('game',))
-                self.texts.append({'x': near['x'], 'y': near['y'] - 18, 'id': tid, 't': 0.7})
-
         if self.pet and self.pets.get(self.pet):
             lv = self.pets[self.pet]
             px0 = getattr(self, 'pet_x', self.px)
