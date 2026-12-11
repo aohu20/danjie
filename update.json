@@ -1,7 +1,7 @@
 {
- "ver": "V2.04",
+ "ver": "V2.05",
  "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
- "notes": "大更新：新增乱斗与同修对战，被打倒丹药全爆；三尊 AI 散修按战力巡图、抢丹囤丹、可花丹元赎回；通天塔互不可见；世界聊天频道上线；F 键就地拾丹、挂机自动捡；更新日志点击看详情；赛季面板改滑动。帧率持平。",
+ "notes": "补丁：散修称呼中文化，界面不再出现英文缩写。乱斗对战、三尊散修巡图抢丹、通天塔互不可见、世界聊天、F 拾丹与挂机自动拾取、更新日志详情、赛季面板滑动均与上一版一致。帧率持平。",
  "mirrors": [
   "https://cdn.jsdelivr.net/gh/aohu20/danjie@main/danjie.py",
   "https://fastly.jsdelivr.net/gh/aohu20/danjie@main/danjie.py",
@@ -9,6 +9,11 @@
   "https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/danjie.py"
  ],
  "history": [
+  {
+   "ver": "V2.04",
+   "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
+   "notes": "大更新：新增乱斗与同修对战，被打倒丹药全爆；三尊 AI 散修按战力巡图、抢丹囤丹、可花丹元赎回；通天塔互不可见；世界聊天频道上线；F 键就地拾丹、挂机自动捡；更新日志点击看详情；赛"
+  },
   {
    "ver": "V1.94",
    "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
@@ -43,11 +48,6 @@
    "ver": "V1.88",
    "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
    "notes": "V1.88 补丁：轮回折到保底的老图标「提前解锁」；一键服丹一次吃干不设上限、不再逐颗弹字幕"
-  },
-  {
-   "ver": "V1.87",
-   "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
-   "notes": "V1.87 补丁：轮回多次后前段地图门槛全变零已修，每图加随图序递增的门槛保底"
   }
  ],
  "exe": "https://github.com/aohu20/danjie/releases/latest/download/danjie.exe"
