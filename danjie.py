@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.20'
+VER = 'V2.21'
 UPDATE_URL = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -36,6 +36,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+    ("V2.21", "\u8865\u4e01\uff1a\u8f6e\u56de\u65f6\u6e05\u7a7a\u8eab\u4e0a\u6240\u6709\u4e39\u836f\uff1b\u7075\u5ba0\u53ea\u8f85\u52a9\u653b\u51fb\u91ce\u5916\u5996\u517d\uff1b\u73a9\u5bb6\u4e0e AI \u6563\u4fee\u4e0d\u518d\u81ea\u52a8\u53cd\u51fb\uff0c\u53ea\u6709\u9f20\u6807\u5de6\u952e\u70b9\u9009\u624d\u51fa\u624b\uff1bF \u952e\u5408\u5e76\u540c\u540d\u4e39\u836f\u4e14\u540c\u4e00\u4e39\u836f\u4e00\u6b21\u6700\u591a\u62fe\u53d6 300 \u9897\u3001\u4f59\u91cf\u7559\u5728\u5730\u4e0a\uff1b\u4fee\u590d K \u5730\u56fe\u8be6\u60c5\u9875\u91cd\u5f00\u6216\u7ffb\u9875\u540e\u5728\u7ebf\u4eba\u6570\u7a7a\u767d\uff1b\u9644\u8fd1\u6218\u5229\u54c1\u9ad8\u4eae\u5e76\u53ea\u663e\u793a\u8eab\u8fb9\u7269\u54c1\uff1b\u4e39\u56fe\u6253\u5f00\u65f6\u6e38\u620f\u7ee7\u7eed\u8fd0\u884c\u4e0d\u6682\u505c\uff1b\u5e27\u7387\u4e0d\u56de\u9000\u3002"),
     ("V2.20", "\u8865\u4e01\uff1a\u4fee\u57fa\u7840\u5c5e\u6027\u4e0a\u9650\u5728\u9ad8\u8f6e\u56de\u6b21\u6570\u65f6\u6574\u6570\u4e58\u6d6e\u70b9\u6ea2\u51fa\u4f1a\u5d29\uff08\u6539\u4e3a\u7eaf\u6574\u6570\u8ba1\u7b97\uff09\uff1b\u65b0\u589e X \u952e\u300c\u5386\u7ec3\u6218\u7ee9\u300d\u9762\u677f\uff0c\u6c47\u603b\u51fb\u6740\u3001\u6389\u843d\u3001\u670d\u4e39\u3001\u8f6e\u56de\u3001PVP\u3001\u574a\u5e02\u3001\u5728\u7ebf\u4e0e\u6302\u673a\u65f6\u957f\uff1b\u5e27\u7387\u4e0d\u56de\u9000\u3002"),
     ("V2.19", "\u8865\u4e01\uff1a\u7075\u5ba0\u6280\u80fd\u73b0\u5728\u4f1a\u6253\u771f\u4eba\u4e0e\u6563\u4fee\uff08\u4ee5\u524d\u53ea\u8ba4\u91ce\u5996\uff0c\u540c\u4fee\u7ad9\u65c1\u8fb9\u6253\u4e0d\u7740\uff09\uff1b\u4e39\u56fe\u6539\u6210\u6574\u56fe\u94fa\u6ee1\u3001\u4e0d\u518d\u4ee5\u73a9\u5bb6\u4e3a\u4e2d\u5fc3\u8ddf\u7740\u8dd1\uff0c\u5e76\u753b\u51fa\u6563\u4fee\uff08\u6a59\u70b9\uff09\u4e0e\u5176\u4ed6\u540c\u4fee\uff08\u84dd\u70b9\uff09\uff0c\u9875\u811a\u663e\u793a\u5728\u7ebf\u4e0e\u6218\u529b\u3002"),
     ("V2.18", "\u8865\u4e01\uff1a\u4fee F \u952e\u62fe\u4e0d\u4e86\u88c5\u5907\uff08\u62fe\u53d6\u51fd\u6570\u53ea\u8ba4\u4e39\u836f\uff0c\u5730\u4e0a\u7684\u88c5\u5907\u53ea\u80fd\u8e29\u7740\u81ea\u52a8\u62ff\uff09\uff0c\u73b0\u5728\u4e39\u836f\u88c5\u5907\u4e00\u8d77\u62fe \u5e76\u5206\u522b\u8ba1\u6570\uff1b\u65b0\u589e\u5de6\u4fa7\u300c\u5730\u4e0a\u6218\u5229\u54c1\u300d\u6846\uff0c\u5b9e\u65f6\u5217\u51fa\u8eab\u8fb9\u6389\u843d\u7684\u540d\u79f0\u3001\u6570\u91cf\u4e0e\u8ddd\u79bb\uff1b\u8f6e\u56de\u4e0a\u9650\u63d0\u5230 100 \u6b21\uff0c\u6bcf\u6b21\u95e8\u69db\u4e3a\u4e0a\u6b21\u7684 25000 \u500d\uff0c\u5230\u9876\u63d0\u793a\u4e0d\u53ef\u8f6e\u56de\uff1b\u6218\u529b\u786c\u4e0a\u9650\u53d6\u6d88\uff0c\u6539\u4e3a\u300c\u57fa\u7840\u5c5e\u6027\u4e0a\u9650\u300d\u2014\u2014\u57fa\u7840\u5c5e\u6027\u5230\u9876\u53ea\u5403\u5c5e\u6027\u4e39\u80fd\u9876\u5f00\uff08\u6bcf\u9897 +2% \u4e0a\u9650\uff09\uff0c\u88c5\u5907\u52a0\u7684\u5c5e\u6027\u4e0d\u53d7\u8fd9\u4e2a\u4e0a\u9650\u9650\u5236\uff1b\u4fee\u5730\u56fe\u9875\uff08K\uff09\u4e0d\u663e\u793a\u5728\u7ebf\u4eba\u6570\uff0c\u73b0\u5728\u663e\u793a\u672c\u56fe/\u4e16\u754c\u4eba\u6570\u4e0e\u6218\u529b\u3002"),
@@ -872,6 +873,7 @@ class Game:
         self.root.bind('<KeyPress>', self.on_down)
         self.root.bind('<KeyRelease>', self.on_up)
         self.cv.bind('<Motion>', self.on_move)
+        self.root.bind('<Button-1>', self.on_click)
         self.root.bind('<MouseWheel>', lambda e: self.wheel(-2 if e.delta > 0 else 2))
         self.root.bind('<Button-4>', lambda e: self.wheel(-2))
         self.root.bind('<Button-5>', lambda e: self.wheel(2))
@@ -1813,6 +1815,44 @@ class Game:
                                   fill=col, font=(F, 10, 'bold'), tags=('game',))
         self.texts.append({'x': v['x'], 'y': v['y'] - 20, 'id': tid, 't': 0.7})
 
+    def on_click(self, e):
+        self.act_t = 0.0
+        if self.scene != 'play' or self.gl_busy():
+            return
+        self.mx, self.my = e.x / getattr(self, 'sc', 1), e.y / getattr(self, 'sc', 1)
+        self.aim = math.atan2(self.my - CY, self.mx - W // 2)
+        self.click_attack()
+
+    def click_attack(self):
+        if self.scene != 'play' or self.gl_busy():
+            return
+        atk = self.stats()[0]
+        best = None
+        bd = 1e18
+        for e in self.enemies:
+            if e.get('ai') is None:
+                continue
+            d = math.hypot(e['x'] - self.px, e['y'] - self.py)
+            da = abs((math.atan2(e['y'] - self.py, e['x'] - self.px) - self.aim + math.pi)
+                     % (2 * math.pi) - math.pi)
+            if da < 0.8 and d < 190 and d < bd:
+                bd, best = d, e
+        if best is not None:
+            base = ((atk - best['tier'] * 2) * (1 + self.dmgk) * random.uniform(0.95, 1.05))
+            if random.random() < self.crit:
+                base *= 2
+            dmg = max(1, int(base))
+            best['hp'] -= dmg
+            best['hit'] = 0.15
+            best['aggro'] = 1
+            self.sfx('hit')
+            self.spark(best['x'], best['y'], 5, '#ffd166')
+            tid = self.cv.create_text(0, 0, text=fmtn(dmg), fill='#ffd166',
+                                      font=(F, 10, 'bold'), tags=('game',))
+            self.texts.append({'x': best['x'], 'y': best['y'] - 18, 'id': tid, 't': 0.7})
+            return
+        self.pvp_attack()
+
     def pvp_attack(self):
         tgt = None
         for k, v in list(getattr(self, 'peers', {}).items()):
@@ -1940,9 +1980,25 @@ class Game:
                  % (st['name'], k, n, fmtn(cost)))
         return True
 
+    def merge_piles(self, span=60):
+        piles = [it for it in self.items if it['kind'] == 'pill']
+        for i, a in enumerate(piles):
+            if a not in self.items:
+                continue
+            for b in piles[i + 1:]:
+                if b not in self.items or a['name'] != b['name']:
+                    continue
+                if math.hypot(a['x'] - b['x'], a['y'] - b['y']) <= span:
+                    a['mul'] = max(1, int(a.get('mul', 1))) + max(1, int(b.get('mul', 1)))
+                    self.items.remove(b)
+                    self.cv.delete(b['id'])
+
     def pickup_near(self, rad=180):
+        self.merge_piles(60)
         got = 0
         geq = 0
+        units = 0
+        taken = {}
         for it in self.items[:]:
             if it['kind'] not in ('pill', 'eq'):
                 continue
@@ -1950,19 +2006,34 @@ class Game:
                 continue
             if math.hypot(it['x'] - self.px, it['y'] - self.py) > rad:
                 continue
-            self.items.remove(it)
-            self.cv.delete(it['id'])
             if it['kind'] == 'eq':
+                self.items.remove(it)
+                self.cv.delete(it['id'])
+                self.pickup(it)
                 geq += 1
-            self.pickup(it)
+                got += 1
+                continue
+            nm = it['name']
+            mul = max(1, int(it.get('mul', 1)))
+            take = min(mul, 300 - taken.get(nm, 0))
+            if take <= 0:
+                continue
+            self.pickup(it, take)
+            taken[nm] = taken.get(nm, 0) + take
+            units += take
+            if take < mul:
+                it['mul'] = mul - take
+            else:
+                self.items.remove(it)
+                self.cv.delete(it['id'])
             got += 1
-            if got >= 40:
+            if got >= 200:
                 break
         self.gl_sig = None
         if got:
             part = []
-            if got - geq:
-                part.append("\u4e39\u836f \u00d7%d" % (got - geq))
+            if units:
+                part.append("\u4e39\u836f \u00d7%d" % units)
             if geq:
                 part.append("\u88c5\u5907 \u00d7%d" % geq)
             self.say("\u62fe\u53d6 " + "\u3000".join(part))
@@ -1972,7 +2043,7 @@ class Game:
         c = self.cv
         self.gl_bg = c.create_rectangle(0, 0, 0, 0, fill='#0b0a08', outline='#3a2e1a',
                                         width=1, tags=('glbox',), state='hidden')
-        self.gl_t = c.create_text(0, 0, text="\u5730\u4e0a\u6218\u5229\u54c1",
+        self.gl_t = c.create_text(0, 0, text="\u9644\u8fd1\u6218\u5229\u54c1",
                                   fill='#c8a04a', anchor='w', font=(F, 10, 'bold'),
                                   tags=('glbox',), state='hidden')
         self.gl_k = c.create_text(0, 0, text="F \u62fe\u53d6", fill='#7fae94', anchor='e',
@@ -2015,6 +2086,8 @@ class Game:
         lst = []
         for it in self.items:
             d = math.hypot(it['x'] - self.px, it['y'] - self.py)
+            if d > 180:
+                continue
             if it['kind'] == 'pill':
                 nm = it['name']
                 n = max(1, int(it.get('mul', 1)))
@@ -2458,6 +2531,8 @@ class Game:
         self.break_ready = 0
         self.grow = 0.0
         self.quench_n = 0
+        self.inv = {}
+        self.inv_t = 0.0
         self.st = self.stats()
         self.lun_fx()
         self.maxhp = self.stats()[2]
@@ -4461,45 +4536,21 @@ class Game:
         lv = self.pets[self.pet]
         atk = self.st[0]
         near = [e for e in self.enemies
-                if math.hypot(e['x'] - self.px, e['y'] - self.py) < 430]
-        pnear = []
-        for _k, _v in list(getattr(self, 'peers', {}).items()):
-            if _v.get('m') != self.map_i or time.time() - _v['t'] > 12:
-                continue
-            _d = math.hypot(_v['x'] - self.px, _v['y'] - self.py)
-            if _d < 430:
-                pnear.append((_d, _k, _v))
-        if kind in ('nuke', 'aoe') and not near and not pnear:
+                if not e.get('ai') and math.hypot(e['x'] - self.px, e['y'] - self.py) < 430]
+        if kind in ('nuke', 'aoe') and not near:
             return False
         if kind == 'heal' and self.hp > self.maxhp * 0.55 and self.poison < 5:
             return False
         mult = 1.0 + 0.05 * lv
         if kind == 'nuke':
             d = max(1, int(atk * val * mult))
-            best = None
-            if near:
-                _e = min(near, key=lambda v: math.hypot(v['x'] - self.px, v['y'] - self.py))
-                best = (math.hypot(_e['x'] - self.px, _e['y'] - self.py), 0, _e)
-            if pnear:
-                _pd, _pk, _pv = min(pnear, key=lambda z: z[0])
-                if best is None or _pd < best[0]:
-                    best = (_pd, 1, (_pk, _pv))
-            if best is None:
-                return False
-            if best[1] == 0:
-                t = best[2]
-                t['hp'] -= d
-                t['hit'] = 0.15
-                t['aggro'] = 1
-                ex, ey = t['x'], t['y']
-                tid = self.cv.create_text(0, 0, text="%s %s" % (nm, fmtn(d)), fill='#ffd166',
-                                          font=(F, 10, 'bold'), tags=('game',))
-            else:
-                _pk, _pv = best[2]
-                ex, ey = _pv['x'], _pv['y']
-                self.pvp_dmg(_pk, _pv, d, '#ffd166', nm)
-                tid = self.cv.create_text(0, 0, text="%s %s" % (nm, fmtn(d)), fill='#ffd166',
-                                          font=(F, 10, 'bold'), tags=('game',))
+            t = min(near, key=lambda v: math.hypot(v['x'] - self.px, v['y'] - self.py))
+            t['hp'] -= d
+            t['hit'] = 0.15
+            t['aggro'] = 1
+            ex, ey = t['x'], t['y']
+            tid = self.cv.create_text(0, 0, text="%s %s" % (nm, fmtn(d)), fill='#ffd166',
+                                      font=(F, 10, 'bold'), tags=('game',))
             self.texts.append({'x': ex, 'y': ey - 26, 'id': tid, 't': 0.8})
             self.spark(ex, ey, 6, '#ffd166')
         elif kind == 'aoe':
@@ -4510,10 +4561,6 @@ class Game:
                     e['hp'] -= d
                     e['hit'] = 0.15
                     e['aggro'] = 1
-                    n += 1
-            for _pd, _pk, _pv in pnear:
-                if _pd < 240:
-                    self.pvp_dmg(_pk, _pv, d, '#ff9a5c', nm)
                     n += 1
             self.spark(self.px, self.py, 14, '#ff9a5c')
             tid = self.cv.create_text(0, 0, text="%s %s\u00d7%d" % (nm, fmtn(d), n),
@@ -4551,10 +4598,11 @@ class Game:
             return False
         return True
 
-    def pickup(self, it):
+    def pickup(self, it, n=None):
         if it['kind'] == 'pill':
             self.sfx('drop')
-            n = max(1, int(it.get('mul', 1)))
+            if n is None:
+                n = max(1, int(it.get('mul', 1)))
             self.inv[it['name']] = self.inv.get(it['name'], 0) + n
             self.pill_get += 1
             self.say("\u7206\u4e39\uff1a\u83b7\u5f97\u3010%s\u3011%s%s" % (it['name'], ('x%d' % n) if n > 1 else '',
@@ -4860,6 +4908,8 @@ class Game:
             near = None
             best = 999
             for e in self.enemies:
+                if e.get('ai') is not None:
+                    continue
                 d = math.hypot(e['x'] - self.px, e['y'] - self.py)
                 da = abs((math.atan2(e['y'] - self.py, e['x'] - self.px) - self.aim + math.pi)
                          % (2 * math.pi) - math.pi)
@@ -4893,8 +4943,6 @@ class Game:
                                           fill=('#ffd166' if crit else '#ffeab4'),
                                           font=(F, 11 if crit else 10, 'bold'), tags=('game',))
                 self.texts.append({'x': near['x'], 'y': near['y'] - 18, 'id': tid, 't': 0.7})
-            elif self.pvp_cd <= 0 and not MAPS[self.map_i].get('tower'):
-                self.pvp_attack()
 
         if self.pet and self.pets.get(self.pet):
             lv = self.pets[self.pet]
@@ -5547,6 +5595,11 @@ class Game:
             if it.get('offs'):
                 it['offs'] = False
                 c.itemconfigure(it['id'], state='normal')
+            near = math.hypot(it['x'] - self.px, it['y'] - self.py) <= 180
+            if it.get('hl') != near:
+                it['hl'] = near
+                c.itemconfigure(it['id'], outline=('#f0d79b' if near else '#55504a'),
+                                width=(2 if near else 1))
             pos = (round(sx), round(sy))
             if it.get('pos') == pos:
                 continue
@@ -5806,7 +5859,7 @@ class Game:
                                        tags=('pausetag',))
                     c.create_text(W // 2, CY - 208, text="\u5df2\u6682\u505c\u3000\u7a7a\u683c\u7ee7\u7eed", fill='#e8d08a',
                                   font=(F, 18, 'bold'), tags=('pausetag',))
-            if not self.show_map and not self.paused and not self.show_info:
+            if not self.paused and not self.show_info:
                 self.update(dt)
             if self.show_info:
                 c = self.cv
@@ -6060,6 +6113,7 @@ class Game:
         self.mapi_off = 0
         self.mcnt = {}
         self.mapi_draw()
+        self.mapi_counts()
         c.tag_raise('mapi')
 
     def mapi_draw(self):
@@ -6235,15 +6289,10 @@ class Game:
         if not ids:
             return
         c = self.cv
-        cache = getattr(self, 'mcnt_txt', None)
-        if cache is None:
-            cache = self.mcnt_txt = {}
         for i, oid in ids.items():
             try:
                 txt = "\u5728\u7ebf %d \u4eba" % self.map_online(i)
-                if cache.get(i) != txt:
-                    cache[i] = txt
-                    c.itemconfigure(oid, text=txt)
+                c.itemconfigure(oid, text=txt)
             except Exception:
                 return
         fid = getattr(self, 'mfoot', None)
@@ -6266,6 +6315,7 @@ class Game:
             return
         self.mapi_off = max(0, getattr(self, 'mapi_off', 0) + dv)
         self.mapi_draw()
+        self.mapi_counts()
 
     def toggle_dgmap(self):
         self.show_dg = not getattr(self, 'show_dg', False)
