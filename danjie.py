@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.15'
+VER = 'V2.16'
 UPDATE_URL = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -36,6 +36,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+    ("V2.16", "\u8865\u4e01\uff1a\u4fee\u597d\u6392\u884c\u699c\u2014\u2014\u6b64\u524d\u6253\u5f00\u6392\u884c\u699c\u65f6\u53d6\u9519\u5b57\u6bb5\u76f4\u63a5\u62a5\u9519\uff0c\u81ea\u5df1\u7684\u540d\u5b57\u4e5f\u4ece\u4e0d\u4e0a\u699c\uff0c\u73b0\u5728\u80fd\u6b63\u5e38\u4e0a\u699c\u5e76\u663e\u793a\u540d\u6b21\uff1b\u4fee\u597d\u51fa\u5854\u6f0f\u6d1e\u2014\u2014\u5728\u901a\u5929\u5854\u6216\u79d8\u5883\u91cc\u7528\u5730\u56fe\u8be6\u60c5\u7684\u300c\u53bb\u4e0b\u4e00\u7ad9\uff0f\u53bb\u6700\u9ad8\u56fe\u300d\u4f20\u9001\uff0c\u526f\u672c\u72b6\u6001\u4f1a\u88ab\u5e26\u51fa\u5854\u5916\uff0c\u91ce\u5916\u4ece\u6b64\u4e0d\u518d\u5237\u602a\uff0c\u73b0\u5728\u4f20\u9001\u65f6\u81ea\u52a8\u7ed3\u7b97\u526f\u672c\uff1b\u65b0\u589e\u5996\u8c31\uff08L \u952e\uff09\u2014\u2014\u6309\u5996\u7edf\u8ba1\u65a9\u6740\u6570\uff0c\u6bcf\u53ea\u5996\u5341\uff0f\u4e94\u5341\uff0f\u4e8c\u767e\uff0f\u516b\u767e\u65a9\u5404\u5f97\u4e39\u5143\uff0c\u516b\u767e\u65a9\u989d\u5916\u6dec\u4f53 +0.5%\uff0c\u9762\u677f\u53ef\u770b\u5b8c\u6210\u5ea6\u3001\u8fdb\u5ea6\u6761\u4e0e\u4e0b\u4e00\u6863\u76ee\u6807\uff0c\u52a8\u4f5c\u6761\u4e5f\u52a0\u4e86\u5165\u53e3\uff1b\u5730\u56fe\u8be6\u60c5\u7684\u5728\u7ebf\u4eba\u6570\u6539\u4e3a\u53d8\u5316\u624d\u5237\u65b0\uff0c\u5e27\u8c03\u5ea6\u6309\u5b9e\u9645\u8017\u65f6\u8865\u8db3\u5341\u516d\u6beb\u79d2\uff0c\u5168\u573a\u666f\u771f\u673a\u5e27\u7387\u4e0d\u56de\u9000\u3002"),
     ("V2.15", "\u5927\u66f4\u65b0\u00b7\u4e39\u9053\u9769\u65b0\uff1a\u5220\u9664\u4e39\u706b\uff0c\u6539\u4e3a\u5e38\u9a7b\u300c\u7075\u5149\u300d\u2014\u2014\u82b1\u516b\u767e\u4e39\u5143\u89e3\u9501\uff0c\u653b\u51fb\u81ea\u52a8\u89e6\u53d1\u8303\u56f4\u4f24\u5bb3\uff0c\u670d\u4e39\u6536\u76ca +25%\uff0c\u51b7\u5374\u5341\u4e8c\u79d2\uff0c\u5f00\u5173\u4e0e\u5012\u8ba1\u65f6\u90fd\u663e\u793a\u5728\u5e95\u90e8\u52a8\u4f5c\u6761\u3002\u670d\u4e39\u4e0d\u518d\u6512\u4fee\u4e3a\uff0c\u6240\u6709\u4e39\u836f\u5165\u53e3\u5373\u52a0\u6c38\u4e45\u57fa\u7840\u5c5e\u6027\uff08\u653b\u51fb/\u9632\u5fa1/\u6c14\u8840\uff09\uff0c\u5883\u754c\u6539\u4e3a\u5bf9\u6807\u6218\u529b\u81ea\u52a8\u664b\u5347\uff0c\u6218\u529b\u591f\u5c31\u5f53\u573a\u7834\u5883\u5e76\u6ee1\u8840\uff1b\u602a\u4f24\u53bb\u6389\u6bcf\u4e0b\u81f3\u5c11\u767e\u5206\u4e4b\u4e00\u7684\u4fdd\u5e95\uff0c\u6539\u4e3a\u6309\u56fe\u7ea7\u63d0\u9ad8\u5c0f\u602a\u653b\u51fb\uff0c\u9ad8\u56fe\u7ad9\u6869\u4f1a\u66f4\u75bc\u3002\u4e00\u952e\u670d\u4e39\u9002\u914d\u5168\u90e8\u4e39\u836f\uff08\u542b\u500d\u7387\u4e39\u4e0e\u5404\u56fe\u4e13\u5c5e\u4e39\uff09\uff0c\u5168\u7a0b\u4e0d\u5f39\u5b57\u5e55\u53ea\u7559\u4e00\u6761\u6c47\u603b\u3002\u9274\u5b9a\u53f0\u91cd\u505a\uff1a\u4e0a\u534a\u5c4f\u5355\u5217\u5df2\u7a7f\u6234\u516d\u4ef6\uff0c\u4e0b\u534a\u5c4f\u80cc\u5305\u516b\u4ef6\uff0c\u70b9\u88c5\u5907\u770b\u8be6\u60c5\u3001\u70b9\u8bcd\u6761\u5c55\u5f00\u6548\u679c\u8bf4\u660e\u3002\u53f3\u4fa7\u4e8b\u4ef6\u680f\u53ef\u70b9\u5f00\u4e8b\u4ef6\u7c3f\uff0c\u5341\u516d\u884c\u4e00\u9875\u6eda\u8f6e\u7ffb\u9875\u3002\u65b0\u589e\u4e09\u5957\u968f\u56fe\u5207\u6362\u7684\u80cc\u666f\u66f2\uff08\u6e05\u5fc3/\u6218\u610f/\u5e7d\u51a5\uff09\u4e0e\u547d\u4e2d\u3001\u62fe\u4e39\u3001\u7834\u5883\u3001\u5012\u5730\u3001\u62bd\u5956\u7b49\u97f3\u6548\uff0c\u53ef\u5728\u8bbe\u7f6e\u91cc\u5355\u72ec\u5173\u95ed\u3002\u5341\u56db\u53ea\u7075\u5ba0\u5404\u6709\u72ec\u95e8\u6280\u80fd\uff08\u6251\u6740\u3001\u707c\u70e7\u3001\u56de\u8840\u3001\u51cf\u4f24\u3001\u52a0\u66b4\u51fb\u3001\u5410\u4e39\u5143\u3001\u6e05\u4e39\u6bd2\uff09\uff0c\u9762\u677f\u5199\u660e\u6548\u679c\u3002\u65b0\u589e\u4e39\u5143\u62bd\u5956\u6d3b\u52a8\uff1a\u5355\u62bd\u4e24\u767e\u3001\u5341\u8fde\u4e00\u5343\u516b\uff0c\u5956\u6c60\u542b\u500d\u7387\u4e39\u3002\u5012\u5730\u6539\u4e3a\u4e39\u836f\u5c3d\u6570\u7206\u843d\u539f\u5730\uff0c\u6309 F \u6361\u56de\uff0c\u4e0d\u518d\u88ab\u9644\u8fd1\u6563\u4fee\u541e\u6389\u3002\u4e09\u5c0a\u6563\u4fee\u6539\u4e3a\u88ab\u6253\u624d\u8fd8\u624b\uff0c\u6309\u5e8f\u9010\u56fe\u5de1\u903b\u3001\u6bcf\u56fe\u4e00\u4e2a\u65f6\u8fb0\uff0c\u5728\u7ebf\u4eba\u6570\u628a\u5b83\u4eec\u7b97\u8fdb\u53bb\u3002\u4fee\u597d\u6ca1\u6309 F \u4e5f\u4f1a\u81ea\u52a8\u5438\u4e39\u7684\u95ee\u9898\uff0c\u73b0\u5728\u53ea\u6709\u6302\u673a\u624d\u81ea\u52a8\u62fe\u53d6\u3002\u8d5b\u5b63\u6d3b\u52a8\u6362\u70bc\u4f53\u5b63\uff1a\u5168\u670d\u670d\u4e39\u6536\u76ca \u00d71.2\uff0c\u65b0\u589e\u7075\u5149\u521d\u542f\u3001\u7075\u5149\u8361\u5996\u4e8c\u767e\u3001\u62bd\u5956\u4e8c\u5341\u6b21\u3001\u672c\u5b63\u670d\u4e39\u4e94\u767e\u56db\u6761\u8d5b\u5b63\u6210\u5c31\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ("V2.05", "\u8865\u4e01\uff1a\u628a\u754c\u9762\u91cc\u7684\u82f1\u6587\u7f29\u5199\u79f0\u547c\u6539\u6210\u4e2d\u6587\u300c\u6563\u4fee\u300d\uff0c\u5de1\u903b\u3001\u4e70\u4e39\u3001\u88ab\u51fb\u5012\u7b49\u63d0\u793a\u4e0e\u66f4\u65b0\u8bf4\u660e\u4e0d\u518d\u51fa\u73b0\u82f1\u6587\uff1b\u73a9\u6cd5\u4e0e V2.04 \u5b8c\u5168\u4e00\u81f4\uff0c\u5e27\u7387\u6301\u5e73"),
     ("V2.04", "\u5927\u66f4\u65b0\uff1a\u65b0\u589e\u4e71\u6597\u73a9\u6cd5\u2014\u2014\u540c\u56fe\u91cc\u7684\u540c\u4fee\u73b0\u5728\u80fd\u4e92\u76f8\u780d\uff0c\u780d\u4e2d\u6389\u8840\u3001\u6309\u767e\u5206\u6bd4\u51cf\u4f24\uff0c\u88ab\u6253\u5012\u7684\u4eba\u80cc\u5305\u91cc\u7684\u4e39\u836f\u5168\u90e8\u7206\u51fa\u6765\u5f52\u80dc\u8005\uff0c\u5012\u5730\u5f53\u573a\u6ee1\u8840\u590d\u6d3b\u53ea\u843d\u4e00\u5c42\u865a\u5f31\uff0c\u4e0d\u4f1a\u5361\u5728\u6b7b\u5faa\u73af\u91cc\u3002\u540c\u6b65\u4e0a\u7ebf\u4e09\u5c0a\u6563\u4fee\u5251\u75f4\u00b7\u65e0\u6daf\u3001\u7434\u9b54\u00b7\u758f\u5f71\u3001\u5200\u72c2\u00b7\u65ad\u5cb3\uff0c\u5404\u6309\u81ea\u8eab\u6218\u529b\u6311\u4e00\u5f20\u591f\u683c\u7684\u56fe\u5de1\u903b\uff0c\u4e00\u4e2a\u65f6\u8fb0\u6362\u4e00\u5f20\uff0c\u8def\u4e0a\u89c1\u4eba\u5c31\u6253\uff1b\u5b83\u4eec\u6253\u51fa\u7684\u4e39\u836f\u4f1a\u5148\u7b49\u96f6\u70b9\u4e00\u79d2\u518d\u6361\uff0c\u624b\u5feb\u53ef\u4ee5\u5148\u62a2\uff0c\u62a2\u5230\u624b\u7684\u4f1a\u5b58\u8fdb\u81ea\u5df1\u56ca\u4e2d\uff0c\u4f60\u6253\u5012\u5b83\u5c31\u5168\u7206\u51fa\u6765\uff0c\u9760\u8fd1\u6309 F \u80fd\u82b1\u4e39\u5143\u628a\u5b83\u62a2\u6765\u7684\u4e39\u4e70\u56de\u6765\u3002\u901a\u5929\u5854\u6539\u6210\u4e92\u4e0d\u53ef\u89c1\uff0c\u5854\u91cc\u5404\u722c\u5404\u7684\u3002\u65b0\u589e\u4e16\u754c\u804a\u5929\u9891\u9053\uff1a\u53f3\u4fa7\u300c\u804a\u5929\u300d\u6309\u94ae\u5f00\u9762\u677f\uff0c\u8f93\u5165\u6846\u56de\u8f66\u53d1\u8a00\uff0c\u53e6\u914d\u4e09\u6761\u5feb\u6377\u77ed\u8bed\uff0c\u5168\u670d\u540c\u9891\u53ef\u89c1\uff0c\u804a\u5929\u540c\u65f6\u8fdb\u53f3\u4fa7\u4e8b\u4ef6\u680f\u3002F \u952e\u5c31\u5730\u62fe\u4e39\uff0c\u8eab\u8fb9\u4e00\u5708\u4e39\u836f\u4e00\u628a\u6293\uff0c\u6302\u673a\u65f6\u81ea\u52a8\u62fe\u53d6\u3002\u66f4\u65b0\u65e5\u5fd7\u6bcf\u6761\u90fd\u80fd\u70b9\u5f00\u770b\u5168\u6587\uff0c\u6eda\u8f6e\u7ffb\u9875\u3002\u8d5b\u5b63\u9762\u677f\u6539\u6210\u6ed1\u52a8\u5217\u8868\uff0c\u4e8c\u5341\u591a\u6761\u6210\u5c31\u6eda\u8f6e\u7ffb\u9875\u3001\u53f3\u4fa7\u7bad\u5934\u4e5f\u884c\uff0c\u4e0d\u518d\u9876\u5230\u52a8\u4f5c\u6761\u3002\u8d5b\u5b63\u6d3b\u52a8\u6362\u6210\u4e71\u6597\u5b63\uff1a\u540c\u4fee\u6597\u6cd5\u3001\u51fb\u6740\u540c\u4fee\u3001\u4e16\u754c\u9891\u9053\u53d1\u8a00\u4e09\u6761\u8d5b\u5b63\u6210\u5c31\u4e0a\u7ebf\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
@@ -786,6 +787,9 @@ SFX_DEF = {'hit': (520.0, 180.0, 0.09, 'noise'), 'drop': (880.0, 1320.0, 0.12, '
            'ui': (700.0, 700.0, 0.05, 'tone'), 'lot': (600.0, 1400.0, 0.4, 'bell')}
 
 
+MK_MS = [(10, 30), (50, 120), (200, 400), (800, 1500)]
+
+
 def base_power(tier):
     if tier <= 16:
         batk, bdf, bhp = 12 + 2 * tier, 3 + tier, 100 + 45 * tier
@@ -875,6 +879,7 @@ class Game:
         self.appr_shot = ('--appr' in sys.argv)
         self.newmap_shot = ('--newmap' in sys.argv)
         self.log_shot = 1 if ('--log' in sys.argv) else 0
+        self.fol_shot = ('--folio' in sys.argv)
         self.upd_test = ('--upd' in sys.argv)
         if '--install' in sys.argv:
             try:
@@ -1167,6 +1172,8 @@ class Game:
         self.dmgk = 0.0
         self.sb = 0.0
         self.kills = 0
+        self.mk = {}
+        self.mkc = []
         self.drops = 0
         self.eaten = 0
         self.enemies = []
@@ -1417,6 +1424,9 @@ class Game:
             self.play_t = max(0.0, float(d.get('play', 0)))
             self.tw_floor = max(0, int(d.get('twf', 0)))
             self.achd = [str(v) for v in d.get('achd', [])]
+            self.mk = {str(k): max(0, int(v)) for k, v in (d.get('mk') or {}).items()
+                       if int(v) > 0}
+            self.mkc = [str(v) for v in d.get('mkc', [])]
             self.dct = {k: max(0, int(v)) for k, v in d.get('dct', {}).items()}
             self.ddate = str(d.get('ddate', ''))
             self.ddone = [str(v) for v in d.get('ddone', [])]
@@ -1471,6 +1481,7 @@ class Game:
              'twf': self.tw_floor, 'achd': self.achd, 'dct': self.dct, 'ddate': self.ddate,
              'ddone': self.ddone, 'bdn': self.bdn, 'name': self.pname, 'sk': self.sv_key,
              'inb': getattr(self, 'inv_by', ''), 'ing': getattr(self, 'inv_got', 0),
+             'mk': self.mk, 'mkc': self.mkc,
              'ts': round(time.time(), 1),
              'cfg': [1 if self.music_on else 0, 1 if self.auto_eat else 0,
                      1 if self.cone_on else 0, 1 if getattr(self, 'sfx_on', True) else 0]}
@@ -2921,6 +2932,102 @@ class Game:
                    AFFIX_DESC.get(kd, ""))
         self.say("\u8bcd\u6761 %s\uff1a%s" % (name, AFFIX_DESC.get(kd, "")))
 
+    def mk_add(self, nm):
+        if not nm:
+            return
+        self.mk[nm] = self.mk.get(nm, 0) + 1
+        n = self.mk[nm]
+        for need, yuan in MK_MS:
+            k = '%s|%d' % (nm, need)
+            if n < need or k in self.mkc:
+                continue
+            self.mkc.append(k)
+            self.yuan += yuan
+            sub = "\u4e39\u5143 +%d" % yuan
+            if need >= 800:
+                self.grow += 0.005
+                sub += "\u3000\u6dec\u4f53 +0.50%"
+                self.st = self.stats()
+            self.toast("\u5996 \u8c31", "%s \u65a9 %d" % (nm, need), sub)
+            self.say("\u5996\u8c31\u3010%s\u3011\u65a9 %d\u3000%s" % (nm, need, sub))
+        if getattr(self, 'show_folio', False):
+            self.draw_folio()
+
+    def fol_rows(self):
+        names = []
+        for mp in MAPS:
+            if mp.get('mob'):
+                names.append(mp['mob'][0])
+            if mp.get('boss'):
+                names.append(mp['boss'][0])
+        seen = set()
+        rows = []
+        for nm in names:
+            if nm in seen:
+                continue
+            seen.add(nm)
+            rows.append((nm, int(self.mk.get(nm, 0))))
+        rows.sort(key=lambda v: (-v[1], v[0]))
+        return rows
+
+    def toggle_folio(self):
+        self.show_folio = not getattr(self, 'show_folio', False)
+        self.fol_off = 0
+        self.draw_folio()
+
+    def folio_scroll(self, dv):
+        if not getattr(self, 'show_folio', False):
+            return
+        self.fol_off = max(0, getattr(self, 'fol_off', 0) + dv)
+        self.draw_folio()
+
+    def draw_folio(self):
+        c = self.cv
+        c.delete('folp')
+        if not getattr(self, 'show_folio', False):
+            return
+        x0, y0, w0, h0 = 200, 130, 800, 496
+        c.create_rectangle(x0 - 8, y0 - 36, x0 + w0 + 8, y0 + h0, fill='#0d0b08',
+                           outline='#8a6b34', width=2, tags=('folp',))
+        c.create_text(x0, y0 - 18, text="\u5996\u3000\u8c31", fill=GOLD, anchor='w',
+                      font=(F, 13, 'bold'), tags=('folp',))
+        c.create_text(x0 + w0, y0 - 18, text="L \u5173\u95ed\u3000\u6eda\u8f6e\u7ffb\u9875", fill=DIM, anchor='e',
+                      font=(F, 10), tags=('folp',))
+        rows = self.fol_rows()
+        vis = 15
+        off = max(0, min(getattr(self, 'fol_off', 0), max(0, len(rows) - vis)))
+        self.fol_off = off
+        got = 0
+        for i in range(vis):
+            if off + i >= len(rows):
+                break
+            nm, cnt = rows[off + i]
+            if cnt:
+                got += 1
+            yy = y0 + 24 + i * 29
+            nxt = 0
+            for need, yuan in MK_MS:
+                if cnt < need:
+                    nxt = need
+                    break
+            c.create_text(x0 + 10, yy, text=nm, fill=('#e0d6bc' if cnt else '#6a6458'),
+                          anchor='w', font=(F, 10, 'bold'), tags=('folp',))
+            c.create_text(x0 + 150, yy, text=("\u65a9 " + fmts(cnt)) if cnt else "\u672a\u65a9",
+                          fill='#c8b478', anchor='w', font=(F, 9), tags=('folp',))
+            c.create_rectangle(x0 + 240, yy - 5, x0 + 540, yy + 5, fill='#1a1610',
+                               outline='#3a2f1c', tags=('folp',))
+            frac = 1.0 if not nxt else min(1.0, cnt / float(nxt))
+            if frac > 0:
+                c.create_rectangle(x0 + 240, yy - 5, x0 + 240 + 300 * frac, yy + 5,
+                                   fill='#8a6b34', outline='', tags=('folp',))
+            c.create_text(x0 + 556, yy, text=("\u5df2\u6ee1" if not nxt else "\u4e0b\u4e00\u6863 %d" % nxt),
+                          fill=('#7fae94' if not nxt else '#9a9080'), anchor='w',
+                          font=(F, 9), tags=('folp',))
+        c.create_text(x0 + 10, y0 + h0 - 24,
+                      text="\u56fe\u9274 %d/%d\u3000\u6bcf\u65a9\u6ee1\u4e00\u6863\u5f97\u4e39\u5143\uff0c\u65a9\u6ee1 800 \u989d\u5916\u6dec\u4f53" % (got, len(rows)),
+                      fill='#c8b478', anchor='w', font=(F, 10), tags=('folp',))
+        c.tag_raise('folp')
+
     def toggle_events(self):
         self.show_ev = not getattr(self, 'show_ev', False)
         self.ev_off = 0
@@ -3268,6 +3375,8 @@ class Game:
         if bad:
             self.say(bad)
             return
+        if getattr(self, 'inst', None):
+            self.inst_clear()
         self.map_i = i
         self.music_switch(0 if m.get('ti', i) < 6 else (1 if m.get('ti', i) < 26 else 2))
         if m.get('season') and self.sea_days >= 27:
@@ -3397,7 +3506,8 @@ class Game:
                  ("\u670d\u4e39", 'Z', self.eat_quick), ("\u6302\u673a", 'H', self.toggle_idle),
                  ("\u6682\u505c", '', self.toggle_pause), ("\u4e00\u952e\u7194\u4e39", '', self.melt_all),
                  ("\u5206\u89e3\u5f31\u88c5", '', self.scrap_all), ("\u4e00\u952e\u670d\u4e39", '', self.eat_all),
-                 ("\u7075\u5149 \u672a\u89e3\u9501", '', self.ling_act)]
+                 ("\u7075\u5149 \u672a\u89e3\u9501", '', self.ling_act),
+                 ("\u5996\u8c31", 'L', self.toggle_folio)]
         bw, bh, gap = 84, 26, 6
         x, y = 20, H - 88
         for i, (lb, key, cmd) in enumerate(items):
@@ -3920,6 +4030,9 @@ class Game:
             if getattr(self, 'show_lot', False):
                 self.toggle_lot()
                 return
+            if getattr(self, 'show_folio', False):
+                self.toggle_folio()
+                return
             if self.show_set:
                 self.toggle_set()
                 return
@@ -3992,6 +4105,9 @@ class Game:
             return
         if k == 'j':
             self.toggle_task()
+            return
+        if k == 'l':
+            self.toggle_folio()
             return
         if k == 'o':
             self.toggle_char()
@@ -4660,6 +4776,7 @@ class Game:
                 self.say("\u6563\u4fee\u3010%s\u3011\u88ab\u4f60\u6253\u5012\u3000\u7206\u51fa\u4e39\u836f \u00d73" % st['name'])
                 continue
             self.kills += 1
+            self.mk_add(e.get('name'))
             self.sea_kill += 1
             self.sea += 1
             if e.get('inst'):
@@ -5387,6 +5504,8 @@ class Game:
             self.log_scroll(dv)
         elif getattr(self, 'show_season', False):
             self.sea_scroll(dv)
+        elif getattr(self, 'show_folio', False):
+            self.folio_scroll(dv)
         elif getattr(self, 'show_map', False) or getattr(self, 'show_info', False):
             self.mapi_scroll(dv)
 
@@ -5536,6 +5655,15 @@ class Game:
             if self.bld_shot and self.frame == 60:
                 print('near', self.near_bld(), 'act', self.bld_tip(self.near_bld() or 'x'))
                 self.bld_act()
+            if self.fol_shot and self.frame == 40:
+                self.mk = {m['mob'][0]: 260 for m in MAPS[:14] if m.get('mob')}
+                self.mk.update({m['boss'][0]: 22 for m in MAPS[:6] if m.get('boss')})
+                self.toggle_folio()
+            if self.fol_shot and self.frame >= 110:
+                self.draw_folio()
+                self.snapshot('shot_folio.png')
+                self.quit()
+                return
             if self.bld_shot and self.frame >= 90:
                 self.snapshot('shot_bld.png')
                 self.quit()
@@ -5626,7 +5754,8 @@ class Game:
             self.snapshot()
             self.quit()
             return
-        self.root.after(16, self.loop)
+        el = (time.time() - now) * 1000.0
+        self.root.after(max(1, int(16 - el)), self.loop)
 
     def snapshot(self, name=None):
         try:
@@ -5850,9 +5979,15 @@ class Game:
         if not ids:
             return
         c = self.cv
+        cache = getattr(self, 'mcnt_txt', None)
+        if cache is None:
+            cache = self.mcnt_txt = {}
         for i, oid in ids.items():
             try:
-                c.itemconfigure(oid, text="\u5728\u7ebf %d \u4eba" % self.map_online(i))
+                txt = "\u5728\u7ebf %d \u4eba" % self.map_online(i)
+                if cache.get(i) != txt:
+                    cache[i] = txt
+                    c.itemconfigure(oid, text=txt)
             except Exception:
                 return
         fid = getattr(self, 'mfoot', None)
@@ -5953,7 +6088,7 @@ class Game:
 
     def rank_push(self):
         try:
-            body = json.dumps({'n': (self.name or "\u65e0\u540d")[:12], 'lun': int(self.lun),
+            body = json.dumps({'n': (getattr(self, 'pname', '') or "\u65e0\u540d")[:12], 'lun': int(self.lun),
                                't': int(self.tier + 1), 's': int(self.sea_no or 0)}).encode()
             urllib.request.urlopen(urllib.request.Request(
                 RANK_URL, data=body, method='PUT',
@@ -5984,7 +6119,7 @@ class Game:
                            't': max(1, int(d.get('t', 1) or 1)), 's': int(d.get('s', 0) or 0)}
         out = sorted(rows.values(), key=lambda r: (-r['lun'], -r['t']))[:10]
         self.rank_rows = out
-        if any(r['n'] == (self.name or "\u65e0\u540d")[:12] for r in out):
+        if any(r['n'] == (getattr(self, 'pname', '') or "\u65e0\u540d")[:12] for r in out):
             self.sea_rk = 1
         return out
 
@@ -6010,7 +6145,7 @@ class Game:
         if not self.rank_rows:
             c.create_text(x0 + 4, y0 + 44, text="\u699c\u4e0a\u6682\u65e0\u8bb0\u5f55\u3000\u5f53\u524d\u8f6e\u56de %d \u70b9\uff0c\u53bb\u8f6e\u56de\u53f0\u5237\u8d77\u6765"
                           % self.lun, fill=DIM, anchor='w', font=(F, 10), tags=('rankp',))
-        me = (self.name or "\u65e0\u540d")[:12]
+        me = (getattr(self, 'pname', '') or "\u65e0\u540d")[:12]
         for i, r in enumerate(self.rank_rows):
             yy = y0 + 44 + i * 26
             col = GOLD if r['n'] == me else INK
@@ -6660,7 +6795,7 @@ if __name__ == '__main__':
     os.makedirs(BASE, exist_ok=True)
     SHOT_ARGS = ('--shot', '--map', '--eq', '--bag', '--idle', '--pause', '--help',
                  '--net', '--mapi', '--task', '--char', '--pnum', '--bld',
-                 '--appr', '--newmap')
+                 '--appr', '--newmap', '--folio')
     Game(shot=any(a in sys.argv for a in SHOT_ARGS)).root.mainloop()
 
 
