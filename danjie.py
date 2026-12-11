@@ -38,7 +38,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
-    ("V2.22", "\u8865\u4e01\uff1aQ \u952e\u6539\u4e3a\u4e00\u952e\u670d\u4e39\uff1b\u65b0\u589e\u5feb\u6377\u952e\u81ea\u5b9a\u4e49\u9762\u677f\uff08\u52a8\u4f5c\u680f\u300c\u5feb\u6377\u952e\u300d\u5165\u53e3\uff0c\u70b9\u9009\u52a8\u4f5c\u540e\u6309\u65b0\u952e\u7ed1\u5b9a\uff0c\u53ef\u4e00\u952e\u6062\u590d\u9ed8\u8ba4\uff09\uff1b\u5176\u4f59\u6cbf\u7528 V2.21\uff1b\u5e27\u7387\u4e0d\u56de\u9000\u3002"),
+    ("V2.22", "\u8865\u4e01\uff1aQ \u6539\u4e00\u952e\u670d\u4e39\uff1b\u65b0\u589e\u5feb\u6377\u952e\u81ea\u5b9a\u4e49\u9762\u677f\uff1bF \u6bcf\u6b21\u53ea\u62fe\u6700\u8fd1\u4e00\u5806\uff1b\u5176\u4f59\u6cbf\u7528 V2.21\uff1b\u5e27\u7387\u4e0d\u56de\u9000\u3002"),
     ("V2.20", "\u8865\u4e01\uff1a\u4fee\u57fa\u7840\u5c5e\u6027\u4e0a\u9650\u5728\u9ad8\u8f6e\u56de\u6b21\u6570\u65f6\u6574\u6570\u4e58\u6d6e\u70b9\u6ea2\u51fa\u4f1a\u5d29\uff08\u6539\u4e3a\u7eaf\u6574\u6570\u8ba1\u7b97\uff09\uff1b\u65b0\u589e X \u952e\u300c\u5386\u7ec3\u6218\u7ee9\u300d\u9762\u677f\uff0c\u6c47\u603b\u51fb\u6740\u3001\u6389\u843d\u3001\u670d\u4e39\u3001\u8f6e\u56de\u3001PVP\u3001\u574a\u5e02\u3001\u5728\u7ebf\u4e0e\u6302\u673a\u65f6\u957f\uff1b\u5e27\u7387\u4e0d\u56de\u9000\u3002"),
     ("V2.19", "\u8865\u4e01\uff1a\u7075\u5ba0\u6280\u80fd\u73b0\u5728\u4f1a\u6253\u771f\u4eba\u4e0e\u6563\u4fee\uff08\u4ee5\u524d\u53ea\u8ba4\u91ce\u5996\uff0c\u540c\u4fee\u7ad9\u65c1\u8fb9\u6253\u4e0d\u7740\uff09\uff1b\u4e39\u56fe\u6539\u6210\u6574\u56fe\u94fa\u6ee1\u3001\u4e0d\u518d\u4ee5\u73a9\u5bb6\u4e3a\u4e2d\u5fc3\u8ddf\u7740\u8dd1\uff0c\u5e76\u753b\u51fa\u6563\u4fee\uff08\u6a59\u70b9\uff09\u4e0e\u5176\u4ed6\u540c\u4fee\uff08\u84dd\u70b9\uff09\uff0c\u9875\u811a\u663e\u793a\u5728\u7ebf\u4e0e\u6218\u529b\u3002"),
     ("V2.18", "\u8865\u4e01\uff1a\u4fee F \u952e\u62fe\u4e0d\u4e86\u88c5\u5907\uff08\u62fe\u53d6\u51fd\u6570\u53ea\u8ba4\u4e39\u836f\uff0c\u5730\u4e0a\u7684\u88c5\u5907\u53ea\u80fd\u8e29\u7740\u81ea\u52a8\u62ff\uff09\uff0c\u73b0\u5728\u4e39\u836f\u88c5\u5907\u4e00\u8d77\u62fe \u5e76\u5206\u522b\u8ba1\u6570\uff1b\u65b0\u589e\u5de6\u4fa7\u300c\u5730\u4e0a\u6218\u5229\u54c1\u300d\u6846\uff0c\u5b9e\u65f6\u5217\u51fa\u8eab\u8fb9\u6389\u843d\u7684\u540d\u79f0\u3001\u6570\u91cf\u4e0e\u8ddd\u79bb\uff1b\u8f6e\u56de\u4e0a\u9650\u63d0\u5230 100 \u6b21\uff0c\u6bcf\u6b21\u95e8\u69db\u4e3a\u4e0a\u6b21\u7684 25000 \u500d\uff0c\u5230\u9876\u63d0\u793a\u4e0d\u53ef\u8f6e\u56de\uff1b\u6218\u529b\u786c\u4e0a\u9650\u53d6\u6d88\uff0c\u6539\u4e3a\u300c\u57fa\u7840\u5c5e\u6027\u4e0a\u9650\u300d\u2014\u2014\u57fa\u7840\u5c5e\u6027\u5230\u9876\u53ea\u5403\u5c5e\u6027\u4e39\u80fd\u9876\u5f00\uff08\u6bcf\u9897 +2% \u4e0a\u9650\uff09\uff0c\u88c5\u5907\u52a0\u7684\u5c5e\u6027\u4e0d\u53d7\u8fd9\u4e2a\u4e0a\u9650\u9650\u5236\uff1b\u4fee\u5730\u56fe\u9875\uff08K\uff09\u4e0d\u663e\u793a\u5728\u7ebf\u4eba\u6570\uff0c\u73b0\u5728\u663e\u793a\u672c\u56fe/\u4e16\u754c\u4eba\u6570\u4e0e\u6218\u529b\u3002"),
@@ -2006,40 +2006,39 @@ class Game:
 
     def pickup_near(self, rad=180):
         self.merge_piles(60)
+        it = None
+        bd = rad + 1
+        for x in self.items:
+            if x['kind'] not in ('pill', 'eq'):
+                continue
+            if x.get('lock', 0) > time.time():
+                continue
+            d = math.hypot(x['x'] - self.px, x['y'] - self.py)
+            if d <= rad and d < bd:
+                it, bd = x, d
+        if it is None:
+            self.gl_sig = None
+            return 0
         got = 0
         geq = 0
         units = 0
-        taken = {}
-        for it in self.items[:]:
-            if it['kind'] not in ('pill', 'eq'):
-                continue
-            if it.get('lock', 0) > time.time():
-                continue
-            if math.hypot(it['x'] - self.px, it['y'] - self.py) > rad:
-                continue
-            if it['kind'] == 'eq':
-                self.items.remove(it)
-                self.cv.delete(it['id'])
-                self.pickup(it)
-                geq += 1
-                got += 1
-                continue
-            nm = it['name']
+        if it['kind'] == 'eq':
+            self.items.remove(it)
+            self.cv.delete(it['id'])
+            self.pickup(it)
+            geq = 1
+            got = 1
+        else:
             mul = max(1, int(it.get('mul', 1)))
-            take = min(mul, 300 - taken.get(nm, 0))
-            if take <= 0:
-                continue
+            take = min(mul, 300)
             self.pickup(it, take)
-            taken[nm] = taken.get(nm, 0) + take
-            units += take
+            units = take
             if take < mul:
                 it['mul'] = mul - take
             else:
                 self.items.remove(it)
                 self.cv.delete(it['id'])
-            got += 1
-            if got >= 200:
-                break
+            got = 1
         self.gl_sig = None
         if got:
             part = []
