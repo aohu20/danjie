@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.29'
+VER = 'V2.30'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -37,6 +37,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+    ("V2.30", "\u4fee\u6b63\u66f4\u65b0\u6e05\u5355\u4f18\u5148\u5b98\u65b9\u6e90\uff0c\u907f\u514d\u4ee3\u7406\u7f13\u5b58\u65e7\u7248\uff1b\u540c\u4fee\u540d\u79f0\u4e0e\u8840\u91cf\u6b63\u5e38\u663e\u793a\u3002"),
     ("V2.29", "\u540c\u4fee\u5934\u9876\u663e\u793a\u540d\u79f0\u4e0e\u8840\u91cf\uff1b\u4f18\u5316\u591a\u4eba\u6807\u8bb0\u5237\u65b0\uff0c\u4fdd\u6301\u5e27\u673a\u5e27\u4f4d\u53d8\u5316\u624d\u66f4\u65b0\u6587\u5b57\u3002"),
     ("V2.28", "\u4fee\u6b63\u653b\u51fb\u76ee\u6807\uff1a\u5996\u517d/\u602a\u7269\u4ecd\u81ea\u52a8\u653b\u51fb\uff1b\u53ea\u6709\u9f20\u6807\u5de6\u952e\u624d\u80fd\u653b\u51fb\u6563\u4fee AI \u4e0e\u5176\u4ed6\u73a9\u5bb6\u3002"),
     ("V2.27", "\u4fee\u590d\u672a\u6309\u9f20\u6807\u5de6\u952e\u4e5f\u4f1a\u81ea\u52a8\u653b\u51fb\u7684\u95ee\u9898\uff1b\u73a9\u5bb6\u653b\u51fb\u6539\u4e3a\u4ec5\u5de6\u952e\u89e6\u53d1\uff0c\u70b9\u51fb\u53ef\u9009\u4e2d\u9644\u8fd1\u5996\u517d\u6216\u6563\u4fee\u3002"),
