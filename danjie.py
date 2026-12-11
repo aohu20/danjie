@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.24'
+VER = 'V2.25'
 UPDATE_URL = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -38,6 +38,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+    ("V2.25", "\u8f6e\u56de\u70b9\u53ea\u52a0\u6210\u5403\u4e39\u6536\u76ca\uff0c\u4e0d\u518d\u76f4\u63a5\u653e\u5927\u653b\u9632\u8840\uff1b\u4fdd\u7559\u88c5\u5907\u4f24\u5bb3\u52a0\u6210\u6e05\u7a7a\uff1b\u5176\u4f59\u6cbf\u7528 V2.24\u3002"),
     ("V2.24", "\u8f6e\u56de\u540e\u6e05\u7a7a\u88c5\u5907\u4f24\u5bb3\u52a0\u6210\uff0c\u66b4\u51fb\u4e0e\u5438\u8840\u4fdd\u7559\uff1b\u5176\u4f59\u6cbf\u7528 V2.23\u3002"),
     ("V2.23", "\u65b0\u589e60\u4e2a\u4fee\u4e3a\u5883\u754c\u4e0e100\u4e2a\u6bb5\u4f4d\uff1b\u4fee\u590dK\u56fe\u7ffb\u9875\u56fe\u53f7\u4e0e\u5728\u7ebf\u4eba\u6570\u62c6\u5206\uff1b\u7075\u5ba0\u53ea\u6253\u5996\u517d\u3001AI\u5f52\u5c5e\u62fe\u53d6\uff1b\u65e0\u6781\u9b54\u4e39\uff1b\u5feb\u6377\u952e\u9762\u677f\u6ed1\u52a8\uff1b\u5e27\u7387\u4e0d\u56de\u9000\u3002"),
     ("V2.20", "\u8865\u4e01\uff1a\u4fee\u57fa\u7840\u5c5e\u6027\u4e0a\u9650\u5728\u9ad8\u8f6e\u56de\u6b21\u6570\u65f6\u6574\u6570\u4e58\u6d6e\u70b9\u6ea2\u51fa\u4f1a\u5d29\uff08\u6539\u4e3a\u7eaf\u6574\u6570\u8ba1\u7b97\uff09\uff1b\u65b0\u589e X \u952e\u300c\u5386\u7ec3\u6218\u7ee9\u300d\u9762\u677f\uff0c\u6c47\u603b\u51fb\u6740\u3001\u6389\u843d\u3001\u670d\u4e39\u3001\u8f6e\u56de\u3001PVP\u3001\u574a\u5e02\u3001\u5728\u7ebf\u4e0e\u6302\u673a\u65f6\u957f\uff1b\u5e27\u7387\u4e0d\u56de\u9000\u3002"),
@@ -2630,9 +2631,9 @@ class Game:
                 self.build_world()
         self.save_game()
         self.toast("\u8f6e \u56de \u8f6c \u751f", "\u8f6e\u56de\u70b9 +%d\u3000\u5171 %d \u70b9" % (pts, self.lun),
-                   "\u6c38\u4e45\u5c5e\u6027 +%d%%\u3000\u7b2c %d/%d \u6b21\u8f6e\u56de" % (self.lun * 3, self.lun_n, LUN_MAX))
-        self.say("\u8f6e\u56de\u5b8c\u6210\uff1a\u5883\u754c\u5f52\u96f6\u3000\u8f6e\u56de\u70b9 +%d\uff08\u7d2f\u8ba1 %d\uff09\u3000\u6c38\u4e45\u5c5e\u6027 +%d%%\u3000\u4e0b\u6b21\u9700\u6218\u529b %s"
-                 % (pts, self.lun, self.lun * 3, fmtn(int(self.lun_pow) * LUN_STEP)))
+                   "\u5403\u4e39\u6536\u76ca +%d%%\u3000\u7b2c %d/%d \u6b21\u8f6e\u56de" % (self.lun * 5, self.lun_n, LUN_MAX))
+        self.say("\u8f6e\u56de\u5b8c\u6210\uff1a\u5883\u754c\u5f52\u96f6\u3000\u8f6e\u56de\u70b9 +%d\uff08\u7d2f\u8ba1 %d\uff09\u3000\u5403\u4e39\u6536\u76ca +%d%%\u3000\u4e0b\u6b21\u9700\u6218\u529b %s"
+                 % (pts, self.lun, self.lun * 5, fmtn(int(self.lun_pow) * LUN_STEP)))
 
     def lun_fx(self):
         c = self.cv
@@ -3539,7 +3540,7 @@ class Game:
         else:
             f = 1.5 ** (t - 16)
             batk, bdf, bhp = 44 * f, 19 * f, 820 * f
-        lm = 1.0 + 0.03 * getattr(self, 'lun', 0)
+        lm = 1.0
         atk0, df0, hp0 = batk * lm, bdf * lm, bhp * lm
         atk0 += getattr(self, 'fatk', 0)
         df0 += getattr(self, 'fdf', 0)
@@ -3558,8 +3559,7 @@ class Game:
             crit += it['crit'] * (1 + it['lv'] * 0.05)
             drain += it['drain'] * (1 + it['lv'] * 0.05)
             dmg += it['dmg'] * (1 + it['lv'] * 0.05)
-        g = (1 + self.grow) * (1 + getattr(self, 'sea_buff', 0.0)) * \
-            (1 + 0.03 * getattr(self, 'lun', 0))
+        g = (1 + self.grow) * (1 + getattr(self, 'sea_buff', 0.0))
         atk0 *= g
         df0 *= g
         hp0 *= g
