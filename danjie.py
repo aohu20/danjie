@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.30'
+VER = 'V2.31'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -37,6 +37,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+    ("V2.31", "\u4fee\u590d\u804a\u5929/PVP\u8f6e\u8be2\u963b\u585e\u5bfc\u81f4\u540c\u4fee\u8d85\u65f6\u6d88\u5931\uff1b\u540c\u4fee\u5934\u9876\u6807\u7b7e\u589e\u52a0\u8ddd\u79bb\u3002"),
     ("V2.30", "\u4fee\u6b63\u66f4\u65b0\u6e05\u5355\u4f18\u5148\u5b98\u65b9\u6e90\uff0c\u907f\u514d\u4ee3\u7406\u7f13\u5b58\u65e7\u7248\uff1b\u540c\u4fee\u540d\u79f0\u4e0e\u8840\u91cf\u6b63\u5e38\u663e\u793a\u3002"),
     ("V2.29", "\u540c\u4fee\u5934\u9876\u663e\u793a\u540d\u79f0\u4e0e\u8840\u91cf\uff1b\u4f18\u5316\u591a\u4eba\u6807\u8bb0\u5237\u65b0\uff0c\u4fdd\u6301\u5e27\u673a\u5e27\u4f4d\u53d8\u5316\u624d\u66f4\u65b0\u6587\u5b57\u3002"),
     ("V2.28", "\u4fee\u6b63\u653b\u51fb\u76ee\u6807\uff1a\u5996\u517d/\u602a\u7269\u4ecd\u81ea\u52a8\u653b\u51fb\uff1b\u53ea\u6709\u9f20\u6807\u5de6\u952e\u624d\u80fd\u653b\u51fb\u6563\u4fee AI \u4e0e\u5176\u4ed6\u73a9\u5bb6\u3002"),
@@ -1770,8 +1771,8 @@ class Game:
                     except Exception:
                         pass
                 raw = urllib.request.urlopen(urllib.request.Request(
-                    WORLD_URL + '/json?poll=1&since=15s', headers=HDR),
-                    timeout=6).read().decode('utf-8', 'ignore')
+                    WORLD_URL + '/json?poll=1&since=30s', headers=HDR),
+                    timeout=2).read().decode('utf-8', 'ignore')
                 for ln in raw.splitlines():
                     try:
                         ev = json.loads(ln)
@@ -1786,7 +1787,7 @@ class Game:
                                            'm': d.get('m', 0), 't': time.time(),
                                            'hp': d.get('hp', 0), 'mx': d.get('mx', 1),
                                            'n': str(d.get('n', ''))[:12]}
-                cut = time.time() - 20
+                cut = time.time() - 25
                 for k in [k for k, v in self.peers.items() if v['t'] < cut]:
                     self.peers.pop(k, None)
                 if now - last_pv > 3.0:
@@ -1799,8 +1800,8 @@ class Game:
 
     def _poll(self, url, kind):
         raw = urllib.request.urlopen(urllib.request.Request(
-            url + '/json?poll=1&since=15s', headers=HDR),
-            timeout=6).read().decode('utf-8', 'ignore')
+            url + '/json?poll=1&since=30s', headers=HDR),
+            timeout=2).read().decode('utf-8', 'ignore')
         for ln in raw.splitlines():
             try:
                 ev = json.loads(ln)
@@ -4318,7 +4319,7 @@ class Game:
             else:
                 c.coords(dot, -30, -30, -30, -30)
         pgs = [(k, v) for k, v in list(getattr(self, 'peers', {}).items())
-               if v.get('m') == self.map_i and time.time() - v['t'] < 12][:6]
+               if v.get('m') == self.map_i and time.time() - v['t'] < 20][:6]
         for i, dot in enumerate(self.m_pg):
             if i < len(pgs):
                 put(dot, pgs[i][1]['x'], pgs[i][1]['y'], 4)
@@ -5628,7 +5629,7 @@ class Game:
             self.ghost_on = bool(self.peers)
             nowt = time.time()
             vis = [(k, v) for k, v in list(self.peers.items())
-                   if v['m'] == self.map_i and nowt - v['t'] < 12][:6]
+                   if v['m'] == self.map_i and nowt - v['t'] < 20][:6]
             for i in range(6):
                 if i < len(vis):
                     gx = vis[i][1]['x'] + offx
@@ -5637,7 +5638,8 @@ class Game:
                     c.coords(self.pghost_t[i], gx, gy - 26)
                     pv = vis[i][1]
                     php = max(0, min(100, int(100 * pv.get('hp', 0) / max(1, pv.get('mx', 1)))))
-                    tg = (str(pv.get('n', '') or "\u540c\u4fee")[:6] + " " + str(php // 10 * 10) + "%")
+                    dd = int(math.hypot(pv['x'] - self.px, pv['y'] - self.py) / 10)
+                    tg = (str(pv.get('n', '') or "\u540c\u4fee")[:6] + " " + str(php // 10 * 10) + "% " + str(dd) + "\u4e08")
                     if self.bld_ls.get('g%d' % i) != tg:
                         self.bld_ls['g%d' % i] = tg
                         c.itemconfigure(self.pghost_t[i], text=tg)
@@ -6319,7 +6321,7 @@ class Game:
                 pass
 
     def map_online(self, i):
-        cut = time.time() - 20
+        cut = time.time() - 25
         n = 0
         for v in list(getattr(self, 'peers', {}).values()):
             if v.get('t', 0) >= cut and v.get('m') == i:
@@ -6336,7 +6338,7 @@ class Game:
         return me + pe + ai
 
     def world_split(self):
-        cut = time.time() - 20
+        cut = time.time() - 25
         pe = 0
         for v in list(getattr(self, 'peers', {}).values()):
             if v.get('t', 0) >= cut:
@@ -6344,7 +6346,7 @@ class Game:
         return 1, pe, len(getattr(self, 'ai_bot', []))
 
     def map_split(self, i):
-        cut = time.time() - 20
+        cut = time.time() - 25
         pe = 0
         for v in list(getattr(self, 'peers', {}).values()):
             if v.get('t', 0) >= cut and v.get('m') == i:
