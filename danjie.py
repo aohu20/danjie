@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.23'
+VER = 'V2.24'
 UPDATE_URL = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -38,6 +38,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+    ("V2.24", "\u8f6e\u56de\u540e\u6e05\u7a7a\u88c5\u5907\u4f24\u5bb3\u52a0\u6210\uff0c\u66b4\u51fb\u4e0e\u5438\u8840\u4fdd\u7559\uff1b\u5176\u4f59\u6cbf\u7528 V2.23\u3002"),
     ("V2.23", "\u65b0\u589e60\u4e2a\u4fee\u4e3a\u5883\u754c\u4e0e100\u4e2a\u6bb5\u4f4d\uff1b\u4fee\u590dK\u56fe\u7ffb\u9875\u56fe\u53f7\u4e0e\u5728\u7ebf\u4eba\u6570\u62c6\u5206\uff1b\u7075\u5ba0\u53ea\u6253\u5996\u517d\u3001AI\u5f52\u5c5e\u62fe\u53d6\uff1b\u65e0\u6781\u9b54\u4e39\uff1b\u5feb\u6377\u952e\u9762\u677f\u6ed1\u52a8\uff1b\u5e27\u7387\u4e0d\u56de\u9000\u3002"),
     ("V2.20", "\u8865\u4e01\uff1a\u4fee\u57fa\u7840\u5c5e\u6027\u4e0a\u9650\u5728\u9ad8\u8f6e\u56de\u6b21\u6570\u65f6\u6574\u6570\u4e58\u6d6e\u70b9\u6ea2\u51fa\u4f1a\u5d29\uff08\u6539\u4e3a\u7eaf\u6574\u6570\u8ba1\u7b97\uff09\uff1b\u65b0\u589e X \u952e\u300c\u5386\u7ec3\u6218\u7ee9\u300d\u9762\u677f\uff0c\u6c47\u603b\u51fb\u6740\u3001\u6389\u843d\u3001\u670d\u4e39\u3001\u8f6e\u56de\u3001PVP\u3001\u574a\u5e02\u3001\u5728\u7ebf\u4e0e\u6302\u673a\u65f6\u957f\uff1b\u5e27\u7387\u4e0d\u56de\u9000\u3002"),
     ("V2.19", "\u8865\u4e01\uff1a\u7075\u5ba0\u6280\u80fd\u73b0\u5728\u4f1a\u6253\u771f\u4eba\u4e0e\u6563\u4fee\uff08\u4ee5\u524d\u53ea\u8ba4\u91ce\u5996\uff0c\u540c\u4fee\u7ad9\u65c1\u8fb9\u6253\u4e0d\u7740\uff09\uff1b\u4e39\u56fe\u6539\u6210\u6574\u56fe\u94fa\u6ee1\u3001\u4e0d\u518d\u4ee5\u73a9\u5bb6\u4e3a\u4e2d\u5fc3\u8ddf\u7740\u8dd1\uff0c\u5e76\u753b\u51fa\u6563\u4fee\uff08\u6a59\u70b9\uff09\u4e0e\u5176\u4ed6\u540c\u4fee\uff08\u84dd\u70b9\uff09\uff0c\u9875\u811a\u663e\u793a\u5728\u7ebf\u4e0e\u6218\u529b\u3002"),
@@ -2612,6 +2613,9 @@ class Game:
         self.quench_n = 0
         self.inv = {}
         self.inv_t = 0.0
+        for _it in self.equip:
+            if _it:
+                _it['dmg'] = 0.0
         self.st = self.stats()
         self.lun_fx()
         self.maxhp = self.stats()[2]
