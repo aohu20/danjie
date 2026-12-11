@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.05'
+VER = 'V2.15'
 UPDATE_URL = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -31,9 +31,12 @@ CHAT_URL = 'https://ntfy.sh/danjie_chat'
 PVP_URL = 'https://ntfy.sh/danjie_pvp'
 AI_DEFS = [("\u5251\u75f4\u00b7\u65e0\u6daf", '#d86a5a', 6.0e9), ("\u7434\u9b54\u00b7\u758f\u5f71", '#a07ae8', 6.0e17),
            ("\u5200\u72c2\u00b7\u65ad\u5cb3", '#e0a04a', 6.0e21)]
-BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm.wav')
+BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm0.wav')
+BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i in range(3)]
+SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+    ("V2.15", "\u5927\u66f4\u65b0\u00b7\u4e39\u9053\u9769\u65b0\uff1a\u5220\u9664\u4e39\u706b\uff0c\u6539\u4e3a\u5e38\u9a7b\u300c\u7075\u5149\u300d\u2014\u2014\u82b1\u516b\u767e\u4e39\u5143\u89e3\u9501\uff0c\u653b\u51fb\u81ea\u52a8\u89e6\u53d1\u8303\u56f4\u4f24\u5bb3\uff0c\u670d\u4e39\u6536\u76ca +25%\uff0c\u51b7\u5374\u5341\u4e8c\u79d2\uff0c\u5f00\u5173\u4e0e\u5012\u8ba1\u65f6\u90fd\u663e\u793a\u5728\u5e95\u90e8\u52a8\u4f5c\u6761\u3002\u670d\u4e39\u4e0d\u518d\u6512\u4fee\u4e3a\uff0c\u6240\u6709\u4e39\u836f\u5165\u53e3\u5373\u52a0\u6c38\u4e45\u57fa\u7840\u5c5e\u6027\uff08\u653b\u51fb/\u9632\u5fa1/\u6c14\u8840\uff09\uff0c\u5883\u754c\u6539\u4e3a\u5bf9\u6807\u6218\u529b\u81ea\u52a8\u664b\u5347\uff0c\u6218\u529b\u591f\u5c31\u5f53\u573a\u7834\u5883\u5e76\u6ee1\u8840\uff1b\u602a\u4f24\u53bb\u6389\u6bcf\u4e0b\u81f3\u5c11\u767e\u5206\u4e4b\u4e00\u7684\u4fdd\u5e95\uff0c\u6539\u4e3a\u6309\u56fe\u7ea7\u63d0\u9ad8\u5c0f\u602a\u653b\u51fb\uff0c\u9ad8\u56fe\u7ad9\u6869\u4f1a\u66f4\u75bc\u3002\u4e00\u952e\u670d\u4e39\u9002\u914d\u5168\u90e8\u4e39\u836f\uff08\u542b\u500d\u7387\u4e39\u4e0e\u5404\u56fe\u4e13\u5c5e\u4e39\uff09\uff0c\u5168\u7a0b\u4e0d\u5f39\u5b57\u5e55\u53ea\u7559\u4e00\u6761\u6c47\u603b\u3002\u9274\u5b9a\u53f0\u91cd\u505a\uff1a\u4e0a\u534a\u5c4f\u5355\u5217\u5df2\u7a7f\u6234\u516d\u4ef6\uff0c\u4e0b\u534a\u5c4f\u80cc\u5305\u516b\u4ef6\uff0c\u70b9\u88c5\u5907\u770b\u8be6\u60c5\u3001\u70b9\u8bcd\u6761\u5c55\u5f00\u6548\u679c\u8bf4\u660e\u3002\u53f3\u4fa7\u4e8b\u4ef6\u680f\u53ef\u70b9\u5f00\u4e8b\u4ef6\u7c3f\uff0c\u5341\u516d\u884c\u4e00\u9875\u6eda\u8f6e\u7ffb\u9875\u3002\u65b0\u589e\u4e09\u5957\u968f\u56fe\u5207\u6362\u7684\u80cc\u666f\u66f2\uff08\u6e05\u5fc3/\u6218\u610f/\u5e7d\u51a5\uff09\u4e0e\u547d\u4e2d\u3001\u62fe\u4e39\u3001\u7834\u5883\u3001\u5012\u5730\u3001\u62bd\u5956\u7b49\u97f3\u6548\uff0c\u53ef\u5728\u8bbe\u7f6e\u91cc\u5355\u72ec\u5173\u95ed\u3002\u5341\u56db\u53ea\u7075\u5ba0\u5404\u6709\u72ec\u95e8\u6280\u80fd\uff08\u6251\u6740\u3001\u707c\u70e7\u3001\u56de\u8840\u3001\u51cf\u4f24\u3001\u52a0\u66b4\u51fb\u3001\u5410\u4e39\u5143\u3001\u6e05\u4e39\u6bd2\uff09\uff0c\u9762\u677f\u5199\u660e\u6548\u679c\u3002\u65b0\u589e\u4e39\u5143\u62bd\u5956\u6d3b\u52a8\uff1a\u5355\u62bd\u4e24\u767e\u3001\u5341\u8fde\u4e00\u5343\u516b\uff0c\u5956\u6c60\u542b\u500d\u7387\u4e39\u3002\u5012\u5730\u6539\u4e3a\u4e39\u836f\u5c3d\u6570\u7206\u843d\u539f\u5730\uff0c\u6309 F \u6361\u56de\uff0c\u4e0d\u518d\u88ab\u9644\u8fd1\u6563\u4fee\u541e\u6389\u3002\u4e09\u5c0a\u6563\u4fee\u6539\u4e3a\u88ab\u6253\u624d\u8fd8\u624b\uff0c\u6309\u5e8f\u9010\u56fe\u5de1\u903b\u3001\u6bcf\u56fe\u4e00\u4e2a\u65f6\u8fb0\uff0c\u5728\u7ebf\u4eba\u6570\u628a\u5b83\u4eec\u7b97\u8fdb\u53bb\u3002\u4fee\u597d\u6ca1\u6309 F \u4e5f\u4f1a\u81ea\u52a8\u5438\u4e39\u7684\u95ee\u9898\uff0c\u73b0\u5728\u53ea\u6709\u6302\u673a\u624d\u81ea\u52a8\u62fe\u53d6\u3002\u8d5b\u5b63\u6d3b\u52a8\u6362\u70bc\u4f53\u5b63\uff1a\u5168\u670d\u670d\u4e39\u6536\u76ca \u00d71.2\uff0c\u65b0\u589e\u7075\u5149\u521d\u542f\u3001\u7075\u5149\u8361\u5996\u4e8c\u767e\u3001\u62bd\u5956\u4e8c\u5341\u6b21\u3001\u672c\u5b63\u670d\u4e39\u4e94\u767e\u56db\u6761\u8d5b\u5b63\u6210\u5c31\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ("V2.05", "\u8865\u4e01\uff1a\u628a\u754c\u9762\u91cc\u7684\u82f1\u6587\u7f29\u5199\u79f0\u547c\u6539\u6210\u4e2d\u6587\u300c\u6563\u4fee\u300d\uff0c\u5de1\u903b\u3001\u4e70\u4e39\u3001\u88ab\u51fb\u5012\u7b49\u63d0\u793a\u4e0e\u66f4\u65b0\u8bf4\u660e\u4e0d\u518d\u51fa\u73b0\u82f1\u6587\uff1b\u73a9\u6cd5\u4e0e V2.04 \u5b8c\u5168\u4e00\u81f4\uff0c\u5e27\u7387\u6301\u5e73"),
     ("V2.04", "\u5927\u66f4\u65b0\uff1a\u65b0\u589e\u4e71\u6597\u73a9\u6cd5\u2014\u2014\u540c\u56fe\u91cc\u7684\u540c\u4fee\u73b0\u5728\u80fd\u4e92\u76f8\u780d\uff0c\u780d\u4e2d\u6389\u8840\u3001\u6309\u767e\u5206\u6bd4\u51cf\u4f24\uff0c\u88ab\u6253\u5012\u7684\u4eba\u80cc\u5305\u91cc\u7684\u4e39\u836f\u5168\u90e8\u7206\u51fa\u6765\u5f52\u80dc\u8005\uff0c\u5012\u5730\u5f53\u573a\u6ee1\u8840\u590d\u6d3b\u53ea\u843d\u4e00\u5c42\u865a\u5f31\uff0c\u4e0d\u4f1a\u5361\u5728\u6b7b\u5faa\u73af\u91cc\u3002\u540c\u6b65\u4e0a\u7ebf\u4e09\u5c0a\u6563\u4fee\u5251\u75f4\u00b7\u65e0\u6daf\u3001\u7434\u9b54\u00b7\u758f\u5f71\u3001\u5200\u72c2\u00b7\u65ad\u5cb3\uff0c\u5404\u6309\u81ea\u8eab\u6218\u529b\u6311\u4e00\u5f20\u591f\u683c\u7684\u56fe\u5de1\u903b\uff0c\u4e00\u4e2a\u65f6\u8fb0\u6362\u4e00\u5f20\uff0c\u8def\u4e0a\u89c1\u4eba\u5c31\u6253\uff1b\u5b83\u4eec\u6253\u51fa\u7684\u4e39\u836f\u4f1a\u5148\u7b49\u96f6\u70b9\u4e00\u79d2\u518d\u6361\uff0c\u624b\u5feb\u53ef\u4ee5\u5148\u62a2\uff0c\u62a2\u5230\u624b\u7684\u4f1a\u5b58\u8fdb\u81ea\u5df1\u56ca\u4e2d\uff0c\u4f60\u6253\u5012\u5b83\u5c31\u5168\u7206\u51fa\u6765\uff0c\u9760\u8fd1\u6309 F \u80fd\u82b1\u4e39\u5143\u628a\u5b83\u62a2\u6765\u7684\u4e39\u4e70\u56de\u6765\u3002\u901a\u5929\u5854\u6539\u6210\u4e92\u4e0d\u53ef\u89c1\uff0c\u5854\u91cc\u5404\u722c\u5404\u7684\u3002\u65b0\u589e\u4e16\u754c\u804a\u5929\u9891\u9053\uff1a\u53f3\u4fa7\u300c\u804a\u5929\u300d\u6309\u94ae\u5f00\u9762\u677f\uff0c\u8f93\u5165\u6846\u56de\u8f66\u53d1\u8a00\uff0c\u53e6\u914d\u4e09\u6761\u5feb\u6377\u77ed\u8bed\uff0c\u5168\u670d\u540c\u9891\u53ef\u89c1\uff0c\u804a\u5929\u540c\u65f6\u8fdb\u53f3\u4fa7\u4e8b\u4ef6\u680f\u3002F \u952e\u5c31\u5730\u62fe\u4e39\uff0c\u8eab\u8fb9\u4e00\u5708\u4e39\u836f\u4e00\u628a\u6293\uff0c\u6302\u673a\u65f6\u81ea\u52a8\u62fe\u53d6\u3002\u66f4\u65b0\u65e5\u5fd7\u6bcf\u6761\u90fd\u80fd\u70b9\u5f00\u770b\u5168\u6587\uff0c\u6eda\u8f6e\u7ffb\u9875\u3002\u8d5b\u5b63\u9762\u677f\u6539\u6210\u6ed1\u52a8\u5217\u8868\uff0c\u4e8c\u5341\u591a\u6761\u6210\u5c31\u6eda\u8f6e\u7ffb\u9875\u3001\u53f3\u4fa7\u7bad\u5934\u4e5f\u884c\uff0c\u4e0d\u518d\u9876\u5230\u52a8\u4f5c\u6761\u3002\u8d5b\u5b63\u6d3b\u52a8\u6362\u6210\u4e71\u6597\u5b63\uff1a\u540c\u4fee\u6597\u6cd5\u3001\u51fb\u6740\u540c\u4fee\u3001\u4e16\u754c\u9891\u9053\u53d1\u8a00\u4e09\u6761\u8d5b\u5b63\u6210\u5c31\u4e0a\u7ebf\u3002\u5168\u573a\u666f\u771f\u673a\u56de\u5f52\u901a\u8fc7\uff0c\u5e27\u7387\u6301\u5e73"),
     ("V1.94", "\u8865\u4e01\uff1a\u4fee\u597d\u7834\u5883\u6210\u529f\u540e\u653b\u51fb\u6ca1\u6da8\u7684\u95ee\u9898\u2014\u2014\u7a81\u7834\u53ea\u6362\u4e86\u5883\u754c\u6570\u503c\uff0c\u5c5e\u6027\u7f13\u5b58\u6ca1\u8ddf\u7740\u5237\u65b0\uff0c\u6253\u5b8c\u90a3\u4e00\u4e0b\u5176\u5b9e\u8fd8\u5728\u7528\u65e7\u653b\u51fb\uff0c\u6218\u529b\u4e5f\u5361\u7740\u4e0d\u52a8\uff0c\u73b0\u5728\u7a81\u7834\u5f53\u573a\u91cd\u7b97\u5e76\u76f4\u63a5\u628a\u65b0\u6218\u529b\u62a5\u51fa\u6765\u3002\u65b0\u52a0\u6bcf\u65e5\u60ac\u8d4f\uff1a\u6bcf\u5f20\u56fe\u7684\u9547\u5b88 BOSS \u5f53\u5929\u9996\u6b21\u51fb\u6740\u989d\u5916\u7ed9\u4e39\u5143\u4e0e\u8be5\u56fe\u4e13\u5c5e\u4e39\uff0c\u6309\u5929\u91cd\u7f6e\uff0c\u5730\u56fe\u9875\u5e95\u90e8\u4f1a\u663e\u793a\u4eca\u5929\u5df2\u7ecf\u7834\u4e86\u51e0\u5f20\u56fe\u7684\u9547\u5b88\uff0c\u4e94\u5341\u4e03\u5f20\u56fe\u6bcf\u5929\u90fd\u80fd\u91cd\u5934\u626b\u4e00\u904d\uff0c\u6302\u673a\u4e5f\u6709\u4e86\u5f53\u5929\u7684\u5c0f\u76ee\u6807\u3002\u5e27\u7387\u6301\u5e73"),
@@ -455,6 +458,26 @@ PETS = [("\u7075\u72d0", '#e8a0c0', 'crit', 0.02), ("\u7384\u9f9f", '#6ec878', '
         ("\u9e92\u9e9f", '#e8c060', 'crit', 0.035), ("\u9955\u992e", '#b07aa8', 'dmg', 0.03),
         ("\u91d1\u87fe", '#f0d060', 'drain', 0.03), ("\u7384\u72d0", '#8a7ad0', 'df', 0.045),
         ("\u8d64\u9f99", '#e05a4a', 'atk', 0.05), ("\u767d\u9e64", '#e8e8e0', 'crit', 0.024)]
+PET_SKILL = {
+    "\u7075\u72d0": ("\u9b45\u5f71\u88ad", 'nuke', 3.0, 8.0, "\u6251\u5411\u6700\u8fd1\u5996\u7269\u9020\u6210\u4e09\u500d\u653b\u51fb\u4f24\u5bb3"),
+    "\u7384\u9f9f": ("\u9f9f\u606f", 'heal', 0.12, 10.0, "\u56de\u590d\u4e00\u6210\u4e8c\u6c14\u8840"),
+    "\u8d64\u96c0": ("\u96c0\u708e", 'aoe', 1.2, 9.0, "\u5468\u8eab\u71c3\u706b\uff0c\u707c\u4f24\u5468\u56f4\u5996\u7269"),
+    "\u767d\u6cfd": ("\u767d\u6cfd\u5e87\u4f51", 'guard', 0.10, 12.0, "\u516b\u79d2\u5185\u51cf\u4f24\u4e00\u6210"),
+    "\u9752\u9e3e": ("\u9752\u9e3e\u56de\u6625", 'heal', 0.08, 9.0, "\u56de\u590d\u6c14\u8840\u5e76\u6e05\u53bb\u5c11\u91cf\u4e39\u6bd2"),
+    "\u706b\u51e4": ("\u51e4\u706b\u71ce\u539f", 'aoe', 1.8, 10.0, "\u70c8\u706b\u56db\u6563\uff0c\u8303\u56f4\u4f24\u5bb3\u66f4\u9ad8"),
+    "\u96f7\u9e70": ("\u96f7\u6b9b", 'nuke', 4.0, 9.0, "\u96f7\u51fb\u6700\u8fd1\u5996\u7269\uff0c\u56db\u500d\u653b\u51fb\u4f24\u5bb3"),
+    "\u51b0\u87fe": ("\u5bd2\u87fe\u5410\u606f", 'aoe', 1.0, 8.0, "\u5bd2\u6c14\u5916\u653e\uff0c\u51bb\u4f24\u5468\u56f4\u5996\u7269"),
+    "\u9e92\u9e9f": ("\u9e92\u9e9f\u7965\u745e", 'crit', 0.15, 12.0, "\u516b\u79d2\u5185\u66b4\u51fb\u63d0\u9ad8\u4e00\u6210\u4e94"),
+    "\u9955\u992e": ("\u541e\u5929", 'yuan', 40.0, 10.0, "\u541e\u4e0b\u4e00\u53e3\u7075\u6c14\uff0c\u5f97\u4e39\u5143"),
+    "\u91d1\u87fe": ("\u91d1\u87fe\u732e\u5b9d", 'yuan', 30.0, 8.0, "\u5410\u51fa\u8d22\u6c14\uff0c\u5f97\u4e39\u5143"),
+    "\u7384\u72d0": ("\u5e7b\u72d0", 'guard', 0.08, 10.0, "\u516b\u79d2\u5185\u53d7\u5230\u7684\u4f24\u5bb3\u51cf\u5c11\u767e\u5206\u4e4b\u516b"),
+    "\u8d64\u9f99": ("\u9f99\u606f", 'aoe', 2.4, 12.0, "\u55b7\u5410\u9f99\u606f\uff0c\u5927\u8303\u56f4\u91cd\u521b"),
+    "\u767d\u9e64": ("\u9e64\u821e\u6e05\u5fc3", 'cleanse', 0.35, 12.0, "\u6e05\u53bb\u4e09\u6210\u4e94\u4e39\u6bd2"),
+}
+LOTTERY = [("\u5f15\u6c14\u4e39", 3, 26), ("\u805a\u6c14\u4e39", 3, 20), ("\u51dd\u5143\u4e39", 2, 15),
+           ("\u6d17\u9ad3\u4e39", 2, 10), ("\u7834\u5883\u4e39", 2, 10), ("\u6dec\u4f53\u4e39", 3, 9),
+           ("\u500d\u7387\u4e39", 1, 6), ("\u9020\u5316\u4e39", 1, 3), ("\u6df7\u5143\u4e39", 1, 2)]
+LOT_N = sum(v for _, _, v in LOTTERY)
 SEA_ACH = [("\u65a9\u5996\u4e09\u5341", 30, 'sea_kill', ('yuan', 40)),
            ("\u540c\u4fee\u6597\u6cd5 3 \u6b21", 3, 'sea_pvp', ('yuan', 300)),
            ("\u51fb\u6740\u540c\u4fee 1 \u6b21", 1, 'sea_pvp_kill', ('pill', "\u6df7\u5143\u4e39", 1)),
@@ -480,7 +503,11 @@ SEA_ACH = [("\u65a9\u5996\u4e09\u5341", 30, 'sea_kill', ('yuan', 40)),
            ("\u526f\u672c\u5f97\u9020\u5316\u4e39 3 \u9897", 3, 'sea_zao', ('yuan', 200)),
            ("\u526f\u672c\u901a\u5173 5 \u6b21", 5, 'sea_dg', ('pill', "\u7834\u5883\u4e39", 2)),
            ("\u8f6e\u56de\u5341\u6b21", 10, 'sea_lun', ('pill', "\u500d\u7387\u4e39", 3)),
-           ("\u8f6e\u56de\u4e09\u5341\u6b21", 30, 'sea_lun', ('pill', "\u6df7\u5143\u4e39", 2))]
+           ("\u8f6e\u56de\u4e09\u5341\u6b21", 30, 'sea_lun', ('pill', "\u6df7\u5143\u4e39", 2)),
+           ("\u7075\u5149\u521d\u542f", 1, 'ling_use', ('yuan', 200)),
+           ("\u7075\u5149\u8361\u5996\u4e8c\u767e", 200, 'sea_ling', ('pill', "\u51dd\u5143\u4e39", 3)),
+           ("\u4e39\u5143\u62bd\u5956\u4e8c\u5341\u6b21", 20, 'sea_lot', ('pill', "\u500d\u7387\u4e39", 1)),
+           ("\u672c\u5b63\u670d\u4e39\u4e94\u767e", 500, 'sea_eat', ('pill', "\u6df7\u5143\u4e39", 1))]
 TASKS = [('k30', "\u521d\u5165\u4ed9\u9014 \u65a9\u5996\u4e09\u5341", 'kills', 30, ('yuan', 60)),
          ('k300', "\u9752\u4e91\u8840\u6218 \u65a9\u5996\u4e09\u767e", 'kills', 300, ('pill', "\u51dd\u5143\u4e39", 3)),
          ('k3000', "\u6a2a\u626b\u5343\u519b \u65a9\u5996\u4e09\u5343", 'kills', 3000, ('yuan', 600)),
@@ -533,6 +560,18 @@ DAILY = [("\u4eca\u65e5\u65a9\u5996 60", 'kills', 60, ('yuan', 120)),
          ("\u4eca\u65e5\u7206\u4e39 30", 'drops', 30, ('yuan', 150)),
          ("\u4eca\u65e5\u9274\u5b9d 3", 'ident', 3, ('yuan', 100)),
          ("\u4eca\u65e5\u670d\u4e39 15", 'eaten', 15, ('pill', "\u5f15\u6c14\u4e39", 3))]
+
+AFFIX_KD = {'atk': "\u653b\u51fb", 'df': "\u9632\u5fa1", 'hp': "\u6c14\u8840", 'crit': "\u66b4\u51fb\u7387",
+            'drain': "\u5438\u8840", 'dmg': "\u4f24\u5bb3\u52a0\u6210"}
+AFFIX_DESC = {'atk': "\u76f4\u63a5\u63d0\u9ad8\u653b\u51fb\u529b\uff0c\u6570\u503c\u5373\u65f6\u8ba1\u5165\u89d2\u8272\u9762\u677f",
+              'df': "\u76f4\u63a5\u63d0\u9ad8\u9632\u5fa1\u529b\uff0c\u51cf\u4f24\u6309\u9632\u5fa1\u4e0e\u6765\u88ad\u4f24\u5bb3\u7684\u6bd4\u503c\u8ba1\u7b97",
+              'hp': "\u76f4\u63a5\u63d0\u9ad8\u6c14\u8840\u4e0a\u9650\uff0c\u6234\u4e0a\u5373\u751f\u6548",
+              'crit': "\u63d0\u9ad8\u66b4\u51fb\u6982\u7387\uff0c\u66b4\u51fb\u9020\u6210\u53cc\u500d\u4f24\u5bb3",
+              'drain': "\u653b\u51fb\u65f6\u6309\u4f24\u5bb3\u6bd4\u4f8b\u56de\u8840\uff0c\u7eed\u822a\u9760\u5b83",
+              'dmg': "\u63d0\u9ad8\u6700\u7ec8\u4f24\u5bb3\u500d\u7387\uff0c\u4e0e\u653b\u51fb\u53e0\u52a0"}
+AFFIX_NAME = {}
+for _a in AFFIX:
+    AFFIX_NAME[_a[0]] = _a[1]
 
 SAVE_KEY = b'DanJie-V081-XiuXian-2026'
 
@@ -664,14 +703,14 @@ def fetch_manifest():
     raise RuntimeError(ex or "\u4e91\u7aef\u6e05\u5355\u4e3a\u7a7a")
 
 
-def synth_bgm(path):
+def synth_bgm(path, seed=11, scale=None, base=261.63):
     rate = 22050
     secs = 12.0
     n = int(rate * secs)
     buf = [0.0] * n
-    scale = [0, 3, 5, 7, 10]
-    base = 261.63
-    rnd = random.Random(11)
+    if not scale:
+        scale = [0, 3, 5, 7, 10]
+    rnd = random.Random(seed)
     t = 0.0
     while t < secs - 1.6:
         deg = scale[rnd.randrange(5)]
@@ -708,8 +747,73 @@ def synth_bgm(path):
         return False
 
 
+def synth_sfx(path, f0, f1, dur, kind='tone'):
+    rate = 22050
+    n = int(rate * dur)
+    buf = [0.0] * n
+    ph = 0.0
+    rnd = random.Random(int(f0))
+    for k in range(n):
+        t = k / rate
+        f = f0 + (f1 - f0) * (k / max(1, n - 1))
+        ph += 2 * math.pi * f / rate
+        env = math.exp(-5.0 * t / dur)
+        v = math.sin(ph)
+        if kind == 'noise':
+            v = v * 0.5 + rnd.uniform(-1, 1) * 0.6
+        elif kind == 'bell':
+            v = math.sin(ph) + 0.4 * math.sin(2.01 * ph) + 0.2 * math.sin(3.02 * ph)
+        buf[k] = v * env * 0.5
+    try:
+        wf = wave.open(path, 'wb')
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(rate)
+        frames = bytearray()
+        for v in buf:
+            v = max(-1.0, min(1.0, v))
+            frames += struct.pack('<h', int(v * 26000))
+        wf.writeframes(bytes(frames))
+        wf.close()
+        return True
+    except Exception:
+        return False
+
+
+SFX_DEF = {'hit': (520.0, 180.0, 0.09, 'noise'), 'drop': (880.0, 1320.0, 0.12, 'bell'),
+           'realm': (330.0, 990.0, 0.5, 'bell'), 'die': (300.0, 60.0, 0.6, 'tone'),
+           'coin': (1200.0, 1600.0, 0.08, 'tone'), 'ling': (220.0, 880.0, 0.35, 'bell'),
+           'ui': (700.0, 700.0, 0.05, 'tone'), 'lot': (600.0, 1400.0, 0.4, 'bell')}
+
+
+def base_power(tier):
+    if tier <= 16:
+        batk, bdf, bhp = 12 + 2 * tier, 3 + tier, 100 + 45 * tier
+    else:
+        k = 1.5 ** (tier - 16)
+        batk, bdf, bhp = 44 * k, 19 * k, 820 * k
+    return int(batk * 9 + bdf * 7 + bhp * 0.45 + tier * 110)
+
+
+def realm_floor(tier):
+    return int(base_power(tier) * (1.4 + 0.05 * tier))
+
+
 def exp_req(tier):
-    return int(120 * (1.45 ** tier))
+    return max(1, realm_floor(tier + 1))
+
+
+def pill_boost(name):
+    e = PILLS.get(name, (0, 0, '#fff'))[0]
+    if e <= 0:
+        return 0.0
+    return min(0.03, 0.0012 * math.sqrt(e))
+
+
+def pill_flat(name):
+    e = PILLS.get(name, (0, 0, '#fff'))[0]
+    v = math.sqrt(max(1.0, e))
+    return max(1, int(v * 0.45)), max(0, int(v * 0.12)), max(2, int(v * 5.0))
 
 
 def poison_cap(tier):
@@ -761,6 +865,8 @@ class Game:
         self.net_test = ('--net' in sys.argv)
         self.music_on = True
         self.music_started = False
+        self.music_track = 0
+        self.sfx_on = True
         self.info_shot = ('--mapi' in sys.argv)
         self.task_shot = ('--task' in sys.argv)
         self.pnum_shot = ('--pnum' in sys.argv)
@@ -1077,8 +1183,6 @@ class Game:
         self.break_ready = 0
         self.tgt = None
         self.inv_t = 0.0
-        self.rage = 0.0
-        self.rage_flash = 0.0
         self.combo = 0
         self.combo_t = 0.0
         self.combo_max = 0
@@ -1100,6 +1204,29 @@ class Game:
         self.save_t = 0.0
         self.grow = 0.0
         self.grow_t = 0.0
+        self.fatk = 0
+        self.fdf = 0
+        self.fhp = 0
+        self.ling_on = False
+        self.ling_unlocked = False
+        self.ling_cd = 0.0
+        self.ling_n = 0
+        self.pet_sk = 0.0
+        self.crit_buff = 0.0
+        self.crit_t = 0.0
+        self.guard_t = 0.0
+        self.show_lot = False
+        self.lot_n = 0
+        self.lot_last = []
+        self.ev_open = False
+        self.show_ev = False
+        self.ev_off = 0
+        self.appr_sel = None
+        self.sea_lot = 0
+        self.sea_ling = 0
+        self.sea_eat = 0
+        self.ling_use = 0
+        self.sea_pill = 1.0
         self.weak = 0.0
         self.boss_kill = set()
         self.sea_no = season_info()[0]
@@ -1241,6 +1368,13 @@ class Game:
             self.drops = int(d.get('drops', 0))
             self.eaten = int(d.get('eaten', 0))
             self.grow = max(0.0, float(d.get('grow', 0)))
+            self.fatk = max(0, int(d.get('fa', 0)))
+            self.fdf = max(0, int(d.get('fd', 0)))
+            self.fhp = max(0, int(d.get('fh', 0)))
+            self.ling_on = bool(d.get('lg', 0))
+            self.ling_unlocked = bool(d.get('lu', 0)) or self.ling_on
+            self.ling_use = 1 if self.ling_unlocked else 0
+            self.lot_n = max(0, int(d.get('lot', 0)))
             self.boss_kill = set(int(v) for v in d.get('boss', []) if int(v) < len(MAPS))
             self.map_i = max(0, min(len(MAPS) - 1, int(d.get('map', 0))))
             self.bag = [it for it in d.get('bag', []) if isinstance(it, dict)][:12]
@@ -1288,10 +1422,12 @@ class Game:
             self.ddone = [str(v) for v in d.get('ddone', [])]
             self.bdn = [int(v) for v in d.get('bdn', []) if int(v) < len(MAPS)]
             cfg = d.get('cfg')
-            if isinstance(cfg, list) and len(cfg) == 3:
+            if isinstance(cfg, list) and len(cfg) >= 3:
                 self.music_on = bool(cfg[0])
                 self.auto_eat = bool(cfg[1])
                 self.cone_on = bool(cfg[2])
+                if len(cfg) > 3:
+                    self.sfx_on = bool(cfg[3])
             self.map_fixed = 0
             if MAPS[self.map_i].get('season') and \
                     MAPS[self.map_i]['season'] != season_info()[1]:
@@ -1312,6 +1448,10 @@ class Game:
              'inv': self.inv, 'yuan': self.yuan, 'kills': self.kills,
              'drops': self.drops, 'eaten': self.eaten, 'map': self.map_i,
              'bag': self.bag, 'equip': self.equip, 'grow': self.grow,
+             'fa': getattr(self, 'fatk', 0), 'fd': getattr(self, 'fdf', 0),
+             'fh': getattr(self, 'fhp', 0), 'lg': 1 if getattr(self, 'ling_on', False) else 0,
+             'lu': 1 if getattr(self, 'ling_unlocked', False) else 0,
+             'lot': getattr(self, 'lot_n', 0),
              'boss': sorted(self.boss_kill), 'sea_no': self.sea_no or 0, 'sea': self.sea,
              'qn': self.quench_n, 'pg': self.pill_get, 'sop': self.sea_op, 'srk': self.sea_rk,
              'mn': self.mul_n, 'lp': self.lun_pow, 'brk': self.break_ready,
@@ -1333,7 +1473,7 @@ class Game:
              'inb': getattr(self, 'inv_by', ''), 'ing': getattr(self, 'inv_got', 0),
              'ts': round(time.time(), 1),
              'cfg': [1 if self.music_on else 0, 1 if self.auto_eat else 0,
-                     1 if self.cone_on else 0]}
+                     1 if self.cone_on else 0, 1 if getattr(self, 'sfx_on', True) else 0]}
         body = save_code(json.dumps(d, ensure_ascii=False).encode('utf-8'))
         try:
             tmp = SAVE_PATH + '.tmp'
@@ -1392,16 +1532,58 @@ class Game:
         if not self.music_on or self.music_started:
             return
         self.music_started = True
-        threading.Thread(target=self._music_bg, daemon=True).start()
+        threading.Thread(target=self._music_bg, args=(int(getattr(self, 'music_track', 0)),),
+                         daemon=True).start()
 
-    def _music_bg(self):
+    def _music_bg(self, tr):
         try:
-            if not os.path.exists(BGM_PATH) or os.path.getsize(BGM_PATH) < 10000:
-                if not synth_bgm(BGM_PATH):
+            tr = max(0, min(2, int(tr)))
+            path = BGM_TRACKS[tr]
+            if not os.path.exists(path) or os.path.getsize(path) < 10000:
+                seed = (11, 23, 37)[tr]
+                scale = ([0, 3, 5, 7, 10], [0, 2, 3, 5, 7, 8, 10], [0, 1, 4, 5, 7, 8, 11])[tr]
+                base = (261.63, 196.0, 174.61)[tr]
+                if not synth_bgm(path, seed, scale, base):
                     return
             import winsound
-            winsound.PlaySound(BGM_PATH, winsound.SND_FILENAME | winsound.SND_ASYNC
+            winsound.PlaySound(path, winsound.SND_FILENAME | winsound.SND_ASYNC
                                | winsound.SND_LOOP)
+        except Exception:
+            pass
+
+    def music_switch(self, tr):
+        tr = max(0, min(2, int(tr)))
+        if tr == getattr(self, 'music_track', 0):
+            return
+        self.music_track = tr
+        if self.music_on:
+            self.music_stop()
+            self.music_started = False
+            self.music_start()
+
+    def sfx(self, nm):
+        if not getattr(self, 'sfx_on', True):
+            return
+        if nm not in SFX_DEF:
+            return
+        tt = getattr(self, '_sfx_t', None)
+        if tt is None:
+            tt = self._sfx_t = {}
+        now = time.time()
+        if now - tt.get(nm, 0) < 0.07:
+            return
+        tt[nm] = now
+        threading.Thread(target=self._sfx_bg, args=(nm,), daemon=True).start()
+
+    def _sfx_bg(self, nm):
+        try:
+            path = SFX_PATH % nm
+            if not os.path.exists(path):
+                a = SFX_DEF[nm]
+                if not synth_sfx(path, a[0], a[1], a[2], a[3]):
+                    return
+            import winsound
+            winsound.PlaySound(path, winsound.SND_FILENAME | winsound.SND_ASYNC)
         except Exception:
             pass
 
@@ -1630,7 +1812,8 @@ class Game:
         if first:
             st['map'] = ok[-1]
         else:
-            st['map'] = random.choice(ok[-3:]) if len(ok) >= 3 else random.choice(ok)
+            nxt = [k for k in ok if k > st['map']]
+            st['map'] = nxt[0] if nxt else ok[0]
         st['until'] = time.time() + 3600
 
     def ai_update(self):
@@ -1710,6 +1893,8 @@ class Game:
         got = 0
         for it in self.items[:]:
             if it['kind'] != 'pill':
+                continue
+            if it.get('lock', 0) > time.time():
                 continue
             if math.hypot(it['x'] - self.px, it['y'] - self.py) > rad:
                 continue
@@ -1826,7 +2011,7 @@ class Game:
                       font=(F, 20, 'bold'), tags=('game',))
         self.t_realm = c.create_text(20, 58, text='', fill=INK, anchor='w',
                                      font=(F, 15, 'bold'), tags=('game',))
-        c.create_text(20, 88, text="\u4fee\u4e3a", fill=DIM, anchor='w', font=(F, 10), tags=('game',))
+        c.create_text(20, 88, text="\u5883\u754c", fill=DIM, anchor='w', font=(F, 10), tags=('game',))
         c.create_rectangle(66, 82, 306, 92, fill='#2f2b26', outline='', tags=('game',))
         self.bar_exp = c.create_rectangle(66, 82, 66, 92, fill='#6ec878', outline='', tags=('game',))
         self.t_exp = c.create_text(316, 87, text='', fill=DIM, anchor='w', font=(F, 10), tags=('game',))
@@ -1848,16 +2033,13 @@ class Game:
 
         px0 = W - 300
         c.create_rectangle(px0, HUD + 8, W - 12, HUD + 168, fill='#17140f', outline='#4a3826',
-                           tags=('game',))
-        c.create_text(px0 + 12, HUD + 22, text="\u6389\u843d\u4e0e\u4e8b\u4ef6", fill='#d0a878', anchor='w',
-                      font=(F, 10, 'bold'), tags=('game',))
+                           tags=('game', 'evbox'))
+        c.create_text(px0 + 12, HUD + 22, text="\u6389\u843d\u4e0e\u4e8b\u4ef6\uff08\u70b9\u51fb\u770b\u5168\u90e8\uff09", fill='#d0a878',
+                      anchor='w', font=(F, 10, 'bold'), tags=('game', 'evbox'))
+        c.tag_bind('evbox', '<Button-1>', lambda e: self.toggle_events())
         self.log_items = [c.create_text(px0 + 12, HUD + 46 + i * 20, text='', fill='#d6d2c8',
                                         anchor='w', font=(F, 9), tags=('game',)) for i in range(6)]
 
-        c.create_text(430, 68, text="\u4e39\u706b", fill=DIM, anchor='w', font=(F, 10), tags=('game',))
-        c.create_rectangle(476, 63, 626, 73, fill='#2f2b26', outline='', tags=('game',))
-        self.bar_r = c.create_rectangle(476, 63, 476, 73, fill='#a06a34', outline='', tags=('game',))
-        self.t_r = c.create_text(634, 68, text='', fill=DIM, anchor='w', font=(F, 10), tags=('game',))
         self.hud_cache = {}
         self.off_cache = None
 
@@ -1924,7 +2106,7 @@ class Game:
         if getattr(self, '_silent', False):
             return
         self.log.insert(0, s)
-        del self.log[10:]
+        del self.log[60:]
 
     def near_bld(self, rad=78):
         key = (int(self.px // 24), int(self.py // 24), self.map_i, rad)
@@ -1968,11 +2150,12 @@ class Game:
     def sig_act(self, nm, kd):
         t = self.mtier()
         if kd == 'stat':
-            g = max(20, int(exp_req(self.tier) * 0.12))
-            self.exp += g
+            g = 0.0015
+            self.grow += g
+            self.st = self.stats()
             self.bld_cd[nm] = 45.0
             self.bld_use()
-            self.say("%s\u3000\u53c2\u609f\uff1a\u4fee\u4e3a +%s" % (nm, fmtn(g)))
+            self.say("%s\u3000\u53c2\u609f\uff1a\u57fa\u7840\u5c5e\u6027 +%.2f%%" % (nm, g * 100))
         elif kd == 'heal':
             g = max(1, int(self.maxhp * 0.4))
             self.hp = min(self.maxhp, self.hp + g)
@@ -2053,38 +2236,31 @@ class Game:
         n = 0
         self._silent = True
         try:
-            while True:
+            for _guard in range(800):
+                if not any(v > 0 for v in self.inv.values()):
+                    break
                 cap = poison_cap(self.tier)
                 ratio = self.poison / cap if cap else 0.0
+                use = None
                 if ratio > 0.55 and self.inv.get("\u6d17\u9ad3\u4e39"):
-                    self.eat("\u6d17\u9ad3\u4e39")
-                    n += 1
-                    continue
-                if self.inv.get("\u6dec\u4f53\u4e39"):
-                    self.eat("\u6dec\u4f53\u4e39")
-                    n += 1
-                    continue
-                if self.inv.get("\u9020\u5316\u4e39"):
-                    self.eat("\u9020\u5316\u4e39")
-                    n += 1
-                    continue
-                if self.inv.get("\u6df7\u5143\u4e39"):
-                    self.eat("\u6df7\u5143\u4e39")
-                    n += 1
-                    continue
-                for _p in ("\u7834\u5883\u4e39", "\u51dd\u5143\u4e39", "\u805a\u6c14\u4e39", "\u5f15\u6c14\u4e39"):
-                    if self.inv.get(_p):
-                        self.eat(_p)
-                        n += 1
-                        break
-                else:
+                    use = "\u6d17\u9ad3\u4e39"
+                if use is None:
+                    for k in ("\u6d17\u9ad3\u4e39", "\u6dec\u4f53\u4e39", "\u9020\u5316\u4e39", "\u6df7\u5143\u4e39", "\u7834\u5883\u4e39"):
+                        if self.inv.get(k):
+                            use = k
+                            break
+                if use is None:
+                    for k, v in self.inv.items():
+                        if v > 0:
+                            use = k
+                            break
+                if use is None or not self.eat(use):
                     break
+                n += 1
         finally:
             self._silent = False
         if n:
-            self.toast("\u4e00 \u952e \u670d \u4e39", "\u670d\u4e0b %d \u9897" % n,
-                       "\u6bd2\u6297 %d%%" % int(100 * min(1.0, self.poison / max(1, poison_cap(self.tier)))))
-            self.say("\u4e00\u952e\u670d\u4e39\uff1a\u5171\u670d\u4e0b %d \u9897\u3000\u4e00\u6b21\u5403\u5e72" % n)
+            self.say("\u4e00\u952e\u670d\u4e39\uff1a\u5171\u670d\u4e0b %d \u9897\u3000\u5c5e\u6027\u5df2\u76f4\u63a5\u52a0\u6210" % n)
         else:
             self.say("\u6ca1\u6709\u53ef\u670d\u7684\u4e39\u836f\u3000\u5148\u53bb\u6253\u602a\u6216\u91c7\u6458")
 
@@ -2104,7 +2280,7 @@ class Game:
                        "\u9700\u6218\u529b %s\u3000\u5883\u754c\u5f52\u96f6\u3000\u8f6e\u56de\u70b9 +%d"
                        % (fmtn(self.lun_pow), max(1, int(round((1 + self.tier // 10)
                                                               * getattr(self, 'sea_mul', 1.1))))))
-            self.say("\u8f6e\u56de\u4f1a\u91cd\u7f6e\u5883\u754c\u4e0e\u4fee\u4e3a\u30004 \u79d2\u5185\u518d\u6309\u4e00\u6b21 F \u786e\u8ba4")
+            self.say("\u8f6e\u56de\u4f1a\u91cd\u7f6e\u5883\u754c\u3001\u670d\u4e39\u57fa\u7840\u4e0e\u4e39\u836f\u30004 \u79d2\u5185\u518d\u6309\u4e00\u6b21 F \u786e\u8ba4")
             return
         self.lun_ok = 0.0
         self.lun_pow = min(1e14, self.lun_pow * 100.0)
@@ -2602,68 +2778,191 @@ class Game:
         c.delete('appr')
         if not self.show_appr:
             return
-        nb = len(self.bag[:12])
-        x0, y0, w0, h0 = 128, 132, 942, 96 + nb * 30 + 96
-        c.create_rectangle(x0 - 8, y0 - 38, x0 + w0 + 8, y0 + h0, fill='#0d0b08',
+        x0, y0, w0, h0 = 128, 120, 942, 460
+        c.create_rectangle(x0 - 8, y0 - 36, x0 + w0 + 8, y0 + h0, fill='#0d0b08',
                            outline='#8a6b34', width=2, tags=('appr',))
-        c.create_text(x0, y0 - 20, text="\u9274 \u5b9a \u53f0", fill=GOLD, anchor='w',
+        c.create_text(x0, y0 - 18, text="\u9274 \u5b9a \u53f0", fill=GOLD, anchor='w',
                       font=(F, 13, 'bold'), tags=('appr',))
-        c.create_text(x0 + w0, y0 - 20, text="Y \u5173\u95ed\u3000\u8bcd\u6761\u6c60 55 \u6761", fill=DIM,
+        c.create_text(x0 + w0, y0 - 18, text="Y \u5173\u95ed\u3000\u70b9\u88c5\u5907\u6216\u8bcd\u6761\u770b\u8be6\u60c5", fill=DIM,
                       anchor='e', font=(F, 10), tags=('appr',))
-        c.create_text(x0 + 4, y0 + 8, text="\u54c1\u8d28", fill=DIM, anchor='w', font=(F, 9),
-                      tags=('appr',))
-        c.create_text(x0 + 90, y0 + 8, text="\u90e8\u4f4d", fill=DIM, anchor='w', font=(F, 9),
-                      tags=('appr',))
-        c.create_text(x0 + 170, y0 + 8, text="\u73b0\u6709\u8bcd\u6761", fill=DIM, anchor='w', font=(F, 9),
-                      tags=('appr',))
-        c.create_text(x0 + 700, y0 + 8, text="\u9274\u5b9a\u8d39", fill=DIM, anchor='w', font=(F, 9),
-                      tags=('appr',))
+        c.create_text(x0 + 4, y0, text="\u5df2 \u7a7f \u6234", fill='#d0a878', anchor='w',
+                      font=(F, 10, 'bold'), tags=('appr',))
+        ey = y0 + 22
+        worn = 0
+        for s_i, it in enumerate(self.equip):
+            if not it:
+                continue
+            worn += 1
+            yy = ey + (worn - 1) * 24
+            col = QUAL[it['q']][1]
+            rid = 'aeq%d' % s_i
+            c.create_rectangle(x0 - 2, yy - 11, x0 + 500, yy + 11, fill='#14100c',
+                               outline='', tags=('appr', rid))
+            c.create_text(x0 + 4, yy, text="%s\u00b7Lv%d" % (QUAL[it['q']][0], it['lv']),
+                          fill=col, anchor='w', font=(F, 9, 'bold'), tags=('appr', rid))
+            c.create_text(x0 + 92, yy, text=EQUIP_N[it['slot']], fill=INK, anchor='w',
+                          font=(F, 9), tags=('appr', rid))
+            af = "\u00b7".join(it.get('af') or []) or "\u65e0\u8bcd\u6761"
+            c.create_text(x0 + 150, yy, text=af[:22], fill='#9ad0a0', anchor='w',
+                          font=(F, 8), tags=('appr', rid))
+            c.create_text(x0 + 420, yy, text="\u653b%d \u9632%d \u8840%s" % (it['atk'], it['df'], fmtn(it['hp'])),
+                          fill='#b8b2a2', anchor='w', font=(F, 8), tags=('appr', rid))
+            c.tag_bind(rid, '<Button-1>', lambda e, k=s_i: self.appr_pick('eq', k))
+        if not worn:
+            c.create_text(x0 + 4, ey + 2, text="\u5c1a\u672a\u7a7f\u6234\u88c5\u5907", fill='#6a6458', anchor='w',
+                          font=(F, 10), tags=('appr',))
+        by = ey + 6 * 24 + 14
+        c.create_line(x0, by - 8, x0 + w0, by - 8, fill='#3a2e1a', tags=('appr',))
+        c.create_text(x0 + 4, by + 4, text="\u80cc \u5305\uff08\u524d 5 \u4ef6\uff09", fill='#d0a878', anchor='w',
+                      font=(F, 10, 'bold'), tags=('appr',))
         if not self.bag:
-            c.create_text(x0 + 4, y0 + 46, text="\u80cc\u5305\u7a7a\u7a7a\uff0c\u5148\u53bb\u6253\u5b9d", fill='#6a6458',
-                          anchor='w', font=(F, 11), tags=('appr',))
-        for i, it in enumerate(self.bag[:12]):
-            yy = y0 + 34 + i * 30
+            c.create_text(x0 + 180, by + 4, text="\u80cc\u5305\u7a7a\u7a7a\uff0c\u5148\u53bb\u6253\u5b9d", fill='#6a6458',
+                          anchor='w', font=(F, 10), tags=('appr',))
+        for i, it in enumerate(self.bag[:5]):
+            yy = by + 26 + i * 25
             done = it.get('app', True)
             col = QUAL[it['q']][1]
+            rid = 'abg%d' % i
+            c.create_rectangle(x0 - 2, yy - 11, x0 + 500, yy + 11, fill='#14100c',
+                               outline='', tags=('appr', rid))
             c.create_text(x0 + 4, yy, text="%s\u00b7Lv%d" % (QUAL[it['q']][0], it['lv']),
-                          fill=col, anchor='w', font=(F, 10, 'bold'), tags=('appr',))
-            c.create_text(x0 + 90, yy, text=EQUIP_N[it['slot']], fill=INK, anchor='w',
-                          font=(F, 10), tags=('appr',))
-            af = "\u00b7".join(it.get('af') or []) or ("\uff08\u672a\u9274\u5b9a\uff09" if not done else "\u65e0")
-            c.create_text(x0 + 170, yy, text=af[:34], fill=('#9ad0a0' if done else '#8a8070'),
-                          anchor='w', font=(F, 9), tags=('appr',))
-            cost = self.app_cost(it)
+                          fill=col, anchor='w', font=(F, 9, 'bold'), tags=('appr', rid))
+            c.create_text(x0 + 92, yy, text=EQUIP_N[it['slot']], fill=INK, anchor='w',
+                          font=(F, 9), tags=('appr', rid))
+            af = "\u00b7".join(it.get('af') or []) or ("\uff08\u672a\u9274\u5b9a\uff09" if not done else "\u65e0\u8bcd\u6761")
+            c.create_text(x0 + 150, yy, text=af[:22], fill=('#9ad0a0' if done else '#8a8070'),
+                          anchor='w', font=(F, 8), tags=('appr', rid))
+            c.tag_bind(rid, '<Button-1>', lambda e, k=i: self.appr_pick('bg', k))
             if done:
-                c.create_text(x0 + 700, yy, text="\u5df2\u9274\u5b9a", fill='#6a6458', anchor='w',
+                c.create_text(x0 + 430, yy, text="\u5df2\u9274\u5b9a", fill='#6a6458', anchor='w',
                               font=(F, 9), tags=('appr',))
                 continue
-            c.create_text(x0 + 700, yy, text="%d \u4e39\u5143" % cost, fill='#c8b478', anchor='w',
-                          font=(F, 9), tags=('appr',))
-            rid = 'abt%d' % i
-            c.create_rectangle(x0 + 790, yy - 10, x0 + 860, yy + 10, fill='#2e2412',
-                               outline='#a8863c', tags=('appr', rid))
-            c.create_text(x0 + 825, yy, text="\u9274 \u5b9a", fill='#f0d890', font=(F, 9, 'bold'),
-                          tags=('appr', rid))
-            c.tag_bind(rid, '<Button-1>', lambda e, k=i: self.identify(k))
-        ao = y0 + 46 + nb * 30
-        c.create_line(x0, ao - 12, x0 + w0, ao - 12, fill='#3a2e1a', tags=('appr',))
-        c.create_text(x0 + 4, ao, text="\u8bcd\u6761\u6c60 55 \u6761\uff08\u6309\u54c1\u8d28\u6d17\u51fa 1~4 \u6761\uff0c\u91cd\u590d\u4e0d\u518d\u51fa\uff09", fill='#d0a878',
-                      anchor='w', font=(F, 9, 'bold'), tags=('appr',))
+            c.create_text(x0 + 430, yy, text="%d \u4e39\u5143" % self.app_cost(it), fill='#c8b478',
+                          anchor='w', font=(F, 9), tags=('appr',))
+            rid2 = 'abt%d' % i
+            c.create_rectangle(x0 + 500, yy - 10, x0 + 566, yy + 10, fill='#2e2412',
+                               outline='#a8863c', tags=('appr', rid2))
+            c.create_text(x0 + 533, yy, text="\u9274 \u5b9a", fill='#f0d890', font=(F, 9, 'bold'),
+                          tags=('appr', rid2))
+            c.tag_bind(rid2, '<Button-1>', lambda e, k=i: self.identify(k))
+        sel = getattr(self, 'appr_sel', None)
+        sx = x0 + 590
+        c.create_rectangle(sx - 8, y0 - 4, x0 + w0, y0 + 330, fill='#0a0906',
+                           outline='#5a4824', tags=('appr',))
+        if sel:
+            kind, si = sel
+            it = None
+            if kind == 'eq' and si < len(self.equip):
+                it = self.equip[si]
+            if kind == 'bg' and si < len(self.bag):
+                it = self.bag[si]
+            if it is not None:
+                col = QUAL[it['q']][1]
+                c.create_text(sx + 4, y0 + 12, text="%s\u00b7%s Lv%d" % (QUAL[it['q']][0],
+                              EQUIP_N[it['slot']], it['lv']), fill=col, anchor='w',
+                              font=(F, 11, 'bold'), tags=('appr',))
+                c.create_text(sx + 4, y0 + 36, text="\u653b %d\u3000\u9632 %d\u3000\u8840 %s" % (it['atk'], it['df'],
+                              fmtn(it['hp'])), fill='#e0d8c4', anchor='w', font=(F, 9),
+                              tags=('appr',))
+                c.create_text(sx + 4, y0 + 56, text="\u66b4 %.1f%%\u3000\u5438 %.1f%%\u3000\u4f24 %.1f%%"
+                              % (it['crit'] * 100, it['drain'] * 100, it['dmg'] * 100),
+                              fill='#c8c2b2', anchor='w', font=(F, 9), tags=('appr',))
+                c.create_text(sx + 4, y0 + 80, text="\u8bcd\u6761\uff08\u70b9\u51fb\u770b\u6548\u679c\uff09", fill='#d0a878',
+                              anchor='w', font=(F, 9, 'bold'), tags=('appr',))
+                af = it.get('af') or []
+                if not af:
+                    c.create_text(sx + 4, y0 + 102, text="\u65e0\u8bcd\u6761", fill='#6a6458',
+                                  anchor='w', font=(F, 9), tags=('appr',))
+                for k2, an in enumerate(af[:6]):
+                    yy = y0 + 102 + k2 * 34
+                    kd = AFFIX_NAME.get(an, 'atk')
+                    rid = 'aaf%d' % k2
+                    c.create_rectangle(sx - 2, yy - 12, x0 + w0 - 6, yy + 18, fill='#15110c',
+                                       outline='', tags=('appr', rid))
+                    c.create_text(sx + 4, yy, text=an, fill='#9ad0a0', anchor='w',
+                                  font=(F, 9, 'bold'), tags=('appr', rid))
+                    c.create_text(sx + 70, yy, text="%s\u7c7b" % AFFIX_KD.get(kd, "\u653b\u51fb"),
+                                  fill='#c8b478', anchor='w', font=(F, 8), tags=('appr', rid))
+                    c.create_text(sx + 4, yy + 13, text=AFFIX_DESC.get(kd, "")[:34],
+                                  fill='#8f8a7e', anchor='w', font=(F, 8), tags=('appr', rid))
+                    c.tag_bind(rid, '<Button-1>', lambda e, a=an: self.appr_affix(a))
+            else:
+                c.create_text(sx + 4, y0 + 12, text="\u88c5\u5907\u5df2\u4e0d\u5728", fill=DIM, anchor='w',
+                              font=(F, 9), tags=('appr',))
+        else:
+            c.create_text(sx + 4, y0 + 12, text="\u70b9\u5de6\u4fa7\u88c5\u5907\u67e5\u770b\u8be6\u60c5", fill='#6a6458',
+                          anchor='w', font=(F, 10), tags=('appr',))
+            c.create_text(sx + 4, y0 + 36, text="\u8bcd\u6761\u5206\u653b\u51fb\u3001\u9632\u5fa1\u3001\u6c14\u8840\u3001\u66b4\u51fb\u3001\u5438\u8840\u3001\u4f24\u5bb3\u516d\u7c7b",
+                          fill='#6e6a62', anchor='w', font=(F, 8), tags=('appr',))
+        c.create_text(x0 + 4, y0 + 340, text="\u8bcd\u6761\u6c60 55 \u6761\uff08\u6309\u54c1\u8d28\u6d17\u51fa 1~4 \u6761\uff0c\u540c\u540d\u4e0d\u91cd\u590d\uff09",
+                      fill='#d0a878', anchor='w', font=(F, 9, 'bold'), tags=('appr',))
         names = [a[0] for a in AFFIX]
-        for i in range(0, len(names), 14):
-            c.create_text(x0 + 4, ao + 18 + (i // 14) * 16,
-                          text="\u3000".join(names[i:i + 14]), fill='#8f8a7e', anchor='w',
+        for i in range(0, len(names), 18):
+            c.create_text(x0 + 4, y0 + 358 + (i // 18) * 16,
+                          text="\u3000".join(names[i:i + 18]), fill='#8f8a7e', anchor='w',
                           font=(F, 8), tags=('appr',))
-        by = y0 + h0 - 34
-        c.create_rectangle(x0 + 640, by, x0 + 860, by + 26, fill='#2e2412',
+        c.create_rectangle(x0 + 700, y0 + 398, x0 + 900, y0 + 428, fill='#2e2412',
                            outline='#a8863c', tags=('appr', 'abtn'))
-        c.create_text(x0 + 750, by + 13, text="\u4e00\u952e\u9274\u5b9a\u5168\u90e8", fill='#f0d890',
+        c.create_text(x0 + 800, y0 + 413, text="\u4e00\u952e\u9274\u5b9a\u5168\u90e8", fill='#f0d890',
                       font=(F, 11, 'bold'), tags=('appr', 'abtn'))
         c.tag_bind('abtn', '<Button-1>', lambda e: self.appraise_all())
-        c.create_text(x0 + 4, by + 13, text="\u9274\u5b9a\u6309\u54c1\u8d28\u6d17\u51fa 1~4 \u6761\u8bcd\u6761\uff0c\u8bcd\u6761\u503c\u968f\u56fe\u7ea7\u4e0e\u54c1\u8d28\u63d0\u5347\uff1b"
-                      "\u7d2b\u91d1\u4ee5\u4e0a\u66f4\u6613\u51fa\u53cc\u8bcd\u6761", fill='#6e6a62', anchor='w', font=(F, 9),
-                      tags=('appr',))
+        c.create_text(x0 + 4, y0 + 440, text="\u9274\u5b9a\u6309\u54c1\u8d28\u6d17\u51fa\u8bcd\u6761\uff0c\u8bcd\u6761\u503c\u968f\u56fe\u7ea7\u4e0e\u54c1\u8d28\u63d0\u5347",
+                      fill='#6e6a62', anchor='w', font=(F, 9), tags=('appr',))
         c.tag_raise('appr')
+
+    def appr_pick(self, kind, i):
+        cur = getattr(self, 'appr_sel', None)
+        self.appr_sel = None if cur == (kind, i) else (kind, i)
+        self.draw_appraise()
+
+    def appr_affix(self, name):
+        kd = AFFIX_NAME.get(name, 'atk')
+        self.toast("\u8bcd\u6761\u00b7%s" % name, AFFIX_KD.get(kd, "\u653b\u51fb") + "\u7c7b",
+                   AFFIX_DESC.get(kd, ""))
+        self.say("\u8bcd\u6761 %s\uff1a%s" % (name, AFFIX_DESC.get(kd, "")))
+
+    def toggle_events(self):
+        self.show_ev = not getattr(self, 'show_ev', False)
+        self.ev_off = 0
+        self.draw_events()
+
+    def draw_events(self):
+        c = self.cv
+        c.delete('evp')
+        if not getattr(self, 'show_ev', False):
+            return
+        x0, y0, w0, h0 = 190, 140, 820, 470
+        c.create_rectangle(x0 - 8, y0 - 36, x0 + w0 + 8, y0 + h0, fill='#0d0b08',
+                           outline='#8a6b34', width=2, tags=('evp',))
+        c.create_text(x0, y0 - 18, text="\u4e8b \u4ef6 \u7c3f", fill=GOLD, anchor='w',
+                      font=(F, 13, 'bold'), tags=('evp',))
+        c.create_text(x0 + w0, y0 - 18, text="ESC \u5173\u95ed\u3000\u6eda\u8f6e\u7ffb\u9875", fill=DIM, anchor='e',
+                      font=(F, 10), tags=('evp',))
+        rows = self.log[getattr(self, 'ev_off', 0):getattr(self, 'ev_off', 0) + 16]
+        if not rows:
+            c.create_text(x0 + 4, y0 + 10, text="\u6682\u65e0\u4e00\u4e8b", fill='#6a6458', anchor='w',
+                          font=(F, 10), tags=('evp',))
+        for i, s2 in enumerate(rows):
+            c.create_text(x0 + 4, y0 + 8 + i * 26, text="%02d\u3000%s" % (
+                getattr(self, 'ev_off', 0) + i + 1, s2), fill='#d6d2c8', anchor='w',
+                font=(F, 9), tags=('evp',))
+        c.create_text(x0 + 4, y0 + h0 - 22, text="\u5171 %d \u6761\u3000\u5f53\u524d\u7b2c %d \u9875"
+                      % (len(self.log), getattr(self, 'ev_off', 0) // 16 + 1),
+                      fill='#8f8a7e', anchor='w', font=(F, 9), tags=('evp',))
+        for txt, dx, act in (("\u4e0a\u4e00\u9875", 600, self.ev_page), ("\u4e0b\u4e00\u9875", 700, self.ev_page)):
+            rid = 'evb' + txt
+            c.create_rectangle(x0 + dx, y0 + h0 - 34, x0 + dx + 80, y0 + h0 - 10,
+                               fill='#2e2412', outline='#a8863c', tags=('evp', rid))
+            c.create_text(x0 + dx + 40, y0 + h0 - 22, text=txt, fill='#f0d890',
+                          font=(F, 10), tags=('evp', rid))
+        c.tag_bind('evb\u4e0a\u4e00\u9875', '<Button-1>', lambda e: self.ev_page(-1))
+        c.tag_bind('evb\u4e0b\u4e00\u9875', '<Button-1>', lambda e: self.ev_page(1))
+        c.tag_raise('evp')
+
+    def ev_page(self, d):
+        mx = max(0, ((len(self.log) - 1) // 16) * 16)
+        self.ev_off = max(0, min(mx, getattr(self, 'ev_off', 0) + d * 16))
+        self.draw_events()
 
     def toggle_char(self):
         self.show_char = not self.show_char
@@ -2708,7 +3007,7 @@ class Game:
         lw, lx = 400, x0 + 4
         ly = y0 + 58
         req = exp_req(self.tier)
-        c.create_text(lx, ly, text="\u4fee\u4e3a", fill=DIM, anchor='w', font=(F, 9), tags=('charp',))
+        c.create_text(lx, ly, text="\u5883\u754c", fill=DIM, anchor='w', font=(F, 9), tags=('charp',))
         c.create_rectangle(lx + 70, ly - 6, lx + 270, ly + 6, fill='#191512',
                            outline='#3a2e1a', tags=('charp',))
         c.create_rectangle(lx + 70, ly - 6, lx + 70 + 200 * min(1.0, self.exp / req), ly + 6,
@@ -2739,8 +3038,9 @@ class Game:
                 ("\u8d5b\u5b63\u52a0\u6210", '+%.1f%%' % (self.sea_buff * 100)),
                 ("\u6389\u843d\u500d\u7387", "x%.1f\u3000\u670d%d\u3000\u5305%d"
                  % (self.rate(), self.mul_n, self.inv.get("\u500d\u7387\u4e39", 0))),
-                ("\u7834\u5883\u52a0\u6210", "%d/3\u3000+%d%%"
-                 % (min(3, self.break_ready), 5 * min(3, self.break_ready))),
+                ("\u670d\u4e39\u57fa\u7840", "\u653b+%s \u9632+%s \u8840+%s"
+                 % (fmtn(getattr(self, 'fatk', 0)), fmtn(getattr(self, 'fdf', 0)),
+                    fmtn(getattr(self, 'fhp', 0)))),
                 ("\u6218\u529b\u4e0a\u9650", "%s%s" % (fmtn(self.pow_cap()),
                                      "\uff08\u5c01\u9876\uff09" if self.raw_power() >= self.pow_cap() else '')),
                 ("\u5403\u4e39\u6536\u76ca", "x%.2f\u3000\u8f6e\u56de%d\u70b9" % (1 + 0.05 * self.lun, self.lun)),
@@ -2827,7 +3127,12 @@ class Game:
             batk, bdf, bhp = 44 * f, 19 * f, 820 * f
         lm = 1.0 + 0.03 * getattr(self, 'lun', 0)
         atk, df, hp = batk * lm, bdf * lm, bhp * lm
+        atk += getattr(self, 'fatk', 0)
+        df += getattr(self, 'fdf', 0)
+        hp += getattr(self, 'fhp', 0)
         crit = drain = dmg = 0.0
+        if getattr(self, 'crit_t', 0.0) > 0:
+            crit += self.crit_buff
         for it in self.equip:
             if not it:
                 continue
@@ -2964,6 +3269,7 @@ class Game:
             self.say(bad)
             return
         self.map_i = i
+        self.music_switch(0 if m.get('ti', i) < 6 else (1 if m.get('ti', i) < 26 else 2))
         if m.get('season') and self.sea_days >= 27:
             self.sea_op = 1
         self.eq_open = False
@@ -3087,10 +3393,11 @@ class Game:
     def draw_actbar(self):
         c = self.cv
         c.delete('actb')
-        items = [("\u6dec\u4f53", 'R', self.burst), ("\u70bc\u4e39", 'Q', self.melt),
+        items = [("\u70bc\u4e39", 'Q', self.melt),
                  ("\u670d\u4e39", 'Z', self.eat_quick), ("\u6302\u673a", 'H', self.toggle_idle),
                  ("\u6682\u505c", '', self.toggle_pause), ("\u4e00\u952e\u7194\u4e39", '', self.melt_all),
-                 ("\u5206\u89e3\u5f31\u88c5", '', self.scrap_all), ("\u4e00\u952e\u670d\u4e39", '', self.eat_all)]
+                 ("\u5206\u89e3\u5f31\u88c5", '', self.scrap_all), ("\u4e00\u952e\u670d\u4e39", '', self.eat_all),
+                 ("\u7075\u5149 \u672a\u89e3\u9501", '', self.ling_act)]
         bw, bh, gap = 84, 26, 6
         x, y = 20, H - 88
         for i, (lb, key, cmd) in enumerate(items):
@@ -3098,11 +3405,52 @@ class Game:
             rid = 'ab%d' % i
             c.create_rectangle(xx, y, xx + bw, y + bh, fill='#1b1712', outline='#5a4828',
                                tags=('actb', rid))
-            c.create_text(xx + bw / 2, y + bh / 2,
-                          text=(lb if not key else '%s %s' % (lb, key)),
-                          fill='#c8b88a', font=(F, 10), tags=('actb', rid))
+            if i != len(items) - 1:
+                c.create_text(xx + bw / 2, y + bh / 2,
+                              text=(lb if not key else '%s %s' % (lb, key)),
+                              fill='#c8b88a', font=(F, 10), tags=('actb', rid))
             c.tag_bind(rid, '<Button-1>', lambda e, f=cmd: f())
+            if i == len(items) - 1:
+                self.ab_ling = c.create_text(xx + bw / 2, y + bh / 2, text='',
+                                             fill='#8ad0b0', font=(F, 10), tags=('actb', rid))
         c.tag_raise('actb')
+
+    def ling_act(self):
+        if not getattr(self, 'ling_unlocked', False):
+            cost = 800
+            if self.yuan < cost:
+                self.say("\u7075\u5149\u672a\u89e3\u9501\u3000\u9700 %d \u4e39\u5143\uff08\u6253\u602a\u3001\u5356\u4e39\u3001\u62bd\u5956\u53ef\u5f97\uff09" % cost)
+                return
+            self.yuan -= cost
+            self.ling_unlocked = True
+            self.ling_use = 1
+            self.ling_on = True
+            self.ling_cd = 0.0
+            self.say("\u7075\u5149\u5df2\u89e3\u9501\uff1a\u653b\u51fb\u81ea\u52a8\u89e6\u53d1\u8303\u56f4\u4f24\u5bb3\uff0c\u670d\u4e39\u6536\u76ca +25%\uff0c\u51b7\u5374 12 \u79d2")
+            self.sfx('ling')
+            self.spark(self.px, self.py, 16, '#7be0d8')
+            return
+        self.ling_on = not self.ling_on
+        self.say("\u7075\u5149 " + ("\u5f00" if self.ling_on else "\u5173"))
+
+    def ling_burst(self):
+        d = max(1, int(self.st[0] * 1.8))
+        n = 0
+        for e in self.enemies:
+            if math.hypot(e['x'] - self.px, e['y'] - self.py) < 230:
+                e['hp'] -= d
+                e['hit'] = 0.15
+                e['aggro'] = 1
+                n += 1
+        if n:
+            self.ling_cd = 12.0
+            self.ling_n += 1
+            self.sea_ling = getattr(self, 'sea_ling', 0) + n
+            self.spark(self.px, self.py, 18, '#7be0d8')
+            self.sfx('ling')
+            tid = self.cv.create_text(0, 0, text="\u7075\u5149 %s\u00d7%d" % (fmtn(d), n),
+                                      fill='#7be0d8', font=(F, 10, 'bold'), tags=('game',))
+            self.texts.append({'x': self.px, 'y': self.py - 60, 'id': tid, 't': 0.9})
 
     def toggle_bag(self):
         if not self.bag_open and self.eq_open:
@@ -3131,11 +3479,17 @@ class Game:
                       fill='#d8c68a', anchor='w', font=(F, 11), tags=('bagp',))
         c.create_text(x0 + 18, y0 + 82, text="\u4e39\u836f", fill='#d0a878', anchor='w',
                       font=(F, 11, 'bold'), tags=('bagp',))
-        names = [n for n in PILLS if self.inv.get(n)
-                 and n not in ("\u500d\u7387\u4e39", "\u9020\u5316\u4e39", "\u6df7\u5143\u4e39")][:12]
-        c.create_text(x0 + 66, y0 + 82, text=("\u3000".join("%s\u00d7%d" % (n, self.inv[n]) for n in names)
-                                              or "\uff08\u7a7a\uff09"),
-                      fill=INK, anchor='w', font=(F, 10), tags=('bagp',))
+        _base = ("\u5f15\u6c14\u4e39", "\u805a\u6c14\u4e39", "\u51dd\u5143\u4e39", "\u6d17\u9ad3\u4e39", "\u7834\u5883\u4e39", "\u6dec\u4f53\u4e39")
+        _all = [n for n in PILLS if self.inv.get(n)
+                and n not in ("\u500d\u7387\u4e39", "\u9020\u5316\u4e39", "\u6df7\u5143\u4e39")]
+        _all.sort(key=lambda n: (n in _base, -self.inv.get(n, 0)))
+        names = _all[:9]
+        _more = len(_all) - len(names)
+        _txt = "\u3000".join("%s\u00d7%d" % (n, self.inv[n]) for n in names) or "\uff08\u7a7a\uff09"
+        if _more > 0:
+            _txt += "\u3000\u53e6%d\u79cd" % _more
+        c.create_text(x0 + 66, y0 + 82, text=_txt, fill=INK, anchor='w', font=(F, 10),
+                      tags=('bagp',))
         c.create_text(x0 + 18, y0 + 106, text="\u6c38\u4e45\u4e39", fill='#7be0d8', anchor='w',
                       font=(F, 10, 'bold'), tags=('bagp',))
         for _j, _pn in enumerate(("\u500d\u7387\u4e39", "\u9020\u5316\u4e39", "\u6df7\u5143\u4e39")):
@@ -3559,6 +3913,13 @@ class Game:
             if getattr(self, 'show_name', False):
                 self.name_close()
                 return
+            if getattr(self, 'show_ev', False):
+                self.show_ev = False
+                self.draw_events()
+                return
+            if getattr(self, 'show_lot', False):
+                self.toggle_lot()
+                return
             if self.show_set:
                 self.toggle_set()
                 return
@@ -3621,8 +3982,6 @@ class Game:
         if k == 'e':
             self.toggle_bag()
             return
-        if k == 'r':
-            self.burst()
         if k == 'q':
             self.melt()
         if k == 'h':
@@ -3705,7 +4064,7 @@ class Game:
 
     def spawn(self, idx=None, boss=False, at=None):
         m = MAPS[self.map_i]
-        lvf = 1.0 + 0.05 * m.get('ti', self.mtier())
+        lvf = 1.0 + 0.12 * m.get('ti', self.mtier())
         tlm = 1.0 + 0.5 * self.lun_n if m.get('tower') else 1.0
         if boss:
             x, y = m['boss_pt']
@@ -3787,8 +4146,80 @@ class Game:
             self.items.append({'x': x, 'y': y, 'kind': 'eq', 'eq': it, 'id': oid})
             self.drops += 1
 
+    def pet_cast(self):
+        if not self.pet or not self.pets.get(self.pet):
+            return False
+        sk = PET_SKILL.get(self.pet)
+        if not sk:
+            return False
+        nm, kind, val, cd, desc = sk
+        lv = self.pets[self.pet]
+        atk = self.st[0]
+        near = [e for e in self.enemies
+                if math.hypot(e['x'] - self.px, e['y'] - self.py) < 430]
+        if kind in ('nuke', 'aoe') and not near:
+            return False
+        if kind == 'heal' and self.hp > self.maxhp * 0.55 and self.poison < 5:
+            return False
+        mult = 1.0 + 0.05 * lv
+        if kind == 'nuke':
+            t = min(near, key=lambda v: math.hypot(v['x'] - self.px, v['y'] - self.py))
+            d = max(1, int(atk * val * mult))
+            t['hp'] -= d
+            t['hit'] = 0.15
+            t['aggro'] = 1
+            tid = self.cv.create_text(0, 0, text="%s %s" % (nm, fmtn(d)), fill='#ffd166',
+                                      font=(F, 10, 'bold'), tags=('game',))
+            self.texts.append({'x': t['x'], 'y': t['y'] - 26, 'id': tid, 't': 0.8})
+            self.spark(t['x'], t['y'], 6, '#ffd166')
+        elif kind == 'aoe':
+            d = max(1, int(atk * val * mult))
+            n = 0
+            for e in near:
+                if math.hypot(e['x'] - self.px, e['y'] - self.py) < 240:
+                    e['hp'] -= d
+                    e['hit'] = 0.15
+                    e['aggro'] = 1
+                    n += 1
+            self.spark(self.px, self.py, 14, '#ff9a5c')
+            tid = self.cv.create_text(0, 0, text="%s %s\u00d7%d" % (nm, fmtn(d), n),
+                                      fill='#ff9a5c', font=(F, 10, 'bold'), tags=('game',))
+            self.texts.append({'x': self.px, 'y': self.py - 56, 'id': tid, 't': 0.9})
+        elif kind == 'heal':
+            g = max(1, int(self.maxhp * val * mult))
+            self.hp = min(self.maxhp, self.hp + g)
+            self.poison = max(0, self.poison - 6)
+            tid = self.cv.create_text(0, 0, text="%s +%s" % (nm, fmtn(g)), fill='#8ad0a0',
+                                      font=(F, 10, 'bold'), tags=('game',))
+            self.texts.append({'x': self.px, 'y': self.py - 46, 'id': tid, 't': 1.0})
+        elif kind == 'guard':
+            self.guard_t = 8.0
+            self.spark(self.px, self.py, 10, '#8ac2f0')
+            self.say("\u7075\u5ba0\u00b7%s\u3000\u51cf\u4f24 %d%% \u6301\u7eed 8 \u79d2" % (nm, int((val + 0.02 * lv) * 100)))
+            self.guard_t_val = val + 0.02 * lv
+        elif kind == 'crit':
+            self.crit_buff = val + 0.01 * lv
+            self.crit_t = 8.0
+            self.st = self.stats()
+            self.spark(self.px, self.py, 12, '#ffe28a')
+            self.say("\u7075\u5ba0\u00b7%s\u3000\u66b4\u51fb +%.1f%% \u6301\u7eed 8 \u79d2" % (nm, (val + 0.01 * lv) * 100))
+        elif kind == 'yuan':
+            g = max(1, int(val * mult * (1 + self.mtier() * 0.5)))
+            self.yuan += g
+            tid = self.cv.create_text(0, 0, text="%s \u4e39\u5143+%s" % (nm, fmtn(g)), fill='#7be0d8',
+                                      font=(F, 10, 'bold'), tags=('game',))
+            self.texts.append({'x': self.px, 'y': self.py - 46, 'id': tid, 't': 1.0})
+        elif kind == 'cleanse':
+            d = int(self.poison * val)
+            self.poison = max(0, self.poison - d)
+            self.say("\u7075\u5ba0\u00b7%s\u3000\u4e39\u6bd2 -%d" % (nm, d))
+        else:
+            return False
+        return True
+
     def pickup(self, it):
         if it['kind'] == 'pill':
+            self.sfx('drop')
             n = max(1, int(it.get('mul', 1)))
             self.inv[it['name']] = self.inv.get(it['name'], 0) + n
             self.pill_get += 1
@@ -3823,60 +4254,62 @@ class Game:
         if self.inv.get(name, 0) <= 0:
             return False
         lm = 1 + 0.05 * getattr(self, 'lun', 0)
-        if name == "\u9020\u5316\u4e39":
-            self.inv[name] -= 1
-            if self.inv[name] <= 0:
-                self.inv.pop(name)
-            g = 0.01 * lm
-            self.grow += g
-            self.eaten += 1
-            self.sea_zao = getattr(self, 'sea_zao', 0) + 1
-            self.st = self.stats()
-            self.toast("\u9020 \u5316 \u4e39", "\u6c38\u4e45\u57fa\u7840\u5c5e\u6027 +%.2f%%" % (g * 100),
-                       "\u8f6e\u56de\u52a0\u6210 +%d%%" % int((lm - 1) * 100))
-            self.say("\u670d\u4e0b\u9020\u5316\u4e39\u3000\u6c38\u4e45\u57fa\u7840\u5c5e\u6027 +%.2f%%\uff08\u8f6e\u56de\u52a0\u6210\uff09" % (g * 100))
-            return True
+        mult = (1.25 if getattr(self, 'ling_on', False) else 1.0) \
+            * float(getattr(self, 'sea_pill', 1.0))
         self.inv[name] -= 1
+        self.sea_eat = getattr(self, 'sea_eat', 0) + 1
         if self.inv[name] <= 0:
-            self.inv.pop(name)
-        if name == "\u6df7\u5143\u4e39":
-            self.grow += 0.03 * lm
-            self.eaten += 1
-            self.quench_n += 1
-            self.st = self.stats()
-            self.toast("\u6df7 \u5143 \u4e39", "\u6c38\u4e45\u57fa\u7840\u5c5e\u6027 +%.1f%%" % (0.03 * lm * 100),
-                       "\u8f6e\u56de\u52a0\u6210 +%d%%" % int((lm - 1) * 100))
-            self.say("\u670d\u4e0b\u6df7\u5143\u4e39\u3000\u6c38\u4e45\u57fa\u7840\u5c5e\u6027 +%.1f%%" % (0.03 * lm * 100))
-            return True
+            self.inv.pop(name, None)
+        self.eaten += 1
         if name == "\u500d\u7387\u4e39":
             self.mul_n += 1
             self.st = self.stats()
-            self.toast("\u500d \u7387 \u4e39", "\u6389\u843d\u500d\u7387 +1", "\u5f53\u524d x%.0f" % self.rate())
-            self.say("\u670d\u4e0b\u500d\u7387\u4e39\u3000\u6389\u843d\u500d\u7387 +1\u3000\u5f53\u524d x%.0f" % self.rate())
+            if not getattr(self, '_silent', False):
+                self.toast("\u500d \u7387 \u4e39", "\u6389\u843d\u500d\u7387 +1", "\u5f53\u524d x%.0f" % self.rate())
+                self.say("\u670d\u4e0b\u500d\u7387\u4e39\u3000\u6389\u843d\u500d\u7387 +1\u3000\u5f53\u524d x%.0f" % self.rate())
             return True
-        if name == "\u6dec\u4f53\u4e39":
-            self.grow += 0.005 * lm
-            self.eaten += 1
-            self.quench_n += 1
-            self.yuan += YUAN.get(name, 1)
+        if name == "\u6d17\u9ad3\u4e39":
+            self.poison = max(0, self.poison - int(45 * lm * mult))
             self.st = self.stats()
             if not getattr(self, '_silent', False):
-                tid = self.cv.create_text(0, 0, text="\u6dec\u4f53 +0.5%", fill='#e8b84a',
-                                          font=(F, 10, 'bold'), tags=('game',))
-                self.texts.append({'x': self.px, 'y': self.py - 40, 'id': tid, 't': 1.2,
-                                   'follow': True, 'oy': -40})
-            self.say("\u670d\u4e0b\u6dec\u4f53\u4e39\u3000\u6c38\u4e45\u57fa\u7840\u5c5e\u6027 +0.5%")
+                self.say("\u670d\u4e0b\u6d17\u9ad3\u4e39\u3000\u4e39\u6bd2 -%d" % int(45 * lm * mult))
             return True
-        e, p, col = PILLS[name]
+        if name in ("\u9020\u5316\u4e39", "\u6df7\u5143\u4e39", "\u6dec\u4f53\u4e39"):
+            base = {"\u9020\u5316\u4e39": 0.01, "\u6df7\u5143\u4e39": 0.03, "\u6dec\u4f53\u4e39": 0.005}[name]
+            g = base * lm * mult
+            self.grow += g
+            if name == "\u9020\u5316\u4e39":
+                self.sea_zao = getattr(self, 'sea_zao', 0) + 1
+            else:
+                self.quench_n += 1
+            self.st = self.stats()
+            if not getattr(self, '_silent', False):
+                self.toast(name, "\u6c38\u4e45\u57fa\u7840\u5c5e\u6027 +%.2f%%" % (g * 100),
+                           "\u8f6e\u56de\u52a0\u6210 +%d%%" % int((lm - 1) * 100))
+                self.say("\u670d\u4e0b%s\u3000\u6c38\u4e45\u57fa\u7840\u5c5e\u6027 +%.2f%%" % (name, g * 100))
+            return True
+        fa, fd, fh = pill_flat(name)
         if name == "\u7834\u5883\u4e39":
-            self.break_ready = min(5, self.break_ready + 1)
-        self.exp += int(e * lm * (0.7 if self.poison / poison_cap(self.tier) >= 0.7 else 1))
+            fa, fd, fh = 3, 2, 12
+        sc = lm * mult
+        self.fatk += max(1, int(fa * sc))
+        if fd:
+            self.fdf += max(1, int(fd * sc))
+        self.fhp += max(2, int(fh * sc))
+        b = pill_boost(name) * sc
+        if b > 0:
+            self.grow += b
+        p = PILLS[name][1]
         self.poison = max(0, min(poison_cap(self.tier), self.poison + p))
-        self.eaten += 1
         self.yuan += YUAN.get(name, 1)
-        tid = self.cv.create_text(0, 0, text=name, fill=col, font=(F, 10, 'bold'), tags=('game',))
-        self.texts.append({'x': self.px, 'y': self.py - 40, 'id': tid, 't': 1.2,
-                           'follow': True, 'oy': -40})
+        self.st = self.stats()
+        if not getattr(self, '_silent', False):
+            tid = self.cv.create_text(0, 0, text=name, fill=PILLS[name][2],
+                                      font=(F, 10, 'bold'), tags=('game',))
+            self.texts.append({'x': self.px, 'y': self.py - 40, 'id': tid, 't': 1.2,
+                               'follow': True, 'oy': -40})
+            self.say("\u670d\u4e0b%s\u3000\u653b\u51fb +%d\u3000\u6c14\u8840 +%d" % (name, max(1, int(fa * sc)),
+                                                   max(2, int(fh * sc))))
         return True
 
     def try_eat(self, dt):
@@ -3893,35 +4326,26 @@ class Game:
         if self.inv.get("\u6dec\u4f53\u4e39"):
             self.eat("\u6dec\u4f53\u4e39")
             return
-        if self.exp >= exp_req(self.tier) * 0.9 and self.inv.get("\u7834\u5883\u4e39") and self.break_ready < 3:
-            self.eat("\u7834\u5883\u4e39")
-            return
         for n in ("\u51dd\u5143\u4e39", "\u805a\u6c14\u4e39", "\u5f15\u6c14\u4e39"):
             if self.inv.get(n) and self.poison / cap < 0.6:
                 self.eat(n)
                 return
 
-    def breakthrough(self):
-        req = exp_req(self.tier)
-        if self.exp < req or self.tier >= len(REALM) - 1:
-            return
-        rate = 0.85 + 0.05 * min(3, self.break_ready)
-        self.break_ready = 0
-        if random.random() < rate:
+    def sync_realm(self):
+        moved = 0
+        while self.tier < len(REALM) - 1 and self.power() >= realm_floor(self.tier + 1) \
+                and moved < 6:
             self.tier += 1
-            self.exp = 0
-            self.poison //= 2
             self.st = self.stats()
             self.maxhp = self.st[2]
             self.hp = self.maxhp
-            self.say("\u7a81\u7834\u6210\u529f \u2192 %s\u3000\u6218\u529b %s" % (REALM[self.tier], fmtn(self.power())))
-            tid = self.cv.create_text(W // 2, CY - 70, text="\u7a81\u7834\u3000" + REALM[self.tier],
-                                      fill=GOLD, font=(F, 26, 'bold'), tags=('game',))
-            self.texts.append({'x': self.px, 'y': self.py, 'id': tid, 't': 1.6, 'still': True})
-        else:
-            self.exp = int(req * 0.7)
-            self.toast("\u7a81 \u7834 \u5931 \u8d25", "\u4fee\u4e3a\u6e05\u9000\u4e09\u6210", "\u7834\u5883\u52a0\u6210\u5df2\u7528\u6389\uff0c\u518d\u6512\u51e0\u9897\u7834\u5883\u4e39")
-            self.say("\u7a81\u7834\u5931\u8d25\uff0c\u4fee\u4e3a\u6e05\u9000\u4e09\u6210\uff08\u7834\u5883\u52a0\u6210\u5df2\u6d88\u8017\uff09")
+            moved += 1
+            self.say("\u5883\u754c\u63d0\u5347 \u2192 %s\u3000\u6218\u529b %s" % (REALM[self.tier], fmtn(self.power())))
+        req = exp_req(self.tier)
+        self.exp = max(0, min(req, int(self.power())))
+        if moved:
+            self.spark(self.px, self.py, 8, '#ffe28a')
+            self.sfx('realm')
 
     def melt(self):
         for lo, hi in (("\u51dd\u5143\u4e39", "\u7834\u5883\u4e39"), ("\u805a\u6c14\u4e39", "\u51dd\u5143\u4e39"), ("\u5f15\u6c14\u4e39", "\u805a\u6c14\u4e39")):
@@ -3960,33 +4384,6 @@ class Game:
         sub = "\u3000".join("%s\u00d7%d" % (k, v) for k, v in made.items())
         self.toast("\u4e00 \u952e \u7194 \u4e39", "\u5171\u7194\u6210 %d \u9897" % n, sub)
         self.say("\u4e00\u952e\u7194\u4e39\uff1a%s" % sub)
-
-    def burst(self):
-        if self.rage < 100 or not self.enemies:
-            return
-        atk, df, mh, pr = self.stats()
-        self.rage = 0.0
-        self.rage_flash = 0.45
-        self.shake = min(18.0, self.shake + 11.0)
-        self.spark(self.px, self.py, 14, '#f0a94c')
-        hit = 0
-        for e in self.enemies[:]:
-            d = math.hypot(e['x'] - self.px, e['y'] - self.py)
-            if d > 260:
-                continue
-            da = abs((math.atan2(e['y'] - self.py, e['x'] - self.px) - self.aim + math.pi)
-                     % (2 * math.pi) - math.pi)
-            if da > 0.95:
-                continue
-            e['hp'] -= int(atk * 2.4 * (1 + min(0.6, self.combo * 0.03)) * (1 + self.dmgk))
-            e['hit'] = 0.2
-            hit += 1
-        tid = self.cv.create_text(W // 2, CY - 60, text="\u711a\u9b44", fill='#f0a94c',
-                                  font=(F, 22, 'bold'), tags=('game',))
-        self.texts.append({'x': self.px, 'y': self.py - 70, 'id': tid, 't': 0.9, 'still': True})
-        self.cv.create_oval(W // 2 - 250, CY - 250, W // 2 + 250, CY + 250,
-                            outline='#c8763a', width=3, tags=('fl', 'game'))
-        self.say("\u4e39\u706b\u7206\u53d1\u3000\u711a\u9b44\u51fb\u4e2d %d \u53ea" % hit)
 
     def update(self, dt):
         if getattr(self, 'inbox', None):
@@ -4118,6 +4515,8 @@ class Game:
         atk, df, mh, pr = self.stats()
         self.st = (atk, df, mh, pr)
         self.maxhp = mh
+        if self.frame % 4 == 0:
+            self.sync_realm()
         if self.weak > 0:
             self.weak = max(0.0, self.weak - dt)
         self.atk_timer += dt
@@ -4141,6 +4540,8 @@ class Game:
                 dmg = max(1, int(base))
                 near['hp'] -= dmg
                 near['hit'] = 0.15
+                near['aggro'] = 1
+                self.sfx('hit')
                 self.shake = min(13.0, self.shake + (8.0 if crit else 3.4))
                 self.spark(near['x'], near['y'], 5 if crit else 2,
                            '#ffd166' if crit else '#ffe0a0')
@@ -4183,6 +4584,7 @@ class Game:
                         pd = max(1, int(atk * (0.25 + 0.06 * lv)))
                         tgt['hp'] -= pd
                         tgt['hit'] = 0.1
+                        tgt['aggro'] = 1
                         tid = self.cv.create_text(0, 0, text="\u5ba0 %s" % fmtn(pd), fill='#e8a0c0',
                                                   font=(F, 9, 'bold'), tags=('game',))
                         self.texts.append({'x': tgt['x'], 'y': tgt['y'] - 30, 'id': tid,
@@ -4199,6 +4601,19 @@ class Game:
                     py0 += dy / dd * stp
             self.pet_x = min(WORLD_W - 20, max(20, px0))
             self.pet_y = min(WORLD_H - 20, max(20, py0))
+            self.pet_sk = max(0.0, self.pet_sk - dt)
+            if self.pet_sk <= 0 and self.pet_cast():
+                self.pet_sk = PET_SKILL.get(self.pet, ('', '', 0, 10.0, ''))[3]
+        if getattr(self, 'ling_cd', 0.0) > 0:
+            self.ling_cd = max(0.0, self.ling_cd - dt)
+        if getattr(self, 'ling_on', False) and getattr(self, 'ling_cd', 0.0) <= 0:
+            self.ling_burst()
+        if getattr(self, 'crit_t', 0.0) > 0:
+            self.crit_t = max(0.0, self.crit_t - dt)
+            if self.crit_t == 0:
+                self.st = self.stats()
+        if getattr(self, 'guard_t', 0.0) > 0:
+            self.guard_t = max(0.0, self.guard_t - dt)
 
         dead = []
         for e in self.enemies:
@@ -4207,15 +4622,22 @@ class Game:
             rr0 = 30 if e.get('boss') else 34
             dx, dy = self.px + rr0 * math.cos(ra) - e['x'], self.py + rr0 * math.sin(ra) - e['y']
             d = math.hypot(dx, dy) + 0.001
-            if d > 8:
+            calm_ai = e.get('ai') is not None and not e.get('aggro')
+            if calm_ai:
+                e['wan'] = e.get('wan', random.uniform(0, 2 * math.pi)) + dt * 0.6
+                e['x'] = min(WORLD_W - 20, max(20, e['x'] + math.cos(e['wan']) * e['spd'] * dt * 0.35))
+                e['y'] = min(WORLD_H - 20, max(20, e['y'] + math.sin(e['wan']) * e['spd'] * dt * 0.35))
+            elif d > 8:
                 e['x'] = min(WORLD_W - 20, max(20, e['x'] + dx / d * e['spd'] * dt))
                 e['y'] = min(WORLD_H - 20, max(20, e['y'] + dy / d * e['spd'] * dt))
-            if (not self.idle) and math.hypot(self.px - e['x'], self.py - e['y']) < 40 \
+            if (not self.idle) and not calm_ai \
+                    and math.hypot(self.px - e['x'], self.py - e['y']) < 40 \
                     and self.inv_t <= 0 and random.random() < dt * 0.9:
                 raw = e['atk']
                 red = df / (df + raw * 4.0) if raw > 0 else 0.0
                 dd_ = raw * (1.0 - 0.75 * red)
-                dd_ = max(dd_, self.maxhp * 0.01)
+                if getattr(self, 'guard_t', 0) > 0:
+                    dd_ *= 1.0 - float(getattr(self, 'guard_t_val', 0.1))
                 dd_ = min(dd_, self.maxhp * 0.5)
                 hd = max(1, int(round(dd_)))
                 self.hp -= hd
@@ -4312,21 +4734,19 @@ class Game:
             self.combo_t = 3.2
             if self.combo > self.combo_max:
                 self.combo_max = self.combo
-            self.rage = min(100.0, self.rage + 14 + (10 if self.combo % 5 == 0 else 0))
             self.drop(e['x'], e['y'], e['tier'], e['name'])
 
         for it in self.items[:]:
             dx, dy = self.px - it['x'], self.py - it['y']
             d = math.hypot(dx, dy) + 0.001
-            pull = 420 if self.idle else 210
-            if d < pull:
-                sp = 700 if self.idle else 430
-                it['x'] += dx / d * sp * dt
-                it['y'] += dy / d * sp * dt
-            if d < 28:
-                self.items.remove(it)
-                self.cv.delete(it['id'])
-                self.pickup(it)
+            if self.idle:
+                if d < 420:
+                    it['x'] += dx / d * 700 * dt
+                    it['y'] += dy / d * 700 * dt
+                if d < 28 and it.get('lock', 0) <= time.time():
+                    self.items.remove(it)
+                    self.cv.delete(it['id'])
+                    self.pickup(it)
 
         if self.idle and self.frame % 20 == 0:
             self.pickup_near(300)
@@ -4367,46 +4787,32 @@ class Game:
                 self.combo = 0
         if self.inv_t > 0:
             self.inv_t = max(0, self.inv_t - dt)
-        if self.rage_flash > 0:
-            self.rage_flash = max(0, self.rage_flash - dt)
-            if self.rage_flash == 0:
-                self.cv.delete('fl')
-        if self.shot and self.rage >= 100:
-            self.burst()
 
         if self.hp <= 0:
             self.hp = self.maxhp
-            lost_exp = int(self.exp * 0.15)
-            self.exp = max(0, self.exp - lost_exp)
             ly = int(self.yuan * 0.3)
             self.yuan = max(0, self.yuan - ly)
             lost_pill = ''
-            ae = None
-            for e2 in self.enemies:
-                if e2.get('ai') is not None \
-                        and math.hypot(e2['x'] - self.px, e2['y'] - self.py) < 80:
-                    ae = e2
-                    break
-            if ae is not None:
-                st2 = self.ai_bot[ae['ai']]
-                bag2 = st2.get('bag') or {}
-                cnt = 0
-                for k2, v2 in list(self.inv.items()):
-                    if v2 > 0:
-                        bag2[k2] = bag2.get(k2, 0) + v2
-                        cnt += v2
-                st2['bag'] = bag2
-                self.inv = {}
-                lost_pill = "\u3000\u4e39\u836f\u88ab\u3010%s\u3011\u6536\u8d70 \u00d7%d" % (st2['name'], cnt)
-            elif self.inv:
-                n = max(self.inv, key=lambda v: self.inv.get(v, 0))
-                self.inv[n] -= 1
-                if self.inv[n] <= 0:
-                    self.inv.pop(n, None)
-                lost_pill = "\u3000\u6389\u3010%s\u3011\u00d71" % n
+            cnt = 0
+            for k2, v2 in list(self.inv.items()):
+                if v2 <= 0:
+                    continue
+                cnt += v2
+                if cnt <= 60:
+                    a0 = random.uniform(0, 2 * math.pi)
+                    rr = random.uniform(24, 96)
+                    oid = self.cv.create_oval(0, 0, 0, 0, fill=PILLS.get(k2, (0, 0, '#fff'))[2],
+                                              outline='#ffffff', width=1, tags=('game',))
+                    self.items.append({'x': self.px + rr * math.cos(a0),
+                                       'y': self.py + rr * math.sin(a0),
+                                       'kind': 'pill', 'name': k2, 'mul': v2,
+                                       'id': oid, 't': time.time() + 90,
+                                       'lock': time.time() + 3.0})
+            if cnt:
+                lost_pill = "\u3000\u4e39\u836f\u7206\u843d\u539f\u5730 \u00d7%d\uff08\u6309 F \u6361\u56de\uff09" % cnt
+            self.inv = {}
             self.combo = 0
             self.combo_t = 0.0
-            self.rage = 0.0
             self.weak = 10.0
             if self.inst:
                 kd = self.inst['kind']
@@ -4417,7 +4823,8 @@ class Game:
             tid = self.cv.create_text(W // 2, CY - 80, text="\u5012\u5730\u3000\u539f\u5730\u590d\u6d3b", fill='#e66e5f',
                                       font=(F, 20, 'bold'), tags=('game',))
             self.texts.append({'x': self.px, 'y': self.py, 'id': tid, 't': 1.4, 'still': True})
-            self.say("\u5012\u5730\uff1a\u4fee\u4e3a-%d\u3000\u4e39\u5143-%d%s\u3000\u865a\u5f31 10 \u79d2" % (lost_exp, ly, lost_pill))
+            self.say("\u5012\u5730\uff1a\u4e39\u5143-%d%s\u3000\u865a\u5f31 10 \u79d2" % (ly, lost_pill))
+            self.sfx('die')
 
         self.hp = min(self.hp, self.maxhp)
         self.play_t += dt
@@ -4447,8 +4854,6 @@ class Game:
                 else:
                     self.bld_cd[k] = v
         self.try_eat(dt)
-        if self.exp >= exp_req(self.tier):
-            self.breakthrough()
 
     def sea_tick(self):
         sn, nm, days = season_info()
@@ -4478,6 +4883,7 @@ class Game:
         self.sea_mul = 1.1 + 0.1 * ((self.sea_no or 1) % 3)
         if days >= 27:
             self.sea_mul += 0.2
+        self.sea_pill = 1.2
         self.sea_mn = getattr(self, 'mul_n', 0)
         self.sea_rate = int(round(self.rate() * 10))
         self.sea_dg3 = min(3, getattr(self, 'dg_clear', 0))
@@ -5006,7 +5412,7 @@ class Game:
                     REALM[min(self.tier, len(REALM) - 1)], fmts(self.power())))
         req = exp_req(self.tier)
         self.cnum('be', (66, 82, 66 + 240 * min(1, self.exp / req), 92), self.bar_exp)
-        self.hud(self.t_exp, text='%s / %s' % (fmtn(self.exp), fmtn(req)))
+        self.hud(self.t_exp, text='\u6218 %s / %s' % (fmtn(self.exp), fmtn(req)))
         cap = poison_cap(self.tier)
         self.cnum('bp', (476, 82, 476 + 170 * self.poison / cap, 92), self.bar_p)
         self.hud(self.bar_p, fill='#c8463c' if pr >= 0.7 else '#c89646')
@@ -5021,9 +5427,17 @@ class Game:
         for i, it in enumerate(self.log_items):
             s = self.log[i] if i < len(self.log) else ''
             self.hud(it, text=(s[:23] + "\u2026" if len(s) > 24 else s))
-        names = [n for n in self.inv if self.inv.get(n)][:6]
+        names = [n for n in self.inv if self.inv.get(n)]
+        names.sort(key=lambda n: n in ("\u5f15\u6c14\u4e39", "\u805a\u6c14\u4e39", "\u51dd\u5143\u4e39", "\u6d17\u9ad3\u4e39", "\u7834\u5883\u4e39"))
+        names = names[:5]
         self.hud(self.t_pills, text="\u4e39\u5143 %s\u3000%s" % (fmtn(self.yuan),
                                                      "\u3000".join("%s\u00d7%d" % (n, self.inv[n]) for n in names)))
+        if getattr(self, 'ab_ling', None):
+            _lt = ("\u7075\u5149 \u672a\u89e3\u9501" if not getattr(self, 'ling_unlocked', False)
+                   else ("\u7075\u5149 \u5c31\u7eea" if self.ling_on and self.ling_cd <= 0
+                         else ("\u7075\u5149 %ds" % int(self.ling_cd + 0.9) if self.ling_on
+                               else "\u7075\u5149 \u5df2\u5173")))
+            self.hud(self.ab_ling, text=_lt)
         self.hud(self.t_inst, text=(("\u79d8\u5883 \u7b2c%d/3 \u6ce2" % min(3, self.inst['stage']))
                                     if (self.inst and self.inst['kind'] == 'dg')
                                     else ("\u901a\u5929\u5854 \u7b2c%d\u5c42" % (self.tw_floor + 1)
@@ -5031,15 +5445,13 @@ class Game:
         self.hud(self.t_idle, text=("\u6302\u673a\u4e2d\u3000\u6dec\u4f53+%.2f%%/5s\u3000\u4e39\u5143+%d\u3000\u4e39 %d"
                                     % (self.idle_step * 100, self.idle_yuan, self.idle_pill))
                  if self.idle else '')
-        self.cnum('br', (476, 63, 476 + 150 * self.rage / 100.0, 73), self.bar_r)
-        self.hud(self.bar_r, fill='#f0a94c' if self.rage >= 100 else '#a06a34')
-        self.hud(self.t_r, text=("\u711a\u9b44\u5c31\u7eea" if self.rage >= 100 else '%d%%' % int(self.rage)))
         self.cnum('bc', (1030, 56, 1030 + 150 * max(0, self.combo_t) / 3.2, 64), self.bar_c)
         self.hud(self.bar_c, fill='#e8d08a' if self.combo >= 5 else '#8ac2f0')
         self.hud(self.t_combo, text=("\u8fde\u65a9 \u00d7%d" % self.combo) if self.combo >= 2 else '',
                  fill='#e8d08a' if self.combo >= 5 else '#8ac2f0')
         self.hud(self.p_aura, outline='#ffffff' if (self.inv_t > 0 and int(time.time() * 10) % 2 == 0)
-                 else ('#f0a94c' if self.rage_flash > 0 else ('#e45a50' if pr >= 0.7 else GOLD)))
+                 else ('#7be0d8' if getattr(self, 'ling_cd', 0) <= 0 and self.ling_on
+                       else ('#e45a50' if pr >= 0.7 else GOLD)))
 
     def loop(self):
         now = time.time()
@@ -5361,11 +5773,14 @@ class Game:
                 n += 1
         if i == self.map_i:
             n += 1
+        for st in getattr(self, 'ai_bot', []):
+            if st.get('map') == i:
+                n += 1
         return n
 
     def map_world_n(self):
         cut = time.time() - 20
-        n = 1
+        n = 1 + len(getattr(self, 'ai_bot', []))
         for v in list(getattr(self, 'peers', {}).values()):
             if v.get('t', 0) >= cut:
                 n += 1
@@ -5635,8 +6050,9 @@ class Game:
         c.create_text(x0, y0 + 6, text="\u5269\u4f59 %d \u5929\u3000\u8d5b\u5b63\u70b9\u6570 %d\u3000\u5168\u5c5e\u6027 +%d%%"
                       % (self.sea_days, self.sea, int(self.sea_buff * 100)),
                       fill=INK, anchor='w', font=(F, 11), tags=('seap',))
-        c.create_text(x0, y0 + 30, text="\u8d5b\u5b63\u6d3b\u52a8\uff1a\u4e71\u6597\u5b63\u3000\u6597\u6cd5\u6389\u843d \u00d7%.1f\u3000\u79d8\u5883\u4e0e\u901a\u5929\u5854\u4e39\u5143 \u00d7%.1f\u3000\u9650\u5b9a\u56fe\u6389\u843d\u7ffb\u500d"
-                      % (self.sea_mul, self.sea_mul), fill='#d8c68a', anchor='w', font=(F, 10), tags=('seap',))
+        c.create_text(x0, y0 + 30, text="\u8d5b\u5b63\u6d3b\u52a8\uff1a\u70bc\u4f53\u5b63\u3000\u670d\u4e39\u6536\u76ca \u00d7%.1f\u3000\u6597\u6cd5\u6389\u843d \u00d7%.1f\u3000\u9650\u5b9a\u56fe\u6389\u843d\u7ffb\u500d"
+                      % (getattr(self, 'sea_pill', 1.2), self.sea_mul), fill='#d8c68a',
+                      anchor='w', font=(F, 10), tags=('seap',))
         c.create_text(x0, y0 + 52, text="\u8d5b\u5b63\u9650\u5b9a\u5730\u56fe\uff1a\u672c\u5468\u76ee\u5f00\u653e\u3000\u6362\u5b63\u81ea\u52a8\u8f6e\u6362\uff0c\u9501\u5b9a\u540e\u4e0d\u53ef\u5165",
                       fill='#c8b478', anchor='w', font=(F, 9), tags=('seap',))
         c.create_text(x0, y0 + 76, text="\u8d5b\u5b63\u6210\u5c31\uff08\u8fbe\u6210\u5373\u81ea\u52a8\u53d1\u653e\uff09\u3000\u6eda\u8f6e / \u53f3\u4fa7\u7bad\u5934\u7ffb\u9875",
@@ -5711,6 +6127,10 @@ class Game:
                           anchor='w', font=(F, 12, 'bold'), tags=('petp', rid))
             c.create_text(cx + 74, yy + 15, text=('Lv %d' % lv) if lv else "\u672a\u6536\u670d", fill=INK,
                           anchor='w', font=(F, 10), tags=('petp', rid))
+            _sk = PET_SKILL.get(nm)
+            if _sk:
+                c.create_text(cx + 132, yy + 15, text="\u6280\u00b7%s" % _sk[0], fill=('#c8b478' if lv else '#4e4a42'),
+                              anchor='w', font=(F, 9), tags=('petp', rid))
             b = min(0.6, per * max(1, lv))
             c.create_text(cx + 10, yy + 35, text='%s +%d%%%s' % (dm.get(key, "\u589e\u76ca"),
                                                                  int(b * 100),
@@ -5727,6 +6147,10 @@ class Game:
             c.tag_bind(ur, '<Button-1>', lambda e, i=i: self.pet_up(i))
         c.create_text(x0, y0 + h0 - 14, text="\u7075\u5ba0\u6765\u81ea\u79d8\u5883\u901a\u5173\u3001\u901a\u5929\u5854\u6bcf 5 \u5c42\u4e0e BOSS \u6389\u843d",
                       fill='#6e6a62', anchor='w', font=(F, 9), tags=('petp',))
+        _s2 = PET_SKILL.get(self.pet) if self.pet else None
+        c.create_text(x0, y0 + h0 - 8, text=("\u51fa\u6218\u6280\u80fd\uff1a%s\u3000%s" % (_s2[0], _s2[4])) if _s2
+                      else "\u6536\u670d\u7075\u5ba0\u540e\u70b9\u884c\u51fa\u6218\uff0c\u6bcf\u53ea\u7075\u5ba0\u90fd\u5e26\u4e00\u4e2a\u72ec\u95e8\u6280\u80fd",
+                      fill='#8f8a7e', anchor='w', font=(F, 9), tags=('petp',))
         c.tag_raise('petp')
 
     def toggle_pet(self):
@@ -5811,8 +6235,8 @@ class Game:
                  ("\u79d8\u5883", 'C', self.cmd_dg), ("\u901a\u5929\u5854", 'V', self.cmd_tw),
                  ("\u9274\u5b9a", 'Y', self.toggle_appraise), ("\u6392\u884c", '', self.toggle_rank),
                  ("\u6d1e\u5929", '', self.toggle_dgmap), ("\u804a\u5929", '', self.toggle_chat),
-                 ("\u8bbe\u7f6e", '', self.toggle_set)]
-        bw, bh, gap = 106, 26, 3
+                 ("\u6d3b\u52a8", '', self.toggle_lot), ("\u8bbe\u7f6e", '', self.toggle_set)]
+        bw, bh, gap = 106, 24, 2
         x1 = W - 12
         y = HUD + 104
         for i, (lb, key, cmd) in enumerate(items):
@@ -5827,6 +6251,87 @@ class Game:
                           font=(F, 10), tags=('btns', rid))
             c.tag_bind(rid, '<Button-1>', lambda e, f=cmd: f())
         c.tag_raise('btns')
+
+    def toggle_lot(self):
+        self.show_lot = not getattr(self, 'show_lot', False)
+        self.draw_lot()
+
+    def draw_lot(self):
+        c = self.cv
+        c.delete('lotp')
+        if not getattr(self, 'show_lot', False):
+            return
+        x0, y0, w0, h0 = 330, 112, 540, 450
+        c.create_rectangle(x0 - 8, y0 - 36, x0 + w0 + 8, y0 + h0, fill='#0e0c09',
+                           outline='#8a6b34', width=2, tags=('lotp',))
+        c.create_text(x0, y0 - 18, text="\u4e39 \u5143 \u62bd \u5956", fill=GOLD, anchor='w',
+                      font=(F, 13, 'bold'), tags=('lotp',))
+        c.create_text(x0 + w0, y0 - 18, text="ESC \u5173\u95ed", fill=DIM, anchor='e',
+                      font=(F, 10), tags=('lotp',))
+        c.create_text(x0 + 4, y0 + 8, text="\u5355\u62bd 200 \u4e39\u5143\u3000\u5341\u8fde 1800 \u4e39\u5143\u3000\u5fc5\u51fa\u4e39\u836f",
+                      fill='#d8c68a', anchor='w', font=(F, 10), tags=('lotp',))
+        c.create_text(x0 + 4, y0 + 34, text="\u5956\u6c60\uff1a\u5f15\u6c14 / \u805a\u6c14 / \u51dd\u5143 / \u6d17\u9ad3 / \u7834\u5883 / \u6dec\u4f53 / "
+                      "\u500d\u7387 / \u9020\u5316 / \u6df7\u5143", fill='#8f8a7e', anchor='w', font=(F, 9), tags=('lotp',))
+        for i, (nm, cnt, wt) in enumerate(LOTTERY):
+            yy = y0 + 60 + i * 27
+            c.create_text(x0 + 8, yy, text="%s \u00d7%d" % (nm, cnt), fill=PILLS.get(nm, (0, 0, INK))[2],
+                          anchor='w', font=(F, 9), tags=('lotp',))
+            c.create_text(x0 + 190, yy, text="\u6982\u7387 %.0f%%" % (wt * 100.0 / (LOT_N + 1)),
+                          fill='#8f8a7e', anchor='w', font=(F, 9), tags=('lotp',))
+        c.create_text(x0 + 330, y0 + 60, text="\u7ea6\u767e\u5206\u4e4b\u4e00\u7684\u673a\u4f1a\u76f4\u63a5\u5f97 500 \u4e39\u5143",
+                      fill='#7be0d8', anchor='w', font=(F, 9), tags=('lotp',))
+        c.create_text(x0 + 330, y0 + 92, text="\u5df2\u62bd %d \u6b21" % getattr(self, 'lot_n', 0),
+                      fill=INK, anchor='w', font=(F, 10), tags=('lotp',))
+        for i, s2 in enumerate(getattr(self, 'lot_last', [])[-6:]):
+            c.create_text(x0 + 330, y0 + 118 + i * 20, text=s2, fill='#c8b478', anchor='w',
+                          font=(F, 9), tags=('lotp',))
+        for txt, bx, cmd in (("\u5355 \u62bd", 30, lambda: self.lot_draw(1)),
+                             ("\u5341 \u8fde", 210, lambda: self.lot_draw(10))):
+            rid = 'lotb' + txt
+            c.create_rectangle(x0 + bx, y0 + 390, x0 + bx + 150, y0 + 424, fill='#2e2412',
+                               outline='#a8863c', tags=('lotp', rid))
+            c.create_text(x0 + bx + 75, y0 + 407, text=txt, fill='#f0d890',
+                          font=(F, 12, 'bold'), tags=('lotp', rid))
+            c.tag_bind(rid, '<Button-1>', lambda e, f=cmd: f())
+        c.create_text(x0 + 4, y0 + 436, text="\u62bd\u5230\u7684\u4e39\u836f\u8fdb\u80cc\u5305\uff0c\u500d\u7387\u4e39\u8981\u624b\u52a8\u670d\u7528\u624d\u751f\u6548",
+                      fill='#6e6a62', anchor='w', font=(F, 9), tags=('lotp',))
+        c.tag_raise('lotp')
+
+    def lot_draw(self, n):
+        cost = 200 if n == 1 else 1800
+        if self.yuan < cost:
+            self.say("\u4e39\u5143\u4e0d\u8db3\u3000%s\u9700 %d" % ("\u5355\u62bd" if n == 1 else "\u5341\u8fde", cost))
+            return
+        self.yuan -= cost
+        got = {}
+        yuan_got = 0
+        res = []
+        for _ in range(n):
+            r = random.random() * (LOT_N + 1)
+            acc = 0
+            pick = None
+            for nm, cnt, wt in LOTTERY:
+                acc += wt
+                if r < acc:
+                    pick = (nm, cnt)
+                    break
+            if pick:
+                got[pick[0]] = got.get(pick[0], 0) + pick[1]
+                res.append("%s\u00d7%d" % pick)
+            else:
+                yuan_got += 500
+                res.append("\u4e39\u5143\u00d7500")
+        for k, v in got.items():
+            self.inv[k] = self.inv.get(k, 0) + v
+        self.yuan += yuan_got
+        self.lot_n = getattr(self, 'lot_n', 0) + n
+        self.sea_lot = getattr(self, 'sea_lot', 0) + n
+        self.lot_last = (getattr(self, 'lot_last', []) + res)[-12:]
+        self.say("\u62bd\u5956 %d \u6b21\uff1a%s" % (n, "\u3000".join(res[:6]) + ("\u2026" if len(res) > 6 else "")))
+        self.sfx('lot')
+        self.draw_lot()
+        if self.bag_open:
+            self.draw_bag()
 
     def toggle_set(self):
         self.show_set = not self.show_set
@@ -5844,7 +6349,8 @@ class Game:
                       font=(F, 13, 'bold'), tags=('setp',))
         c.create_text(x0 + w0, y0 - 18, text="ESC \u5173\u95ed", fill=DIM, anchor='e',
                       font=(F, 10), tags=('setp',))
-        rows = [("\u80cc\u666f\u97f3\u4e50\uff08\u81ea\u52a8\u751f\u6210\uff09", 'music_on', self.toggle_music),
+        rows = [("\u80cc\u666f\u97f3\u4e50\uff08\u968f\u56fe\u6362\u66f2\uff09", 'music_on', self.toggle_music),
+                ("\u97f3\u6548", 'sfx_on', None),
                 ("\u81ea\u52a8\u670d\u4e39", 'auto_eat', None),
                 ("\u6247\u5f62\u89c6\u91ce", 'cone_on', None)]
         for i, (nm, key, cmd) in enumerate(rows):
