@@ -1,7 +1,7 @@
 {
- "ver": "V1.93",
+ "ver": "V1.94",
  "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
- "notes": "地图详情页顶部新增「去下一站」「去最高图」两个可点按钮，一键传送到下一张可进图或当前打得动的最高图。修补赛季换季漏洞：赛季限定图关闭后仍留在图内的玩家会被自动送回可去地图并提示。帧率持平。",
+ "notes": "修破境成功后攻击不涨：突破后属性缓存未刷新，战力卡住不动，现在当场重算并报出新战力。新增每日悬赏：每张图镇守 BOSS 当天首杀额外奖励丹元与该图专属丹，按天重置，地图页底部显示今日已破数量。帧率持平。",
  "mirrors": [
   "https://cdn.jsdelivr.net/gh/aohu20/danjie@main/danjie.py",
   "https://fastly.jsdelivr.net/gh/aohu20/danjie@main/danjie.py",
@@ -9,6 +9,11 @@
   "https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/danjie.py"
  ],
  "history": [
+  {
+   "ver": "V1.93",
+   "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
+   "notes": "地图详情页顶部新增「去下一站」「去最高图」两个可点按钮，一键传送到下一张可进图或当前打得动的最高图。修补赛季换季漏洞：赛季限定图关闭后仍留在图内的玩家会被自动送回可去地图并提示。帧"
+  },
   {
    "ver": "V1.92",
    "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
@@ -43,11 +48,6 @@
    "ver": "V1.86",
    "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
    "notes": "V1.86 补丁：伤害改为比例减伤，被怪打不再恒定掉一血；每击最低百分之一血、最高半血防秒；前期怪强度补下限"
-  },
-  {
-   "ver": "V1.85",
-   "url": "https://github.com/aohu20/danjie/releases/latest/download/danjie.py",
-   "notes": "V1.85 补丁：轮回真重置，属性境界修为淬体全清零；轮回点每个 +3% 全属性真正生效；地图门槛与怪物随轮回次数等比折算，重置后仍能继续推图"
   }
  ],
  "exe": "https://github.com/aohu20/danjie/releases/latest/download/danjie.exe"
