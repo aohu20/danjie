@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.32'
+VER = 'V2.33'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -37,6 +37,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+    ("V2.33", "\u6392\u884c\u699c\u6539\u4e3a\u540e\u53f0\u5237\u65b0\uff0c\u907f\u514d\u4e91\u7aef\u6162\u65f6\u5361\u754c\u9762\uff1b\u52a0\u5165\u52a0\u8f7d\u4e2d\u63d0\u793a\u3002"),
     ("V2.32", "\u6392\u884c\u63a8\u9001\u6539\u4e3a\u540e\u53f0\u7ebf\u7a0b\uff0c\u907f\u514d\u7f51\u7edc\u6162\u5bfc\u81f4\u7a97\u53e3\u65e0\u54cd\u5e94\uff1b\u804a\u5929/PVP\u8f6e\u8be2\u540e\u53f0\u5316\uff0c\u907f\u514d\u963b\u585e\u540c\u4fee\u5237\u65b0\u3002"),
     ("V2.31", "\u4fee\u590d\u804a\u5929/PVP\u8f6e\u8be2\u963b\u585e\u5bfc\u81f4\u540c\u4fee\u8d85\u65f6\u6d88\u5931\uff1b\u540c\u4fee\u5934\u9876\u6807\u7b7e\u589e\u52a0\u8ddd\u79bb\u3002"),
     ("V2.30", "\u4fee\u6b63\u66f4\u65b0\u6e05\u5355\u4f18\u5148\u5b98\u65b9\u6e90\uff0c\u907f\u514d\u4ee3\u7406\u7f13\u5b58\u65e7\u7248\uff1b\u540c\u4fee\u540d\u79f0\u4e0e\u8840\u91cf\u6b63\u5e38\u663e\u793a\u3002"),
@@ -1394,6 +1395,7 @@ class Game:
         self.sea_op = 0
         self.sea_rk = 0
         self.rank_rows = []
+        self.rank_loading = False
         self.rank_t = 0.0
         self.show_rank = False
         self.show_stat = False
@@ -6521,8 +6523,7 @@ class Game:
         if not self.show_rank:
             return
         self.rank_push()
-        self.rank_pull()
-        self.draw_rank()
+        self.rank_pull_bg()
 
     def play_ping(self):
         try:
@@ -6548,6 +6549,20 @@ class Game:
                 timeout=6).read()
         except Exception:
             pass
+
+    def rank_pull_bg(self):
+        self.rank_loading = True
+        self.draw_rank()
+        def work():
+            try:
+                self.rank_pull()
+            finally:
+                self.rank_loading = False
+                try:
+                    self.root.after(0, self.draw_rank)
+                except Exception:
+                    pass
+        threading.Thread(target=work, daemon=True).start()
 
     def rank_pull(self):
         rows = {}
@@ -6594,7 +6609,10 @@ class Game:
         c.create_text(x0 + 300, y0 + 14, text="\u8f6e\u56de\u70b9", fill='#d0a878', anchor='w', font=(F, 10), tags=('rankp',))
         c.create_text(x0 + 400, y0 + 14, text="\u5883\u754c", fill='#d0a878', anchor='w', font=(F, 10), tags=('rankp',))
         c.create_text(x0 + 500, y0 + 14, text="\u8d5b\u5b63", fill='#d0a878', anchor='w', font=(F, 10), tags=('rankp',))
-        if not self.rank_rows:
+        if getattr(self, 'rank_loading', False):
+            c.create_text(x0 + 4, y0 + 44, text="\u4e91\u7aef\u699c\u5355\u52a0\u8f7d\u4e2d\u2026",
+                          fill=DIM, anchor='w', font=(F, 10), tags=('rankp',))
+        elif not self.rank_rows:
             c.create_text(x0 + 4, y0 + 44, text="\u699c\u4e0a\u6682\u65e0\u8bb0\u5f55\u3000\u5f53\u524d\u8f6e\u56de %d \u70b9\uff0c\u53bb\u8f6e\u56de\u53f0\u5237\u8d77\u6765"
                           % self.lun, fill=DIM, anchor='w', font=(F, 10), tags=('rankp',))
         me = (getattr(self, 'pname', '') or "\u65e0\u540d")[:12]
@@ -6609,7 +6627,7 @@ class Game:
         by = y0 + h0 - 26
         c.create_rectangle(x0, by, x0 + 110, by + 20, fill='#221b10', outline='#8a6b34', tags=('rankp', 'rku'))
         c.create_text(x0 + 55, by + 10, text="\u5237\u65b0\u699c\u5355", fill='#e8dcb8', font=(F, 10), tags=('rankp', 'rku'))
-        c.tag_bind('rku', '<Button-1>', lambda e: (self.rank_pull(), self.draw_rank()))
+        c.tag_bind('rku', '<Button-1>', lambda e: self.rank_pull_bg())
         c.create_text(x0 + 130, by + 10, text="\u699c\u6309\u8f6e\u56de\u70b9\u6570\u6392\uff0c\u4e0d\u6bd4\u88c5\u5907", fill=DIM, anchor='w',
                       font=(F, 9), tags=('rankp',))
 
