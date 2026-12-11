@@ -11,16 +11,15 @@ MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
 VER = 'V2.29'
-UPDATE_URL = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
-UPDATE_URL_ALT = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
-UPDATE_URL_ALT3 = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
+UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
+UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
+UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT2 = 'https://ntfy.sh/danjie_v/json?poll=1&since=all'
 SITE_URL = 'https://4mq8hzvgdf155.doubao.link/app/app_17ksr9bwzct'
-MIRRORS = ['https://cdn.jsdelivr.net/gh/aohu20/danjie@main/danjie.py',
-           'https://fastly.jsdelivr.net/gh/aohu20/danjie@main/danjie.py',
+MIRRORS = ['https://github.com/aohu20/danjie/releases/latest/download/danjie.py',
            'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/danjie.py',
            'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/danjie.py',
-           'https://github.com/aohu20/danjie/releases/latest/download/danjie.py']
+           'https://cdn.jsdelivr.net/gh/aohu20/danjie@main/danjie.py']
 DEFAULT_BIND = {'pickup':'f','bag':'e','map':'g','info':'k','eatall':'q','eatq':'z','idle':'h','folio':'l','task':'j','char':'o','appr':'y','eq':'t','season':'n','stat':'x','pet':'p','dg':'c','tw':'v'}
 BIND_LABEL = {'pickup': '\u62fe\u53d6', 'bag': '\u80cc\u5305', 'map': '\u4e39\u56fe', 'info': '\u5730\u56fe\u8be6\u60c5', 'eatall': '\u4e00\u952e\u670d\u4e39', 'eatq': '\u5feb\u6377\u670d\u4e39', 'idle': '\u6302\u673a', 'folio': '\u5996\u8c31', 'task': '\u60ac\u8d4f', 'char': '\u89d2\u8272', 'appr': '\u9274\u5b9a', 'eq': '\u88c5\u5907', 'season': '\u8d5b\u5b63', 'stat': '\u6218\u7ee9', 'pet': '\u7075\u5ba0', 'dg': '\u6d1e\u5929', 'tw': '\u901a\u5929\u5854'}
 HDR = {'User-Agent': 'curl/8.0', 'Accept': '*/*'}
