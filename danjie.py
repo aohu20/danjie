@@ -1661,12 +1661,13 @@ class Game:
                 scale = ([0, 3, 5, 7, 10], [0, 2, 3, 5, 7, 8, 10], [0, 1, 4, 5, 7, 8, 11])[tr]
                 base = (261.63, 196.0, 174.61)[tr]
                 if not synth_bgm(path, seed, scale, base):
+                    self.music_started = False
                     return
             import winsound
             winsound.PlaySound(path, winsound.SND_FILENAME | winsound.SND_ASYNC
                                | winsound.SND_LOOP)
         except Exception:
-            pass
+            self.music_started = False
 
     def music_switch(self, tr):
         tr = max(0, min(2, int(tr)))
