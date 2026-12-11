@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.31'
+VER = 'V2.32'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -37,6 +37,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+    ("V2.32", "\u6392\u884c\u63a8\u9001\u6539\u4e3a\u540e\u53f0\u7ebf\u7a0b\uff0c\u907f\u514d\u7f51\u7edc\u6162\u5bfc\u81f4\u7a97\u53e3\u65e0\u54cd\u5e94\uff1b\u804a\u5929/PVP\u8f6e\u8be2\u540e\u53f0\u5316\uff0c\u907f\u514d\u963b\u585e\u540c\u4fee\u5237\u65b0\u3002"),
     ("V2.31", "\u4fee\u590d\u804a\u5929/PVP\u8f6e\u8be2\u963b\u585e\u5bfc\u81f4\u540c\u4fee\u8d85\u65f6\u6d88\u5931\uff1b\u540c\u4fee\u5934\u9876\u6807\u7b7e\u589e\u52a0\u8ddd\u79bb\u3002"),
     ("V2.30", "\u4fee\u6b63\u66f4\u65b0\u6e05\u5355\u4f18\u5148\u5b98\u65b9\u6e90\uff0c\u907f\u514d\u4ee3\u7406\u7f13\u5b58\u65e7\u7248\uff1b\u540c\u4fee\u540d\u79f0\u4e0e\u8840\u91cf\u6b63\u5e38\u663e\u793a\u3002"),
     ("V2.29", "\u540c\u4fee\u5934\u9876\u663e\u793a\u540d\u79f0\u4e0e\u8840\u91cf\uff1b\u4f18\u5316\u591a\u4eba\u6807\u8bb0\u5237\u65b0\uff0c\u4fdd\u6301\u5e27\u673a\u5e27\u4f4d\u53d8\u5316\u624d\u66f4\u65b0\u6587\u5b57\u3002"),
@@ -1790,10 +1791,9 @@ class Game:
                 cut = time.time() - 25
                 for k in [k for k, v in self.peers.items() if v['t'] < cut]:
                     self.peers.pop(k, None)
-                if now - last_pv > 3.0:
+                if now - last_pv > 5.0:
                     last_pv = now
-                    self._poll(PVP_URL, 'pvp')
-                    self._poll(CHAT_URL, 'chat')
+                    threading.Thread(target=lambda: (self._poll(PVP_URL, 'pvp'), self._poll(CHAT_URL, 'chat')), daemon=True).start()
             except Exception:
                 pass
             time.sleep(0.6)
@@ -6536,6 +6536,9 @@ class Game:
             pass
 
     def rank_push(self):
+        threading.Thread(target=self._rank_push_net, daemon=True).start()
+
+    def _rank_push_net(self):
         try:
             body = json.dumps({'n': (getattr(self, 'pname', '') or "\u65e0\u540d")[:12], 'lun': int(self.lun),
                                't': int(self.tier + 1), 's': int(self.sea_no or 0)}).encode()
