@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.28'
+VER = 'V2.29'
 UPDATE_URL = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -38,6 +38,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+    ("V2.29", "\u540c\u4fee\u5934\u9876\u663e\u793a\u540d\u79f0\u4e0e\u8840\u91cf\uff1b\u4f18\u5316\u591a\u4eba\u6807\u8bb0\u5237\u65b0\uff0c\u4fdd\u6301\u5e27\u673a\u5e27\u4f4d\u53d8\u5316\u624d\u66f4\u65b0\u6587\u5b57\u3002"),
     ("V2.28", "\u4fee\u6b63\u653b\u51fb\u76ee\u6807\uff1a\u5996\u517d/\u602a\u7269\u4ecd\u81ea\u52a8\u653b\u51fb\uff1b\u53ea\u6709\u9f20\u6807\u5de6\u952e\u624d\u80fd\u653b\u51fb\u6563\u4fee AI \u4e0e\u5176\u4ed6\u73a9\u5bb6\u3002"),
     ("V2.27", "\u4fee\u590d\u672a\u6309\u9f20\u6807\u5de6\u952e\u4e5f\u4f1a\u81ea\u52a8\u653b\u51fb\u7684\u95ee\u9898\uff1b\u73a9\u5bb6\u653b\u51fb\u6539\u4e3a\u4ec5\u5de6\u952e\u89e6\u53d1\uff0c\u70b9\u51fb\u53ef\u9009\u4e2d\u9644\u8fd1\u5996\u517d\u6216\u6563\u4fee\u3002"),
     ("V2.26", "\u79fb\u9664\u4e45\u672a\u64cd\u4f5c\u81ea\u52a8\u8fdb\u5165\u6302\u673a\uff0cH \u952e\u624b\u52a8\u6302\u673a\u4fdd\u7559\uff1b\u5176\u4f59\u6cbf\u7528 V2.25\u3002"),
@@ -5634,7 +5635,9 @@ class Game:
                     gy = vis[i][1]['y'] + offy
                     c.coords(self.pghost[i], gx - 15, gy - 15, gx + 15, gy + 15)
                     c.coords(self.pghost_t[i], gx, gy - 26)
-                    tg = "\u540c\u4fee" + vis[i][0][:3]
+                    pv = vis[i][1]
+                    php = max(0, min(100, int(100 * pv.get('hp', 0) / max(1, pv.get('mx', 1)))))
+                    tg = (str(pv.get('n', '') or "\u540c\u4fee")[:6] + " " + str(php // 10 * 10) + "%")
                     if self.bld_ls.get('g%d' % i) != tg:
                         self.bld_ls['g%d' % i] = tg
                         c.itemconfigure(self.pghost_t[i], text=tg)
