@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.36'
+VER = 'V2.37'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -38,6 +38,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+    ("V2.37", "\u4fee\u590d ntfy \u5fc3\u8df3\u8d85\u65f6\u65f6\u56de\u9000\u966a\u4fee\u5feb\u7167\u88ab\u4e00\u8d77\u8df3\u8fc7\u7684\u95ee\u9898\uff1b\u65b0\u589e\u5feb\u7167\u966a\u4fee\u8ba1\u6570\uff0cHUD \u533a\u5206\u5728\u7ebf\u540c\u4fee\u4e0e\u5feb\u7167\u56de\u9000\u3002"),
     ("V2.36", "\u8054\u673a\u8f6e\u8be2\u8d85\u65f6\u653e\u5bbd\u5e76\u4fdd\u7559\u5bb9\u9519\uff1b\u65b0\u589e GitHub \u966a\u4fee\u5feb\u7167\u56de\u9000\uff0cntfy \u63a5\u6536\u53d7\u9650\u65f6\u4ecd\u53ef\u770b\u5230\u4e91\u4e3b\u673a\u966a\u4fee\u3002"),
     ("V2.35", "\u4fee\u590d\u7f29\u653e\u7a97\u53e3\u4e0b\u5750\u6807\u66f4\u65b0\u8bef\u6539\u7cbe\u7075ID\u5bfc\u81f4\u540c\u4fee\u548c\u602a\u7269\u4f4d\u7f6e\u4e0d\u5237\u65b0\uff1b\u65b0\u589e\u540c\u4fee\u5934\u9876\u8840\u6761\u3002"),
     ("V2.34", "\u91cd\u542f\u540e\u65e7\u5fc3\u8df3\u4e0d\u518d\u663e\u793a\u4e3a\u672c\u8d26\u53f7\u540c\u4fee\uff1b\u540c\u4fee\u8bfb\u53d6\u4f18\u5148\u4e8e\u5fc3\u8df3\u548c\u51fa\u7ad9\u6d88\u606f\uff1bHUD \u53ea\u7edf\u8ba1\u672c\u56fe\u65b0\u9c9c\u540c\u4fee\uff1b\u5b58\u6863\u4e0e\u9080\u8bf7\u7ed1\u5b9a\u540e\u53f0\u5316\u3002"),
@@ -1787,54 +1788,59 @@ class Game:
                     self.peers[d['id']] = {'x': d.get('x', 0), 'y': d.get('y', 0),
                                            'm': d.get('m', 0), 't': time.time(),
                                            'hp': d.get('hp', 0), 'mx': d.get('mx', 1),
-                                           'n': str(d.get('n', ''))[:12]}
+                                           'n': str(d.get('n', ''))[:12], 'g': False}
                 cut = time.time() - 25
                 for k in [k for k, v in self.peers.items() if v['t'] < cut]:
                     self.peers.pop(k, None)
+            except Exception:
+                pass
+            try:
+                g = json.loads(urllib.request.urlopen(urllib.request.Request(
+                    GUEST_URL, headers=HDR), timeout=4).read().decode('utf-8', 'ignore'))
+                if g.get('id') and g['id'] != self.pid and \
+                        str(g.get('k') or '') != str(getattr(self, 'sv_key', 'anon')):
+                    self.peers[g['id']] = {'x': g.get('x', 0), 'y': g.get('y', 0),
+                                           'm': g.get('m', 0), 't': time.time(),
+                                           'hp': g.get('hp', 0), 'mx': g.get('mx', 1),
+                                           'n': str(g.get('n', ''))[:12], 'g': True}
+            except Exception:
+                pass
+            fresh = time.time() - 20
+            self.peer_n = sum(1 for v in self.peers.values()
+                              if v.get('m') == self.map_i and v.get('t', 0) >= fresh)
+            self.guest_n = sum(1 for v in self.peers.values()
+                              if v.get('g') and v.get('m') == self.map_i and v.get('t', 0) >= fresh)
+            if now - last_pv > 5.0:
+                last_pv = now
+                threading.Thread(target=lambda: (self._poll(PVP_URL, 'pvp'), self._poll(CHAT_URL, 'chat')), daemon=True).start()
+            while True:
                 try:
-                    g = json.loads(urllib.request.urlopen(urllib.request.Request(
-                        GUEST_URL, headers=HDR), timeout=4).read().decode('utf-8', 'ignore'))
-                    if g.get('id') and g['id'] != self.pid and \
-                            str(g.get('k') or '') != str(getattr(self, 'sv_key', 'anon')):
-                        self.peers[g['id']] = {'x': g.get('x', 0), 'y': g.get('y', 0),
-                                               'm': g.get('m', 0), 't': time.time(),
-                                               'hp': g.get('hp', 0), 'mx': g.get('mx', 1),
-                                               'n': str(g.get('n', ''))[:12]}
+                    body, u = self.outq.pop(0)
+                except Exception:
+                    break
+                try:
+                    urllib.request.urlopen(urllib.request.Request(
+                        u, data=body, method='POST',
+                        headers={'User-Agent': 'curl/8.0', 'Accept': '*/*'}),
+                        timeout=6).read()
                 except Exception:
                     pass
-                fresh = time.time() - 20
-                self.peer_n = sum(1 for v in self.peers.values()
-                                  if v.get('m') == self.map_i and v.get('t', 0) >= fresh)
-                if now - last_pv > 5.0:
-                    last_pv = now
-                    threading.Thread(target=lambda: (self._poll(PVP_URL, 'pvp'), self._poll(CHAT_URL, 'chat')), daemon=True).start()
-                while True:
-                    try:
-                        body, u = self.outq.pop(0)
-                    except Exception:
-                        break
-                    try:
-                        urllib.request.urlopen(urllib.request.Request(
-                            u, data=body, method='POST',
-                            headers={'User-Agent': 'curl/8.0', 'Accept': '*/*'}),
-                            timeout=6).read()
-                    except Exception:
-                        pass
-                if now - last > 1.0:
-                    last = now
-                    pbody = json.dumps({'id': self.pid, 'x': int(self.px),
-                                        'y': int(self.py), 'm': self.map_i,
-                                        'hp': int(getattr(self, 'hp', 0)),
-                                        'mx': int(getattr(self, 'maxhp', 1)),
-                                        'k': str(getattr(self, 'sv_key', 'anon'))[:16],
-                                        'n': getattr(self, 'pname', '')}).encode()
+            if now - last > 1.0:
+                last = now
+                pbody = json.dumps({'id': self.pid, 'x': int(self.px),
+                                    'y': int(self.py), 'm': self.map_i,
+                                    'hp': int(getattr(self, 'hp', 0)),
+                                    'mx': int(getattr(self, 'maxhp', 1)),
+                                    'k': str(getattr(self, 'sv_key', 'anon'))[:16],
+                                    'n': getattr(self, 'pname', '')}).encode()
+                try:
                     urllib.request.urlopen(urllib.request.Request(
                         WORLD_URL, data=pbody, method='POST',
                         headers={'User-Agent': 'curl/8.0', 'Accept': '*/*'}),
                         timeout=6).read()
                     self.net_beat += 1
-            except Exception:
-                pass
+                except Exception:
+                    pass
             time.sleep(0.6)
 
     def _poll(self, url, kind):
@@ -5976,9 +5982,12 @@ class Game:
         self.cnum('bh', (606, 32, 606 + 210 * max(0, self.hp) / mh, 46), self.bar_h)
         self.hud(self.t_h, text='%s / %s' % (fmtn(max(0, self.hp)), fmtn(mh)))
         self.hud(self.t_atk, text="\u653b %s\u3000\u9632 %s" % (fmts(atk), fmts(df)))
-        self.hud(self.t_stat, text="\u51fb\u6740 %s \u00b7 \u7206\u4e39 %s \u00b7 \u670d\u4e39 %s \u00b7 \u540c\u4fee %d"
-                 % (fmtn(self.kills), fmtn(self.drops), fmtn(self.eaten),
-                    getattr(self, 'peer_n', 0)))
+        gn = getattr(self, 'guest_n', 0)
+        _stat = "\u51fb\u6740 %s \u00b7 \u7206\u4e39 %s \u00b7 \u670d\u4e39 %s \u00b7 \u540c\u4fee %d" % (
+            fmtn(self.kills), fmtn(self.drops), fmtn(self.eaten), getattr(self, 'peer_n', 0))
+        if gn > 0:
+            _stat += " \u00b7 \u5feb\u7167 %d" % gn
+        self.hud(self.t_stat, text=_stat)
         for i, it in enumerate(self.log_items):
             s = self.log[i] if i < len(self.log) else ''
             self.hud(it, text=(s[:23] + "\u2026" if len(s) > 24 else s))
