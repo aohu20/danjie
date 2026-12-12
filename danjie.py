@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.50'
+VER = 'V2.51'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -38,6 +38,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+    ("V2.51", "\u4fee\u590d\u602a\u7269\u8de8\u56fe\u9501\u5b9a\u5176\u4ed6\u540c\u4fee\u4e14\u672a\u5bf9\u540c\u4fee\u51fa\u624b\uff1b\u9274\u5b9a\u53f0\u80cc\u5305\u6587\u6848\u6539\u4e3a\u5168\u90e8\u663e\u793a\u5e76\u8865\u5145\u88c5\u5907\u8bc4\u5206\uff1b\u6d1e\u5929\u9762\u677f\u7eb3\u5165 --dg \u771f\u673a\u622a\u56fe\u6821\u9a8c\u3002"),
     ("V2.50", "\u4fee\u590d\u6d1e\u5929\u56db\u5c42\u6df7\u5143\u795e\u4e39\u672a\u6ce8\u518c\u5bfc\u81f4\u6389\u843d\u5f02\u5e38\uff1b\u5408\u6210\u9009\u62e9\u663e\u793a\u5168\u90e8\u80cc\u5305\uff1b\u5f3a\u5316\u4e0a\u9650\u6587\u6848\u4e0e100\u7ea7\u540c\u6b65\uff1b\u65b0\u589e\u4e39\u836f\u56fe\u9274\u9762\u677f\u3002"),
     ("V2.49", "\u5f3a\u5316\u4e0a\u9650100\u3001\u54c1\u8d2815\u6863\u4e0e\u767e\u5de5\u574a\u88c5\u5907\u5408\u6210\uff1b\u9274\u5b9a\u53f0\u663e\u793a\u5168\u90e8\u80cc\u5305\uff1b\u6563\u4fee\u602a\u7269\u4e92\u653b\u5e76\u62fe\u53d6\u4e39\u836f\uff1b\u65b0\u589e\u6d1e\u5929\u56db\u5c42\uff1b\u6d3b\u52a8\u62c6\u4e3a\u4e39\u836f\u3001\u5b9d\u5668\u3001\u7075\u5ba0\u4e09\u7c7b\u5355\u62bd\u3002"),
     ("V2.48", "\u88c5\u5907\u8bc4\u5206\u6539\u4e3a\u4e0e\u5f53\u524d\u6218\u529b\u53e3\u5f84\u4e00\u81f4\uff1b--help \u76f4\u63a5\u8f93\u51fa\u64cd\u4f5c\u8bf4\u660e\u5e76\u9000\u51fa\uff1b\u4e3b\u9875\u6218\u529b\u8868\u8865\u5145\u6298\u7b97\u8bf4\u660e\u3002"),
@@ -1036,6 +1037,8 @@ class Game:
         self.log_shot = 1 if ('--log' in sys.argv) else 0
         self.fol_shot = ('--folio' in sys.argv)
         self.pillf_shot = ('--pillf' in sys.argv)
+        self.dg_shot = ('--dg' in sys.argv)
+        self.dg_shot = ('--dg' in sys.argv)
         self.stat_shot = ('--stat' in sys.argv)
         self.keys_shot = ('--keys' in sys.argv)
         self.upd_test = ('--upd' in sys.argv)
@@ -2124,7 +2127,9 @@ class Game:
             if o is not e and o.get('ai') is not None:
                 cands.append((o['x'], o['y'], 'ai', o))
         for v in getattr(self, 'peers', {}).values():
-            cands.append((v.get('x', self.px), v.get('y', self.py), 'peer', None))
+            if v.get('m') != self.map_i:
+                continue
+            cands.append((v.get('x', self.px), v.get('y', self.py), 'peer', v))
         return min(cands, key=lambda q: math.hypot(e['x'] - q[0], e['y'] - q[1]))
 
     def ai_update(self):
@@ -3297,7 +3302,7 @@ class Game:
                           font=(F, 10), tags=('appr',))
         by = ey + 6 * 24 + 14
         c.create_line(x0, by - 8, x0 + w0, by - 8, fill='#3a2e1a', tags=('appr',))
-        c.create_text(x0 + 4, by + 4, text="\u80cc \u5305\uff08\u524d 5 \u4ef6\uff09", fill='#d0a878', anchor='w',
+        c.create_text(x0 + 4, by + 4, text="\u80cc \u5305\uff08\u5168\u90e8\u80cc\u5305\uff09", fill='#d0a878', anchor='w',
                       font=(F, 10, 'bold'), tags=('appr',))
         if not self.bag:
             c.create_text(x0 + 180, by + 4, text="\u80cc\u5305\u7a7a\u7a7a\uff0c\u5148\u53bb\u6253\u5b9d", fill='#6a6458',
@@ -3351,6 +3356,8 @@ class Game:
                 c.create_text(sx + 4, y0 + 56, text="\u66b4 %.1f%%\u3000\u5438 %.1f%%\u3000\u4f24 %.1f%%"
                               % (it['crit'] * 100, it['drain'] * 100, it['dmg'] * 100),
                               fill='#c8c2b2', anchor='w', font=(F, 9), tags=('appr',))
+                c.create_text(sx + 280, y0 + 12, text="\u8bc4\u5206 %s" % fmtn(self.score(it)),
+                              fill='#d0a878', anchor='e', font=(F, 10, 'bold'), tags=('appr',))
                 c.create_text(sx + 4, y0 + 80, text="\u8bcd\u6761\uff08\u70b9\u51fb\u770b\u6548\u679c\uff09", fill='#d0a878',
                               anchor='w', font=(F, 9, 'bold'), tags=('appr',))
                 af = it.get('af') or []
@@ -5485,6 +5492,13 @@ class Game:
                     elif kind == 'ai' and ref and math.hypot(ref['x'] - e['x'], ref['y'] - e['y']) < 40:
                         ref['hp'] -= max(1, int(e['atk'] * 0.8))
                         ref['hit'] = 0.12
+                    elif kind == 'peer' and ref and math.hypot(ref['x'] - e['x'], ref['y'] - e['y']) < 40:
+                        pdmg = max(1, int(e['atk'] * 0.8))
+                        try:
+                            self.outq.append((json.dumps({'to': ref.get('id', ''),
+                                'from': getattr(self, 'pid', ''), 'by': e['name'], 'dmg': pdmg}).encode(), PVP_URL))
+                        except Exception:
+                            pass
             if e['hp'] <= 0:
                 dead.append(e)
         for e in dead:
@@ -6499,6 +6513,16 @@ class Game:
             if self.pillf_shot and self.frame >= 110:
                 self.draw_pillf()
                 self.snapshot('shot_pillf.png')
+                self.quit()
+                return
+            if self.dg_shot and self.frame == 50:
+                self.lun_n = 5
+                self.tier = 50
+                self.yuan = 99999
+                self.toggle_dgmap()
+            if self.dg_shot and self.frame >= 110:
+                self.draw_dgmap()
+                self.snapshot('shot_dg.png')
                 self.quit()
                 return
             if self.bld_shot and self.frame >= 90:
@@ -7858,11 +7882,11 @@ if __name__ == '__main__':
     if '--help' in sys.argv:
         print('DanJie ' + VER)
         print('WASD/arrows move, F pickup, E bag, K map, J task, P pet, O char, H idle, Space pause.')
-        print('Args: --shot --bag --eq --map --mapi --idle --task --char --appr --synth --stat --menu --log --upd --pillf')
+        print('Args: --shot --bag --eq --map --mapi --idle --task --char --appr --synth --stat --menu --log --upd --pillf --dg')
         sys.exit(0)
     SHOT_ARGS = ('--shot', '--map', '--eq', '--bag', '--idle', '--pause', '--help', '--pillf',
                  '--net', '--mapi', '--task', '--char', '--pnum', '--bld',
-                 '--appr', '--synth', '--newmap', '--folio', '--stat', '--keys')
+                 '--appr', '--synth', '--newmap', '--folio', '--stat', '--keys', '--dg')
     Game(shot=any(a in sys.argv for a in SHOT_ARGS)).root.mainloop()
 
 
