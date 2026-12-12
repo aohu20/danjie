@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.47'
+VER = 'V2.48'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -38,6 +38,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+    ("V2.48", "\u88c5\u5907\u8bc4\u5206\u6539\u4e3a\u4e0e\u5f53\u524d\u6218\u529b\u53e3\u5f84\u4e00\u81f4\uff1b--help \u76f4\u63a5\u8f93\u51fa\u64cd\u4f5c\u8bf4\u660e\u5e76\u9000\u51fa\uff1b\u4e3b\u9875\u6218\u529b\u8868\u8865\u5145\u6298\u7b97\u8bf4\u660e\u3002"),
     ("V2.47", "\u6218\u529b\u4ec5\u6309\u653b\u51fb\u3001\u9632\u5fa1\u3001\u6c14\u8840\u6298\u7b97\uff1b\u5883\u754c\u3001\u4e39\u5143\u3001\u5438\u8840\u3001\u66b4\u51fb\u3001\u88c5\u5907\u7b49\u7ea7\u4e0e\u589e\u4f24\u4e0d\u518d\u76f4\u63a5\u8ba1\u5165\u6218\u529b\u3002"),
     ("V2.46", "\u4e3b\u9875\u65b0\u589e\u6218\u529b\u4e0e\u7ecf\u6d4e\u8868\uff1b\u79fb\u9664\u955c\u50cf\u5217\u8868\u4e2d\u4e0d\u53ef\u9760\u7684 jsDelivr @main \u7f13\u5b58\u6e90\uff1b\u8868\u9879\u590d\u7528 HUD \u7f13\u5b58\uff0c\u907f\u514d\u6bcf\u5e27\u91cd\u5efa\u6587\u672c\u3002"),
     ("V2.45", "\u4ea4\u4ed8\u4ef6\u6539\u56de\u660e\u6587\u5355\u6587\u4ef6\uff0c\u53bb\u9664\u5916\u5c42\u538b\u7f29\u5305\u88c5\uff1b\u6e90\u7801\u4ecd\u4fdd\u6301\u7eaf ASCII \u4e0e\u8f6c\u4e49\u3002"),
@@ -2443,7 +2444,7 @@ class Game:
                                         anchor='w', font=(F, 9), tags=('game',)) for i in range(6)]
 
         self.box_value = {}
-        bx0, by0, bx1, by1 = 216, HUD + 12, 466, HUD + 172
+        bx0, by0, bx1, by1 = 216, HUD + 12, 466, HUD + 188
         c.create_rectangle(bx0, by0, bx1, by1, fill='#17140f', outline='#4a3826',
                            tags=('game', 'powbox'))
         c.create_text(bx0 + 12, by0 + 18, text="\u6218\u529b\u4e0e\u7ecf\u6d4e", fill='#d0a878',
@@ -2460,6 +2461,9 @@ class Game:
                                                font=(F, 9), tags=('game', 'powbox'))
             self.box_value[rk] = c.create_text(bx0 + 170, yy, text='', fill=INK, anchor='w',
                                                font=(F, 9), tags=('game', 'powbox'))
+        self.t_powrule = c.create_text(bx0 + 12, by1 - 10,
+            text="\u6218\u529b=\u653bx9+\u9632x7+\u8840x0.45", fill='#6e6a72', anchor='w',
+            font=(F, 8), tags=('game', 'powbox'))
 
         self.hud_cache = {}
         self.off_cache = None
@@ -3733,8 +3737,7 @@ class Game:
 
     def score(self, it):
         m = (1 + it['lv'] * 0.06) * (1 + self.set_bonus())
-        return ((it['atk'] * 9 + it['df'] * 7 + it['hp'] * 0.45) * m
-                + it['crit'] * 1000 + it['drain'] * 900 + it['dmg'] * 1400)
+        return int((it['atk'] * 9 + it['df'] * 7 + it['hp'] * 0.45) * m)
 
     def make_eq(self, q, tier, slot):
         mult = QUAL[q][2] * (1 + tier * 0.55)
@@ -7556,6 +7559,11 @@ class Game:
 
 if __name__ == '__main__':
     os.makedirs(BASE, exist_ok=True)
+    if '--help' in sys.argv:
+        print('DanJie ' + VER)
+        print('WASD/arrows move, F pickup, E bag, K map, J task, P pet, O char, H idle, Space pause.')
+        print('Args: --shot --bag --eq --map --mapi --idle --task --char --appr --stat --menu --log --upd')
+        sys.exit(0)
     SHOT_ARGS = ('--shot', '--map', '--eq', '--bag', '--idle', '--pause', '--help',
                  '--net', '--mapi', '--task', '--char', '--pnum', '--bld',
                  '--appr', '--newmap', '--folio', '--stat', '--keys')
