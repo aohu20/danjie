@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.46'
+VER = 'V2.47'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -38,6 +38,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+    ("V2.47", "\u6218\u529b\u4ec5\u6309\u653b\u51fb\u3001\u9632\u5fa1\u3001\u6c14\u8840\u6298\u7b97\uff1b\u5883\u754c\u3001\u4e39\u5143\u3001\u5438\u8840\u3001\u66b4\u51fb\u3001\u88c5\u5907\u7b49\u7ea7\u4e0e\u589e\u4f24\u4e0d\u518d\u76f4\u63a5\u8ba1\u5165\u6218\u529b\u3002"),
     ("V2.46", "\u4e3b\u9875\u65b0\u589e\u6218\u529b\u4e0e\u7ecf\u6d4e\u8868\uff1b\u79fb\u9664\u955c\u50cf\u5217\u8868\u4e2d\u4e0d\u53ef\u9760\u7684 jsDelivr @main \u7f13\u5b58\u6e90\uff1b\u8868\u9879\u590d\u7528 HUD \u7f13\u5b58\uff0c\u907f\u514d\u6bcf\u5e27\u91cd\u5efa\u6587\u672c\u3002"),
     ("V2.45", "\u4ea4\u4ed8\u4ef6\u6539\u56de\u660e\u6587\u5355\u6587\u4ef6\uff0c\u53bb\u9664\u5916\u5c42\u538b\u7f29\u5305\u88c5\uff1b\u6e90\u7801\u4ecd\u4fdd\u6301\u7eaf ASCII \u4e0e\u8f6c\u4e49\u3002"),
     ("V2.44", "\u5883\u754c\u6269\u5145\u81f3 520 \u4e2a\u3001\u6bb5\u4f4d\u540c\u6b65 520 \u9636\uff1b\u5883\u754c\u4e0e\u6bb5\u4f4d\u4ecd\u6309\u7d22\u5f15\u67e5\u8868\uff0c\u4e0d\u589e\u52a0\u6302\u673a\u548c\u9762\u677f\u5237\u65b0\u5f00\u9500\u3002"),
@@ -3725,9 +3726,7 @@ class Game:
 
     def raw_power(self):
         atk, df, hp, pr = self.st
-        lv = sum(it['lv'] for it in self.equip if it)
-        return int(atk * 9 + df * 7 + hp * 0.45 + self.tier * 110 + self.yuan * 0.4
-                   + lv * 12 + self.crit * 1000 + self.drain * 900 + self.dmgk * 1400)
+        return int(atk * 9 + df * 7 + hp * 0.45)
 
     def power(self):
         return self.raw_power()
