@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.38'
+VER = 'V2.39'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -39,6 +39,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+    ("V2.39", "\u65b0\u589e\u73a9\u5bb6\u4e0e\u540c\u4fee\u884c\u8d70\u5c3e\u8ff9\uff0c\u8db3\u8ff9\u968f\u65f6\u95f4\u6de1\u51fa\uff1b\u5c3e\u8ff9\u6309\u8ddd\u79bb\u91c7\u6837\u5e76\u9650\u5236\u540c\u5c4f\u6570\u91cf\uff0c\u907f\u514d\u5e27\u7387\u56de\u9000\u3002"),
     ("V2.38", "\u4fee\u590d PVP/\u804a\u5929\u8f6e\u8be2\u9047 429 \u65f6\u540e\u53f0\u7ebf\u7a0b\u5f02\u5e38\uff1b\u966a\u4fee\u5feb\u7167\u6539\u7528 jsDelivr \u955c\u50cf\uff0c\u5e76\u5185\u7f6e\u51fa\u751f\u70b9\u9644\u8fd1\u9ed8\u8ba4\u966a\u4fee\uff0c\u907f\u514d\u5feb\u7167\u6e90\u7f13\u5b58\u6216\u5f02\u5e38\u65f6\u540c\u4fee\u843d\u5230\u673a\u6027\u6c60\u3002"),
     ("V2.37", "\u4fee\u590d ntfy \u5fc3\u8df3\u8d85\u65f6\u65f6\u56de\u9000\u966a\u4fee\u5feb\u7167\u88ab\u4e00\u8d77\u8df3\u8fc7\u7684\u95ee\u9898\uff1b\u65b0\u589e\u5feb\u7167\u966a\u4fee\u8ba1\u6570\uff0cHUD \u533a\u5206\u5728\u7ebf\u540c\u4fee\u4e0e\u5feb\u7167\u56de\u9000\u3002"),
     ("V2.36", "\u8054\u673a\u8f6e\u8be2\u8d85\u65f6\u653e\u5bbd\u5e76\u4fdd\u7559\u5bb9\u9519\uff1b\u65b0\u589e GitHub \u966a\u4fee\u5feb\u7167\u56de\u9000\uff0cntfy \u63a5\u6536\u53d7\u9650\u65f6\u4ecd\u53ef\u770b\u5230\u4e91\u4e3b\u673a\u966a\u4fee\u3002"),
@@ -1308,6 +1309,7 @@ class Game:
         self.idle = False
         self.shake = 0.0
         self.fx = []
+        self.trail = []
         self.stop_t = 0.0
         self.dmg_flash = 0.0
         self.act_t = 0.0
@@ -5580,6 +5582,41 @@ class Game:
         offx = W // 2 - self.px
         offy = CY - self.py
         ox0, oy0 = offx, offy
+        nowt = time.time()
+        for tr in [x for x in self.trail if nowt - x['t'] > 1.1]:
+            self.cv.delete(tr['id'])
+            self.trail.remove(tr)
+        def trail_last(who):
+            for tr in reversed(self.trail):
+                if tr['who'] == who:
+                    return tr
+            return None
+        def add_trail(x, y, who):
+            if len(self.trail) >= 30:
+                return
+            col = '#d8b84a' if who == 0 else '#5aaaf0'
+            oid = self.cv.create_oval(-2000, -2000, -2000, -2000, fill=col,
+                                       outline='', tags=('game',))
+            self.trail.append({'id': oid, 'x': x, 'y': y, 't': nowt, 'who': who})
+        lp = trail_last(0)
+        if not lp or math.hypot(self.px - lp['x'], self.py - lp['y']) > 18:
+            add_trail(self.px, self.py, 0)
+        for k, v in list(self.peers.items()):
+            if v.get('m') != self.map_i or nowt - v.get('t', 0) >= 20:
+                continue
+            lv = trail_last(1)
+            if not lv or math.hypot(v['x'] - lv['x'], v['y'] - lv['y']) > 18:
+                add_trail(v['x'], v['y'], 1)
+        for tr in self.trail:
+            age = nowt - tr['t']
+            kf = max(0.0, 1.0 - age / 1.1)
+            r = 2.5 + 5.5 * kf
+            sx, sy = tr['x'] + offx, tr['y'] + offy
+            col = '#d8b84a' if tr['who'] == 0 else '#5aaaf0'
+            if kf < 0.5:
+                col = '#7a6a3a' if tr['who'] == 0 else '#355066'
+            self.cv.coords(tr['id'], sx - r, sy - r, sx + r, sy + r)
+            self.cv.itemconfigure(tr['id'], fill=col)
         if self.shake > 0.3:
             offx += random.uniform(-self.shake, self.shake)
             offy += random.uniform(-self.shake, self.shake)
