@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.33'
+VER = 'V2.34'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -37,6 +37,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+    ("V2.34", "\u91cd\u542f\u540e\u65e7\u5fc3\u8df3\u4e0d\u518d\u663e\u793a\u4e3a\u672c\u8d26\u53f7\u540c\u4fee\uff1b\u540c\u4fee\u8bfb\u53d6\u4f18\u5148\u4e8e\u5fc3\u8df3\u548c\u51fa\u7ad9\u6d88\u606f\uff1bHUD \u53ea\u7edf\u8ba1\u672c\u56fe\u65b0\u9c9c\u540c\u4fee\uff1b\u5b58\u6863\u4e0e\u9080\u8bf7\u7ed1\u5b9a\u540e\u53f0\u5316\u3002"),
     ("V2.33", "\u6392\u884c\u699c\u6539\u4e3a\u540e\u53f0\u5237\u65b0\uff0c\u907f\u514d\u4e91\u7aef\u6162\u65f6\u5361\u754c\u9762\uff1b\u52a0\u5165\u52a0\u8f7d\u4e2d\u63d0\u793a\u3002"),
     ("V2.32", "\u6392\u884c\u63a8\u9001\u6539\u4e3a\u540e\u53f0\u7ebf\u7a0b\uff0c\u907f\u514d\u7f51\u7edc\u6162\u5bfc\u81f4\u7a97\u53e3\u65e0\u54cd\u5e94\uff1b\u804a\u5929/PVP\u8f6e\u8be2\u540e\u53f0\u5316\uff0c\u907f\u514d\u963b\u585e\u540c\u4fee\u5237\u65b0\u3002"),
     ("V2.31", "\u4fee\u590d\u804a\u5929/PVP\u8f6e\u8be2\u963b\u585e\u5bfc\u81f4\u540c\u4fee\u8d85\u65f6\u6d88\u5931\uff1b\u540c\u4fee\u5934\u9876\u6807\u7b7e\u589e\u52a0\u8ddd\u79bb\u3002"),
@@ -944,6 +945,10 @@ class Game:
         self.mx, self.my = W / 2, CY - 200
         self.scene = 'menu'
         self.frame = 0
+        self.sv_key = 'anon'
+        self.pending_cloud = None
+        if not shot:
+            threading.Thread(target=self._fetch_cloud_save, daemon=True).start()
         self.last = time.time()
         self.root.bind('<KeyPress>', self.on_down)
         self.root.bind('<KeyRelease>', self.on_up)
@@ -1429,6 +1434,19 @@ class Game:
         self.boss_t = 4.0
         self.say("WASD \u79fb\u52a8 \u00b7 E \u80cc\u5305 \u00b7 K \u5730\u56fe \u00b7 G \u4e39\u56fe \u00b7 H \u6302\u673a \u00b7 \u7a7a\u683c \u6682\u505c")
 
+    def _fetch_cloud_save(self):
+        try:
+            loc = None
+            try:
+                loc = json.loads(save_decode(open(SAVE_PATH, encoding='utf-8').read()).decode('utf-8'))
+            except Exception:
+                loc = None
+            if isinstance(loc, dict) and loc.get('sk'):
+                self.sv_key = str(loc['sk'])[:16]
+            self.pending_cloud = self._load_cloud()
+        except Exception:
+            self.pending_cloud = None
+
     def load_save(self):
         if self.shot:
             return
@@ -1443,7 +1461,7 @@ class Game:
             fresh = time.time() - os.path.getmtime(SAVE_PATH) < 20
         except Exception:
             fresh = False
-        d = None if fresh else self._load_cloud()
+        d = None if fresh else getattr(self, 'pending_cloud', None)
         if not isinstance(d, dict):
             d = loc
         elif isinstance(loc, dict) and float(loc.get('ts', 0)) > float(d.get('ts', 0)):
@@ -1609,10 +1627,8 @@ class Game:
             os.replace(tmp, SAVE_PATH)
         except Exception:
             pass
-        if sync:
-            self._save_cloud(body, 6)
-        else:
-            threading.Thread(target=self._save_cloud, args=(body,), daemon=True).start()
+        threading.Thread(target=self._save_cloud, args=(body, 6 if sync else 20),
+                         daemon=not sync).start()
 
     def code_invite(self):
         return '%08X' % (binascii.crc32((getattr(self, 'sv_key', '') or 'anon').encode()) & 0xffffffff)
@@ -1741,6 +1757,7 @@ class Game:
         self.pid = '%05x' % random.randrange(16 ** 5)
         self.peers = {}
         self.net_beat = 0
+        self.peer_n = 0
         threading.Thread(target=self.net_loop, daemon=True).start()
 
     def net_loop(self):
@@ -1749,30 +1766,6 @@ class Game:
         while True:
             now = time.time()
             try:
-                if now - last > 1.0:
-                    last = now
-                    pbody = json.dumps({'id': self.pid, 'x': int(self.px),
-                                        'y': int(self.py), 'm': self.map_i,
-                                        'hp': int(getattr(self, 'hp', 0)),
-                                        'mx': int(getattr(self, 'maxhp', 1)),
-                                        'n': getattr(self, 'pname', '')}).encode()
-                    urllib.request.urlopen(urllib.request.Request(
-                        WORLD_URL, data=pbody, method='POST',
-                        headers={'User-Agent': 'curl/8.0', 'Accept': '*/*'}),
-                        timeout=6).read()
-                    self.net_beat += 1
-                while True:
-                    try:
-                        body, u = self.outq.pop(0)
-                    except Exception:
-                        break
-                    try:
-                        urllib.request.urlopen(urllib.request.Request(
-                            u, data=body, method='POST',
-                            headers={'User-Agent': 'curl/8.0', 'Accept': '*/*'}),
-                            timeout=6).read()
-                    except Exception:
-                        pass
                 raw = urllib.request.urlopen(urllib.request.Request(
                     WORLD_URL + '/json?poll=1&since=30s', headers=HDR),
                     timeout=2).read().decode('utf-8', 'ignore')
@@ -1786,6 +1779,8 @@ class Game:
                         continue
                     if not d.get('id') or d['id'] == self.pid:
                         continue
+                    if str(d.get('k') or '') == str(getattr(self, 'sv_key', 'anon')):
+                        continue
                     self.peers[d['id']] = {'x': d.get('x', 0), 'y': d.get('y', 0),
                                            'm': d.get('m', 0), 't': time.time(),
                                            'hp': d.get('hp', 0), 'mx': d.get('mx', 1),
@@ -1793,9 +1788,37 @@ class Game:
                 cut = time.time() - 25
                 for k in [k for k, v in self.peers.items() if v['t'] < cut]:
                     self.peers.pop(k, None)
+                fresh = time.time() - 20
+                self.peer_n = sum(1 for v in self.peers.values()
+                                  if v.get('m') == self.map_i and v.get('t', 0) >= fresh)
                 if now - last_pv > 5.0:
                     last_pv = now
                     threading.Thread(target=lambda: (self._poll(PVP_URL, 'pvp'), self._poll(CHAT_URL, 'chat')), daemon=True).start()
+                while True:
+                    try:
+                        body, u = self.outq.pop(0)
+                    except Exception:
+                        break
+                    try:
+                        urllib.request.urlopen(urllib.request.Request(
+                            u, data=body, method='POST',
+                            headers={'User-Agent': 'curl/8.0', 'Accept': '*/*'}),
+                            timeout=6).read()
+                    except Exception:
+                        pass
+                if now - last > 1.0:
+                    last = now
+                    pbody = json.dumps({'id': self.pid, 'x': int(self.px),
+                                        'y': int(self.py), 'm': self.map_i,
+                                        'hp': int(getattr(self, 'hp', 0)),
+                                        'mx': int(getattr(self, 'maxhp', 1)),
+                                        'k': str(getattr(self, 'sv_key', 'anon'))[:16],
+                                        'n': getattr(self, 'pname', '')}).encode()
+                    urllib.request.urlopen(urllib.request.Request(
+                        WORLD_URL, data=pbody, method='POST',
+                        headers={'User-Agent': 'curl/8.0', 'Accept': '*/*'}),
+                        timeout=6).read()
+                    self.net_beat += 1
             except Exception:
                 pass
             time.sleep(0.6)
@@ -5923,8 +5946,9 @@ class Game:
         self.cnum('bh', (606, 32, 606 + 210 * max(0, self.hp) / mh, 46), self.bar_h)
         self.hud(self.t_h, text='%s / %s' % (fmtn(max(0, self.hp)), fmtn(mh)))
         self.hud(self.t_atk, text="\u653b %s\u3000\u9632 %s" % (fmts(atk), fmts(df)))
-        self.hud(self.t_stat, text="\u51fb\u6740 %s \u00b7 \u7206\u4e39 %s \u00b7 \u670d\u4e39 %s"
-                 % (fmtn(self.kills), fmtn(self.drops), fmtn(self.eaten)))
+        self.hud(self.t_stat, text="\u51fb\u6740 %s \u00b7 \u7206\u4e39 %s \u00b7 \u670d\u4e39 %s \u00b7 \u540c\u4fee %d"
+                 % (fmtn(self.kills), fmtn(self.drops), fmtn(self.eaten),
+                    getattr(self, 'peer_n', 0)))
         for i, it in enumerate(self.log_items):
             s = self.log[i] if i < len(self.log) else ''
             self.hud(it, text=(s[:23] + "\u2026" if len(s) > 24 else s))
@@ -7297,7 +7321,14 @@ class Game:
         if getattr(self, 'inv_by', ''):
             self.say("\u5df2\u7ecf\u586b\u8fc7\u9080\u8bf7\u7801 %s" % self.inv_by)
             return
+        if getattr(self, 'inv_busy', False):
+            self.say("\u7ed1\u5b9a\u4e2d\u3000\u8bf7\u7a0d\u5019")
+            return
+        self.inv_busy = True
         me = '%08X' % (binascii.crc32((getattr(self, 'sv_key', '') or 'anon').encode()) & 0xffffffff)
+        threading.Thread(target=self._invite_bind_bg, args=(v, me), daemon=True).start()
+
+    def _invite_bind_bg(self, v, me):
         body = json.dumps({'id': me, 'n': self.pname}).encode('utf-8')
         try:
             req = urllib.request.Request(self.inv_url(v), data=body, method='POST',
@@ -7305,8 +7336,22 @@ class Game:
                                                   'Content-Type': 'application/json'})
             urllib.request.urlopen(req, timeout=8).read()
         except Exception:
-            self.say("\u7f51\u7edc\u6ca1\u901a\u3000\u7a0d\u540e\u518d\u586b\u9080\u8bf7\u7801")
+            try:
+                self.root.after(0, self._invite_bind_fail)
+            except Exception:
+                pass
             return
+        try:
+            self.root.after(0, lambda: self._invite_bind_ok(v))
+        except Exception:
+            pass
+
+    def _invite_bind_fail(self):
+        self.inv_busy = False
+        self.say("\u7f51\u7edc\u6ca1\u901a\u3000\u7a0d\u540e\u518d\u586b\u9080\u8bf7\u7801")
+
+    def _invite_bind_ok(self, v):
+        self.inv_busy = False
         self.inv_by = v
         self.inv['\u500d\u7387\u4e39'] = self.inv.get('\u500d\u7387\u4e39', 0) + 1
         self.st = self.stats()
