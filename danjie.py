@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.37'
+VER = 'V2.38'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -30,7 +30,8 @@ RANK_URL = 'https://ntfy.sh/danjie_rank'
 PLAY_URL = 'https://ntfy.sh/danjie_play'
 CHAT_URL = 'https://ntfy.sh/danjie_chat'
 PVP_URL = 'https://ntfy.sh/danjie_pvp'
-GUEST_URL = 'https://raw.githubusercontent.com/aohu20/danjie/main/world.json'
+GUEST_URL = 'https://cdn.jsdelivr.net/gh/aohu20/danjie@main/world.json'
+DEFAULT_GUEST = {'id': 'cloudhost1', 'x': 1900, 'y': 1000, 'm': 0, 'hp': 100, 'mx': 104, 'k': 'guest', 'n': 'CloudHost'}
 AI_DEFS = [("\u5251\u75f4\u00b7\u65e0\u6daf", '#d86a5a', 6.0e9), ("\u7434\u9b54\u00b7\u758f\u5f71", '#a07ae8', 6.0e17),
            ("\u5200\u72c2\u00b7\u65ad\u5cb3", '#e0a04a', 6.0e21)]
 BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm0.wav')
@@ -38,6 +39,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+    ("V2.38", "\u4fee\u590d PVP/\u804a\u5929\u8f6e\u8be2\u9047 429 \u65f6\u540e\u53f0\u7ebf\u7a0b\u5f02\u5e38\uff1b\u966a\u4fee\u5feb\u7167\u6539\u7528 jsDelivr \u955c\u50cf\uff0c\u5e76\u5185\u7f6e\u51fa\u751f\u70b9\u9644\u8fd1\u9ed8\u8ba4\u966a\u4fee\uff0c\u907f\u514d\u5feb\u7167\u6e90\u7f13\u5b58\u6216\u5f02\u5e38\u65f6\u540c\u4fee\u843d\u5230\u673a\u6027\u6c60\u3002"),
     ("V2.37", "\u4fee\u590d ntfy \u5fc3\u8df3\u8d85\u65f6\u65f6\u56de\u9000\u966a\u4fee\u5feb\u7167\u88ab\u4e00\u8d77\u8df3\u8fc7\u7684\u95ee\u9898\uff1b\u65b0\u589e\u5feb\u7167\u966a\u4fee\u8ba1\u6570\uff0cHUD \u533a\u5206\u5728\u7ebf\u540c\u4fee\u4e0e\u5feb\u7167\u56de\u9000\u3002"),
     ("V2.36", "\u8054\u673a\u8f6e\u8be2\u8d85\u65f6\u653e\u5bbd\u5e76\u4fdd\u7559\u5bb9\u9519\uff1b\u65b0\u589e GitHub \u966a\u4fee\u5feb\u7167\u56de\u9000\uff0cntfy \u63a5\u6536\u53d7\u9650\u65f6\u4ecd\u53ef\u770b\u5230\u4e91\u4e3b\u673a\u966a\u4fee\u3002"),
     ("V2.35", "\u4fee\u590d\u7f29\u653e\u7a97\u53e3\u4e0b\u5750\u6807\u66f4\u65b0\u8bef\u6539\u7cbe\u7075ID\u5bfc\u81f4\u540c\u4fee\u548c\u602a\u7269\u4f4d\u7f6e\u4e0d\u5237\u65b0\uff1b\u65b0\u589e\u540c\u4fee\u5934\u9876\u8840\u6761\u3002"),
@@ -1794,17 +1796,20 @@ class Game:
                     self.peers.pop(k, None)
             except Exception:
                 pass
+            g = None
             try:
                 g = json.loads(urllib.request.urlopen(urllib.request.Request(
                     GUEST_URL, headers=HDR), timeout=4).read().decode('utf-8', 'ignore'))
-                if g.get('id') and g['id'] != self.pid and \
-                        str(g.get('k') or '') != str(getattr(self, 'sv_key', 'anon')):
-                    self.peers[g['id']] = {'x': g.get('x', 0), 'y': g.get('y', 0),
-                                           'm': g.get('m', 0), 't': time.time(),
-                                           'hp': g.get('hp', 0), 'mx': g.get('mx', 1),
-                                           'n': str(g.get('n', ''))[:12], 'g': True}
             except Exception:
-                pass
+                g = None
+            if not g:
+                g = DEFAULT_GUEST
+            if g.get('id') and g['id'] != self.pid and \
+                str(g.get('k') or '') != str(getattr(self, 'sv_key', 'anon')):
+                self.peers[g['id']] = {'x': g.get('x', 0), 'y': g.get('y', 0),
+                                       'm': g.get('m', 0), 't': time.time(),
+                                       'hp': g.get('hp', 0), 'mx': g.get('mx', 1),
+                                       'n': str(g.get('n', ''))[:12], 'g': True}
             fresh = time.time() - 20
             self.peer_n = sum(1 for v in self.peers.values()
                               if v.get('m') == self.map_i and v.get('t', 0) >= fresh)
@@ -1844,9 +1849,12 @@ class Game:
             time.sleep(0.6)
 
     def _poll(self, url, kind):
-        raw = urllib.request.urlopen(urllib.request.Request(
-            url + '/json?poll=1&since=30s', headers=HDR),
-            timeout=5).read().decode('utf-8', 'ignore')
+        try:
+            raw = urllib.request.urlopen(urllib.request.Request(
+                url + '/json?poll=1&since=30s', headers=HDR),
+                timeout=5).read().decode('utf-8', 'ignore')
+        except Exception:
+            return
         for ln in raw.splitlines():
             try:
                 ev = json.loads(ln)
