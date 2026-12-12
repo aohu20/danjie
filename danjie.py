@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.49'
+VER = 'V2.50'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -19,8 +19,8 @@ SITE_URL = 'https://4mq8hzvgdf155.doubao.link/app/app_17ksr9bwzct'
 MIRRORS = ['https://github.com/aohu20/danjie/releases/latest/download/danjie.py',
            'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/danjie.py',
            'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/danjie.py']
-DEFAULT_BIND = {'pickup':'f','bag':'e','map':'g','info':'k','eatall':'q','eatq':'z','idle':'h','folio':'l','task':'j','char':'o','appr':'y','eq':'t','season':'n','stat':'x','pet':'p','dg':'c','tw':'v'}
-BIND_LABEL = {'pickup': '\u62fe\u53d6', 'bag': '\u80cc\u5305', 'map': '\u4e39\u56fe', 'info': '\u5730\u56fe\u8be6\u60c5', 'eatall': '\u4e00\u952e\u670d\u4e39', 'eatq': '\u5feb\u6377\u670d\u4e39', 'idle': '\u6302\u673a', 'folio': '\u5996\u8c31', 'task': '\u60ac\u8d4f', 'char': '\u89d2\u8272', 'appr': '\u9274\u5b9a', 'eq': '\u88c5\u5907', 'season': '\u8d5b\u5b63', 'stat': '\u6218\u7ee9', 'pet': '\u7075\u5ba0', 'dg': '\u6d1e\u5929', 'tw': '\u901a\u5929\u5854'}
+DEFAULT_BIND = {'pickup':'f','bag':'e','map':'g','info':'k','eatall':'q','eatq':'z','idle':'h','folio':'l','task':'j','char':'o','appr':'y','eq':'t','season':'n','stat':'x','pet':'p','dg':'c','tw':'v','pillf':'r'}
+BIND_LABEL = {'pickup': '\u62fe\u53d6', 'bag': '\u80cc\u5305', 'map': '\u4e39\u56fe', 'info': '\u5730\u56fe\u8be6\u60c5', 'eatall': '\u4e00\u952e\u670d\u4e39', 'eatq': '\u5feb\u6377\u670d\u4e39', 'idle': '\u6302\u673a', 'folio': '\u5996\u8c31', 'task': '\u60ac\u8d4f', 'char': '\u89d2\u8272', 'appr': '\u9274\u5b9a', 'eq': '\u88c5\u5907', 'season': '\u8d5b\u5b63', 'stat': '\u6218\u7ee9', 'pet': '\u7075\u5ba0', 'dg': '\u6d1e\u5929', 'tw': '\u901a\u5929\u5854', 'pillf': "\u4e39\u836f\u56fe\u9274"}
 HDR = {'User-Agent': 'curl/8.0', 'Accept': '*/*'}
 SAVE_PATH = os.path.join(BASE, 'danjie_save.json')
 CLOUD_SAVE = 'https://ntfy.sh/'
@@ -38,6 +38,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+    ("V2.50", "\u4fee\u590d\u6d1e\u5929\u56db\u5c42\u6df7\u5143\u795e\u4e39\u672a\u6ce8\u518c\u5bfc\u81f4\u6389\u843d\u5f02\u5e38\uff1b\u5408\u6210\u9009\u62e9\u663e\u793a\u5168\u90e8\u80cc\u5305\uff1b\u5f3a\u5316\u4e0a\u9650\u6587\u6848\u4e0e100\u7ea7\u540c\u6b65\uff1b\u65b0\u589e\u4e39\u836f\u56fe\u9274\u9762\u677f\u3002"),
     ("V2.49", "\u5f3a\u5316\u4e0a\u9650100\u3001\u54c1\u8d2815\u6863\u4e0e\u767e\u5de5\u574a\u88c5\u5907\u5408\u6210\uff1b\u9274\u5b9a\u53f0\u663e\u793a\u5168\u90e8\u80cc\u5305\uff1b\u6563\u4fee\u602a\u7269\u4e92\u653b\u5e76\u62fe\u53d6\u4e39\u836f\uff1b\u65b0\u589e\u6d1e\u5929\u56db\u5c42\uff1b\u6d3b\u52a8\u62c6\u4e3a\u4e39\u836f\u3001\u5b9d\u5668\u3001\u7075\u5ba0\u4e09\u7c7b\u5355\u62bd\u3002"),
     ("V2.48", "\u88c5\u5907\u8bc4\u5206\u6539\u4e3a\u4e0e\u5f53\u524d\u6218\u529b\u53e3\u5f84\u4e00\u81f4\uff1b--help \u76f4\u63a5\u8f93\u51fa\u64cd\u4f5c\u8bf4\u660e\u5e76\u9000\u51fa\uff1b\u4e3b\u9875\u6218\u529b\u8868\u8865\u5145\u6298\u7b97\u8bf4\u660e\u3002"),
     ("V2.47", "\u6218\u529b\u4ec5\u6309\u653b\u51fb\u3001\u9632\u5fa1\u3001\u6c14\u8840\u6298\u7b97\uff1b\u5883\u754c\u3001\u4e39\u5143\u3001\u5438\u8840\u3001\u66b4\u51fb\u3001\u88c5\u5907\u7b49\u7ea7\u4e0e\u589e\u4f24\u4e0d\u518d\u76f4\u63a5\u8ba1\u5165\u6218\u529b\u3002"),
@@ -237,7 +238,9 @@ PILLS = {
     "\u6dec\u4f53\u4e39": (0, 0, '#e8b84a'),
 }
 WUJI = "\u65e0\u6781\u9b54\u4e39"
+SHEN_PILL = "\u6df7\u5143\u795e\u4e39"
 PILLS[WUJI] = (0, 0, '#ff7ad9')
+PILLS[SHEN_PILL] = (0, 0, '#c08ad0')
 QUAL = [("\u51e1", '#cdcdcd', 1.0), ("\u7075", '#6ec878', 1.35),
         ("\u5b9d", '#5aaaf0', 1.85), ("\u4ed9", '#b478eb', 2.4), ("\u795e", '#eba050', 3.2),
         ("\u7cbe", '#7be0d8', 4.0), ("\u7384", '#9a7ad0', 4.9), ("\u5730", '#8aa8bc', 5.9),
@@ -325,7 +328,7 @@ for _e in EXTRA:
 SLOTN = ["\u6b66\u5668", "\u8863\u670d", "\u5934\u76d4", "\u9879\u94fe", "\u624b\u956f", "\u6212\u6307"]
 EQUIP_N = ["\u5251", "\u7532", "\u76d4", "\u94fe", "\u956f", "\u6212"]
 YUAN = {"\u5f15\u6c14\u4e39": 2, "\u805a\u6c14\u4e39": 5, "\u51dd\u5143\u4e39": 12, "\u6d17\u9ad3\u4e39": 3, "\u7834\u5883\u4e39": 6,
-        "\u6dec\u4f53\u4e39": 18, WUJI: 30}
+        "\u6dec\u4f53\u4e39": 18, WUJI: 30, SHEN_PILL: 40}
 
 POOL_XY = (700, 1900)
 PAL = [('#1b2430', '#161e27', '#232f3c', '#2a3946', '#3c5262', '#7aa8c0', '#0f161c', '#d0e4f0'),
@@ -1032,6 +1035,7 @@ class Game:
         self.newmap_shot = ('--newmap' in sys.argv)
         self.log_shot = 1 if ('--log' in sys.argv) else 0
         self.fol_shot = ('--folio' in sys.argv)
+        self.pillf_shot = ('--pillf' in sys.argv)
         self.stat_shot = ('--stat' in sys.argv)
         self.keys_shot = ('--keys' in sys.argv)
         self.upd_test = ('--upd' in sys.argv)
@@ -3406,7 +3410,7 @@ class Game:
                       font=(F, 13, 'bold'), tags=('sysp',))
         c.create_text(x0 + w0, y0 - 18, text="\u9009\u62e9\u4e24\u4ef6\u5df2\u9274\u5b9a\u88c5\u5907\uff0c\u4ec5\u767e\u5de5\u574a\u53ef\u7528",
                       fill=DIM, anchor='e', font=(F, 10), tags=('sysp',))
-        rows = [(i, it) for i, it in enumerate(self.bag[:8]) if it.get('app', True)]
+        rows = [(i, it) for i, it in enumerate(self.bag) if it.get('app', True)]
         if not rows:
             c.create_text(x0 + 20, y0 + 60, text="\u80cc\u5305\u6682\u65e0\u5df2\u9274\u5b9a\u88c5\u5907",
                           fill='#6a6458', anchor='w', font=(F, 11), tags=('sysp',))
@@ -3532,6 +3536,88 @@ class Game:
             self.say("\u5996\u8c31\u3010%s\u3011\u65a9 %d\u3000%s" % (nm, need, sub))
         if getattr(self, 'show_folio', False):
             self.draw_folio()
+
+
+    def toggle_pillf(self):
+        self.show_pillf = not getattr(self, 'show_pillf', False)
+        if not self.show_pillf:
+            self.cv.delete('pillfp')
+        self.draw_pillf()
+
+    def pillf_scroll(self, dv):
+        if not getattr(self, 'show_pillf', False):
+            return
+        self.pillf_off = max(0, getattr(self, 'pillf_off', 0) + int(dv))
+        self.draw_pillf()
+
+    def pill_desc(self, nm):
+        if nm == WUJI:
+            return "\u6c38\u4e45\u5c5e\u6027 +2.00%"
+        if nm == SHEN_PILL:
+            return "\u6c38\u4e45\u5c5e\u6027 +4.00%"
+        if nm == "\u9020\u5316\u4e39":
+            return "\u6c38\u4e45\u5c5e\u6027 +1.00%"
+        if nm == "\u6df7\u5143\u4e39":
+            return "\u6c38\u4e45\u5c5e\u6027 +3.00%"
+        if nm == "\u70bc\u4f53\u4e39":
+            return "\u6c38\u4e45\u5c5e\u6027 +0.50%"
+        if nm == "\u500d\u7387\u4e39":
+            return "\u6389\u843d\u500d\u7387 +1"
+        if nm == "\u6d17\u9ad3\u4e39":
+            return "\u4e39\u836f\u6bd2 -45"
+        if nm == "\u7834\u5883\u4e39":
+            return "\u653b3 \u96322 \u884012"
+        fa, fd, fh = pill_flat(nm)
+        return "\u653b%d \u9632%d \u8840%d" % (fa, fd, fh)
+
+    def pill_rows(self):
+        rows = []
+        for nm, (_, _, col) in PILLS.items():
+            rows.append((nm, col, self.inv.get(nm, 0), self.pill_desc(nm), YUAN.get(nm, 1)))
+        rows.sort(key=lambda r: (0 if r[2] > 0 else 1, r[0]))
+        return rows
+
+    def draw_pillf(self):
+        c = self.cv
+        c.delete('pillfp')
+        if not getattr(self, 'show_pillf', False):
+            return
+        rows = self.pill_rows()
+        vis = 15
+        off = max(0, min(getattr(self, 'pillf_off', 0), max(0, len(rows) - vis)))
+        self.pillf_off = off
+        x0, y0, w0, h0 = 200, 130, 800, 496
+        c.create_rectangle(x0 - 8, y0 - 36, x0 + w0 + 8, y0 + h0, fill='#0d0b08',
+                           outline='#8a6b34', width=2, tags=('pillfp',))
+        c.create_text(x0, y0 - 18, text="\u4e39\u836f\u56fe\u9274", fill=GOLD, anchor='w',
+                      font=(F, 13, 'bold'), tags=('pillfp',))
+        c.create_text(x0 + w0, y0 - 18, text="R \u5173\u95ed  \u6eda\u8f6e\u7ffb\u9875", fill=DIM, anchor='e',
+                      font=(F, 10), tags=('pillfp',))
+        c.create_text(x0 + 10, y0 + 6, text="\u4e39\u836f", fill='#d0a878', anchor='w',
+                      font=(F, 10, 'bold'), tags=('pillfp',))
+        c.create_text(x0 + 190, y0 + 6, text="\u6301\u6709", fill='#d0a878', anchor='w',
+                      font=(F, 10, 'bold'), tags=('pillfp',))
+        c.create_text(x0 + 280, y0 + 6, text="\u4e39\u5143", fill='#d0a878', anchor='w',
+                      font=(F, 10, 'bold'), tags=('pillfp',))
+        c.create_text(x0 + 380, y0 + 6, text="\u529f\u6548", fill='#d0a878', anchor='w',
+                      font=(F, 10, 'bold'), tags=('pillfp',))
+        for i in range(vis):
+            if off + i >= len(rows):
+                break
+            nm, col, held, desc, yuan = rows[off + i]
+            yy = y0 + 30 + i * 28
+            c.create_text(x0 + 10, yy, text=nm, fill=col, anchor='w', font=(F, 10, 'bold'),
+                          tags=('pillfp',))
+            c.create_text(x0 + 190, yy, text=str(held), fill=INK, anchor='w', font=(F, 10),
+                          tags=('pillfp',))
+            c.create_text(x0 + 280, yy, text=fmtn(yuan), fill=INK, anchor='w', font=(F, 10),
+                          tags=('pillfp',))
+            c.create_text(x0 + 380, yy, text=desc, fill='#9fb8a2', anchor='w', font=(F, 10),
+                          tags=('pillfp',))
+        c.create_text(x0 + 10, y0 + h0 - 24,
+                      text="\u56fe\u9274 %d \u79cd  \u6301\u6709 %d \u9897" % (len(rows), sum(r[2] for r in rows)),
+                      fill='#c8b478', anchor='w', font=(F, 10), tags=('pillfp',))
+        c.tag_raise('pillfp')
 
     def fol_rows(self):
         names = []
@@ -4169,7 +4255,7 @@ class Game:
                       font=(F, 11, 'bold'), tags=('bagp',))
         _base = ("\u5f15\u6c14\u4e39", "\u805a\u6c14\u4e39", "\u51dd\u5143\u4e39", "\u6d17\u9ad3\u4e39", "\u7834\u5883\u4e39", "\u6dec\u4f53\u4e39")
         _all = [n for n in PILLS if self.inv.get(n)
-                and n not in ("\u500d\u7387\u4e39", "\u9020\u5316\u4e39", "\u6df7\u5143\u4e39")]
+                and n not in ("\u500d\u7387\u4e39", "\u9020\u5316\u4e39", "\u6df7\u5143\u4e39", SHEN_PILL)]
         _all.sort(key=lambda n: (n in _base, -self.inv.get(n, 0)))
         names = _all[:9]
         _more = len(_all) - len(names)
@@ -4180,7 +4266,7 @@ class Game:
                       tags=('bagp',))
         c.create_text(x0 + 18, y0 + 106, text="\u6c38\u4e45\u4e39", fill='#7be0d8', anchor='w',
                       font=(F, 10, 'bold'), tags=('bagp',))
-        for _j, _pn in enumerate(("\u500d\u7387\u4e39", "\u9020\u5316\u4e39", "\u6df7\u5143\u4e39")):
+        for _j, _pn in enumerate(("\u500d\u7387\u4e39", "\u9020\u5316\u4e39", "\u6df7\u5143\u4e39", SHEN_PILL)):
             _bx = x0 + 70 + _j * 128
             _has = self.inv.get(_pn, 0)
             _bid = 'bgp%d' % _j
@@ -4421,7 +4507,7 @@ class Game:
             it['lv'] += 1
             n += 1
         if not n:
-            self.say("\u4e00\u952e\u5f3a\u5316\uff1a\u4e39\u5143\u4e0d\u8db3\u6216\u5168\u8eab\u5df2 +15")
+            self.say("\u4e00\u952e\u5f3a\u5316\uff1a\u4e39\u5143\u4e0d\u8db3\u6216\u5168\u8eab\u5df2 +%d" % ENH_CAP)
         else:
             self.st = self.stats()
             self.toast("\u4e00 \u952e \u5f3a \u5316", "\u5171 +%d \u7ea7" % n, "\u8017\u4e39\u5143 %s" % fmtn(spent))
@@ -4434,7 +4520,7 @@ class Game:
             self.say("%s \u8fd8\u6ca1\u88c5\u5907" % SLOTN[i])
             return
         if it['lv'] >= ENH_CAP:
-            self.say("%s \u5df2\u5f3a\u5316\u81f3 +15" % SLOTN[i])
+            self.say("%s \u5df2\u5f3a\u5316\u81f3 +%d" % (SLOTN[i], ENH_CAP))
             return
         cost = 6 + it['lv'] * 4
         if self.yuan < cost:
@@ -4639,6 +4725,9 @@ class Game:
             if getattr(self, 'show_folio', False):
                 self.toggle_folio()
                 return
+            if getattr(self, 'show_pillf', False):
+                self.toggle_pillf()
+                return
             if getattr(self, 'show_keys', False):
                 self.toggle_keys()
                 return
@@ -4724,6 +4813,9 @@ class Game:
             return
         if k == self.kof('folio'):
             self.toggle_folio()
+            return
+        if k == self.kof('pillf'):
+            self.toggle_pillf()
             return
         if k == self.kof('char'):
             self.toggle_char()
@@ -4869,7 +4961,7 @@ class Game:
             elif tier >= 4 and random.random() < 0.05:
                 pill = "\u6dec\u4f53\u4e39"
             mul = 1
-            if pill not in ("\u9020\u5316\u4e39", "\u500d\u7387\u4e39", "\u6df7\u5143\u4e39"):
+            if pill not in ("\u9020\u5316\u4e39", "\u500d\u7387\u4e39", "\u6df7\u5143\u4e39", SHEN_PILL):
                 mul = self.rate_mul()
             oid = self.cv.create_oval(0, 0, 0, 0, fill=PILLS[pill][2], outline='#ffffff',
                                       width=1, tags=('game',))
@@ -5016,13 +5108,13 @@ class Game:
             if not getattr(self, '_silent', False):
                 self.say("\u670d\u4e0b\u6d17\u9ad3\u4e39\u3000\u4e39\u6bd2 -%d" % int(45 * lm * mult))
             return True
-        if name in ("\u9020\u5316\u4e39", "\u6df7\u5143\u4e39", "\u6dec\u4f53\u4e39", WUJI):
-            base = {"\u9020\u5316\u4e39": 0.01, "\u6df7\u5143\u4e39": 0.03, "\u6dec\u4f53\u4e39": 0.005, WUJI: 0.02}[name]
+        if name in ("\u9020\u5316\u4e39", "\u6df7\u5143\u4e39", "\u6dec\u4f53\u4e39", WUJI, SHEN_PILL):
+            base = {"\u9020\u5316\u4e39": 0.01, "\u6df7\u5143\u4e39": 0.03, "\u6dec\u4f53\u4e39": 0.005, WUJI: 0.02, SHEN_PILL: 0.04}[name]
             g = base * lm * mult
             self.grow += g
             if name == "\u9020\u5316\u4e39":
                 self.sea_zao = getattr(self, 'sea_zao', 0) + 1
-            elif name != WUJI:
+            elif name not in (WUJI, SHEN_PILL):
                 self.quench_n += 1
             self.bcp = getattr(self, 'bcp', 0) + 1
             self.st = self.stats()
@@ -6197,6 +6289,8 @@ class Game:
             self.sea_scroll(dv)
         elif getattr(self, 'show_folio', False):
             self.folio_scroll(dv)
+        elif getattr(self, 'show_pillf', False):
+            self.pillf_scroll(dv)
         elif getattr(self, 'show_keys', False):
             self.keys_scroll(dv)
         elif getattr(self, 'show_map', False) or getattr(self, 'show_info', False):
@@ -6398,6 +6492,13 @@ class Game:
             if self.fol_shot and self.frame >= 110:
                 self.draw_folio()
                 self.snapshot('shot_folio.png')
+                self.quit()
+                return
+            if self.pillf_shot and self.frame == 50:
+                self.toggle_pillf()
+            if self.pillf_shot and self.frame >= 110:
+                self.draw_pillf()
+                self.snapshot('shot_pillf.png')
                 self.quit()
                 return
             if self.bld_shot and self.frame >= 90:
@@ -7757,9 +7858,9 @@ if __name__ == '__main__':
     if '--help' in sys.argv:
         print('DanJie ' + VER)
         print('WASD/arrows move, F pickup, E bag, K map, J task, P pet, O char, H idle, Space pause.')
-        print('Args: --shot --bag --eq --map --mapi --idle --task --char --appr --synth --stat --menu --log --upd')
+        print('Args: --shot --bag --eq --map --mapi --idle --task --char --appr --synth --stat --menu --log --upd --pillf')
         sys.exit(0)
-    SHOT_ARGS = ('--shot', '--map', '--eq', '--bag', '--idle', '--pause', '--help',
+    SHOT_ARGS = ('--shot', '--map', '--eq', '--bag', '--idle', '--pause', '--help', '--pillf',
                  '--net', '--mapi', '--task', '--char', '--pnum', '--bld',
                  '--appr', '--synth', '--newmap', '--folio', '--stat', '--keys')
     Game(shot=any(a in sys.argv for a in SHOT_ARGS)).root.mainloop()
