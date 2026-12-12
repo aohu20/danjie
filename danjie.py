@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.48'
+VER = 'V2.49'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -38,6 +38,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+    ("V2.49", "\u5f3a\u5316\u4e0a\u9650100\u3001\u54c1\u8d2815\u6863\u4e0e\u767e\u5de5\u574a\u88c5\u5907\u5408\u6210\uff1b\u9274\u5b9a\u53f0\u663e\u793a\u5168\u90e8\u80cc\u5305\uff1b\u6563\u4fee\u602a\u7269\u4e92\u653b\u5e76\u62fe\u53d6\u4e39\u836f\uff1b\u65b0\u589e\u6d1e\u5929\u56db\u5c42\uff1b\u6d3b\u52a8\u62c6\u4e3a\u4e39\u836f\u3001\u5b9d\u5668\u3001\u7075\u5ba0\u4e09\u7c7b\u5355\u62bd\u3002"),
     ("V2.48", "\u88c5\u5907\u8bc4\u5206\u6539\u4e3a\u4e0e\u5f53\u524d\u6218\u529b\u53e3\u5f84\u4e00\u81f4\uff1b--help \u76f4\u63a5\u8f93\u51fa\u64cd\u4f5c\u8bf4\u660e\u5e76\u9000\u51fa\uff1b\u4e3b\u9875\u6218\u529b\u8868\u8865\u5145\u6298\u7b97\u8bf4\u660e\u3002"),
     ("V2.47", "\u6218\u529b\u4ec5\u6309\u653b\u51fb\u3001\u9632\u5fa1\u3001\u6c14\u8840\u6298\u7b97\uff1b\u5883\u754c\u3001\u4e39\u5143\u3001\u5438\u8840\u3001\u66b4\u51fb\u3001\u88c5\u5907\u7b49\u7ea7\u4e0e\u589e\u4f24\u4e0d\u518d\u76f4\u63a5\u8ba1\u5165\u6218\u529b\u3002"),
     ("V2.46", "\u4e3b\u9875\u65b0\u589e\u6218\u529b\u4e0e\u7ecf\u6d4e\u8868\uff1b\u79fb\u9664\u955c\u50cf\u5217\u8868\u4e2d\u4e0d\u53ef\u9760\u7684 jsDelivr @main \u7f13\u5b58\u6e90\uff1b\u8868\u9879\u590d\u7528 HUD \u7f13\u5b58\uff0c\u907f\u514d\u6bcf\u5e27\u91cd\u5efa\u6587\u672c\u3002"),
@@ -238,8 +239,26 @@ PILLS = {
 WUJI = "\u65e0\u6781\u9b54\u4e39"
 PILLS[WUJI] = (0, 0, '#ff7ad9')
 QUAL = [("\u51e1", '#cdcdcd', 1.0), ("\u7075", '#6ec878', 1.35),
-        ("\u5b9d", '#5aaaf0', 1.85), ("\u4ed9", '#b478eb', 2.4),
-        ("\u795e", '#eba050', 3.2)]
+        ("\u5b9d", '#5aaaf0', 1.85), ("\u4ed9", '#b478eb', 2.4), ("\u795e", '#eba050', 3.2),
+        ("\u7cbe", '#7be0d8', 4.0), ("\u7384", '#9a7ad0', 4.9), ("\u5730", '#8aa8bc', 5.9),
+        ("\u5929", '#f0d890', 7.1), ("\u5723", '#f0b070', 8.5), ("\u91d1", '#ffe28a', 10.2),
+        ("\u9b42", '#c0a8f0', 12.2), ("\u51a5", '#7a6bb0', 14.5), ("\u6df7\u6c8c", '#ff7ad9', 17.2),
+        ("\u795e\u8bdd", '#ffffff', 20.5)]
+ENH_CAP = 100
+
+def clean_eq(it):
+    if not isinstance(it, dict):
+        return None
+    it['q'] = max(0, min(len(QUAL) - 1, int(it.get('q', 0))))
+    it['lv'] = max(0, min(ENH_CAP, int(it.get('lv', 0))))
+    it['slot'] = max(0, min(5, int(it.get('slot', 0))))
+    for k in ('atk', 'df', 'hp'):
+        it[k] = max(0, int(it.get(k, 0)))
+    for k in ('crit', 'drain', 'dmg'):
+        it[k] = max(0, round(float(it.get(k, 0)), 3))
+    it['app'] = bool(it.get('app', True))
+    it['af'] = [x for x in it.get('af') or [] if isinstance(x, str)][:5]
+    return it
 MAPS = [
     {'name': "\u9752\u4e91\u5c71", 'req': 0, 'bg': '#20261f', 'grid': '#1c231b', 'dec': '#28312a',
      'bld': '#2b3a2c', 'edge': '#4d6b4a', 'mob': ("\u91ce\u72fc", '#96603e'), 'hp': 150, 'atk': 6,
@@ -455,7 +474,16 @@ DGM = [
      'pool': POOL_XY, 'spawn_pt': (1900, 1200), 'boss_pt': (2600, 720),
      'pts': [(700, 600), (1500, 1000), (2400, 700)],
      'build': [(420, 760, 220, 150, "\u6302\u673a\u6c60"), (2280, 1520, 200, 140, "\u8f6e\u53f0"),
-               (2000, 420, 180, 120, "\u5c42\u95e8")]}]
+               (2000, 420, 180, 120, "\u5c42\u95e8")]},
+    {'name': "\u6d1e\u5929\u56db\u5c42", 'req': 0, 'hp': 90000, 'atk': 380, 'spd': 170,
+     'mob': ("\u6d1e\u5929\u9b54", '#d07a8a'), 'boss': ("\u6d1e\u5929\u4e3b\u5bb0", '#ff8ad0'), 'scene': 'lava',
+     'bg': '#1d1218', 'grid': '#180e14', 'dec': '#2a1822', 'bld': '#341e28',
+     'edge': '#8a526a', 'roof': '#3e2430', 'door': '#120b0f', 'ink': '#f5d8e8',
+     'dg': True, 'lun_req': 5, 'tier_need': 50, 'pill': WUJI,
+     'pills': [WUJI, "\u6df7\u5143\u795e\u4e39", "\u9020\u5316\u4e39"], 'ti': 48,
+     'pool': POOL_XY, 'spawn_pt': (1900, 1200), 'boss_pt': (2600, 720),
+     'pts': [(700, 600), (1500, 1000), (2400, 700)],
+     'build': [(420, 760, 220, 150, "\u6302\u673a\u6c60"), (2280, 1520, 200, 140, "\u8f6e\u56de\u53f0")]}]
 for _d in DGM:
     MAPS.append(_d)
 
@@ -1000,6 +1028,7 @@ class Game:
         self.char_shot = ('--char' in sys.argv)
         self.bld_shot = ('--bld' in sys.argv)
         self.appr_shot = ('--appr' in sys.argv)
+        self.synth_shot = ('--synth' in sys.argv)
         self.newmap_shot = ('--newmap' in sys.argv)
         self.log_shot = 1 if ('--log' in sys.argv) else 0
         self.fol_shot = ('--folio' in sys.argv)
@@ -1351,6 +1380,7 @@ class Game:
         self.show_lot = False
         self.lot_n = 0
         self.lot_last = []
+        self.act_last = {"pill": [], "eq": [], "pet": []}
         self.ev_open = False
         self.show_ev = False
         self.ev_off = 0
@@ -1394,6 +1424,8 @@ class Game:
         self.show_task = False
         self.show_char = False
         self.show_appr = False
+        self.show_synth = False
+        self.synth_sel = []
         self.ddone = []
         self.bdn = []
         self.chat_msgs = []
@@ -1536,8 +1568,8 @@ class Game:
             self.lot_n = max(0, int(d.get('lot', 0)))
             self.boss_kill = set(int(v) for v in d.get('boss', []) if int(v) < len(MAPS))
             self.map_i = max(0, min(len(MAPS) - 1, int(d.get('map', 0))))
-            self.bag = [it for it in d.get('bag', []) if isinstance(it, dict)][:12]
-            eq = [it if isinstance(it, dict) else None for it in d.get('equip', [])]
+            self.bag = [clean_eq(it) for it in d.get('bag', []) if isinstance(it, dict)][:12]
+            eq = [clean_eq(it) if isinstance(it, dict) else None for it in d.get('equip', [])]
             self.equip = (eq + [None] * 6)[:6]
             self.sea_no = int(d.get('sea_no', 0)) or season_info()[0]
             self.sea = max(0, int(d.get('sea', 0)))
@@ -2082,6 +2114,15 @@ class Game:
             st['map'] = nxt[0] if nxt else ok[0]
         st['until'] = time.time() + 3600
 
+    def monster_target(self, e):
+        cands = [(self.px, self.py, 'player', None)]
+        for o in self.enemies:
+            if o is not e and o.get('ai') is not None:
+                cands.append((o['x'], o['y'], 'ai', o))
+        for v in getattr(self, 'peers', {}).values():
+            cands.append((v.get('x', self.px), v.get('y', self.py), 'peer', None))
+        return min(cands, key=lambda q: math.hypot(e['x'] - q[0], e['y'] - q[1]))
+
     def ai_update(self):
         if not getattr(self, 'ai_bot', None):
             return
@@ -2105,17 +2146,18 @@ class Game:
                 has = self.enemies[-1]
             if has is None:
                 continue
-            own = 'ai%d' % i
-            for it in self.items[:]:
+            near = None
+            nd = 130.0
+            for it in self.items:
                 if it['kind'] != 'pill' or now - it.get('t', 0) < 0.1:
                     continue
-                if it.get('own') != own:
-                    continue
-                if math.hypot(it['x'] - has['x'], it['y'] - has['y']) > 90:
-                    continue
-                self.items.remove(it)
-                self.cv.delete(it['id'])
-                st['bag'][it['name']] = st['bag'].get(it['name'], 0) + max(1, int(it.get('mul', 1)))
+                dd = math.hypot(it['x'] - has['x'], it['y'] - has['y'])
+                if dd < nd:
+                    near, nd = it, dd
+            if near:
+                self.items.remove(near)
+                self.cv.delete(near['id'])
+                st['bag'][near['name']] = st['bag'].get(near['name'], 0) + max(1, int(near.get('mul', 1)))
             if math.hypot(has['x'] - self.px, has['y'] - self.py) < 130 \
                     and now - st['hint_t'] > 10:
                 st['hint_t'] = now
@@ -2845,7 +2887,9 @@ class Game:
             if not self.show_info:
                 self.toggle_info()
         elif "\u70bc\u5668\u574a" in nm or "\u7089" in nm:
-            if not self.eq_open:
+            if MAPS[self.map_i].get('func'):
+                self.toggle_synth()
+            elif not self.eq_open:
                 self.toggle_eq()
         elif "\u796d\u575b" in nm:
             if not self.show_season:
@@ -3254,8 +3298,8 @@ class Game:
         if not self.bag:
             c.create_text(x0 + 180, by + 4, text="\u80cc\u5305\u7a7a\u7a7a\uff0c\u5148\u53bb\u6253\u5b9d", fill='#6a6458',
                           anchor='w', font=(F, 10), tags=('appr',))
-        for i, it in enumerate(self.bag[:5]):
-            yy = by + 26 + i * 25
+        for i, it in enumerate(self.bag):
+            yy = by + 18 + i * 18
             done = it.get('app', True)
             col = QUAL[it['q']][1]
             rid = 'abg%d' % i
@@ -3330,13 +3374,7 @@ class Game:
                           anchor='w', font=(F, 10), tags=('appr',))
             c.create_text(sx + 4, y0 + 36, text="\u8bcd\u6761\u5206\u653b\u51fb\u3001\u9632\u5fa1\u3001\u6c14\u8840\u3001\u66b4\u51fb\u3001\u5438\u8840\u3001\u4f24\u5bb3\u516d\u7c7b",
                           fill='#6e6a62', anchor='w', font=(F, 8), tags=('appr',))
-        c.create_text(x0 + 4, y0 + 340, text="\u8bcd\u6761\u6c60 55 \u6761\uff08\u6309\u54c1\u8d28\u6d17\u51fa 1~4 \u6761\uff0c\u540c\u540d\u4e0d\u91cd\u590d\uff09",
-                      fill='#d0a878', anchor='w', font=(F, 9, 'bold'), tags=('appr',))
-        names = [a[0] for a in AFFIX]
-        for i in range(0, len(names), 18):
-            c.create_text(x0 + 4, y0 + 358 + (i // 18) * 16,
-                          text="\u3000".join(names[i:i + 18]), fill='#8f8a7e', anchor='w',
-                          font=(F, 8), tags=('appr',))
+        c.create_text(x0 + 4, y0 + 350, text="\u8bcd\u6761\u4e0e\u88c5\u5907\u8bcd\u6761\u540c\u540d\u4e0d\u91cd\u590d\uff1b\u5f3a\u5316\u7b49\u7ea7\u968f\u88c5\u5907\u7b49\u7ea7\u653e\u5927\u57fa\u7840\u5c5e\u6027\u3002", fill='#6e6a62', anchor='w', font=(F, 9), tags=('appr',))
         c.create_rectangle(x0 + 700, y0 + 398, x0 + 900, y0 + 428, fill='#2e2412',
                            outline='#a8863c', tags=('appr', 'abtn'))
         c.create_text(x0 + 800, y0 + 413, text="\u4e00\u952e\u9274\u5b9a\u5168\u90e8", fill='#f0d890',
@@ -3345,6 +3383,123 @@ class Game:
         c.create_text(x0 + 4, y0 + 440, text="\u9274\u5b9a\u6309\u54c1\u8d28\u6d17\u51fa\u8bcd\u6761\uff0c\u8bcd\u6761\u503c\u968f\u56fe\u7ea7\u4e0e\u54c1\u8d28\u63d0\u5347",
                       fill='#6e6a62', anchor='w', font=(F, 9), tags=('appr',))
         c.tag_raise('appr')
+
+
+    def toggle_synth(self):
+        if not MAPS[self.map_i].get('func'):
+            self.say("\u5408\u6210\u53ea\u5728\u767e\u5de5\u574a\u529f\u80fd\u5730\u56fe\u5f00\u653e")
+            return
+        self.show_synth = not getattr(self, 'show_synth', False)
+        if not self.show_synth:
+            self.cv.delete('sysp')
+        self.draw_synth()
+
+    def draw_synth(self):
+        c = self.cv
+        c.delete('sysp')
+        if not getattr(self, 'show_synth', False):
+            return
+        x0, y0, w0, h0 = 150, 110, 860, 470
+        c.create_rectangle(x0 - 8, y0 - 36, x0 + w0 + 8, y0 + h0, fill='#0d0b08',
+                           outline='#8a6b34', width=2, tags=('sysp',))
+        c.create_text(x0, y0 - 18, text="\u88c5\u5907\u5408\u6210", fill=GOLD, anchor='w',
+                      font=(F, 13, 'bold'), tags=('sysp',))
+        c.create_text(x0 + w0, y0 - 18, text="\u9009\u62e9\u4e24\u4ef6\u5df2\u9274\u5b9a\u88c5\u5907\uff0c\u4ec5\u767e\u5de5\u574a\u53ef\u7528",
+                      fill=DIM, anchor='e', font=(F, 10), tags=('sysp',))
+        rows = [(i, it) for i, it in enumerate(self.bag[:8]) if it.get('app', True)]
+        if not rows:
+            c.create_text(x0 + 20, y0 + 60, text="\u80cc\u5305\u6682\u65e0\u5df2\u9274\u5b9a\u88c5\u5907",
+                          fill='#6a6458', anchor='w', font=(F, 11), tags=('sysp',))
+        for ridx, (i, it) in enumerate(rows):
+            yy = y0 + 28 + ridx * 34
+            sel = i in self.synth_sel
+            rid = 'sy%d' % i
+            c.create_rectangle(x0 - 2, yy - 13, x0 + w0 - 8, yy + 13,
+                               fill='#14100c', outline=('#d0a878' if sel else ''),
+                               tags=('sysp', rid))
+            c.create_text(x0 + 6, yy, text="%s\u00b7%s +%d" % (QUAL[it['q']][0], EQUIP_N[it['slot']], it['lv']),
+                          fill=QUAL[it['q']][1], anchor='w', font=(F, 10, 'bold'), tags=('sysp', rid))
+            c.create_text(x0 + 180, yy, text="\u653b%d \u9632%d \u8840%s" % (it['atk'], it['df'], fmtn(it['hp'])),
+                          fill='#e0d8c4', anchor='w', font=(F, 9), tags=('sysp', rid))
+            af = "\u00b7".join(it.get('af') or []) or "\u65e0\u8bcd\u6761"
+            c.create_text(x0 + 360, yy, text=af[:24], fill='#9ad0a0', anchor='w',
+                          font=(F, 8), tags=('sysp', rid))
+            c.create_text(x0 + w0 - 20, yy, text=("\u5df2\u9009" if sel else "\u70b9\u9009"),
+                          fill=('#f0d890' if sel else '#6a6458'), anchor='e',
+                          font=(F, 9), tags=('sysp', rid))
+            c.tag_bind(rid, '<Button-1>', lambda e, k=i: self.toggle_synth_sel(k))
+        by = y0 + 330
+        for bx, label, mode in ((x0 + 40, "\u5408\u6210\u8bcd\u6761", 'affix'),
+                                (x0 + 330, "\u664b\u54c1\u5408\u6210", 'quality')):
+            rid = 'sybtn' + mode
+            c.create_rectangle(bx, by, bx + 250, by + 36, fill='#2e2412',
+                               outline='#a8863c', tags=('sysp', rid))
+            c.create_text(bx + 125, by + 18, text=label, fill='#f0d890',
+                          font=(F, 11, 'bold'), tags=('sysp', rid))
+            c.tag_bind(rid, '<Button-1>', lambda e, m=mode: self.synth_equip(m))
+        c.create_text(x0 + 4, y0 + h0 - 24,
+                      text="\u8bcd\u6761\u5408\u6210\u4fdd\u7559\u53cc\u65b9\u8bcd\u6761\uff1b\u664b\u54c1\u5408\u6210\u54c1\u8d28 +1 \u5e76\u63d0\u5347\u57fa\u7840\u5c5e\u6027",
+                      fill='#6e6a62', anchor='w', font=(F, 9), tags=('sysp',))
+        c.tag_raise('sysp')
+
+    def toggle_synth_sel(self, i):
+        if i in self.synth_sel:
+            self.synth_sel.remove(i)
+        else:
+            if len(self.synth_sel) >= 2:
+                self.synth_sel.pop(0)
+            self.synth_sel.append(i)
+        self.draw_synth()
+
+    def synth_equip(self, mode):
+        if not MAPS[self.map_i].get('func'):
+            self.say("\u5408\u6210\u53ea\u5728\u767e\u5de5\u574a\u529f\u80fd\u5730\u56fe\u5f00\u653e")
+            return
+        idxs = [i for i in self.synth_sel if 0 <= i < len(self.bag) and self.bag[i].get('app', True)]
+        if len(idxs) < 2:
+            self.say("\u8bf7\u5148\u9009\u62e9\u4e24\u4ef6\u5df2\u9274\u5b9a\u88c5\u5907")
+            return
+        a, b = self.bag[idxs[0]], self.bag[idxs[1]]
+        if a['slot'] != b['slot']:
+            self.say("\u5408\u6210\u9700\u540c\u4e00\u88c5\u5907\u4f4d")
+            return
+        main, aux = (a, b) if self.score(a) >= self.score(b) else (b, a)
+        if mode == 'quality' and max(main['q'], aux['q']) >= len(QUAL) - 1:
+            self.say("\u5df2\u662f\u6700\u9ad8\u54c1\u8d28\uff0c\u65e0\u6cd5\u518d\u664b\u54c1")
+            return
+        cost = 30 + main['q'] * 12 + aux['q'] * 12 + self.mtier() * 3
+        if self.yuan < cost:
+            self.say("\u5408\u6210\u9700 %d \u4e39\u5143\u3000\u5f53\u524d %s" % (cost, fmtn(self.yuan)))
+            return
+        res = dict(main)
+        res['af'] = list(main.get('af') or [])
+        for k in ('atk', 'df', 'hp'):
+            res[k] = int(max(main[k], aux[k]) + abs(aux[k] - main[k]) * 0.25)
+        res['crit'] = round(min(0.75, main['crit'] + aux['crit'] * 0.5), 3)
+        res['drain'] = round(min(0.5, main['drain'] + aux['drain'] * 0.5), 3)
+        res['dmg'] = round(main['dmg'] + aux['dmg'] * 0.5, 3)
+        res['lv'] = min(ENH_CAP, max(main['lv'], aux['lv']))
+        if mode == 'quality':
+            res['q'] = min(len(QUAL) - 1, max(main['q'], aux['q']) + 1)
+            for k in ('atk', 'df', 'hp'):
+                res[k] = int(res[k] * 1.15)
+            for k in ('crit', 'drain', 'dmg'):
+                res[k] = round(res[k] * 1.15, 3)
+        else:
+            res['q'] = max(main['q'], aux['q'])
+            for x in aux.get('af') or []:
+                if x not in res['af'] and len(res['af']) < 5:
+                    res['af'].append(x)
+        keep = [it for n, it in enumerate(self.bag) if n not in set(idxs)]
+        keep.append(res)
+        self.bag = keep[:12]
+        self.yuan -= cost
+        self.synth_sel = []
+        self.st = self.stats()
+        self.save_game()
+        self.draw_synth()
+        self.say("\u5408\u6210\u5b8c\u6210\uff1a%s\u00b7%s +%d\uff0c\u8017 %d \u4e39\u5143"
+                 % (QUAL[res['q']][0], EQUIP_N[res['slot']], res['lv'], cost))
 
     def appr_pick(self, kind, i):
         cur = getattr(self, 'appr_sel', None)
@@ -3755,7 +3910,7 @@ class Game:
             it['drain'] = round(0.028 * mult, 3)
         else:
             it['dmg'] = round(0.022 * mult, 3)
-        n = 1 + (1 if q >= 2 else 0) + (1 if q >= 4 else 0)
+        n = 1 + (1 if q >= 5 else 0) + (1 if q >= 10 else 0)
         for _ in range(n):
             k = random.random()
             if k < 0.34:
@@ -4139,7 +4294,7 @@ class Game:
         it['app'] = True
         self.ident_n += 1
         up = ''
-        if it['q'] < 4 and random.random() < 0.15:
+        if it['q'] < len(QUAL) - 1 and random.random() < 0.12:
             it['q'] += 1
             for k in ('atk', 'df', 'hp'):
                 it[k] = int(it[k] * 1.18)
@@ -4250,10 +4405,10 @@ class Game:
     def enh_all(self):
         n = 0
         spent = 0
-        for _r in range(200):
+        for _r in range(ENH_CAP * 6):
             cand = None
             for i, it in enumerate(self.equip):
-                if it and it['lv'] < 15 and (cand is None or it['lv'] < self.equip[cand]['lv']):
+                if it and it['lv'] < ENH_CAP and (cand is None or it['lv'] < self.equip[cand]['lv']):
                     cand = i
             if cand is None:
                 break
@@ -4278,7 +4433,7 @@ class Game:
         if not it:
             self.say("%s \u8fd8\u6ca1\u88c5\u5907" % SLOTN[i])
             return
-        if it['lv'] >= 15:
+        if it['lv'] >= ENH_CAP:
             self.say("%s \u5df2\u5f3a\u5316\u81f3 +15" % SLOTN[i])
             return
         cost = 6 + it['lv'] * 4
@@ -4495,6 +4650,9 @@ class Game:
                 return
             if self.show_char:
                 self.toggle_char()
+                return
+            if getattr(self, 'show_synth', False):
+                self.toggle_synth()
                 return
             if self.show_appr:
                 self.toggle_appraise()
@@ -5194,35 +5352,49 @@ class Game:
         dead = []
         for e in self.enemies:
             e['hit'] = max(0, e['hit'] - dt)
-            ra = e.get('ang', 0.0)
-            rr0 = 30 if e.get('boss') else 34
-            dx, dy = self.px + rr0 * math.cos(ra) - e['x'], self.py + rr0 * math.sin(ra) - e['y']
-            d = math.hypot(dx, dy) + 0.001
-            calm_ai = e.get('ai') is not None and not e.get('aggro')
-            if calm_ai:
-                e['wan'] = e.get('wan', random.uniform(0, 2 * math.pi)) + dt * 0.6
-                e['x'] = min(WORLD_W - 20, max(20, e['x'] + math.cos(e['wan']) * e['spd'] * dt * 0.35))
-                e['y'] = min(WORLD_H - 20, max(20, e['y'] + math.sin(e['wan']) * e['spd'] * dt * 0.35))
-            elif d > 8:
-                e['x'] = min(WORLD_W - 20, max(20, e['x'] + dx / d * e['spd'] * dt))
-                e['y'] = min(WORLD_H - 20, max(20, e['y'] + dy / d * e['spd'] * dt))
-            if (not self.idle) and not calm_ai \
-                    and math.hypot(self.px - e['x'], self.py - e['y']) < 40 \
-                    and self.inv_t <= 0 and random.random() < dt * 0.9:
-                raw = e['atk']
-                red = df / (df + raw * 4.0) if raw > 0 else 0.0
-                dd_ = raw * (1.0 - 0.75 * red)
-                if getattr(self, 'guard_t', 0) > 0:
-                    dd_ *= 1.0 - float(getattr(self, 'guard_t_val', 0.1))
-                dd_ = min(dd_, self.maxhp * 0.5)
-                hd = max(1, int(round(dd_)))
-                self.hp -= hd
-                self.shake = min(16.0, self.shake + 5.5)
-                self.dmg_flash = 0.22
-                self.pnum(hd, True)
+            if e.get('ai') is not None:
+                mons = [o for o in self.enemies if o.get('ai') is None and not o.get('inst')]
+                if mons:
+                    t = min(mons, key=lambda o: math.hypot(o['x'] - e['x'], o['y'] - e['y']))
+                    dx, dy = t['x'] - e['x'], t['y'] - e['y']
+                    d = math.hypot(dx, dy) + 0.001
+                    e['aggro'] = 1
+                    if d > 30:
+                        e['x'] = min(WORLD_W - 20, max(20, e['x'] + dx / d * e['spd'] * dt))
+                        e['y'] = min(WORLD_H - 20, max(20, e['y'] + dy / d * e['spd'] * dt))
+                    else:
+                        e['ai_atk'] = e.get('ai_atk', 0.0) + dt
+                        if e['ai_atk'] >= 1.1:
+                            e['ai_atk'] = 0.0
+                            t['hp'] -= max(1, int(e['atk'] * 0.8))
+                            t['hit'] = 0.12
+                            t['aggro'] = 1
+                else:
+                    e['wan'] = e.get('wan', random.uniform(0, 2 * math.pi)) + dt * 0.6
+                    e['x'] = min(WORLD_W - 20, max(20, e['x'] + math.cos(e['wan']) * e['spd'] * dt * 0.35))
+                    e['y'] = min(WORLD_H - 20, max(20, e['y'] + math.sin(e['wan']) * e['spd'] * dt * 0.35))
+            else:
+                tx, ty, kind, ref = self.monster_target(e)
+                dx, dy = tx - e['x'], ty - e['y']
+                d = math.hypot(dx, dy) + 0.001
+                if d > 8:
+                    e['x'] = min(WORLD_W - 20, max(20, e['x'] + dx / d * e['spd'] * dt))
+                    e['y'] = min(WORLD_H - 20, max(20, e['y'] + dy / d * e['spd'] * dt))
+                if not self.idle and self.inv_t <= 0 and random.random() < dt * 0.9:
+                    if kind == 'player' and math.hypot(self.px - e['x'], self.py - e['y']) < 40:
+                        raw = e['atk']
+                        red = df / (df + raw * 4.0) if raw > 0 else 0.0
+                        hd = max(1, int(round(raw * (1.0 - 0.75 * red) * (1.0 - 0.75 * (1.0 - 0.75 * red)))))
+                        hd = min(hd, self.maxhp * 0.5)
+                        self.hp -= hd
+                        self.shake = min(16.0, self.shake + 5.5)
+                        self.dmg_flash = 0.22
+                        self.pnum(hd, True)
+                    elif kind == 'ai' and ref and math.hypot(ref['x'] - e['x'], ref['y'] - e['y']) < 40:
+                        ref['hp'] -= max(1, int(e['atk'] * 0.8))
+                        ref['hit'] = 0.12
             if e['hp'] <= 0:
                 dead.append(e)
-
         for e in dead:
             self.enemies.remove(e)
             for k in ('body', 'e1', 'e2', 'bb', 'b', 'nm'):
@@ -5496,9 +5668,11 @@ class Game:
         self.show_season = False
         self.show_pet = False
         self.show_appr = False
+        self.show_synth = False
+        self.synth_sel = []
         self.show_task = False
         self.show_char = False
-        for tg in ('mapi', 'seap', 'bagp', 'eqp', 'appp', 'taskp', 'charp', 'setp', 'keyp'):
+        for tg in ('mapi', 'seap', 'bagp', 'eqp', 'appp', 'taskp', 'charp', 'setp', 'keyp', 'sysp'):
             self.cv.delete(tg)
         self.idle = False
         self.enemies = []
@@ -6241,6 +6415,19 @@ class Game:
                 self.toggle_appraise()
             if self.appr_shot and self.frame >= 120:
                 self.snapshot('shot_appr.png')
+                self.quit()
+                return
+            if self.synth_shot and self.frame == 40:
+                self.map_i = next(i for i, m in enumerate(MAPS) if m.get('func'))
+                self.bag = [self.make_eq(2 + i % 3, 20 + i, i % 6) for i in range(6)]
+                for it in self.bag:
+                    it['app'] = True
+                self.yuan = 8000
+                self.synth_sel = [0, 1]
+            if self.synth_shot and self.frame == 60:
+                self.toggle_synth()
+            if self.synth_shot and self.frame >= 115:
+                self.snapshot('shot_synth.png')
                 self.quit()
                 return
             if self.newmap_shot and self.frame == 40:
@@ -7070,52 +7257,46 @@ class Game:
         c.delete('lotp')
         if not getattr(self, 'show_lot', False):
             return
-        x0, y0, w0, h0 = 330, 112, 540, 450
+        x0, y0, w0, h0 = 250, 112, 700, 470
         c.create_rectangle(x0 - 8, y0 - 36, x0 + w0 + 8, y0 + h0, fill='#0e0c09',
                            outline='#8a6b34', width=2, tags=('lotp',))
-        c.create_text(x0, y0 - 18, text="\u4e39 \u5143 \u62bd \u5956", fill=GOLD, anchor='w',
+        c.create_text(x0, y0 - 18, text="\u6d3b \u52a8 \u62bd \u5956", fill=GOLD, anchor='w',
                       font=(F, 13, 'bold'), tags=('lotp',))
-        c.create_text(x0 + w0, y0 - 18, text="ESC \u5173\u95ed", fill=DIM, anchor='e',
+        c.create_text(x0 + w0, y0 - 18, text="ESC \u5173\u95ed\u3000\u4e09\u7c7b\u6d3b\u52a8\u5404\u81ea\u5355\u62bd", fill=DIM, anchor='e',
                       font=(F, 10), tags=('lotp',))
-        c.create_text(x0 + 4, y0 + 8, text="\u5355\u62bd 200 \u4e39\u5143\u3000\u5341\u8fde 1800 \u4e39\u5143\u3000\u5fc5\u51fa\u4e39\u836f",
-                      fill='#d8c68a', anchor='w', font=(F, 10), tags=('lotp',))
-        c.create_text(x0 + 4, y0 + 34, text="\u5956\u6c60\uff1a\u5f15\u6c14 / \u805a\u6c14 / \u51dd\u5143 / \u6d17\u9ad3 / \u7834\u5883 / \u6dec\u4f53 / "
-                      "\u500d\u7387 / \u9020\u5316 / \u6df7\u5143", fill='#8f8a7e', anchor='w', font=(F, 9), tags=('lotp',))
-        for i, (nm, cnt, wt) in enumerate(LOTTERY):
-            yy = y0 + 60 + i * 27
-            c.create_text(x0 + 8, yy, text="%s \u00d7%d" % (nm, cnt), fill=PILLS.get(nm, (0, 0, INK))[2],
-                          anchor='w', font=(F, 9), tags=('lotp',))
-            c.create_text(x0 + 190, yy, text="\u6982\u7387 %.0f%%" % (wt * 100.0 / (LOT_N + 1)),
-                          fill='#8f8a7e', anchor='w', font=(F, 9), tags=('lotp',))
-        c.create_text(x0 + 330, y0 + 60, text="\u7ea6\u767e\u5206\u4e4b\u4e00\u7684\u673a\u4f1a\u76f4\u63a5\u5f97 500 \u4e39\u5143",
-                      fill='#7be0d8', anchor='w', font=(F, 9), tags=('lotp',))
-        c.create_text(x0 + 330, y0 + 92, text="\u5df2\u62bd %d \u6b21" % getattr(self, 'lot_n', 0),
-                      fill=INK, anchor='w', font=(F, 10), tags=('lotp',))
-        for i, s2 in enumerate(getattr(self, 'lot_last', [])[-6:]):
-            c.create_text(x0 + 330, y0 + 118 + i * 20, text=s2, fill='#c8b478', anchor='w',
-                          font=(F, 9), tags=('lotp',))
-        for txt, bx, cmd in (("\u5355 \u62bd", 30, lambda: self.lot_draw(1)),
-                             ("\u5341 \u8fde", 210, lambda: self.lot_draw(10))):
-            rid = 'lotb' + txt
-            c.create_rectangle(x0 + bx, y0 + 390, x0 + bx + 150, y0 + 424, fill='#2e2412',
-                               outline='#a8863c', tags=('lotp', rid))
-            c.create_text(x0 + bx + 75, y0 + 407, text=txt, fill='#f0d890',
-                          font=(F, 12, 'bold'), tags=('lotp', rid))
-            c.tag_bind(rid, '<Button-1>', lambda e, f=cmd: f())
-        c.create_text(x0 + 4, y0 + 436, text="\u62bd\u5230\u7684\u4e39\u836f\u8fdb\u80cc\u5305\uff0c\u500d\u7387\u4e39\u8981\u624b\u52a8\u670d\u7528\u624d\u751f\u6548",
+        acts = [('pill', '\u4e39\u836f\u9601', '200 \u4e39\u5143', '\u5f15\u6c14/\u805a\u6c14/\u51dd\u5143/\u6d17\u9ad3/\u7834\u5883/\u70bc\u4f53/\u500d\u7387/\u9020\u5316/\u6df7\u5143'),
+                ('eq', '\u5b9d\u5668\u9601', '300 \u4e39\u5143', '\u968f\u673a\u54c1\u8d28\u88c5\u5907\u4e00\u4ef6\uff0c\u76f4\u63a5\u5165\u5305'),
+                ('pet', '\u7075\u5ba0\u9601', '250 \u4e39\u5143', '\u968f\u673a\u7075\u5ba0\uff1a\u672a\u6536\u670d\u5219\u6536\u670d\uff0c\u5df2\u62e5\u6709\u5219\u5347\u4e00\u7ea7')]
+        for i, (kind, label, cost, pool) in enumerate(acts):
+            yy = y0 + 42 + i * 118
+            c.create_rectangle(x0, yy, x0 + w0, yy + 98, fill='#15110c', outline='#3a2f1c',
+                               tags=('lotp', 'lot' + kind))
+            c.create_text(x0 + 14, yy + 18, text=label, fill='#f0d890', anchor='w',
+                          font=(F, 12, 'bold'), tags=('lotp', 'lot' + kind))
+            c.create_text(x0 + 14, yy + 42, text=pool, fill='#9a9284', anchor='w',
+                          font=(F, 9), tags=('lotp', 'lot' + kind))
+            last = '\u3001'.join(getattr(self, 'act_last', {}).get(kind, [])[-3:]) or '\u6682\u65e0\u8bb0\u5f55'
+            c.create_text(x0 + 14, yy + 68, text=last, fill='#7be0d8', anchor='w',
+                          font=(F, 9), tags=('lotp', 'lot' + kind))
+            c.create_text(x0 + w0 - 170, yy + 18, text=cost, fill='#d8c68a', anchor='e',
+                          font=(F, 10), tags=('lotp', 'lot' + kind))
+            rid = 'lotbtn' + kind
+            c.create_rectangle(x0 + w0 - 150, yy + 52, x0 + w0 - 18, yy + 84,
+                               fill='#2e2412', outline='#a8863c', tags=('lotp', rid))
+            c.create_text(x0 + w0 - 84, yy + 68, text="\u5355\u62bd", fill='#f0d890',
+                          font=(F, 11, 'bold'), tags=('lotp', rid))
+            c.tag_bind(rid, '<Button-1>', lambda e, k=kind: self.act_draw(k))
+        c.create_text(x0 + 4, y0 + h0 - 18, text="\u4e39\u836f\u62bd\u5956\u8ba1\u5165\u8d5b\u5b63\u62bd\u5956\u6b21\u6570\uff1b\u5b9d\u5668\u4e0e\u7075\u5ba0\u62bd\u5956\u4e3a\u72ec\u7acb\u6d3b\u52a8\u3002",
                       fill='#6e6a62', anchor='w', font=(F, 9), tags=('lotp',))
         c.tag_raise('lotp')
 
-    def lot_draw(self, n):
-        cost = 200 if n == 1 else 1800
+    def act_draw(self, kind):
+        cost = {'pill': 200, 'eq': 300, 'pet': 250}[kind]
         if self.yuan < cost:
-            self.say("\u4e39\u5143\u4e0d\u8db3\u3000%s\u9700 %d" % ("\u5355\u62bd" if n == 1 else "\u5341\u8fde", cost))
+            self.say("\u4e39\u5143\u4e0d\u8db3\u3000%s\u9700 %d" % ({'pill': '\u4e39\u836f\u9601', 'eq': '\u5b9d\u5668\u9601', 'pet': '\u7075\u5ba0\u9601'}[kind], cost))
             return
-        self.yuan -= cost
-        got = {}
-        yuan_got = 0
-        res = []
-        for _ in range(n):
+        res = ''
+        if kind == 'pill':
             r = random.random() * (LOT_N + 1)
             acc = 0
             pick = None
@@ -7125,18 +7306,32 @@ class Game:
                     pick = (nm, cnt)
                     break
             if pick:
-                got[pick[0]] = got.get(pick[0], 0) + pick[1]
-                res.append("%s\u00d7%d" % pick)
+                self.inv[pick[0]] = self.inv.get(pick[0], 0) + pick[1]
+                res = "%s\u00d7%d" % pick
             else:
-                yuan_got += 500
-                res.append("\u4e39\u5143\u00d7500")
-        for k, v in got.items():
-            self.inv[k] = self.inv.get(k, 0) + v
-        self.yuan += yuan_got
-        self.lot_n = getattr(self, 'lot_n', 0) + n
-        self.sea_lot = getattr(self, 'sea_lot', 0) + n
-        self.lot_last = (getattr(self, 'lot_last', []) + res)[-12:]
-        self.say("\u62bd\u5956 %d \u6b21\uff1a%s" % (n, "\u3000".join(res[:6]) + ("\u2026" if len(res) > 6 else "")))
+                self.yuan += 500
+                res = "\u4e39\u5143\u00d7500"
+            self.sea_lot = getattr(self, 'sea_lot', 0) + 1
+        elif kind == 'eq':
+            q = random.choices([0, 1, 2, 3, 4, 5, 6], weights=[35, 28, 18, 10, 5, 3, 1])[0]
+            it = self.make_eq(q, self.mtier(), random.randrange(6))
+            self.to_bag(it)
+            res = "%s\u00b7%s" % (QUAL[q][0], EQUIP_N[it['slot']])
+        else:
+            p = random.choice(PETS)[0]
+            if p not in self.pets:
+                self.pets[p] = 1
+                if not self.pet:
+                    self.pet = p
+            else:
+                self.pets[p] = min(20, self.pets.get(p, 0) + 1)
+            res = "%s Lv%d" % (p, self.pets[p])
+        self.yuan -= cost
+        self.lot_n = getattr(self, 'lot_n', 0) + 1
+        self.act_last = getattr(self, 'act_last', {'pill': [], 'eq': [], 'pet': []})
+        self.act_last[kind] = (self.act_last[kind] + [res])[-6:]
+        self.st = self.stats()
+        self.say("%s\uff1a%s" % ({'pill': '\u4e39\u836f\u9601', 'eq': '\u5b9d\u5668\u9601', 'pet': '\u7075\u5ba0\u9601'}[kind], res))
         self.sfx('lot')
         self.draw_lot()
         if self.bag_open:
@@ -7562,11 +7757,11 @@ if __name__ == '__main__':
     if '--help' in sys.argv:
         print('DanJie ' + VER)
         print('WASD/arrows move, F pickup, E bag, K map, J task, P pet, O char, H idle, Space pause.')
-        print('Args: --shot --bag --eq --map --mapi --idle --task --char --appr --stat --menu --log --upd')
+        print('Args: --shot --bag --eq --map --mapi --idle --task --char --appr --synth --stat --menu --log --upd')
         sys.exit(0)
     SHOT_ARGS = ('--shot', '--map', '--eq', '--bag', '--idle', '--pause', '--help',
                  '--net', '--mapi', '--task', '--char', '--pnum', '--bld',
-                 '--appr', '--newmap', '--folio', '--stat', '--keys')
+                 '--appr', '--synth', '--newmap', '--folio', '--stat', '--keys')
     Game(shot=any(a in sys.argv for a in SHOT_ARGS)).root.mainloop()
 
 
