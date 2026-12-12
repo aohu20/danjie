@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.45'
+VER = 'V2.46'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -18,8 +18,7 @@ UPDATE_URL_ALT2 = 'https://ntfy.sh/danjie_v/json?poll=1&since=all'
 SITE_URL = 'https://4mq8hzvgdf155.doubao.link/app/app_17ksr9bwzct'
 MIRRORS = ['https://github.com/aohu20/danjie/releases/latest/download/danjie.py',
            'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/danjie.py',
-           'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/danjie.py',
-           'https://cdn.jsdelivr.net/gh/aohu20/danjie@main/danjie.py']
+           'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/danjie.py']
 DEFAULT_BIND = {'pickup':'f','bag':'e','map':'g','info':'k','eatall':'q','eatq':'z','idle':'h','folio':'l','task':'j','char':'o','appr':'y','eq':'t','season':'n','stat':'x','pet':'p','dg':'c','tw':'v'}
 BIND_LABEL = {'pickup': '\u62fe\u53d6', 'bag': '\u80cc\u5305', 'map': '\u4e39\u56fe', 'info': '\u5730\u56fe\u8be6\u60c5', 'eatall': '\u4e00\u952e\u670d\u4e39', 'eatq': '\u5feb\u6377\u670d\u4e39', 'idle': '\u6302\u673a', 'folio': '\u5996\u8c31', 'task': '\u60ac\u8d4f', 'char': '\u89d2\u8272', 'appr': '\u9274\u5b9a', 'eq': '\u88c5\u5907', 'season': '\u8d5b\u5b63', 'stat': '\u6218\u7ee9', 'pet': '\u7075\u5ba0', 'dg': '\u6d1e\u5929', 'tw': '\u901a\u5929\u5854'}
 HDR = {'User-Agent': 'curl/8.0', 'Accept': '*/*'}
@@ -39,6 +38,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+    ("V2.46", "\u4e3b\u9875\u65b0\u589e\u6218\u529b\u4e0e\u7ecf\u6d4e\u8868\uff1b\u79fb\u9664\u955c\u50cf\u5217\u8868\u4e2d\u4e0d\u53ef\u9760\u7684 jsDelivr @main \u7f13\u5b58\u6e90\uff1b\u8868\u9879\u590d\u7528 HUD \u7f13\u5b58\uff0c\u907f\u514d\u6bcf\u5e27\u91cd\u5efa\u6587\u672c\u3002"),
     ("V2.45", "\u4ea4\u4ed8\u4ef6\u6539\u56de\u660e\u6587\u5355\u6587\u4ef6\uff0c\u53bb\u9664\u5916\u5c42\u538b\u7f29\u5305\u88c5\uff1b\u6e90\u7801\u4ecd\u4fdd\u6301\u7eaf ASCII \u4e0e\u8f6c\u4e49\u3002"),
     ("V2.44", "\u5883\u754c\u6269\u5145\u81f3 520 \u4e2a\u3001\u6bb5\u4f4d\u540c\u6b65 520 \u9636\uff1b\u5883\u754c\u4e0e\u6bb5\u4f4d\u4ecd\u6309\u7d22\u5f15\u67e5\u8868\uff0c\u4e0d\u589e\u52a0\u6302\u673a\u548c\u9762\u677f\u5237\u65b0\u5f00\u9500\u3002"),
     ("V2.43", "\u8865\u4e01\uff1a\u91ce\u5916\u602a\u7269\u4e0a\u9650 25 \u53ea\u5e76\u6bcf 10 \u79d2\u8865\u8db3\uff1b\u7075\u5149\u6539\u4e3a\u53ea\u63d0\u4f9b\u670d\u4e39\u6536\u76ca\u3001\u4e0d\u518d\u653b\u51fb\u5996\u517d\uff1b\u4fee\u590d\u5730\u56fe\u8be6\u60c5\u6eda\u52a8\u540e\u5728\u7ebf\u4eba\u6570\u7a7a\u767d\uff1b\u97f3\u6548\u7ed3\u675f\u540e\u6062\u590d\u5faa\u73af\u80cc\u666f\u97f3\u4e50\u3002"),
@@ -2440,6 +2440,25 @@ class Game:
         c.tag_bind('evbox', '<Button-1>', lambda e: self.toggle_events())
         self.log_items = [c.create_text(px0 + 12, HUD + 46 + i * 20, text='', fill='#d6d2c8',
                                         anchor='w', font=(F, 9), tags=('game',)) for i in range(6)]
+
+        self.box_value = {}
+        bx0, by0, bx1, by1 = 216, HUD + 12, 466, HUD + 172
+        c.create_rectangle(bx0, by0, bx1, by1, fill='#17140f', outline='#4a3826',
+                           tags=('game', 'powbox'))
+        c.create_text(bx0 + 12, by0 + 18, text="\u6218\u529b\u4e0e\u7ecf\u6d4e", fill='#d0a878',
+                      anchor='w', font=(F, 10, 'bold'), tags=('game', 'powbox'))
+        box_labels = {'pow': "\u6218\u529b", 'atk': "\u653b\u51fb", 'df': "\u9632\u5fa1", 'mh': "\u6c14\u8840", 'crit': "\u66b4\u51fb", 'drain': "\u5438\u8840", 'dmg': "\u589e\u4f24", 'yuan': "\u4e39\u5143", 'kills': "\u51fb\u6740", 'drops': "\u7206\u4e39", 'eaten': "\u670d\u4e39", 'pill': "\u4e39\u836f", 'bag': "\u80cc\u5305", 'eq': "\u88c5\u5907"}
+        box_rows = (('pow', 'yuan'), ('atk', 'kills'), ('df', 'drops'), ('mh', 'eaten'), ('crit', 'pill'), ('drain', 'bag'), ('dmg', 'eq'))
+        for i, (lk, rk) in enumerate(box_rows):
+            yy = by0 + 44 + i * 17
+            c.create_text(bx0 + 12, yy, text=box_labels[lk], fill=DIM, anchor='w',
+                          font=(F, 9), tags=('game', 'powbox'))
+            c.create_text(bx0 + 126, yy, text=box_labels[rk], fill=DIM, anchor='w',
+                          font=(F, 9), tags=('game', 'powbox'))
+            self.box_value[lk] = c.create_text(bx0 + 56, yy, text='', fill=INK, anchor='w',
+                                               font=(F, 9), tags=('game', 'powbox'))
+            self.box_value[rk] = c.create_text(bx0 + 170, yy, text='', fill=INK, anchor='w',
+                                               font=(F, 9), tags=('game', 'powbox'))
 
         self.hud_cache = {}
         self.off_cache = None
@@ -6045,6 +6064,18 @@ class Game:
         if gn > 0:
             _stat += " \u00b7 \u5feb\u7167 %d" % gn
         self.hud(self.t_stat, text=_stat)
+        box_vals = {
+            'pow': fmts(self.power()), 'yuan': fmtn(self.yuan),
+            'atk': fmts(atk), 'kills': fmtn(self.kills),
+            'df': fmts(df), 'drops': fmtn(self.drops),
+            'mh': fmtn(mh), 'eaten': fmtn(self.eaten),
+            'crit': '%d%%' % int(self.crit * 100), 'pill': str(sum(self.inv.values())),
+            'drain': '%d%%' % int(self.drain * 100), 'bag': str(len(self.bag)),
+            'dmg': '%d%%' % int(self.dmgk * 100),
+            'eq': str(sum(1 for it in self.equip if it))
+        }
+        for bk, bit in self.box_value.items():
+            self.hud(bit, text=box_vals[bk])
         for i, it in enumerate(self.log_items):
             s = self.log[i] if i < len(self.log) else ''
             self.hud(it, text=(s[:23] + "\u2026" if len(s) > 24 else s))
