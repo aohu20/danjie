@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.34'
+VER = 'V2.35'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -37,6 +37,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+    ("V2.35", "\u4fee\u590d\u7f29\u653e\u7a97\u53e3\u4e0b\u5750\u6807\u66f4\u65b0\u8bef\u6539\u7cbe\u7075ID\u5bfc\u81f4\u540c\u4fee\u548c\u602a\u7269\u4f4d\u7f6e\u4e0d\u5237\u65b0\uff1b\u65b0\u589e\u540c\u4fee\u5934\u9876\u8840\u6761\u3002"),
     ("V2.34", "\u91cd\u542f\u540e\u65e7\u5fc3\u8df3\u4e0d\u518d\u663e\u793a\u4e3a\u672c\u8d26\u53f7\u540c\u4fee\uff1b\u540c\u4fee\u8bfb\u53d6\u4f18\u5148\u4e8e\u5fc3\u8df3\u548c\u51fa\u7ad9\u6d88\u606f\uff1bHUD \u53ea\u7edf\u8ba1\u672c\u56fe\u65b0\u9c9c\u540c\u4fee\uff1b\u5b58\u6863\u4e0e\u9080\u8bf7\u7ed1\u5b9a\u540e\u53f0\u5316\u3002"),
     ("V2.33", "\u6392\u884c\u699c\u6539\u4e3a\u540e\u53f0\u5237\u65b0\uff0c\u907f\u514d\u4e91\u7aef\u6162\u65f6\u5361\u754c\u9762\uff1b\u52a0\u5165\u52a0\u8f7d\u4e2d\u63d0\u793a\u3002"),
     ("V2.32", "\u6392\u884c\u63a8\u9001\u6539\u4e3a\u540e\u53f0\u7ebf\u7a0b\uff0c\u907f\u514d\u7f51\u7edc\u6162\u5bfc\u81f4\u7a97\u53e3\u65e0\u54cd\u5e94\uff1b\u804a\u5929/PVP\u8f6e\u8be2\u540e\u53f0\u5316\uff0c\u907f\u514d\u963b\u585e\u540c\u4fee\u5237\u65b0\u3002"),
@@ -4551,7 +4552,10 @@ class Game:
                    'create_arc', 'create_text', 'create_image', 'create_window',
                    'create_bitmap'):
             setattr(cv, nm, self._sc_fn(getattr(cv, nm), sc))
-        cv.coords = self._sc_fn(cv.coords, sc)
+        orig_coords = cv.coords
+        def coords_sc(item, *a, **k):
+            return orig_coords(item, *[v * sc for v in a], **k)
+        cv.coords = coords_sc
 
     def _sc_fn(self, orig, sc):
         def fn(*a, **k):
@@ -5650,6 +5654,11 @@ class Game:
             c.coords(self.pet_tid, gx, gy - 20)
 
         tower_now = self.tower_now
+        if not hasattr(self, 'pghost_bar'):
+            self.pghost_bar = [c.create_rectangle(0, 0, 0, 0, fill='#22201c', outline='', tags=('game',))
+                               for _ in range(6)]
+            self.pghost_hpf = [c.create_rectangle(0, 0, 0, 0, fill='#5aaaf0', outline='', tags=('game',))
+                               for _ in range(6)]
         if (self.peers or self.ghost_on) and not tower_now:
             self.ghost_on = bool(self.peers)
             nowt = time.time()
@@ -5663,6 +5672,10 @@ class Game:
                     c.coords(self.pghost_t[i], gx, gy - 26)
                     pv = vis[i][1]
                     php = max(0, min(100, int(100 * pv.get('hp', 0) / max(1, pv.get('mx', 1)))))
+                    bw = 24.0
+                    bx = gx - bw / 2
+                    c.coords(self.pghost_bar[i], bx, gy - 22, bx + bw, gy - 19)
+                    c.coords(self.pghost_hpf[i], bx, gy - 22, bx + bw * php / 100.0, gy - 19)
                     dd = int(math.hypot(pv['x'] - self.px, pv['y'] - self.py) / 10)
                     tg = (str(pv.get('n', '') or "\u540c\u4fee")[:6] + " " + str(php // 10 * 10) + "% " + str(dd) + "\u4e08")
                     if self.bld_ls.get('g%d' % i) != tg:
@@ -5671,11 +5684,15 @@ class Game:
                 else:
                     c.coords(self.pghost[i], -140, -140, -140, -140)
                     c.coords(self.pghost_t[i], -140, -140)
+                    c.coords(self.pghost_bar[i], -140, -140, -140, -140)
+                    c.coords(self.pghost_hpf[i], -140, -140, -140, -140)
         elif self.ghost_on:
             self.ghost_on = False
             for i in range(6):
                 c.coords(self.pghost[i], -140, -140, -140, -140)
                 c.coords(self.pghost_t[i], -140, -140)
+                c.coords(self.pghost_bar[i], -140, -140, -140, -140)
+                c.coords(self.pghost_hpf[i], -140, -140, -140, -140)
 
         for e in self.enemies:
             sx, sy = e['x'] + offx, e['y'] + offy
