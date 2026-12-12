@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.39'
+VER = 'V2.40'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -39,6 +39,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+    ("V2.40", "\u65b0\u589e\u79bb\u7ebf\u966a\u4fee\u5f00\u5173\u5e76\u9ed8\u8ba4\u5173\u95ed\uff1b\u505c\u6b62 CloudHost \u4e91\u7aef\u966a\u4fee\u5fc3\u8df3\uff0c\u771f\u5b9e\u540c\u4fee\u4ecd\u6309\u4e16\u754c\u9891\u9053\u663e\u793a\u3002"),
     ("V2.39", "\u65b0\u589e\u73a9\u5bb6\u4e0e\u540c\u4fee\u884c\u8d70\u5c3e\u8ff9\uff0c\u8db3\u8ff9\u968f\u65f6\u95f4\u6de1\u51fa\uff1b\u5c3e\u8ff9\u6309\u8ddd\u79bb\u91c7\u6837\u5e76\u9650\u5236\u540c\u5c4f\u6570\u91cf\uff0c\u907f\u514d\u5e27\u7387\u56de\u9000\u3002"),
     ("V2.38", "\u4fee\u590d PVP/\u804a\u5929\u8f6e\u8be2\u9047 429 \u65f6\u540e\u53f0\u7ebf\u7a0b\u5f02\u5e38\uff1b\u966a\u4fee\u5feb\u7167\u6539\u7528 jsDelivr \u955c\u50cf\uff0c\u5e76\u5185\u7f6e\u51fa\u751f\u70b9\u9644\u8fd1\u9ed8\u8ba4\u966a\u4fee\uff0c\u907f\u514d\u5feb\u7167\u6e90\u7f13\u5b58\u6216\u5f02\u5e38\u65f6\u540c\u4fee\u843d\u5230\u673a\u6027\u6c60\u3002"),
     ("V2.37", "\u4fee\u590d ntfy \u5fc3\u8df3\u8d85\u65f6\u65f6\u56de\u9000\u966a\u4fee\u5feb\u7167\u88ab\u4e00\u8d77\u8df3\u8fc7\u7684\u95ee\u9898\uff1b\u65b0\u589e\u5feb\u7167\u966a\u4fee\u8ba1\u6570\uff0cHUD \u533a\u5206\u5728\u7ebf\u540c\u4fee\u4e0e\u5feb\u7167\u56de\u9000\u3002"),
@@ -979,6 +980,7 @@ class Game:
         self.music_started = False
         self.music_track = 0
         self.sfx_on = True
+        self.guest_on = False
         self.info_shot = ('--mapi' in sys.argv)
         self.task_shot = ('--task' in sys.argv)
         self.pnum_shot = ('--pnum' in sys.argv)
@@ -1580,6 +1582,8 @@ class Game:
                 self.cone_on = bool(cfg[2])
                 if len(cfg) > 3:
                     self.sfx_on = bool(cfg[3])
+                if len(cfg) > 4:
+                    self.guest_on = bool(cfg[4])
             self.map_fixed = 0
             if MAPS[self.map_i].get('season') and \
                     MAPS[self.map_i]['season'] != season_info()[1]:
@@ -1626,7 +1630,8 @@ class Game:
              'mk': self.mk, 'mkc': self.mkc,
              'ts': round(time.time(), 1),
              'cfg': [1 if self.music_on else 0, 1 if self.auto_eat else 0,
-                     1 if self.cone_on else 0, 1 if getattr(self, 'sfx_on', True) else 0]}
+                     1 if self.cone_on else 0, 1 if getattr(self, 'sfx_on', True) else 0,
+                     1 if getattr(self, 'guest_on', False) else 0]}
         body = save_code(json.dumps(d, ensure_ascii=False).encode('utf-8'))
         try:
             tmp = SAVE_PATH + '.tmp'
@@ -1798,20 +1803,21 @@ class Game:
                     self.peers.pop(k, None)
             except Exception:
                 pass
-            g = None
-            try:
-                g = json.loads(urllib.request.urlopen(urllib.request.Request(
-                    GUEST_URL, headers=HDR), timeout=4).read().decode('utf-8', 'ignore'))
-            except Exception:
+            if getattr(self, 'guest_on', False):
                 g = None
-            if not g:
-                g = DEFAULT_GUEST
-            if g.get('id') and g['id'] != self.pid and \
-                str(g.get('k') or '') != str(getattr(self, 'sv_key', 'anon')):
-                self.peers[g['id']] = {'x': g.get('x', 0), 'y': g.get('y', 0),
-                                       'm': g.get('m', 0), 't': time.time(),
-                                       'hp': g.get('hp', 0), 'mx': g.get('mx', 1),
-                                       'n': str(g.get('n', ''))[:12], 'g': True}
+                try:
+                    g = json.loads(urllib.request.urlopen(urllib.request.Request(
+                        GUEST_URL, headers=HDR), timeout=4).read().decode('utf-8', 'ignore'))
+                except Exception:
+                    g = None
+                if not g:
+                    g = DEFAULT_GUEST
+                if g.get('id') and g['id'] != self.pid and \
+                        str(g.get('k') or '') != str(getattr(self, 'sv_key', 'anon')):
+                    self.peers[g['id']] = {'x': g.get('x', 0), 'y': g.get('y', 0),
+                                           'm': g.get('m', 0), 't': time.time(),
+                                           'hp': g.get('hp', 0), 'mx': g.get('mx', 1),
+                                           'n': str(g.get('n', ''))[:12], 'g': True}
             fresh = time.time() - 20
             self.peer_n = sum(1 for v in self.peers.values()
                               if v.get('m') == self.map_i and v.get('t', 0) >= fresh)
@@ -7183,7 +7189,8 @@ class Game:
         rows = [("\u80cc\u666f\u97f3\u4e50\uff08\u968f\u56fe\u6362\u66f2\uff09", 'music_on', self.toggle_music),
                 ("\u97f3\u6548", 'sfx_on', None),
                 ("\u81ea\u52a8\u670d\u4e39", 'auto_eat', None),
-                ("\u6247\u5f62\u89c6\u91ce", 'cone_on', None)]
+                ("\u6247\u5f62\u89c6\u91ce", 'cone_on', None),
+                ("\u79bb\u7ebf\u966a\u4fee", 'guest_on', None)]
         for i, (nm, key, cmd) in enumerate(rows):
             yy = y0 + 12 + i * 52
             on = bool(getattr(self, key, False))
