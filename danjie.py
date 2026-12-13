@@ -10,7 +10,7 @@ WORLD_W, WORLD_H = 3200, 2400
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.51'
+VER = 'V2.52'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -38,6 +38,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+    ("V2.52", "\u4fee\u590d\u6563\u4fee\u8df3\u8fc7\u6b7b\u4ea1\u4fdd\u62a4\u9501\u5b9a\u4e39\u836f\u3001\u602a\u7269\u4e0d\u518d\u9501\u5b9a\u8fc7\u671f\u5728\u7ebf\u540c\u4fee\uff1b\u4fee\u6b63\u5408\u6210\u9762\u677f\u9ad8\u80cc\u5305\u884c\u6570\u4e0e\u6309\u94ae\u91cd\u53e0\uff1b\u80cc\u5305\u65b0\u589e\u88c5\u5907\u8bc4\u5206\u6392\u5e8f\u3002"),
     ("V2.51", "\u4fee\u590d\u602a\u7269\u8de8\u56fe\u9501\u5b9a\u5176\u4ed6\u540c\u4fee\u4e14\u672a\u5bf9\u540c\u4fee\u51fa\u624b\uff1b\u9274\u5b9a\u53f0\u80cc\u5305\u6587\u6848\u6539\u4e3a\u5168\u90e8\u663e\u793a\u5e76\u8865\u5145\u88c5\u5907\u8bc4\u5206\uff1b\u6d1e\u5929\u9762\u677f\u7eb3\u5165 --dg \u771f\u673a\u622a\u56fe\u6821\u9a8c\u3002"),
     ("V2.50", "\u4fee\u590d\u6d1e\u5929\u56db\u5c42\u6df7\u5143\u795e\u4e39\u672a\u6ce8\u518c\u5bfc\u81f4\u6389\u843d\u5f02\u5e38\uff1b\u5408\u6210\u9009\u62e9\u663e\u793a\u5168\u90e8\u80cc\u5305\uff1b\u5f3a\u5316\u4e0a\u9650\u6587\u6848\u4e0e100\u7ea7\u540c\u6b65\uff1b\u65b0\u589e\u4e39\u836f\u56fe\u9274\u9762\u677f\u3002"),
     ("V2.49", "\u5f3a\u5316\u4e0a\u9650100\u3001\u54c1\u8d2815\u6863\u4e0e\u767e\u5de5\u574a\u88c5\u5907\u5408\u6210\uff1b\u9274\u5b9a\u53f0\u663e\u793a\u5168\u90e8\u80cc\u5305\uff1b\u6563\u4fee\u602a\u7269\u4e92\u653b\u5e76\u62fe\u53d6\u4e39\u836f\uff1b\u65b0\u589e\u6d1e\u5929\u56db\u5c42\uff1b\u6d3b\u52a8\u62c6\u4e3a\u4e39\u836f\u3001\u5b9d\u5668\u3001\u7075\u5ba0\u4e09\u7c7b\u5355\u62bd\u3002"),
@@ -1037,7 +1038,6 @@ class Game:
         self.log_shot = 1 if ('--log' in sys.argv) else 0
         self.fol_shot = ('--folio' in sys.argv)
         self.pillf_shot = ('--pillf' in sys.argv)
-        self.dg_shot = ('--dg' in sys.argv)
         self.dg_shot = ('--dg' in sys.argv)
         self.stat_shot = ('--stat' in sys.argv)
         self.keys_shot = ('--keys' in sys.argv)
@@ -2129,6 +2129,8 @@ class Game:
         for v in getattr(self, 'peers', {}).values():
             if v.get('m') != self.map_i:
                 continue
+            if time.time() - v.get('t', 0) > 20:
+                continue
             cands.append((v.get('x', self.px), v.get('y', self.py), 'peer', v))
         return min(cands, key=lambda q: math.hypot(e['x'] - q[0], e['y'] - q[1]))
 
@@ -2159,6 +2161,8 @@ class Game:
             nd = 130.0
             for it in self.items:
                 if it['kind'] != 'pill' or now - it.get('t', 0) < 0.1:
+                    continue
+                if it.get('lock', 0) > now:
                     continue
                 dd = math.hypot(it['x'] - has['x'], it['y'] - has['y'])
                 if dd < nd:
@@ -3422,10 +3426,10 @@ class Game:
             c.create_text(x0 + 20, y0 + 60, text="\u80cc\u5305\u6682\u65e0\u5df2\u9274\u5b9a\u88c5\u5907",
                           fill='#6a6458', anchor='w', font=(F, 11), tags=('sysp',))
         for ridx, (i, it) in enumerate(rows):
-            yy = y0 + 28 + ridx * 34
+            yy = y0 + 24 + ridx * 28
             sel = i in self.synth_sel
             rid = 'sy%d' % i
-            c.create_rectangle(x0 - 2, yy - 13, x0 + w0 - 8, yy + 13,
+            c.create_rectangle(x0 - 2, yy - 12, x0 + w0 - 8, yy + 14,
                                fill='#14100c', outline=('#d0a878' if sel else ''),
                                tags=('sysp', rid))
             c.create_text(x0 + 6, yy, text="%s\u00b7%s +%d" % (QUAL[it['q']][0], EQUIP_N[it['slot']], it['lv']),
@@ -3439,7 +3443,7 @@ class Game:
                           fill=('#f0d890' if sel else '#6a6458'), anchor='e',
                           font=(F, 9), tags=('sysp', rid))
             c.tag_bind(rid, '<Button-1>', lambda e, k=i: self.toggle_synth_sel(k))
-        by = y0 + 330
+        by = y0 + 376
         for bx, label, mode in ((x0 + 40, "\u5408\u6210\u8bcd\u6761", 'affix'),
                                 (x0 + 330, "\u664b\u54c1\u5408\u6210", 'quality')):
             rid = 'sybtn' + mode
@@ -4233,6 +4237,16 @@ class Game:
         return
 
 
+    def sort_bag(self):
+        self.bag.sort(key=lambda it: (-self.score(it), -it['q'], -it['lv']))
+        self.synth_sel = []
+        self.appr_sel = None
+        self.draw_bag()
+        if getattr(self, 'show_appr', False):
+            self.draw_appraise()
+        if getattr(self, 'show_synth', False):
+            self.draw_synth()
+
     def toggle_bag(self):
         if not self.bag_open and self.eq_open:
             self.eq_open = False
@@ -4254,6 +4268,11 @@ class Game:
                       font=(F, 15, 'bold'), tags=('bagp',))
         c.create_text(x0 + w - 18, y0 + 26, text="E / ESC \u5173\u95ed", fill=DIM, anchor='e',
                       font=(F, 10), tags=('bagp',))
+        c.create_rectangle(x0 + w - 132, y0 + 62, x0 + w - 12, y0 + 82, fill='#2e2412',
+                           outline='#a8863c', tags=('bagp', 'bgsort'))
+        c.create_text(x0 + w - 72, y0 + 72, text="\u8bc4\u5206\u6392\u5e8f", fill='#f0d890',
+                      font=(F, 10, 'bold'), tags=('bagp', 'bgsort'))
+        c.tag_bind('bgsort', '<Button-1>', lambda e: self.sort_bag())
         c.create_text(x0 + 18, y0 + 52, text="\u6218\u529b %s\u3000\u4e39\u5143 %s\u3000%d/%d \u4ef6"
                                            % (fmtn(self.power()), fmtn(self.yuan),
                                               len(self.bag), 12),
