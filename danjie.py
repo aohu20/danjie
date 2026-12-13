@@ -12,7 +12,7 @@ PILL_CAP = 300000
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.59'
+VER = 'V2.60'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -40,6 +40,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+                ("V2.60", "\u65b0\u589e\u88c5\u5907\u8bc4\u5206\u8bc4\u8bed\u4e94\u6863\uff1b\u9274\u5b9a\u7ed3\u679c\u53bb\u6389\u786e\u5b9a\u6309\u94ae\u5e76\u81ea\u52a8\u5173\u95ed\uff1b\u8bc4\u5206\u8bc4\u8bed\u6309\u54c1\u8d28\u3001\u8bcd\u6761\u6570\u91cf\u3001\u8bcd\u6761\u9636\u6570\u3001\u57fa\u7840\u5c5e\u6027\u4e0e\u7279\u6b8a\u8bcd\u6761\u7efc\u5408\u8ba1\u7b97\u3002"),
                 ("V2.59", "\u4fee\u590d\u8bcd\u6761\u9636\u6570\u6309\u7f29\u653e\u540e\u6570\u503c\u8bef\u5224\u4e3a\u6ee1\u9636\uff1b\u8bcd\u6761\u9636\u6570\u8ba1\u5165\u88c5\u5907\u8bc4\u5206\uff1b\u9274\u5b9a\u53f0\u65b0\u589e\u9636\u6570\u8bf4\u660e\u3002"),
                 ("V2.58", "\u9274\u5b9a\u7ed3\u679c\u9010\u6761\u63ed\u6653\uff1b\u8bcd\u6761\u663e\u793a\u4e94\u9636\u7b49\u7ea7\u4e0e\u8be6\u7ec6\u6548\u679c\uff1b\u80cc\u5305\u5185\u4e0d\u53ef\u9274\u5b9a\uff0c\u4ec5\u9274\u5b9a\u53f0\u53ef\u9274\u5b9a\u3002"),
                 ("V2.57", "\u79fb\u9664\u9274\u5b9a\u524d\u786e\u8ba4\u73af\u8282\uff1b\u9274\u5b9a\u5b8c\u6210\u540e\u5f39\u51fa\u7ed3\u679c\u6846\u5c55\u793a\u54c1\u8d28\u4e0e\u8bcd\u6761\uff1b\u4fee\u6b63\u5f39\u7a97\u6309\u94ae\u5e03\u5c40\u3002"),
@@ -3427,8 +3428,7 @@ class Game:
                 c.create_text(sx + 4, y0 + 56, text="\u66b4 %.1f%%\u3000\u5438 %.1f%%\u3000\u4f24 %.1f%%"
                               % (it['crit'] * 100, it['drain'] * 100, it['dmg'] * 100),
                               fill='#c8c2b2', anchor='w', font=(F, 9), tags=('appr',))
-                c.create_text(sx + 280, y0 + 12, text="\u8bc4\u5206 %s" % fmtn(self.score(it)),
-                              fill='#d0a878', anchor='e', font=(F, 10, 'bold'), tags=('appr',))
+                c.create_text(sx + 280, y0 + 12, text="\u8bc4\u5206 %s\u3000%s" % (fmtn(self.score(it)), self.eq_comment(it)), fill='#d0a878', anchor='e', font=(F, 10, 'bold'), tags=('appr',))
                 c.create_text(sx + 4, y0 + 80, text="\u8bcd\u6761\uff08\u70b9\u51fb\u770b\u6548\u679c\uff09", fill='#d0a878',
                               anchor='w', font=(F, 9, 'bold'), tags=('appr',))
                 af = it.get('af') or []
@@ -3478,9 +3478,7 @@ class Game:
                                    outline='#a8863c', width=2, tags=('appr', 'apprres'))
                 c.create_text(mcx, y0 + 174, text="\u9274\u5b9a\u7ed3\u679c", fill=GOLD, anchor='center',
                               font=(F, 13, 'bold'), tags=('appr', 'apprres'))
-                c.create_text(mcx, y0 + 202, text="%s\u00b7%s Lv%d" % (QUAL[rit['q']][0],
-                              EQUIP_N[rit['slot']], rit['lv']), fill=QUAL[rit['q']][1],
-                              anchor='center', font=(F, 11, 'bold'), tags=('appr', 'apprres'))
+                c.create_text(mcx, y0 + 202, text="\u88c5\u5907\u8bc4\u8bed %s\u3000%s" % (self.eq_comment(rit), fmtn(self.score(rit))), fill='#e0d8c4', anchor='center', font=(F, 10, 'bold'), tags=('appr', 'apprres'))
                 c.create_text(mcx, y0 + 228, text="\u653b %d\u3000\u9632 %d\u3000\u8840 %s" % (rit['atk'], rit['df'],
                               fmtn(rit['hp'])), fill='#e0d8c4', anchor='center', font=(F, 9),
                               tags=('appr', 'apprres'))
@@ -3497,12 +3495,6 @@ class Game:
                                   text="%s %s +%s\u3000%s" % (ROMAN[gr - 1], an, tv, kdn),
                                   fill='#9ad0a0', anchor='center', font=(F, 9),
                                   tags=('appr', 'apprres'))
-                if self.appr_reveal >= len(af) + 1:
-                    c.create_rectangle(mcx - 75, y0 + 310, mcx + 75, y0 + 336, fill='#2e2412',
-                                       outline='#a8863c', tags=('appr', 'resok'))
-                    c.create_text(mcx, y0 + 323, text="\u786e\u5b9a", fill='#f0d890', font=(F, 10, 'bold'),
-                                  tags=('appr', 'resok'))
-                    c.tag_bind('resok', '<Button-1>', lambda e: self.appraise_result_close())
         c.tag_raise('appr')
 
 
@@ -4187,6 +4179,22 @@ class Game:
         rank = sum(ag) if ag else 0
         return int((it['atk'] * 9 + it['df'] * 7 + it['hp'] * 0.45) * m + rank * 2)
 
+    def eq_comment(self, it):
+        af = it.get('af') or []
+        ag = it.get('afg') or []
+        base = QUAL[it['q']][2] * (1 + self.mtier() * 0.55)
+        stat = it['atk'] + it['df'] + it['hp'] * 0.45 + (it['crit'] + it['drain'] + it['dmg']) * 1000
+        p = it['q'] * 2 + len(af) * 8 + sum(ag) * 2 + min(15, stat / max(1, base))
+        if p >= 70:
+            return '\u4eba\u4e0a\u4eba'
+        if p >= 52:
+            return '\u592f\u4e2d\u592f'
+        if p >= 36:
+            return '\u5b9d\u4e2d\u5b9d'
+        if p >= 18:
+            return '\u5e73\u4e2d\u5e73'
+        return '\u51e1\u4e2d\u51e1'
+
     def make_eq(self, q, tier, slot, identified=False):
         mult = QUAL[q][2] * (1 + tier * 0.55)
         it = {'slot': slot, 'q': q, 'lv': 0, 'atk': 0, 'df': 0, 'hp': 0,
@@ -4688,6 +4696,8 @@ class Game:
             self.draw_appraise()
             if self.appr_reveal <= n + 1:
                 self.schedule_appr_reveal()
+            else:
+                self.appr_timer = self.root.after(900, self.appraise_result_close)
 
     def appraise_all(self):
         n = 0
@@ -4767,9 +4777,9 @@ class Game:
             if it['dmg']:
                 parts.append("\u4f24 %d%%" % round(it['dmg'] * 100))
             c.create_text(x0 + 28, yy + 20,
-                          text="%s\u3000%s\u00b7%s +%d\u3000%s"
+                          text="%s\u3000%s\u00b7%s +%d\u3000%s\u3000[%s]"
                                % (SLOTN[i], QUAL[it['q']][0], EQUIP_N[i], it['lv'],
-                                  "\u3000".join(parts)),
+                                  "\u3000".join(parts), self.eq_comment(it)),
                           fill=QUAL[it['q']][1], anchor='w', font=(F, 10), tags=('eqp', rid))
             c.create_text(x0 + w - 30, yy + 20,
                           text=("\u5f3a\u5316\u6ee1" if it['lv'] >= 15 else "\u4e39\u5143 -%d" % (6 + it['lv'] * 4)),
