@@ -12,7 +12,7 @@ PILL_CAP = 300000
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.56'
+VER = 'V2.57'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -40,6 +40,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+                ("V2.57", "\u79fb\u9664\u9274\u5b9a\u524d\u786e\u8ba4\u73af\u8282\uff1b\u9274\u5b9a\u5b8c\u6210\u540e\u5f39\u51fa\u7ed3\u679c\u6846\u5c55\u793a\u54c1\u8d28\u4e0e\u8bcd\u6761\uff1b\u4fee\u6b63\u5f39\u7a97\u6309\u94ae\u5e03\u5c40\u3002"),
                 ("V2.56", "\u4fee\u590d\u7a7f\u6234\u4e0e\u4e00\u952e\u7a7f\u642d\u540e\u8840\u91cf\u672a\u6309\u65b0\u88c5\u5907\u4e0a\u9650\u91cd\u7f6e\uff1b\u65b0\u589e\u4e00\u952e\u5378\u4e0b\uff1b\u79fb\u9664\u4e00\u952e\u9274\u5b9a\uff0c\u5355\u4ef6\u9274\u5b9a\u6539\u4e3a\u4e13\u5c5e\u786e\u8ba4\u6846\u3002"),
     ("V2.55", "\u4e00\u952e\u5408\u6210\u5faa\u73af\u5904\u7406\u53ef\u5408\u6210\u7684\u540c\u90e8\u4f4d\u5df2\u9274\u5b9a\u88c5\u5907\uff1b\u664b\u54c1\u5408\u6210\u7ed3\u679c\u6539\u4e3a\u672a\u9274\u5b9a\uff1b\u88c5\u5907\u9762\u677f\u65b0\u589e\u4e00\u952e\u7a7f\u642d\uff0c\u6309\u54c1\u8d28\u3001\u8bcd\u6761\u4e0e\u8bc4\u5206\u62e9\u4f18\u3002"),
     ("V2.54", "\u9274\u5b9a\u53f0\u4e0e\u5408\u6210\u53f0\u88c5\u5907\u5217\u8868\u652f\u6301\u6eda\u8f6e\u6ed1\u52a8\uff1b\u4fee\u6b63\u65b0\u83b7\u5b9d\u5668\u521d\u59cb\u8bef\u663e\u5df2\u9274\u5b9a\uff1b\u88c5\u5907\u4e0a\u9650100\u4ef6\u3001\u4e39\u836f30\u4e07\u4e0a\u9650\u3002"),
@@ -1446,7 +1447,7 @@ class Game:
         self.synth_confirm = None
         self.appr_off = 0
         self.synth_off = 0
-        self.appr_confirm = None
+        self.appr_result = None
         self.ddone = []
         self.bdn = []
         self.chat_msgs = []
@@ -3389,7 +3390,7 @@ class Game:
                                outline='#a8863c', tags=('appr', rid2))
             c.create_text(x0 + 533, yy, text="\u9274 \u5b9a", fill='#f0d890', font=(F, 9, 'bold'),
                           tags=('appr', rid2))
-            c.tag_bind(rid2, '<Button-1>', lambda e, k=i: self.appraise_warn(k))
+            c.tag_bind(rid2, '<Button-1>', lambda e, k=i: self.identify(k))
         sel = getattr(self, 'appr_sel', None)
         sx = x0 + 590
         c.create_rectangle(sx - 8, y0 - 4, x0 + w0, y0 + 330, fill='#0a0906',
@@ -3444,30 +3445,31 @@ class Game:
         c.create_text(x0 + 4, y0 + 350, text="\u8bcd\u6761\u4e0e\u88c5\u5907\u8bcd\u6761\u540c\u540d\u4e0d\u91cd\u590d\uff1b\u5f3a\u5316\u7b49\u7ea7\u968f\u88c5\u5907\u7b49\u7ea7\u653e\u5927\u57fa\u7840\u5c5e\u6027\u3002", fill='#6e6a62', anchor='w', font=(F, 9), tags=('appr',))
         c.create_text(x0 + 4, y0 + 440, text="\u9274\u5b9a\u6309\u54c1\u8d28\u6d17\u51fa\u8bcd\u6761\uff0c\u8bcd\u6761\u503c\u968f\u56fe\u7ea7\u4e0e\u54c1\u8d28\u63d0\u5347",
                       fill='#6e6a62', anchor='w', font=(F, 9), tags=('appr',))
-        ci = getattr(self, 'appr_confirm', None)
-        if ci is not None and 0 <= ci < len(self.bag):
-            mit = self.bag[ci]
-            if not mit.get('app', False):
-                mcost = self.app_cost(mit)
-                c.create_rectangle(x0 + 220, y0 + 168, x0 + w0 - 220, y0 + 312, fill='#14100c',
-                                   outline='#a8863c', width=2, tags=('appr', 'apprmodal'))
-                c.create_text(x0 + w0 / 2, y0 + 192, text="\u9274\u5b9a\u786e\u8ba4", fill=GOLD, anchor='center',
-                              font=(F, 13, 'bold'), tags=('appr', 'apprmodal'))
-                c.create_text(x0 + w0 / 2, y0 + 222, text="%s\xb7%s Lv%d" % (QUAL[mit['q']][0],
-                              EQUIP_N[mit['slot']], mit['lv']), fill=QUAL[mit['q']][1],
-                              anchor='center', font=(F, 11, 'bold'), tags=('appr', 'apprmodal'))
-                c.create_text(x0 + w0 / 2, y0 + 250, text="\u9274\u5b9a\u6d88\u8017 %d \u4e39\u5143" % mcost, fill='#c8b478',
-                              anchor='center', font=(F, 10), tags=('appr', 'apprmodal'))
-                c.create_rectangle(x0 + 330, y0 + 276, x0 + 470, y0 + 304, fill='#2e2412',
-                                   outline='#a8863c', tags=('appr', 'approk'))
-                c.create_text(x0 + 400, y0 + 290, text="\u786e\u8ba4\u9274\u5b9a", fill='#f0d890', font=(F, 10, 'bold'),
-                              tags=('appr', 'approk'))
-                c.create_rectangle(x0 + 610, y0 + 276, x0 + 750, y0 + 304, fill='#221c16',
-                                   outline='#6a5230', tags=('appr', 'apprcancel'))
-                c.create_text(x0 + 680, y0 + 290, text="\u53d6\u6d88", fill='#d8c68a', font=(F, 10, 'bold'),
-                              tags=('appr', 'apprcancel'))
-                c.tag_bind('approk', '<Button-1>', lambda e: self.appraise_confirm_action())
-                c.tag_bind('apprcancel', '<Button-1>', lambda e: self.appraise_cancel())
+        ri = getattr(self, 'appr_result', None)
+        if ri is not None and 0 <= ri < len(self.bag):
+            rit = self.bag[ri]
+            if rit.get('app', False):
+                mleft = x0 + 220
+                mright = x0 + w0 - 220
+                mcx = x0 + w0 / 2
+                af = "\u00b7".join(rit.get('af') or []) or "\u65e0\u8bcd\u6761"
+                c.create_rectangle(mleft, y0 + 150, mright, y0 + 350, fill='#14100c',
+                                   outline='#a8863c', width=2, tags=('appr', 'apprres'))
+                c.create_text(mcx, y0 + 174, text="\u9274\u5b9a\u7ed3\u679c", fill=GOLD, anchor='center',
+                              font=(F, 13, 'bold'), tags=('appr', 'apprres'))
+                c.create_text(mcx, y0 + 202, text="%s\xb7%s Lv%d" % (QUAL[rit['q']][0],
+                              EQUIP_N[rit['slot']], rit['lv']), fill=QUAL[rit['q']][1],
+                              anchor='center', font=(F, 11, 'bold'), tags=('appr', 'apprres'))
+                c.create_text(mcx, y0 + 228, text="\u653b %d\u3000\u9632 %d\u3000\u8840 %s" % (rit['atk'], rit['df'],
+                              fmtn(rit['hp'])), fill='#e0d8c4', anchor='center', font=(F, 9),
+                              tags=('appr', 'apprres'))
+                c.create_text(mcx, y0 + 254, text=af[:30], fill='#9ad0a0', anchor='center',
+                              font=(F, 9), tags=('appr', 'apprres'))
+                c.create_rectangle(mcx - 75, y0 + 302, mcx + 75, y0 + 330, fill='#2e2412',
+                                   outline='#a8863c', tags=('appr', 'resok'))
+                c.create_text(mcx, y0 + 316, text="\u786e\u5b9a", fill='#f0d890', font=(F, 10, 'bold'),
+                              tags=('appr', 'resok'))
+                c.tag_bind('resok', '<Button-1>', lambda e: self.appraise_result_close())
         c.tag_raise('appr')
 
 
@@ -4580,6 +4582,7 @@ class Game:
             return
         self.yuan -= cost
         it['app'] = True
+        self.appr_result = i
         self.ident_n += 1
         up = ''
         if it['q'] < len(QUAL) - 1 and random.random() < 0.12:
@@ -4598,20 +4601,8 @@ class Game:
         if getattr(self, 'show_appr', False):
             self.draw_appraise()
 
-    def appraise_warn(self, i):
-        if i >= len(self.bag) or self.bag[i].get('app', False):
-            return
-        self.appr_confirm = i
-        self.draw_appraise()
-
-    def appraise_confirm_action(self):
-        i = self.appr_confirm
-        self.appr_confirm = None
-        if i is not None:
-            self.identify(i)
-
-    def appraise_cancel(self):
-        self.appr_confirm = None
+    def appraise_result_close(self):
+        self.appr_result = None
         self.draw_appraise()
 
     def appraise_all(self):
@@ -6068,7 +6059,7 @@ class Game:
         self.synth_confirm = None
         self.appr_off = 0
         self.synth_off = 0
-        self.appr_confirm = None
+        self.appr_result = None
         self.show_task = False
         self.show_char = False
         for tg in ('mapi', 'seap', 'bagp', 'eqp', 'appp', 'taskp', 'charp', 'setp', 'keyp', 'sysp'):
@@ -6833,7 +6824,8 @@ class Game:
                 for it in self.bag:
                     it['app'] = False
                 self.yuan = 8000
-                self.appr_confirm = 0
+                self.identify(0)
+                self.appr_result = 0
             if self.appr_shot and self.frame == 70:
                 self.toggle_appraise()
             if self.appr_shot and self.frame >= 120:
