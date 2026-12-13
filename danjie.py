@@ -12,7 +12,7 @@ PILL_CAP = 300000
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.58'
+VER = 'V2.59'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -40,6 +40,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+                ("V2.59", "\u4fee\u590d\u8bcd\u6761\u9636\u6570\u6309\u7f29\u653e\u540e\u6570\u503c\u8bef\u5224\u4e3a\u6ee1\u9636\uff1b\u8bcd\u6761\u9636\u6570\u8ba1\u5165\u88c5\u5907\u8bc4\u5206\uff1b\u9274\u5b9a\u53f0\u65b0\u589e\u9636\u6570\u8bf4\u660e\u3002"),
                 ("V2.58", "\u9274\u5b9a\u7ed3\u679c\u9010\u6761\u63ed\u6653\uff1b\u8bcd\u6761\u663e\u793a\u4e94\u9636\u7b49\u7ea7\u4e0e\u8be6\u7ec6\u6548\u679c\uff1b\u80cc\u5305\u5185\u4e0d\u53ef\u9274\u5b9a\uff0c\u4ec5\u9274\u5b9a\u53f0\u53ef\u9274\u5b9a\u3002"),
                 ("V2.57", "\u79fb\u9664\u9274\u5b9a\u524d\u786e\u8ba4\u73af\u8282\uff1b\u9274\u5b9a\u5b8c\u6210\u540e\u5f39\u51fa\u7ed3\u679c\u6846\u5c55\u793a\u54c1\u8d28\u4e0e\u8bcd\u6761\uff1b\u4fee\u6b63\u5f39\u7a97\u6309\u94ae\u5e03\u5c40\u3002"),
                 ("V2.56", "\u4fee\u590d\u7a7f\u6234\u4e0e\u4e00\u952e\u7a7f\u642d\u540e\u8840\u91cf\u672a\u6309\u65b0\u88c5\u5907\u4e0a\u9650\u91cd\u7f6e\uff1b\u65b0\u589e\u4e00\u952e\u5378\u4e0b\uff1b\u79fb\u9664\u4e00\u952e\u9274\u5b9a\uff0c\u5355\u4ef6\u9274\u5b9a\u6539\u4e3a\u4e13\u5c5e\u786e\u8ba4\u6846\u3002"),
@@ -3406,6 +3407,8 @@ class Game:
         sx = x0 + 590
         c.create_rectangle(sx - 8, y0 - 4, x0 + w0, y0 + 330, fill='#0a0906',
                            outline='#5a4824', tags=('appr',))
+        c.create_text(sx + 4, y0 + 312, text="I-V " + "\u8bcd\u6761\u9636\u6570\uff0c\u9636\u6570\u8d8a\u9ad8\u52a0\u6210\u8d8a\u597d",
+                      fill=DIM, anchor='w', font=(F, 8), tags=('appr',))
         if sel:
             kind, si = sel
             it = None
@@ -4180,7 +4183,9 @@ class Game:
 
     def score(self, it):
         m = (1 + it['lv'] * 0.06) * (1 + self.set_bonus())
-        return int((it['atk'] * 9 + it['df'] * 7 + it['hp'] * 0.45) * m)
+        ag = it.get('afg') or [1] * len(it.get('af') or [])
+        rank = sum(ag) if ag else 0
+        return int((it['atk'] * 9 + it['df'] * 7 + it['hp'] * 0.45) * m + rank * 2)
 
     def make_eq(self, q, tier, slot, identified=False):
         mult = QUAL[q][2] * (1 + tier * 0.55)
@@ -4593,9 +4598,10 @@ class Game:
                 break
             a = random.choice(pool)
             pool.remove(a)
-            v = random.uniform(a[2], a[3]) * sc
             lo, hi = a[2], a[3]
-            frac = 0.5 if hi <= lo else min(1.0, max(0.0, (v - lo) / (hi - lo)))
+            raw = random.uniform(lo, hi)
+            v = raw * sc
+            frac = 0.5 if hi <= lo else min(1.0, max(0.0, (raw - lo) / (hi - lo)))
             gr = min(5, max(1, int(frac * 5) + 1))
             if a[1] in ('crit', 'drain', 'dmg'):
                 it[a[1]] = round(it[a[1]] + v, 3)
