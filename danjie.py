@@ -12,7 +12,7 @@ PILL_CAP = 300000
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.54'
+VER = 'V2.55'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -40,7 +40,8 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
-                ("V2.54", "\u9274\u5b9a\u53f0\u4e0e\u5408\u6210\u53f0\u88c5\u5907\u5217\u8868\u652f\u6301\u6eda\u8f6e\u6ed1\u52a8\uff1b\u4fee\u6b63\u65b0\u83b7\u5b9d\u5668\u521d\u59cb\u8bef\u663e\u5df2\u9274\u5b9a\uff1b\u88c5\u5907\u4e0a\u9650100\u4ef6\u3001\u4e39\u836f30\u4e07\u4e0a\u9650\u3002"),
+                ("V2.55", "\u4e00\u952e\u5408\u6210\u5faa\u73af\u5904\u7406\u53ef\u5408\u6210\u7684\u540c\u90e8\u4f4d\u5df2\u9274\u5b9a\u88c5\u5907\uff1b\u664b\u54c1\u5408\u6210\u7ed3\u679c\u6539\u4e3a\u672a\u9274\u5b9a\uff1b\u88c5\u5907\u9762\u677f\u65b0\u589e\u4e00\u952e\u7a7f\u642d\uff0c\u6309\u54c1\u8d28\u3001\u8bcd\u6761\u4e0e\u8bc4\u5206\u62e9\u4f18\u3002"),
+    ("V2.54", "\u9274\u5b9a\u53f0\u4e0e\u5408\u6210\u53f0\u88c5\u5907\u5217\u8868\u652f\u6301\u6eda\u8f6e\u6ed1\u52a8\uff1b\u4fee\u6b63\u65b0\u83b7\u5b9d\u5668\u521d\u59cb\u8bef\u663e\u5df2\u9274\u5b9a\uff1b\u88c5\u5907\u4e0a\u9650100\u4ef6\u3001\u4e39\u836f30\u4e07\u4e0a\u9650\u3002"),
     ("V2.53", "\u4fee\u6b63\u6563\u4fee\u51fb\u6740\u5f52\u5c5e\u4e0e\u590d\u6d3b\uff1b\u65b0\u589e\u4e39\u836f\u4e22\u5f03\uff1b\u4e39\u836f\u4e0a\u965030\u4e07\u3001\u88c5\u5907\u4e0a\u9650100\u53ef\u6ed1\u52a8\uff1b\u5408\u6210\u786e\u8ba4\u8b66\u544a\u3001\u4e00\u952e\u5408\u6210\u3001\u54c1\u8d28\u8bcd\u6761\u4e0a\u9650\u4e0e\u968f\u673a\u8bcd\u6761\uff1b\u664b\u54c1\u5408\u6210\u4fdd\u7559\u8bcd\u6761\u548c\u9274\u5b9a\u72b6\u6001\uff1b\u672a\u9274\u5b9a\u88c5\u5907\u663e\u793a\u54c1\u8d28\u3002"),
     ("V2.52", "\u4fee\u590d\u6563\u4fee\u8df3\u8fc7\u6b7b\u4ea1\u4fdd\u62a4\u9501\u5b9a\u4e39\u836f\u3001\u602a\u7269\u4e0d\u518d\u9501\u5b9a\u8fc7\u671f\u5728\u7ebf\u540c\u4fee\uff1b\u4fee\u6b63\u5408\u6210\u9762\u677f\u9ad8\u80cc\u5305\u884c\u6570\u4e0e\u6309\u94ae\u91cd\u53e0\uff1b\u80cc\u5305\u65b0\u589e\u88c5\u5907\u8bc4\u5206\u6392\u5e8f\u3002"),
     ("V2.51", "\u4fee\u590d\u602a\u7269\u8de8\u56fe\u9501\u5b9a\u5176\u4ed6\u540c\u4fee\u4e14\u672a\u5bf9\u540c\u4fee\u51fa\u624b\uff1b\u9274\u5b9a\u53f0\u80cc\u5305\u6587\u6848\u6539\u4e3a\u5168\u90e8\u663e\u793a\u5e76\u8865\u5145\u88c5\u5907\u8bc4\u5206\uff1b\u6d1e\u5929\u9762\u677f\u7eb3\u5165 --dg \u771f\u673a\u622a\u56fe\u6821\u9a8c\u3002"),
@@ -3557,31 +3558,31 @@ class Game:
     def synth_equip(self, mode, force=False):
         if not MAPS[self.map_i].get('func'):
             self.say("\u5408\u6210\u53ea\u5728\u767e\u5de5\u574a\u529f\u80fd\u5730\u56fe\u5f00\u653e")
-            return
-        idxs = [i for i in self.synth_sel if 0 <= i < len(self.bag) and self.bag[i].get('app', True)]
+            return False
+        idxs = [i for i in self.synth_sel if 0 <= i < len(self.bag) and self.bag[i].get('app', False)]
         if len(idxs) < 2:
             self.say("\u8bf7\u5148\u9009\u62e9\u4e24\u4ef6\u5df2\u9274\u5b9a\u88c5\u5907")
-            return
+            return False
         a, b = self.bag[idxs[0]], self.bag[idxs[1]]
         if a['slot'] != b['slot']:
             self.say("\u5408\u6210\u9700\u540c\u4e00\u88c5\u5907\u4f4d")
-            return
+            return False
         main, aux = (a, b) if self.score(a) >= self.score(b) else (b, a)
         if mode == 'quality' and max(main['q'], aux['q']) >= len(QUAL) - 1:
             self.say("\u5df2\u662f\u6700\u9ad8\u54c1\u8d28\uff0c\u65e0\u6cd5\u518d\u664b\u54c1")
-            return
+            return False
         cost = 30 + main['q'] * 12 + aux['q'] * 12 + self.mtier() * 3
         if self.yuan < cost:
             self.say("\u5408\u6210\u9700 %d \u4e39\u5143\u3000\u5f53\u524d %s" % (cost, fmtn(self.yuan)))
-            return
+            return False
         if not force:
             self.synth_confirm = mode
             self.draw_synth()
-            return
+            return False
         self.synth_confirm = None
         res = dict(main)
         res['af'] = list(main.get('af') or [])
-        res['app'] = True
+        res['app'] = False
         for k in ('atk', 'df', 'hp'):
             res[k] = int(max(main[k], aux[k]) + abs(aux[k] - main[k]) * 0.25)
         res['crit'] = round(min(0.75, main['crit'] + aux['crit'] * 0.5), 3)
@@ -3619,22 +3620,29 @@ class Game:
         self.draw_synth()
         self.say("\u5408\u6210\u5b8c\u6210\uff1a%s\u00b7%s +%d\uff0c\u8017 %d \u4e39\u5143"
                  % (QUAL[res['q']][0], EQUIP_N[res['slot']], res['lv'], cost))
+        return True
 
     def synth_one(self, force=False):
         if not MAPS[self.map_i].get('func'):
             self.say("\u5408\u6210\u53ea\u5728\u767e\u5de5\u574a\u529f\u80fd\u5730\u56fe\u5f00\u653e")
             return
-        groups = {}
-        for i, it in enumerate(self.bag):
-            if it.get('app', True):
-                groups.setdefault(it['slot'], []).append(i)
-        for idxs in groups.values():
-            if len(idxs) >= 2:
-                idxs.sort(key=lambda i: self.score(self.bag[i]))
-                self.synth_sel = [idxs[0], idxs[1]]
-                self.synth_equip('quality', True)
+        while True:
+            groups = {}
+            for i, it in enumerate(self.bag):
+                if it.get('app', False):
+                    groups.setdefault(it['slot'], []).append(i)
+            pair = None
+            for idxs in groups.values():
+                if len(idxs) >= 2:
+                    idxs.sort(key=lambda i: self.score(self.bag[i]))
+                    pair = idxs[:2]
+                    break
+            if pair is None:
+                self.say("\u80cc\u5305\u6ca1\u6709\u4e24\u4ef6\u540c\u90e8\u4f4d\u5df2\u9274\u5b9a\u88c5\u5907\u53ef\u5408\u6210")
                 return
-        self.say("\u80cc\u5305\u6ca1\u6709\u4e24\u4ef6\u540c\u90e8\u4f4d\u5df2\u9274\u5b9a\u88c5\u5907\u53ef\u5408\u6210")
+            self.synth_sel = pair
+            if not self.synth_equip('quality', True):
+                return
 
     def appr_pick(self, kind, i):
         cur = getattr(self, 'appr_sel', None)
@@ -4654,12 +4662,51 @@ class Game:
                           fill=DIM, anchor='e', font=(F, 9), tags=('eqp', rid))
         c.create_text(x0 + 18, y0 + h - 18, text="\u70b9\u51fb\u88c5\u5907\u884c\u5f3a\u5316\uff08+15 \u4e0a\u9650\uff0c\u6bcf\u7ea7 +6% \u5c5e\u6027\uff09",
                       fill='#6e6a62', anchor='w', font=(F, 10), tags=('eqp',))
+        c.create_rectangle(x0 + w - 264, y0 + h - 40, x0 + w - 148, y0 + h - 8,
+                           fill='#2a2016', outline='#6a5230', tags=('eqp', 'eqwear'))
+        c.create_text(x0 + w - 206, y0 + h - 24, text="\u4e00\u952e\u7a7f\u642d", fill='#e8d08a',
+                      font=(F, 10, 'bold'), tags=('eqp', 'eqwear'))
+        c.tag_bind('eqwear', '<Button-1>', lambda e: self.auto_equip())
         c.create_rectangle(x0 + w - 132, y0 + h - 40, x0 + w - 16, y0 + h - 8,
                            fill='#2a2016', outline='#6a5230', tags=('eqp', 'eqall'))
         c.create_text(x0 + w - 74, y0 + h - 24, text="\u4e00\u952e\u5f3a\u5316", fill='#e8d08a',
                       font=(F, 10, 'bold'), tags=('eqp', 'eqall'))
         c.tag_bind('eqall', '<Button-1>', lambda e: self.enh_all())
         c.tag_raise('eqp')
+
+    def auto_equip(self):
+        n = 0
+        for slot in range(6):
+            cur = self.equip[slot]
+            best = cur
+            bi = None
+            bq = cur['q'] if cur else -1
+            ba = len(cur.get('af') or []) if cur else 0
+            bs = self.score(cur) if cur else -1
+            for i, it in enumerate(self.bag):
+                if it['slot'] != slot or not it.get('app', False):
+                    continue
+                kq = it['q']
+                ka = len(it.get('af') or [])
+                ks = self.score(it)
+                if (kq, ka, ks) > (bq, ba, bs):
+                    best, bi, bq, ba, bs = it, i, kq, ka, ks
+            if bi is not None and best is not cur:
+                old = self.bag.pop(bi)
+                oldcur = self.equip[slot]
+                self.equip[slot] = old
+                if oldcur:
+                    self.bag.append(oldcur)
+                n += 1
+        if n:
+            self.st = self.stats()
+            self.save_game()
+            self.toast("\u4e00\u952e\u7a7f\u642d", "\u66f4\u6362 %d \u4ef6" % n, "\u6309\u54c1\u8d28\u4e0e\u8bcd\u6761\u62e9\u4f18")
+            self.say("\u4e00\u952e\u7a7f\u642d\uff1a\u66f4\u6362 %d \u4ef6" % n)
+        else:
+            self.say("\u5f53\u524d\u88c5\u5907\u5df2\u662f\u5404\u90e8\u4f4d\u6700\u4f73")
+        self.draw_eq()
+        self.draw_bag()
 
     def enh_all(self):
         n = 0
