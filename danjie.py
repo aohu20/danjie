@@ -12,7 +12,7 @@ PILL_CAP = 300000
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.61'
+VER = 'V2.62'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -40,6 +40,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+                ("V2.62", "\u672a\u9274\u5b9a\u88c5\u5907\u53ea\u80fd\u664b\u54c1\u5408\u6210\uff0c\u5df2\u9274\u5b9a\u88c5\u5907\u53ea\u80fd\u8bcd\u6761\u5408\u6210\uff1b\u664b\u54c1\u7ed3\u679c\u6e05\u7a7a\u8bcd\u6761\uff0c\u8bcd\u6761\u5408\u6210\u4fdd\u7559\u5df2\u9274\u5b9a\u72b6\u6001\uff1b\u9274\u5b9a\u7ed3\u679c\u8bcd\u6761\u5355\u72ec\u6210\u6846\uff0c\u5e76\u6e05\u7406\u65e7\u5b58\u6863\u65e0\u6548\u8bcd\u6761\u9519\u4f4d\u3002"),
                 ("V2.61", "\u6062\u590d\u4e00\u952e\u9274\u5b9a\uff1b\u6279\u91cf\u9274\u5b9a\u540e\u53ea\u5f39\u51fa\u603b\u7ed3\uff0c\u6c47\u603b\u6570\u91cf\u3001\u6d88\u8017\u3001\u6700\u4f73\u88c5\u5907\u4e0e\u8bc4\u8bed\u5206\u5e03\uff1b\u9274\u5b9a\u7ed3\u679c\u548c\u603b\u7ed3\u5747\u4fdd\u7559\u786e\u5b9a\u6309\u94ae\u3002"),
                 ("V2.60", "\u65b0\u589e\u88c5\u5907\u8bc4\u5206\u8bc4\u8bed\u4e94\u6863\uff1b\u9274\u5b9a\u7ed3\u679c\u53bb\u6389\u786e\u5b9a\u6309\u94ae\u5e76\u81ea\u52a8\u5173\u95ed\uff1b\u8bc4\u5206\u8bc4\u8bed\u6309\u54c1\u8d28\u3001\u8bcd\u6761\u6570\u91cf\u3001\u8bcd\u6761\u9636\u6570\u3001\u57fa\u7840\u5c5e\u6027\u4e0e\u7279\u6b8a\u8bcd\u6761\u7efc\u5408\u8ba1\u7b97\u3002"),
                 ("V2.59", "\u4fee\u590d\u8bcd\u6761\u9636\u6570\u6309\u7f29\u653e\u540e\u6570\u503c\u8bef\u5224\u4e3a\u6ee1\u9636\uff1b\u8bcd\u6761\u9636\u6570\u8ba1\u5165\u88c5\u5907\u8bc4\u5206\uff1b\u9274\u5b9a\u53f0\u65b0\u589e\u9636\u6570\u8bf4\u660e\u3002"),
@@ -273,13 +274,19 @@ def clean_eq(it):
     for k in ('crit', 'drain', 'dmg'):
         it[k] = max(0, round(float(it.get(k, 0)), 3))
     it['app'] = bool(it.get('app', True))
-    it['af'] = [x for x in it.get('af') or [] if isinstance(x, str)][:5]
-    it['afg'] = [max(1, min(5, int(x))) for x in it.get('afg') or []][:5]
-    it['afv'] = [str(x)[:40] for x in it.get('afv') or []][:5]
-    while len(it['afg']) < len(it['af']):
-        it['afg'].append(1)
-    while len(it['afv']) < len(it['af']):
-        it['afv'].append('')
+    valid = {x[0] for x in globals().get('AFFIX', [])} if 'AFFIX' in globals() else set()
+    old_af = it.get('af') or []
+    old_g = it.get('afg') or []
+    old_v = it.get('afv') or []
+    keep_af, keep_g, keep_v = [], [], []
+    for j, n in enumerate(old_af):
+        if isinstance(n, str) and (not valid or n in valid):
+            keep_af.append(n)
+            keep_g.append(max(1, min(5, int(old_g[j]) if j < len(old_g) else 1)))
+            keep_v.append(str(old_v[j])[:40] if j < len(old_v) else '')
+    it['af'] = keep_af[:5]
+    it['afg'] = keep_g[:5]
+    it['afv'] = keep_v[:5]
     return it
 def affix_cap(q):
     return 2 + max(0, int(q))
@@ -3478,7 +3485,7 @@ class Game:
             mright = x0 + w0 - 220
             mcx = x0 + w0 / 2
             best = summary.get('best')
-            c.create_rectangle(mleft, y0 + 150, mright, y0 + 350, fill='#14100c',
+            c.create_rectangle(mleft, y0 + 150, mright, y0 + 390, fill='#14100c',
                                outline='#a8863c', width=2, tags=('appr', 'apprres'))
             c.create_text(mcx, y0 + 174, text="\u4e00\u952e\u9274\u5b9a\u603b\u7ed3", fill=GOLD, anchor='center',
                           font=(F, 13, 'bold'), tags=('appr', 'apprres'))
@@ -3497,9 +3504,9 @@ class Game:
             parts = ["%s\u00d7%d" % (lab, summary['comments'][lab]) for lab in order if lab in summary['comments']]
             c.create_text(mcx, y0 + 256, text="\u8bc4\u8bed\u5206\u5e03\uff1a" + '\u3000'.join(parts),
                           fill='#9ad0a0', anchor='center', font=(F, 9), tags=('appr', 'apprres'))
-            c.create_rectangle(mcx - 70, y0 + 308, mcx + 70, y0 + 334, fill='#2e2412',
+            c.create_rectangle(mcx - 70, y0 + 356, mcx + 70, y0 + 382, fill='#2e2412',
                                outline='#a8863c', tags=('appr', 'apprres', 'approk'))
-            c.create_text(mcx, y0 + 321, text="\u786e\u5b9a", fill='#f0d890', anchor='center',
+            c.create_text(mcx, y0 + 369, text="\u786e\u5b9a", fill='#f0d890', anchor='center',
                           font=(F, 10, 'bold'), tags=('appr', 'apprres', 'approk'))
             c.tag_bind('approk', '<Button-1>', lambda e: self.appraise_result_close())
         elif ri is not None and 0 <= ri < len(self.bag):
@@ -3512,7 +3519,7 @@ class Game:
                 afg = rit.get('afg') or [1] * len(af)
                 afv = rit.get('afv') or [''] * len(af)
                 show = min(len(af), max(0, self.appr_reveal - 1))
-                c.create_rectangle(mleft, y0 + 150, mright, y0 + 350, fill='#14100c',
+                c.create_rectangle(mleft, y0 + 150, mright, y0 + 390, fill='#14100c',
                                    outline='#a8863c', width=2, tags=('appr', 'apprres'))
                 c.create_text(mcx, y0 + 174, text="\u9274\u5b9a\u7ed3\u679c", fill=GOLD, anchor='center',
                               font=(F, 13, 'bold'), tags=('appr', 'apprres'))
@@ -3524,19 +3531,25 @@ class Game:
                     c.create_text(mcx, y0 + 266, text="\u65e0\u8bcd\u6761", fill='#9ad0a0', anchor='center',
                                   font=(F, 9), tags=('appr', 'apprres'))
                 for k2 in range(show):
-                    an = af[k2]
+                    an0 = af[k2]
+                    if an0 not in AFFIX_NAME:
+                        an0 = AFFIX_KD.get(an0, an0)
                     gr = afg[k2] if k2 < len(afg) else 1
                     tv = afv[k2] if k2 < len(afv) else ''
-                    kd = AFFIX_NAME.get(an, 'atk')
+                    kd = AFFIX_NAME.get(af[k2], 'atk')
                     kdn = AFFIX_KD.get(kd, "\u653b\u51fb")
-                    c.create_text(mcx, y0 + 256 + k2 * 22,
-                                  text="%s %s +%s\u3000%s" % (ROMAN[gr - 1], an, tv, kdn),
+                    ry = y0 + 250 + k2 * 22
+                    c.create_rectangle(mleft + 24, ry - 10, mright - 24, ry + 10,
+                                       fill='#1b1712', outline='#5a4a2a',
+                                       tags=('appr', 'apprres'))
+                    c.create_text(mcx, ry,
+                                  text="%s %s +%s\u3000%s" % (ROMAN[gr - 1], an0, tv, kdn),
                                   fill='#9ad0a0', anchor='center', font=(F, 9),
                                   tags=('appr', 'apprres'))
                 if self.appr_reveal >= len(af) + 1:
-                    c.create_rectangle(mcx - 70, y0 + 308, mcx + 70, y0 + 334, fill='#2e2412',
+                    c.create_rectangle(mcx - 70, y0 + 356, mcx + 70, y0 + 382, fill='#2e2412',
                                        outline='#a8863c', tags=('appr', 'apprres', 'approk'))
-                    c.create_text(mcx, y0 + 321, text="\u786e\u5b9a", fill='#f0d890', anchor='center',
+                    c.create_text(mcx, y0 + 369, text="\u786e\u5b9a", fill='#f0d890', anchor='center',
                                   font=(F, 10, 'bold'), tags=('appr', 'apprres', 'approk'))
                     c.tag_bind('approk', '<Button-1>', lambda e: self.appraise_result_close())
         c.tag_raise('appr')
@@ -3561,19 +3574,20 @@ class Game:
                            outline='#8a6b34', width=2, tags=('sysp',))
         c.create_text(x0, y0 - 18, text="\u88c5\u5907\u5408\u6210", fill=GOLD, anchor='w',
                       font=(F, 13, 'bold'), tags=('sysp',))
-        c.create_text(x0 + w0, y0 - 18, text="\u9009\u62e9\u4e24\u4ef6\u5df2\u9274\u5b9a\u88c5\u5907\uff0c\u4ec5\u767e\u5de5\u574a\u53ef\u7528",
+        c.create_text(x0 + w0, y0 - 18, text="\u672a\u9274\u5b9a\u4ec5\u53ef\u664b\u54c1\uff1b\u5df2\u9274\u5b9a\u4ec5\u53ef\u8bcd\u6761\u5408\u6210",
                       fill=DIM, anchor='e', font=(F, 10), tags=('sysp',))
-        rows = [(i, it) for i, it in enumerate(self.bag) if it.get('app', True)]
+        rows = list(enumerate(self.bag))
         _svis = 12
         _soff = max(0, min(max(0, len(rows) - _svis), getattr(self, 'synth_off', 0)))
         self.synth_off = _soff
         srows = rows[_soff:_soff + _svis]
         if not rows:
-            c.create_text(x0 + 20, y0 + 60, text="\u80cc\u5305\u6682\u65e0\u5df2\u9274\u5b9a\u88c5\u5907",
+            c.create_text(x0 + 20, y0 + 60, text="\u80cc\u5305\u6682\u65e0\u88c5\u5907",
                           fill='#6a6458', anchor='w', font=(F, 11), tags=('sysp',))
         for ridx, (i, it) in enumerate(srows):
             yy = y0 + 24 + ridx * 28
             sel = i in self.synth_sel
+            app = it.get('app', True)
             rid = 'sy%d' % i
             c.create_rectangle(x0 - 2, yy - 12, x0 + w0 - 8, yy + 14,
                                fill='#14100c', outline=('#d0a878' if sel else ''),
@@ -3582,8 +3596,8 @@ class Game:
                           fill=QUAL[it['q']][1], anchor='w', font=(F, 10, 'bold'), tags=('sysp', rid))
             c.create_text(x0 + 180, yy, text="\u653b%d \u9632%d \u8840%s" % (it['atk'], it['df'], fmtn(it['hp'])),
                           fill='#e0d8c4', anchor='w', font=(F, 9), tags=('sysp', rid))
-            af = "\u00b7".join(it.get('af') or []) or "\u65e0\u8bcd\u6761"
-            c.create_text(x0 + 360, yy, text=af[:24], fill='#9ad0a0', anchor='w',
+            status = "\u5df2\u9274\u5b9a\u00b7\u8bcd\u6761\u5408\u6210" if app else "\u672a\u9274\u5b9a\u00b7\u664b\u54c1\u5408\u6210"
+            c.create_text(x0 + 360, yy, text=status, fill=(GOLD if app else DIM), anchor='w',
                           font=(F, 8), tags=('sysp', rid))
             c.create_text(x0 + w0 - 20, yy, text=("\u5df2\u9009" if sel else "\u70b9\u9009"),
                           fill=('#f0d890' if sel else '#6a6458'), anchor='e',
@@ -3641,21 +3655,57 @@ class Game:
         if m == 'one':
             self.synth_one(True)
         elif m:
-            self.synth_equip(m, True)
+            pair = self.synth_confirm_pair(m)
+            if pair:
+                self.synth_sel = pair
+                self.do_synth(pair, m, True)
 
     def synth_cancel(self):
         self.synth_confirm = None
         self.draw_synth()
 
-    def synth_equip(self, mode, force=False):
+    def synth_pair(self, mode):
+        groups = {}
+        for i, it in enumerate(self.bag):
+            ok = not it.get('app', True) if mode == 'quality' else bool(it.get('app', True))
+            if ok:
+                groups.setdefault(it['slot'], []).append(i)
+        for idxs in groups.values():
+            if len(idxs) >= 2:
+                idxs.sort(key=lambda i: self.score(self.bag[i]))
+                return idxs[:2]
+        return None
+
+    def synth_confirm_pair(self, mode):
+        ok = []
+        for i in self.synth_sel:
+            if 0 <= i < len(self.bag):
+                it = self.bag[i]
+                if mode == 'quality' and not it.get('app', True):
+                    ok.append(i)
+                elif mode == 'affix' and it.get('app', True):
+                    ok.append(i)
+        if len(ok) >= 2:
+            return ok[:2]
+        return self.synth_pair(mode)
+
+    def do_synth(self, pair, mode, force=False):
         if not MAPS[self.map_i].get('func'):
             self.say("\u5408\u6210\u53ea\u5728\u767e\u5de5\u574a\u529f\u80fd\u5730\u56fe\u5f00\u653e")
             return False
-        idxs = [i for i in self.synth_sel if 0 <= i < len(self.bag) and self.bag[i].get('app', False)]
-        if len(idxs) < 2:
-            self.say("\u8bf7\u5148\u9009\u62e9\u4e24\u4ef6\u5df2\u9274\u5b9a\u88c5\u5907")
+        if not pair or len(pair) < 2:
+            self.say("\u8bf7\u5148\u9009\u62e9\u4e24\u4ef6\u540c\u90e8\u4f4d\u88c5\u5907")
+            return False
+        idxs = sorted(set(pair[:2]))
+        if any(not (0 <= i < len(self.bag)) for i in idxs):
             return False
         a, b = self.bag[idxs[0]], self.bag[idxs[1]]
+        if mode == 'quality' and (a.get('app', True) or b.get('app', True)):
+            self.say("\u664b\u54c1\u5408\u6210\u4ec5\u53ef\u4f7f\u7528\u672a\u9274\u5b9a\u88c5\u5907")
+            return False
+        if mode == 'affix' and (not a.get('app', True) or not b.get('app', True)):
+            self.say("\u8bcd\u6761\u5408\u6210\u4ec5\u53ef\u4f7f\u7528\u5df2\u9274\u5b9a\u88c5\u5907")
+            return False
         if a['slot'] != b['slot']:
             self.say("\u5408\u6210\u9700\u540c\u4e00\u88c5\u5907\u4f4d")
             return False
@@ -3673,44 +3723,42 @@ class Game:
             return False
         self.synth_confirm = None
         res = dict(main)
-        res['af'] = list(main.get('af') or [])
-        res['app'] = False
+        res['lv'] = min(ENH_CAP, max(main['lv'], aux['lv']))
         for k in ('atk', 'df', 'hp'):
             res[k] = int(max(main[k], aux[k]) + abs(aux[k] - main[k]) * 0.25)
         res['crit'] = round(min(0.75, main['crit'] + aux['crit'] * 0.5), 3)
         res['drain'] = round(min(0.5, main['drain'] + aux['drain'] * 0.5), 3)
         res['dmg'] = round(main['dmg'] + aux['dmg'] * 0.5, 3)
-        res['lv'] = min(ENH_CAP, max(main['lv'], aux['lv']))
         if mode == 'quality':
+            res['app'] = False
+            res['af'] = []
+            res['afg'] = []
+            res['afv'] = []
             res['q'] = min(len(QUAL) - 1, max(main['q'], aux['q']) + 1)
             for k in ('atk', 'df', 'hp'):
                 res[k] = int(res[k] * 1.15)
             for k in ('crit', 'drain', 'dmg'):
                 res[k] = round(res[k] * 1.15, 3)
         else:
+            res['app'] = True
             res['q'] = max(main['q'], aux['q'])
-        cap = affix_cap(res['q'])
-        pool = []
-        for x in (main.get('af') or []) + (aux.get('af') or []):
-            if x not in pool:
-                pool.append(x)
-        random.shuffle(pool)
-        res['af'] = [x for x in res['af'] if x in pool][:cap]
-        for x in pool:
-            if len(res['af']) >= cap:
-                break
-            if x not in res['af']:
-                res['af'].append(x)
-        dmap = {}
-        for src_eq in (main, aux):
-            sa = src_eq.get('af') or []
-            sg = src_eq.get('afg') or []
-            sv = src_eq.get('afv') or []
-            for sj, sn in enumerate(sa):
-                if sn not in dmap:
-                    dmap[sn] = (sg[sj] if sj < len(sg) else 1, sv[sj] if sj < len(sv) else '')
-        res['afg'] = [dmap.get(n, (1, ''))[0] for n in res['af']]
-        res['afv'] = [dmap.get(n, (1, ''))[1] for n in res['af']]
+            cap = affix_cap(res['q'])
+            pool = []
+            for x in (main.get('af') or []) + (aux.get('af') or []):
+                if x not in pool:
+                    pool.append(x)
+            random.shuffle(pool)
+            res['af'] = [x for x in pool if x in AFFIX_NAME][:cap]
+            dmap = {}
+            for src_eq in (main, aux):
+                sa = src_eq.get('af') or []
+                sg = src_eq.get('afg') or []
+                sv = src_eq.get('afv') or []
+                for sj, sn in enumerate(sa):
+                    if sn not in dmap:
+                        dmap[sn] = (sg[sj] if sj < len(sg) else 1, sv[sj] if sj < len(sv) else '')
+            res['afg'] = [dmap.get(n, (1, ''))[0] for n in res['af']]
+            res['afv'] = [dmap.get(n, (1, ''))[1] for n in res['af']]
         keep = [it for n, it in enumerate(self.bag) if n not in set(idxs)]
         keep.append(res)
         self.bag = keep[:BAG_CAP]
@@ -3728,23 +3776,23 @@ class Game:
         if not MAPS[self.map_i].get('func'):
             self.say("\u5408\u6210\u53ea\u5728\u767e\u5de5\u574a\u529f\u80fd\u5730\u56fe\u5f00\u653e")
             return
-        while True:
-            groups = {}
-            for i, it in enumerate(self.bag):
-                if it.get('app', False):
-                    groups.setdefault(it['slot'], []).append(i)
-            pair = None
-            for idxs in groups.values():
-                if len(idxs) >= 2:
-                    idxs.sort(key=lambda i: self.score(self.bag[i]))
-                    pair = idxs[:2]
-                    break
-            if pair is None:
-                self.say("\u80cc\u5305\u6ca1\u6709\u4e24\u4ef6\u540c\u90e8\u4f4d\u5df2\u9274\u5b9a\u88c5\u5907\u53ef\u5408\u6210")
-                return
+        made = 0
+        for _ in range(50):
+            pair = self.synth_pair('quality')
+            mode = 'quality'
+            if not pair:
+                pair = self.synth_pair('affix')
+                mode = 'affix'
+            if not pair:
+                break
             self.synth_sel = pair
-            if not self.synth_equip('quality', True):
+            if not self.do_synth(pair, mode, True):
                 return
+            made += 1
+        if made:
+            self.say("\u4e00\u952e\u5408\u6210\u5b8c\u6210 %d \u6b21" % made)
+        else:
+            self.say("\u672a\u9274\u5b9a\u8d70\u664b\u54c1\uff0c\u5df2\u9274\u5b9a\u8d70\u8bcd\u6761\uff0c\u80cc\u5305\u6682\u65e0\u53ef\u5408\u6210\u540c\u90e8\u4f4d\u88c5\u5907")
 
     def appr_pick(self, kind, i):
         cur = getattr(self, 'appr_sel', None)
