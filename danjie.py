@@ -12,7 +12,7 @@ PILL_CAP = 300000
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.63'
+VER = 'V2.64'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -40,6 +40,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+                ("V2.64", "\u4fee\u590d\u7a7f\u6234\u3001\u5206\u89e3\u3001\u9500\u6bc1\u3001\u5408\u6210\u4e0e\u81ea\u52a8\u7a7f\u6234\u540e\u9762\u677f\u65e7\u7d22\u5f15\u548c\u5c5e\u6027\u672a\u5237\u65b0\uff1b\u8bc4\u5206\u7f13\u5b58\u5957\u88c5\u52a0\u6210\u51cf\u5c11\u91cd\u590d\u8ba1\u7b97\uff1b\u65b0\u589e\u8bc4\u5206\u6784\u6210\u4e0e\u540c\u90e8\u4f4d\u8bc4\u5206\u5dee\uff0cHTML \u540c\u6b65\u5957\u88c5\u8bc4\u5206\u4e0e\u5408\u6210\u6570\u503c\u3002"),
                 ("V2.63", "\u4fee\u590d\u80cc\u5305\u6392\u5e8f\u540e\u9274\u5b9a\u7ed3\u679c\u4e0e\u5408\u6210\u9009\u62e9\u4ecd\u5f15\u7528\u65e7\u7d22\u5f15\uff1b\u5408\u6210\u6750\u6599\u7d22\u5f15\u6309\u5347\u5e8f\u79fb\u9664\uff0c\u907f\u514d\u8bef\u5220\uff1b\u80cc\u5305\u5df2\u9274\u5b9a\u88c5\u5907\u663e\u793a\u4e0e\u5f53\u524d\u7a7f\u6234\u5bf9\u6bd4\u7684\u80dc/\u900a/\u5e73/\u7a7a\u89d2\u6807\u3002"),
                 ("V2.62", "\u672a\u9274\u5b9a\u88c5\u5907\u53ea\u80fd\u664b\u54c1\u5408\u6210\uff0c\u5df2\u9274\u5b9a\u88c5\u5907\u53ea\u80fd\u8bcd\u6761\u5408\u6210\uff1b\u664b\u54c1\u7ed3\u679c\u6e05\u7a7a\u8bcd\u6761\uff0c\u8bcd\u6761\u5408\u6210\u4fdd\u7559\u5df2\u9274\u5b9a\u72b6\u6001\uff1b\u9274\u5b9a\u7ed3\u679c\u8bcd\u6761\u5355\u72ec\u6210\u6846\uff0c\u5e76\u6e05\u7406\u65e7\u5b58\u6863\u65e0\u6548\u8bcd\u6761\u9519\u4f4d\u3002"),
                 ("V2.61", "\u6062\u590d\u4e00\u952e\u9274\u5b9a\uff1b\u6279\u91cf\u9274\u5b9a\u540e\u53ea\u5f39\u51fa\u603b\u7ed3\uff0c\u6c47\u603b\u6570\u91cf\u3001\u6d88\u8017\u3001\u6700\u4f73\u88c5\u5907\u4e0e\u8bc4\u8bed\u5206\u5e03\uff1b\u9274\u5b9a\u7ed3\u679c\u548c\u603b\u7ed3\u5747\u4fdd\u7559\u786e\u5b9a\u6309\u94ae\u3002"),
@@ -3444,7 +3445,8 @@ class Game:
                 c.create_text(sx + 4, y0 + 56, text="\u66b4 %.1f%%\u3000\u5438 %.1f%%\u3000\u4f24 %.1f%%"
                               % (it['crit'] * 100, it['drain'] * 100, it['dmg'] * 100),
                               fill='#c8c2b2', anchor='w', font=(F, 9), tags=('appr',))
-                c.create_text(sx + 280, y0 + 12, text="\u8bc4\u5206 %s\u3000%s" % (fmtn(self.score(it)), self.eq_comment(it)), fill='#d0a878', anchor='e', font=(F, 10, 'bold'), tags=('appr',))
+                _base, _rank, _total = self.score_parts(it)
+                c.create_text(sx + 280, y0 + 12, text="\u8bc4\u5206 %s\u00b7\u57fa\u7840%s \u9636%s\u3000%s" % (fmtn(_total), fmtn(_base), fmtn(_rank), self.eq_comment(it)), fill='#d0a878', anchor='e', font=(F, 10, 'bold'), tags=('appr',))
                 c.create_text(sx + 4, y0 + 80, text="\u8bcd\u6761\uff08\u70b9\u51fb\u770b\u6548\u679c\uff09", fill='#d0a878',
                               anchor='w', font=(F, 9, 'bold'), tags=('appr',))
                 af = it.get('af') or []
@@ -3764,11 +3766,10 @@ class Game:
         keep.append(res)
         self.bag = keep[:BAG_CAP]
         self.yuan -= cost
-        self.synth_sel = []
-        self.synth_confirm = None
+        self.reset_bag_panels()
         self.st = self.stats()
         self.save_game()
-        self.draw_synth()
+        self.refresh_bag_panels()
         self.say("\u5408\u6210\u5b8c\u6210\uff1a%s\u00b7%s +%d\uff0c\u8017 %d \u4e39\u5143"
                  % (QUAL[res['q']][0], EQUIP_N[res['slot']], res['lv'], cost))
         return True
@@ -4266,11 +4267,50 @@ class Game:
     def power(self):
         return self.raw_power()
 
-    def score(self, it):
-        m = (1 + it['lv'] * 0.06) * (1 + self.set_bonus())
+    def reset_bag_panels(self):
+        self.cancel_appr_timer()
+        self.synth_sel = []
+        self.synth_confirm = None
+        self.appr_sel = None
+        self.appr_result = None
+        self.appr_summary = None
+        self.appr_reveal = 0
+        self.appr_off = 0
+
+    def refresh_bag_panels(self):
+        if getattr(self, 'bag_open', False):
+            self.draw_bag()
+        if getattr(self, 'show_appr', False):
+            self.draw_appraise()
+        if getattr(self, 'show_synth', False):
+            self.draw_synth()
+
+    def score_parts(self, it):
+        sb = getattr(self, 'sb', None)
+        if sb is None:
+            sb = self.set_bonus()
+        m = (1 + it['lv'] * 0.06) * (1 + sb)
+        base = int((it['atk'] * 9 + it['df'] * 7 + it['hp'] * 0.45) * m)
         ag = it.get('afg') or [1] * len(it.get('af') or [])
         rank = sum(ag) if ag else 0
-        return int((it['atk'] * 9 + it['df'] * 7 + it['hp'] * 0.45) * m + rank * 2)
+        return base, rank * 2, base + rank * 2
+
+    def slot_gap(self, it, bs=None):
+        cur = self.equip[it['slot']]
+        if not cur:
+            return '\u7a7a', 0
+        if bs is None:
+            bs = self.score(it)
+        d = bs - self.score(cur)
+        if d > 0:
+            return '\u80dc', d
+        if d < 0:
+            return '\u900a', d
+        return '\u5e73', 0
+
+    def score(self, it):
+        _, _, total = self.score_parts(it)
+        return total
 
     def eq_comment(self, it):
         af = it.get('af') or []
@@ -4461,9 +4501,9 @@ class Game:
                 keep.append(it)
         self.bag[:] = keep
         self.yuan += y
+        self.reset_bag_panels()
+        self.refresh_bag_panels()
         self.say("\u5206\u89e3\u5f31\u88c5 %d \u4ef6\u3000\u4e39\u5143 +%d" % (n, y))
-        if self.bag_open:
-            self.draw_bag()
 
     def wipe_bag(self):
         now = time.time()
@@ -4476,10 +4516,12 @@ class Game:
             self.bag = []
             self.yuan += gain
             self.wipe_t = 0.0
+            self.reset_bag_panels()
             if self.bag_open:
                 self.cv.delete('bagp')
                 self.bag_open = False
                 self.toggle_bag()
+            self.refresh_bag_panels()
             self.say("\u9500\u6bc1 %d \u4ef6\u88c5\u5907\u3000\u4e39\u5143 +%s" % (n, fmtn(gain)))
             return
         self.wipe_t = now
@@ -4536,17 +4578,8 @@ class Game:
 
     def sort_bag(self):
         self.bag.sort(key=lambda it: (-self.score(it), -it['q'], -it['lv']))
-        self.synth_sel = []
-        self.synth_confirm = None
-        self.appr_sel = None
-        self.appr_result = None
-        self.appr_summary = None
-        self.appr_off = 0
-        self.draw_bag()
-        if getattr(self, 'show_appr', False):
-            self.draw_appraise()
-        if getattr(self, 'show_synth', False):
-            self.draw_synth()
+        self.reset_bag_panels()
+        self.refresh_bag_panels()
 
     def toggle_bag(self):
         if not self.bag_open and self.eq_open:
@@ -4630,7 +4663,6 @@ class Game:
                 c.tag_bind(_bid, '<Button-3>', lambda e, _n=_pn: self.drop_pill(_n, 1))
         c.create_text(x0 + 18, y0 + 136, text="\u88c5\u5907\uff08\u70b9\u51fb\u4f69\u6234\uff09", fill='#d0a878', anchor='w',
                       font=(F, 11, 'bold'), tags=('bagp',))
-        _eq_score = [self.score(e) if e else -1 for e in self.equip]
         _vis = 12
         _off = max(0, min(max(0, len(self.bag) - _vis), getattr(self, 'bag_off', 0)))
         self.bag_off = _off
@@ -4656,17 +4688,18 @@ class Game:
                 c.tag_bind(rid, '<Button-1>', lambda e, k=i: self.bag_locked_appraise(k))
                 continue
             c.tag_bind(rid, '<Button-1>', lambda e, i=i: self.equip_from_bag(i))
-            _es = _eq_score[it['slot']]
-            _bs = self.score(it)
-            if _es < 0:
-                _cmp, _cmp_col = "\u7a7a", DIM
-            elif _bs > _es:
-                _cmp, _cmp_col = "\u80dc", '#9ad0a0'
-            elif _bs < _es:
-                _cmp, _cmp_col = "\u900a", '#e08a8a'
+            _base, _rank, _bs = self.score_parts(it)
+            _cmp, _gap = self.slot_gap(it, _bs)
+            if _cmp == "\u7a7a":
+                _cmp_col = DIM
+            elif _cmp == "\u80dc":
+                _cmp_col = '#9ad0a0'
+            elif _cmp == "\u900a":
+                _cmp_col = '#e08a8a'
             else:
-                _cmp, _cmp_col = "\u5e73", GOLD
-            c.create_text(xx + 216, yy + 21, text=_cmp, fill=_cmp_col, anchor='e',
+                _cmp_col = GOLD
+            _cmp_txt = _cmp if _gap == 0 else "%s%+d" % (_cmp, _gap)
+            c.create_text(xx + 216, yy + 21, text=_cmp_txt, fill=_cmp_col, anchor='e',
                           font=(F, 10, 'bold'), tags=('bagp', rid))
             lvm = 1 + it['lv'] * 0.06
             parts = []
@@ -4852,7 +4885,8 @@ class Game:
         self.st = self.stats()
         self.maxhp = self.st[2]
         self.hp = min(self.hp, self.maxhp)
-        self.draw_bag()
+        self.reset_bag_panels()
+        self.refresh_bag_panels()
 
     def toggle_eq(self):
         if not self.eq_open and self.bag_open:
@@ -5576,6 +5610,9 @@ class Game:
                 self.say("\u62fe\u53d6 %s\u00b7%s\uff0c\u5df2\u7a7f\u6234" % (QUAL[eq['q']][0], EQUIP_N[eq['slot']]))
                 if cur:
                     self.to_bag(cur)
+                self.st = self.stats()
+                self.maxhp = self.st[2]
+                self.hp = min(self.hp, self.maxhp)
             else:
                 self.to_bag(eq)
 
