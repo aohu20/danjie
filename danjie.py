@@ -12,7 +12,7 @@ PILL_CAP = 300000
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.62'
+VER = 'V2.63'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -40,6 +40,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+                ("V2.63", "\u4fee\u590d\u80cc\u5305\u6392\u5e8f\u540e\u9274\u5b9a\u7ed3\u679c\u4e0e\u5408\u6210\u9009\u62e9\u4ecd\u5f15\u7528\u65e7\u7d22\u5f15\uff1b\u5408\u6210\u6750\u6599\u7d22\u5f15\u6309\u5347\u5e8f\u79fb\u9664\uff0c\u907f\u514d\u8bef\u5220\uff1b\u80cc\u5305\u5df2\u9274\u5b9a\u88c5\u5907\u663e\u793a\u4e0e\u5f53\u524d\u7a7f\u6234\u5bf9\u6bd4\u7684\u80dc/\u900a/\u5e73/\u7a7a\u89d2\u6807\u3002"),
                 ("V2.62", "\u672a\u9274\u5b9a\u88c5\u5907\u53ea\u80fd\u664b\u54c1\u5408\u6210\uff0c\u5df2\u9274\u5b9a\u88c5\u5907\u53ea\u80fd\u8bcd\u6761\u5408\u6210\uff1b\u664b\u54c1\u7ed3\u679c\u6e05\u7a7a\u8bcd\u6761\uff0c\u8bcd\u6761\u5408\u6210\u4fdd\u7559\u5df2\u9274\u5b9a\u72b6\u6001\uff1b\u9274\u5b9a\u7ed3\u679c\u8bcd\u6761\u5355\u72ec\u6210\u6846\uff0c\u5e76\u6e05\u7406\u65e7\u5b58\u6863\u65e0\u6548\u8bcd\u6761\u9519\u4f4d\u3002"),
                 ("V2.61", "\u6062\u590d\u4e00\u952e\u9274\u5b9a\uff1b\u6279\u91cf\u9274\u5b9a\u540e\u53ea\u5f39\u51fa\u603b\u7ed3\uff0c\u6c47\u603b\u6570\u91cf\u3001\u6d88\u8017\u3001\u6700\u4f73\u88c5\u5907\u4e0e\u8bc4\u8bed\u5206\u5e03\uff1b\u9274\u5b9a\u7ed3\u679c\u548c\u603b\u7ed3\u5747\u4fdd\u7559\u786e\u5b9a\u6309\u94ae\u3002"),
                 ("V2.60", "\u65b0\u589e\u88c5\u5907\u8bc4\u5206\u8bc4\u8bed\u4e94\u6863\uff1b\u9274\u5b9a\u7ed3\u679c\u53bb\u6389\u786e\u5b9a\u6309\u94ae\u5e76\u81ea\u52a8\u5173\u95ed\uff1b\u8bc4\u5206\u8bc4\u8bed\u6309\u54c1\u8d28\u3001\u8bcd\u6761\u6570\u91cf\u3001\u8bcd\u6761\u9636\u6570\u3001\u57fa\u7840\u5c5e\u6027\u4e0e\u7279\u6b8a\u8bcd\u6761\u7efc\u5408\u8ba1\u7b97\u3002"),
@@ -4538,6 +4539,9 @@ class Game:
         self.synth_sel = []
         self.synth_confirm = None
         self.appr_sel = None
+        self.appr_result = None
+        self.appr_summary = None
+        self.appr_off = 0
         self.draw_bag()
         if getattr(self, 'show_appr', False):
             self.draw_appraise()
@@ -4626,6 +4630,7 @@ class Game:
                 c.tag_bind(_bid, '<Button-3>', lambda e, _n=_pn: self.drop_pill(_n, 1))
         c.create_text(x0 + 18, y0 + 136, text="\u88c5\u5907\uff08\u70b9\u51fb\u4f69\u6234\uff09", fill='#d0a878', anchor='w',
                       font=(F, 11, 'bold'), tags=('bagp',))
+        _eq_score = [self.score(e) if e else -1 for e in self.equip]
         _vis = 12
         _off = max(0, min(max(0, len(self.bag) - _vis), getattr(self, 'bag_off', 0)))
         self.bag_off = _off
@@ -4651,6 +4656,18 @@ class Game:
                 c.tag_bind(rid, '<Button-1>', lambda e, k=i: self.bag_locked_appraise(k))
                 continue
             c.tag_bind(rid, '<Button-1>', lambda e, i=i: self.equip_from_bag(i))
+            _es = _eq_score[it['slot']]
+            _bs = self.score(it)
+            if _es < 0:
+                _cmp, _cmp_col = "\u7a7a", DIM
+            elif _bs > _es:
+                _cmp, _cmp_col = "\u80dc", '#9ad0a0'
+            elif _bs < _es:
+                _cmp, _cmp_col = "\u900a", '#e08a8a'
+            else:
+                _cmp, _cmp_col = "\u5e73", GOLD
+            c.create_text(xx + 216, yy + 21, text=_cmp, fill=_cmp_col, anchor='e',
+                          font=(F, 10, 'bold'), tags=('bagp', rid))
             lvm = 1 + it['lv'] * 0.06
             parts = []
             if it['atk']:
