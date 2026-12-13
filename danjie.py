@@ -12,7 +12,7 @@ PILL_CAP = 300000
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.60'
+VER = 'V2.61'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -40,6 +40,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+                ("V2.61", "\u6062\u590d\u4e00\u952e\u9274\u5b9a\uff1b\u6279\u91cf\u9274\u5b9a\u540e\u53ea\u5f39\u51fa\u603b\u7ed3\uff0c\u6c47\u603b\u6570\u91cf\u3001\u6d88\u8017\u3001\u6700\u4f73\u88c5\u5907\u4e0e\u8bc4\u8bed\u5206\u5e03\uff1b\u9274\u5b9a\u7ed3\u679c\u548c\u603b\u7ed3\u5747\u4fdd\u7559\u786e\u5b9a\u6309\u94ae\u3002"),
                 ("V2.60", "\u65b0\u589e\u88c5\u5907\u8bc4\u5206\u8bc4\u8bed\u4e94\u6863\uff1b\u9274\u5b9a\u7ed3\u679c\u53bb\u6389\u786e\u5b9a\u6309\u94ae\u5e76\u81ea\u52a8\u5173\u95ed\uff1b\u8bc4\u5206\u8bc4\u8bed\u6309\u54c1\u8d28\u3001\u8bcd\u6761\u6570\u91cf\u3001\u8bcd\u6761\u9636\u6570\u3001\u57fa\u7840\u5c5e\u6027\u4e0e\u7279\u6b8a\u8bcd\u6761\u7efc\u5408\u8ba1\u7b97\u3002"),
                 ("V2.59", "\u4fee\u590d\u8bcd\u6761\u9636\u6570\u6309\u7f29\u653e\u540e\u6570\u503c\u8bef\u5224\u4e3a\u6ee1\u9636\uff1b\u8bcd\u6761\u9636\u6570\u8ba1\u5165\u88c5\u5907\u8bc4\u5206\uff1b\u9274\u5b9a\u53f0\u65b0\u589e\u9636\u6570\u8bf4\u660e\u3002"),
                 ("V2.58", "\u9274\u5b9a\u7ed3\u679c\u9010\u6761\u63ed\u6653\uff1b\u8bcd\u6761\u663e\u793a\u4e94\u9636\u7b49\u7ea7\u4e0e\u8be6\u7ec6\u6548\u679c\uff1b\u80cc\u5305\u5185\u4e0d\u53ef\u9274\u5b9a\uff0c\u4ec5\u9274\u5b9a\u53f0\u53ef\u9274\u5b9a\u3002"),
@@ -1461,6 +1462,8 @@ class Game:
         self.appr_result = None
         self.appr_reveal = 0
         self.appr_timer = None
+        self.appr_summary = None
+        self.appr_summary = None
         self.ddone = []
         self.bdn = []
         self.chat_msgs = []
@@ -3410,6 +3413,11 @@ class Game:
                            outline='#5a4824', tags=('appr',))
         c.create_text(sx + 4, y0 + 312, text="I-V " + "\u8bcd\u6761\u9636\u6570\uff0c\u9636\u6570\u8d8a\u9ad8\u52a0\u6210\u8d8a\u597d",
                       fill=DIM, anchor='w', font=(F, 8), tags=('appr',))
+        c.create_rectangle(sx - 2, y0 + 282, x0 + w0 - 10, y0 + 306, fill='#2e2412',
+                           outline='#a8863c', tags=('appr', 'apprall'))
+        c.create_text((sx + x0 + w0 - 10) / 2, y0 + 294, text="\u4e00\u952e\u9274\u5b9a",
+                      fill='#f0d890', anchor='center', font=(F, 10, 'bold'), tags=('appr', 'apprall'))
+        c.tag_bind('apprall', '<Button-1>', lambda e: self.appraise_all())
         if sel:
             kind, si = sel
             it = None
@@ -3463,8 +3471,38 @@ class Game:
         c.create_text(x0 + 4, y0 + 350, text="\u8bcd\u6761\u4e0e\u88c5\u5907\u8bcd\u6761\u540c\u540d\u4e0d\u91cd\u590d\uff1b\u5f3a\u5316\u7b49\u7ea7\u968f\u88c5\u5907\u7b49\u7ea7\u653e\u5927\u57fa\u7840\u5c5e\u6027\u3002", fill='#6e6a62', anchor='w', font=(F, 9), tags=('appr',))
         c.create_text(x0 + 4, y0 + 440, text="\u9274\u5b9a\u6309\u54c1\u8d28\u6d17\u51fa\u8bcd\u6761\uff0c\u8bcd\u6761\u503c\u968f\u56fe\u7ea7\u4e0e\u54c1\u8d28\u63d0\u5347",
                       fill='#6e6a62', anchor='w', font=(F, 9), tags=('appr',))
+        summary = getattr(self, 'appr_summary', None)
         ri = getattr(self, 'appr_result', None)
-        if ri is not None and 0 <= ri < len(self.bag):
+        if summary is not None:
+            mleft = x0 + 220
+            mright = x0 + w0 - 220
+            mcx = x0 + w0 / 2
+            best = summary.get('best')
+            c.create_rectangle(mleft, y0 + 150, mright, y0 + 350, fill='#14100c',
+                               outline='#a8863c', width=2, tags=('appr', 'apprres'))
+            c.create_text(mcx, y0 + 174, text="\u4e00\u952e\u9274\u5b9a\u603b\u7ed3", fill=GOLD, anchor='center',
+                          font=(F, 13, 'bold'), tags=('appr', 'apprres'))
+            c.create_text(mcx, y0 + 202, text="\u9274\u5b9a %d \u4ef6\u3000\u8017 %s \u4e39\u5143"
+                          % (summary['n'], fmtn(summary['cost'])), fill='#e0d8c4', anchor='center',
+                          font=(F, 10, 'bold'), tags=('appr', 'apprres'))
+            if best is not None:
+                best_txt = "\u6700\u4f73\uff1a%s\u00b7%s Lv%d\u3000\u8bc4\u5206 %s\u3000%s" % (
+                    QUAL[best['q']][0], EQUIP_N[best['slot']], best['lv'],
+                    fmtn(self.score(best)), self.eq_comment(best))
+            else:
+                best_txt = ''
+            c.create_text(mcx, y0 + 228, text=best_txt, fill='#e0d8c4', anchor='center',
+                          font=(F, 9), tags=('appr', 'apprres'))
+            order = ['\u4eba\u4e0a\u4eba', '\u592f\u4e2d\u592f', '\u5b9d\u4e2d\u5b9d', '\u5e73\u4e2d\u5e73', '\u51e1\u4e2d\u51e1']
+            parts = ["%s\u00d7%d" % (lab, summary['comments'][lab]) for lab in order if lab in summary['comments']]
+            c.create_text(mcx, y0 + 256, text="\u8bc4\u8bed\u5206\u5e03\uff1a" + '\u3000'.join(parts),
+                          fill='#9ad0a0', anchor='center', font=(F, 9), tags=('appr', 'apprres'))
+            c.create_rectangle(mcx - 70, y0 + 308, mcx + 70, y0 + 334, fill='#2e2412',
+                               outline='#a8863c', tags=('appr', 'apprres', 'approk'))
+            c.create_text(mcx, y0 + 321, text="\u786e\u5b9a", fill='#f0d890', anchor='center',
+                          font=(F, 10, 'bold'), tags=('appr', 'apprres', 'approk'))
+            c.tag_bind('approk', '<Button-1>', lambda e: self.appraise_result_close())
+        elif ri is not None and 0 <= ri < len(self.bag):
             rit = self.bag[ri]
             if rit.get('app', False) and self.appr_reveal > 0:
                 mleft = x0 + 220
@@ -3495,6 +3533,12 @@ class Game:
                                   text="%s %s +%s\u3000%s" % (ROMAN[gr - 1], an, tv, kdn),
                                   fill='#9ad0a0', anchor='center', font=(F, 9),
                                   tags=('appr', 'apprres'))
+                if self.appr_reveal >= len(af) + 1:
+                    c.create_rectangle(mcx - 70, y0 + 308, mcx + 70, y0 + 334, fill='#2e2412',
+                                       outline='#a8863c', tags=('appr', 'apprres', 'approk'))
+                    c.create_text(mcx, y0 + 321, text="\u786e\u5b9a", fill='#f0d890', anchor='center',
+                                  font=(F, 10, 'bold'), tags=('appr', 'apprres', 'approk'))
+                    c.tag_bind('approk', '<Button-1>', lambda e: self.appraise_result_close())
         c.tag_raise('appr')
 
 
@@ -4630,20 +4674,22 @@ class Game:
             it['afv'].append(tv)
         return got
 
-    def identify(self, i):
+    def identify(self, i, bulk=False):
         if i >= len(self.bag):
             return
         it = self.bag[i]
         if it.get('app', True):
-            self.say("\u8be5\u88c5\u5907\u5df2\u9274\u5b9a")
+            if not bulk:
+                self.say("\u8be5\u88c5\u5907\u5df2\u9274\u5b9a")
             return
         cost = self.app_cost(it)
         if self.yuan < cost:
-            self.say("\u9274\u5b9d\u9700 %d \u4e39\u5143\uff0c\u4e39\u5143\u4e0d\u8db3" % cost)
+            if not bulk:
+                self.say("\u9274\u5b9d\u9700 %d \u4e39\u5143\uff0c\u4e39\u5143\u4e0d\u8db3" % cost)
             return
         self.yuan -= cost
         it['app'] = True
-        self.appr_result = i
+        self.appr_result = None if bulk else i
         self.appr_reveal = 0
         self.ident_n += 1
         up = ''
@@ -4657,10 +4703,12 @@ class Game:
         got = self.roll_affix(it)
         if got:
             up += "\uff0c\u8bcd\u6761\uff1a" + "\u3001".join(got)
-        self.say("\u9274\u5b9a %s\u00b7%s\uff0c\u8017 %d \u4e39\u5143%s"
-                 % (QUAL[it['q']][0], EQUIP_N[it['slot']], cost, up))
+        if not bulk:
+            self.say("\u9274\u5b9a %s\u00b7%s\uff0c\u8017 %d \u4e39\u5143%s"
+                     % (QUAL[it['q']][0], EQUIP_N[it['slot']], cost, up))
         self.draw_bag()
-        self.schedule_appr_reveal()
+        if not bulk:
+            self.schedule_appr_reveal()
         if getattr(self, 'show_appr', False):
             self.draw_appraise()
 
@@ -4668,6 +4716,7 @@ class Game:
         self.cancel_appr_timer()
         self.appr_result = None
         self.appr_reveal = 0
+        self.appr_summary = None
         self.draw_appraise()
 
     def cancel_appr_timer(self):
@@ -4696,16 +4745,31 @@ class Game:
             self.draw_appraise()
             if self.appr_reveal <= n + 1:
                 self.schedule_appr_reveal()
-            else:
-                self.appr_timer = self.root.after(900, self.appraise_result_close)
 
     def appraise_all(self):
         n = 0
+        spent = 0
+        best = None
+        comments = {}
         for i, it in enumerate(self.bag[:]):
-            if not it.get('app', True) and self.yuan >= self.app_cost(it):
-                self.identify(i)
-                n += 1
-        self.say("\u4e00\u952e\u9274\u5b9a\u5b8c\u6210 %d \u4ef6" % n)
+            if it.get('app', True):
+                continue
+            cost = self.app_cost(it)
+            if self.yuan < cost:
+                continue
+            self.identify(i, True)
+            n += 1
+            spent += cost
+            lab = self.eq_comment(it)
+            comments[lab] = comments.get(lab, 0) + 1
+            if best is None or self.score(it) > self.score(best):
+                best = it
+        if n:
+            self.appr_summary = {'n': n, 'cost': spent, 'best': best, 'comments': comments}
+            self.say("\u4e00\u952e\u9274\u5b9a\u5b8c\u6210 %d \u4ef6" % n)
+        else:
+            self.appr_summary = None
+            self.say("\u6ca1\u6709\u53ef\u9274\u5b9a\u88c5\u5907\u6216\u4e39\u5143\u4e0d\u8db3")
         self.draw_appraise()
 
     def equip_from_bag(self, i):
