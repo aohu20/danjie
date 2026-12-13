@@ -12,7 +12,7 @@ PILL_CAP = 300000
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.53'
+VER = 'V2.54'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -40,7 +40,8 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
-                ("V2.53", "\u4fee\u6b63\u6563\u4fee\u51fb\u6740\u5f52\u5c5e\u4e0e\u590d\u6d3b\uff1b\u65b0\u589e\u4e39\u836f\u4e22\u5f03\uff1b\u4e39\u836f\u4e0a\u965030\u4e07\u3001\u88c5\u5907\u4e0a\u9650100\u53ef\u6ed1\u52a8\uff1b\u5408\u6210\u786e\u8ba4\u8b66\u544a\u3001\u4e00\u952e\u5408\u6210\u3001\u54c1\u8d28\u8bcd\u6761\u4e0a\u9650\u4e0e\u968f\u673a\u8bcd\u6761\uff1b\u664b\u54c1\u5408\u6210\u4fdd\u7559\u8bcd\u6761\u548c\u9274\u5b9a\u72b6\u6001\uff1b\u672a\u9274\u5b9a\u88c5\u5907\u663e\u793a\u54c1\u8d28\u3002"),
+                ("V2.54", "\u9274\u5b9a\u53f0\u4e0e\u5408\u6210\u53f0\u88c5\u5907\u5217\u8868\u652f\u6301\u6eda\u8f6e\u6ed1\u52a8\uff1b\u4fee\u6b63\u65b0\u83b7\u5b9d\u5668\u521d\u59cb\u8bef\u663e\u5df2\u9274\u5b9a\uff1b\u88c5\u5907\u4e0a\u9650100\u4ef6\u3001\u4e39\u836f30\u4e07\u4e0a\u9650\u3002"),
+    ("V2.53", "\u4fee\u6b63\u6563\u4fee\u51fb\u6740\u5f52\u5c5e\u4e0e\u590d\u6d3b\uff1b\u65b0\u589e\u4e39\u836f\u4e22\u5f03\uff1b\u4e39\u836f\u4e0a\u965030\u4e07\u3001\u88c5\u5907\u4e0a\u9650100\u53ef\u6ed1\u52a8\uff1b\u5408\u6210\u786e\u8ba4\u8b66\u544a\u3001\u4e00\u952e\u5408\u6210\u3001\u54c1\u8d28\u8bcd\u6761\u4e0a\u9650\u4e0e\u968f\u673a\u8bcd\u6761\uff1b\u664b\u54c1\u5408\u6210\u4fdd\u7559\u8bcd\u6761\u548c\u9274\u5b9a\u72b6\u6001\uff1b\u672a\u9274\u5b9a\u88c5\u5907\u663e\u793a\u54c1\u8d28\u3002"),
     ("V2.52", "\u4fee\u590d\u6563\u4fee\u8df3\u8fc7\u6b7b\u4ea1\u4fdd\u62a4\u9501\u5b9a\u4e39\u836f\u3001\u602a\u7269\u4e0d\u518d\u9501\u5b9a\u8fc7\u671f\u5728\u7ebf\u540c\u4fee\uff1b\u4fee\u6b63\u5408\u6210\u9762\u677f\u9ad8\u80cc\u5305\u884c\u6570\u4e0e\u6309\u94ae\u91cd\u53e0\uff1b\u80cc\u5305\u65b0\u589e\u88c5\u5907\u8bc4\u5206\u6392\u5e8f\u3002"),
     ("V2.51", "\u4fee\u590d\u602a\u7269\u8de8\u56fe\u9501\u5b9a\u5176\u4ed6\u540c\u4fee\u4e14\u672a\u5bf9\u540c\u4fee\u51fa\u624b\uff1b\u9274\u5b9a\u53f0\u80cc\u5305\u6587\u6848\u6539\u4e3a\u5168\u90e8\u663e\u793a\u5e76\u8865\u5145\u88c5\u5907\u8bc4\u5206\uff1b\u6d1e\u5929\u9762\u677f\u7eb3\u5165 --dg \u771f\u673a\u622a\u56fe\u6821\u9a8c\u3002"),
     ("V2.50", "\u4fee\u590d\u6d1e\u5929\u56db\u5c42\u6df7\u5143\u795e\u4e39\u672a\u6ce8\u518c\u5bfc\u81f4\u6389\u843d\u5f02\u5e38\uff1b\u5408\u6210\u9009\u62e9\u663e\u793a\u5168\u90e8\u80cc\u5305\uff1b\u5f3a\u5316\u4e0a\u9650\u6587\u6848\u4e0e100\u7ea7\u540c\u6b65\uff1b\u65b0\u589e\u4e39\u836f\u56fe\u9274\u9762\u677f\u3002"),
@@ -1441,6 +1442,8 @@ class Game:
         self.show_synth = False
         self.synth_sel = []
         self.synth_confirm = None
+        self.appr_off = 0
+        self.synth_off = 0
         self.ddone = []
         self.bdn = []
         self.chat_msgs = []
@@ -3350,8 +3353,15 @@ class Game:
         if not self.bag:
             c.create_text(x0 + 180, by + 4, text="\u80cc\u5305\u7a7a\u7a7a\uff0c\u5148\u53bb\u6253\u5b9d", fill='#6a6458',
                           anchor='w', font=(F, 10), tags=('appr',))
-        for i, it in enumerate(self.bag):
-            yy = by + 18 + i * 18
+        _avis = 10
+        _aoff = max(0, min(max(0, len(self.bag) - _avis), getattr(self, 'appr_off', 0)))
+        self.appr_off = _aoff
+        for _avi in range(_avis):
+            i = _aoff + _avi
+            if i >= len(self.bag):
+                continue
+            it = self.bag[i]
+            yy = by + 18 + _avi * 18
             done = it.get('app', True)
             col = QUAL[it['q']][1]
             rid = 'abg%d' % i
@@ -3461,10 +3471,14 @@ class Game:
         c.create_text(x0 + w0, y0 - 18, text="\u9009\u62e9\u4e24\u4ef6\u5df2\u9274\u5b9a\u88c5\u5907\uff0c\u4ec5\u767e\u5de5\u574a\u53ef\u7528",
                       fill=DIM, anchor='e', font=(F, 10), tags=('sysp',))
         rows = [(i, it) for i, it in enumerate(self.bag) if it.get('app', True)]
+        _svis = 12
+        _soff = max(0, min(max(0, len(rows) - _svis), getattr(self, 'synth_off', 0)))
+        self.synth_off = _soff
+        srows = rows[_soff:_soff + _svis]
         if not rows:
             c.create_text(x0 + 20, y0 + 60, text="\u80cc\u5305\u6682\u65e0\u5df2\u9274\u5b9a\u88c5\u5907",
                           fill='#6a6458', anchor='w', font=(F, 11), tags=('sysp',))
-        for ridx, (i, it) in enumerate(rows):
+        for ridx, (i, it) in enumerate(srows):
             yy = y0 + 24 + ridx * 28
             sel = i in self.synth_sel
             rid = 'sy%d' % i
@@ -4097,10 +4111,10 @@ class Game:
         m = (1 + it['lv'] * 0.06) * (1 + self.set_bonus())
         return int((it['atk'] * 9 + it['df'] * 7 + it['hp'] * 0.45) * m)
 
-    def make_eq(self, q, tier, slot):
+    def make_eq(self, q, tier, slot, identified=False):
         mult = QUAL[q][2] * (1 + tier * 0.55)
         it = {'slot': slot, 'q': q, 'lv': 0, 'atk': 0, 'df': 0, 'hp': 0,
-              'crit': 0.0, 'drain': 0.0, 'dmg': 0.0, 'app': True, 'af': []}
+              'crit': 0.0, 'drain': 0.0, 'dmg': 0.0, 'app': bool(identified), 'af': []}
         if slot == 0:
             it['atk'] = max(1, int(4 * mult))
         elif slot == 1:
@@ -4362,6 +4376,18 @@ class Game:
         if self.bag_open and not hasattr(self, 'st'):
             self.st = self.stats()
         self.draw_bag()
+
+    def appr_scroll(self, dv):
+        vis = 10
+        self.appr_off = max(0, min(max(0, len(self.bag) - vis), getattr(self, 'appr_off', 0) + int(dv)))
+        if self.show_appr:
+            self.draw_appraise()
+
+    def synth_scroll(self, dv):
+        vis = 12
+        self.synth_off = max(0, min(max(0, len(self.bag) - vis), getattr(self, 'synth_off', 0) + int(dv)))
+        if self.show_synth:
+            self.draw_synth()
 
     def bag_scroll(self, dv):
         self.bag_off = max(0, min(max(0, len(self.bag) - 12), getattr(self, 'bag_off', 0) + int(dv)))
@@ -5926,6 +5952,8 @@ class Game:
         self.show_synth = False
         self.synth_sel = []
         self.synth_confirm = None
+        self.appr_off = 0
+        self.synth_off = 0
         self.show_task = False
         self.show_char = False
         for tg in ('mapi', 'seap', 'bagp', 'eqp', 'appp', 'taskp', 'charp', 'setp', 'keyp', 'sysp'):
@@ -6449,6 +6477,10 @@ class Game:
     def wheel(self, dv):
         if getattr(self, 'bag_open', False):
             self.bag_scroll(dv)
+        elif getattr(self, 'show_appr', False):
+            self.appr_scroll(dv)
+        elif getattr(self, 'show_synth', False):
+            self.synth_scroll(dv)
         elif getattr(self, 'scene', '') == 'log':
             self.log_scroll(dv)
         elif getattr(self, 'show_season', False):
@@ -6744,7 +6776,7 @@ class Game:
             if self.eq_shot and self.frame == 320:
                 for i, q in enumerate([2, 2, 1, 3, 4, 2]):
                     if self.equip[i] is None:
-                        self.equip[i] = self.make_eq(q, 1, i)
+                        self.equip[i] = self.make_eq(q, 1, i, True)
                 self.yuan = 40
                 self.st = self.stats()
             if self.eq_shot and self.frame == 330:
@@ -7591,7 +7623,7 @@ class Game:
             self.sea_lot = getattr(self, 'sea_lot', 0) + 1
         elif kind == 'eq':
             q = random.choices([0, 1, 2, 3, 4, 5, 6], weights=[35, 28, 18, 10, 5, 3, 1])[0]
-            it = self.make_eq(q, self.mtier(), random.randrange(6))
+            it = self.make_eq(q, self.mtier(), random.randrange(6), True)
             self.to_bag(it)
             res = "%s\u00b7%s" % (QUAL[q][0], EQUIP_N[it['slot']])
         else:
