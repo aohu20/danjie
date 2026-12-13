@@ -12,7 +12,7 @@ PILL_CAP = 300000
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.64'
+VER = 'V2.65'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -40,6 +40,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+                ("V2.65", "\u4fee\u590d\u4e00\u952e\u5378\u4e0b\u3001\u4e00\u952e\u7a7f\u642d\u4e0e\u62fe\u53d6\u6362\u88c5\u540e\u9274\u5b9a\u3001\u5408\u6210\u9762\u677f\u65e7\u9009\u62e9\u672a\u6e05\u7a7a\uff1b\u88c5\u5907\u9762\u677f\u663e\u793a\u540c\u54c1\u8d28\u5957\u88c5\u4ef6\u6570\u3001\u5f53\u524d\u52a0\u6210\u4e0e\u4e0b\u4e00\u6863\u8fdb\u5ea6\uff1b\u9762\u677f\u72b6\u6001\u968f\u88c5\u5907\u53d8\u5316\u7edf\u4e00\u91cd\u7f6e\u5237\u65b0\u3002"),
                 ("V2.64", "\u4fee\u590d\u7a7f\u6234\u3001\u5206\u89e3\u3001\u9500\u6bc1\u3001\u5408\u6210\u4e0e\u81ea\u52a8\u7a7f\u6234\u540e\u9762\u677f\u65e7\u7d22\u5f15\u548c\u5c5e\u6027\u672a\u5237\u65b0\uff1b\u8bc4\u5206\u7f13\u5b58\u5957\u88c5\u52a0\u6210\u51cf\u5c11\u91cd\u590d\u8ba1\u7b97\uff1b\u65b0\u589e\u8bc4\u5206\u6784\u6210\u4e0e\u540c\u90e8\u4f4d\u8bc4\u5206\u5dee\uff0cHTML \u540c\u6b65\u5957\u88c5\u8bc4\u5206\u4e0e\u5408\u6210\u6570\u503c\u3002"),
                 ("V2.63", "\u4fee\u590d\u80cc\u5305\u6392\u5e8f\u540e\u9274\u5b9a\u7ed3\u679c\u4e0e\u5408\u6210\u9009\u62e9\u4ecd\u5f15\u7528\u65e7\u7d22\u5f15\uff1b\u5408\u6210\u6750\u6599\u7d22\u5f15\u6309\u5347\u5e8f\u79fb\u9664\uff0c\u907f\u514d\u8bef\u5220\uff1b\u80cc\u5305\u5df2\u9274\u5b9a\u88c5\u5907\u663e\u793a\u4e0e\u5f53\u524d\u7a7f\u6234\u5bf9\u6bd4\u7684\u80dc/\u900a/\u5e73/\u7a7a\u89d2\u6807\u3002"),
                 ("V2.62", "\u672a\u9274\u5b9a\u88c5\u5907\u53ea\u80fd\u664b\u54c1\u5408\u6210\uff0c\u5df2\u9274\u5b9a\u88c5\u5907\u53ea\u80fd\u8bcd\u6761\u5408\u6210\uff1b\u664b\u54c1\u7ed3\u679c\u6e05\u7a7a\u8bcd\u6761\uff0c\u8bcd\u6761\u5408\u6210\u4fdd\u7559\u5df2\u9274\u5b9a\u72b6\u6001\uff1b\u9274\u5b9a\u7ed3\u679c\u8bcd\u6761\u5355\u72ec\u6210\u6846\uff0c\u5e76\u6e05\u7406\u65e7\u5b58\u6863\u65e0\u6548\u8bcd\u6761\u9519\u4f4d\u3002"),
@@ -4909,10 +4910,22 @@ class Game:
                       font=(F, 15, 'bold'), tags=('eqp',))
         c.create_text(x0 + w - 18, y0 + 26, text="T / ESC \u5173\u95ed", fill=DIM, anchor='e',
                       font=(F, 10), tags=('eqp',))
+        _cnt = {}
+        for _it in self.equip:
+            if _it:
+                _cnt[_it['q']] = _cnt.get(_it['q'], 0) + 1
+        _sq = max(_cnt, key=lambda k: _cnt[k]) if _cnt else -1
+        _sn = _cnt.get(_sq, 0)
+        if _sn >= 2:
+            _set_txt = "%s x%d" % (QUAL[_sq][0], _sn)
+        elif _sn:
+            _set_txt = "%s x%d\u3000%s" % (QUAL[_sq][0], _sn, '\u540c2\u4ef6\u8fbe\u6210\u52a0\u6210')
+        else:
+            _set_txt = "\u65e0"
         c.create_text(x0 + 18, y0 + 54,
                       text="\u6218\u529b %s\u3000\u4e39\u5143 %s\u3000\u5957\u88c5 %s"
                            % (fmtn(self.power()), fmtn(self.yuan),
-                              ('+%d%%' % int(self.sb * 100)) if self.sb else "\u65e0"),
+                              ('+%d%%\u3000%s' % (int(self.sb * 100), _set_txt)) if self.sb else _set_txt),
                       fill='#d8c68a', anchor='w', font=(F, 11), tags=('eqp',))
         for i in range(6):
             it = self.equip[i]
@@ -4981,6 +4994,8 @@ class Game:
             self.st = self.stats()
             self.maxhp = self.st[2]
             self.hp = min(self.hp, self.maxhp)
+            self.reset_bag_panels()
+            self.refresh_bag_panels()
             self.save_game()
             self.toast("\u4e00\u952e\u5378\u4e0b", "\u5378\u4e0b %d \u4ef6" % n, "\u5df2\u56de\u5230\u80cc\u5305")
             self.say("\u4e00\u952e\u5378\u4e0b\uff1a%d \u4ef6\u88c5\u5907\u56de\u5230\u80cc\u5305" % n)
@@ -5015,6 +5030,8 @@ class Game:
             self.st = self.stats()
             self.maxhp = self.st[2]
             self.hp = min(self.hp, self.maxhp)
+            self.reset_bag_panels()
+            self.refresh_bag_panels()
             self.save_game()
             self.toast("\u4e00\u952e\u7a7f\u642d", "\u66f4\u6362 %d \u4ef6" % n, "\u6309\u54c1\u8d28\u4e0e\u8bcd\u6761\u62e9\u4f18")
             self.say("\u4e00\u952e\u7a7f\u642d\uff1a\u66f4\u6362 %d \u4ef6" % n)
@@ -5613,6 +5630,8 @@ class Game:
                 self.st = self.stats()
                 self.maxhp = self.st[2]
                 self.hp = min(self.hp, self.maxhp)
+                self.reset_bag_panels()
+                self.refresh_bag_panels()
             else:
                 self.to_bag(eq)
 
