@@ -12,7 +12,7 @@ PILL_CAP = 300000
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.55'
+VER = 'V2.56'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -40,7 +40,8 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
-                ("V2.55", "\u4e00\u952e\u5408\u6210\u5faa\u73af\u5904\u7406\u53ef\u5408\u6210\u7684\u540c\u90e8\u4f4d\u5df2\u9274\u5b9a\u88c5\u5907\uff1b\u664b\u54c1\u5408\u6210\u7ed3\u679c\u6539\u4e3a\u672a\u9274\u5b9a\uff1b\u88c5\u5907\u9762\u677f\u65b0\u589e\u4e00\u952e\u7a7f\u642d\uff0c\u6309\u54c1\u8d28\u3001\u8bcd\u6761\u4e0e\u8bc4\u5206\u62e9\u4f18\u3002"),
+                ("V2.56", "\u4fee\u590d\u7a7f\u6234\u4e0e\u4e00\u952e\u7a7f\u642d\u540e\u8840\u91cf\u672a\u6309\u65b0\u88c5\u5907\u4e0a\u9650\u91cd\u7f6e\uff1b\u65b0\u589e\u4e00\u952e\u5378\u4e0b\uff1b\u79fb\u9664\u4e00\u952e\u9274\u5b9a\uff0c\u5355\u4ef6\u9274\u5b9a\u6539\u4e3a\u4e13\u5c5e\u786e\u8ba4\u6846\u3002"),
+    ("V2.55", "\u4e00\u952e\u5408\u6210\u5faa\u73af\u5904\u7406\u53ef\u5408\u6210\u7684\u540c\u90e8\u4f4d\u5df2\u9274\u5b9a\u88c5\u5907\uff1b\u664b\u54c1\u5408\u6210\u7ed3\u679c\u6539\u4e3a\u672a\u9274\u5b9a\uff1b\u88c5\u5907\u9762\u677f\u65b0\u589e\u4e00\u952e\u7a7f\u642d\uff0c\u6309\u54c1\u8d28\u3001\u8bcd\u6761\u4e0e\u8bc4\u5206\u62e9\u4f18\u3002"),
     ("V2.54", "\u9274\u5b9a\u53f0\u4e0e\u5408\u6210\u53f0\u88c5\u5907\u5217\u8868\u652f\u6301\u6eda\u8f6e\u6ed1\u52a8\uff1b\u4fee\u6b63\u65b0\u83b7\u5b9d\u5668\u521d\u59cb\u8bef\u663e\u5df2\u9274\u5b9a\uff1b\u88c5\u5907\u4e0a\u9650100\u4ef6\u3001\u4e39\u836f30\u4e07\u4e0a\u9650\u3002"),
     ("V2.53", "\u4fee\u6b63\u6563\u4fee\u51fb\u6740\u5f52\u5c5e\u4e0e\u590d\u6d3b\uff1b\u65b0\u589e\u4e39\u836f\u4e22\u5f03\uff1b\u4e39\u836f\u4e0a\u965030\u4e07\u3001\u88c5\u5907\u4e0a\u9650100\u53ef\u6ed1\u52a8\uff1b\u5408\u6210\u786e\u8ba4\u8b66\u544a\u3001\u4e00\u952e\u5408\u6210\u3001\u54c1\u8d28\u8bcd\u6761\u4e0a\u9650\u4e0e\u968f\u673a\u8bcd\u6761\uff1b\u664b\u54c1\u5408\u6210\u4fdd\u7559\u8bcd\u6761\u548c\u9274\u5b9a\u72b6\u6001\uff1b\u672a\u9274\u5b9a\u88c5\u5907\u663e\u793a\u54c1\u8d28\u3002"),
     ("V2.52", "\u4fee\u590d\u6563\u4fee\u8df3\u8fc7\u6b7b\u4ea1\u4fdd\u62a4\u9501\u5b9a\u4e39\u836f\u3001\u602a\u7269\u4e0d\u518d\u9501\u5b9a\u8fc7\u671f\u5728\u7ebf\u540c\u4fee\uff1b\u4fee\u6b63\u5408\u6210\u9762\u677f\u9ad8\u80cc\u5305\u884c\u6570\u4e0e\u6309\u94ae\u91cd\u53e0\uff1b\u80cc\u5305\u65b0\u589e\u88c5\u5907\u8bc4\u5206\u6392\u5e8f\u3002"),
@@ -1445,6 +1446,7 @@ class Game:
         self.synth_confirm = None
         self.appr_off = 0
         self.synth_off = 0
+        self.appr_confirm = None
         self.ddone = []
         self.bdn = []
         self.chat_msgs = []
@@ -3387,7 +3389,7 @@ class Game:
                                outline='#a8863c', tags=('appr', rid2))
             c.create_text(x0 + 533, yy, text="\u9274 \u5b9a", fill='#f0d890', font=(F, 9, 'bold'),
                           tags=('appr', rid2))
-            c.tag_bind(rid2, '<Button-1>', lambda e, k=i: self.identify(k))
+            c.tag_bind(rid2, '<Button-1>', lambda e, k=i: self.appraise_warn(k))
         sel = getattr(self, 'appr_sel', None)
         sx = x0 + 590
         c.create_rectangle(sx - 8, y0 - 4, x0 + w0, y0 + 330, fill='#0a0906',
@@ -3440,13 +3442,32 @@ class Game:
             c.create_text(sx + 4, y0 + 36, text="\u8bcd\u6761\u5206\u653b\u51fb\u3001\u9632\u5fa1\u3001\u6c14\u8840\u3001\u66b4\u51fb\u3001\u5438\u8840\u3001\u4f24\u5bb3\u516d\u7c7b",
                           fill='#6e6a62', anchor='w', font=(F, 8), tags=('appr',))
         c.create_text(x0 + 4, y0 + 350, text="\u8bcd\u6761\u4e0e\u88c5\u5907\u8bcd\u6761\u540c\u540d\u4e0d\u91cd\u590d\uff1b\u5f3a\u5316\u7b49\u7ea7\u968f\u88c5\u5907\u7b49\u7ea7\u653e\u5927\u57fa\u7840\u5c5e\u6027\u3002", fill='#6e6a62', anchor='w', font=(F, 9), tags=('appr',))
-        c.create_rectangle(x0 + 700, y0 + 398, x0 + 900, y0 + 428, fill='#2e2412',
-                           outline='#a8863c', tags=('appr', 'abtn'))
-        c.create_text(x0 + 800, y0 + 413, text="\u4e00\u952e\u9274\u5b9a\u5168\u90e8", fill='#f0d890',
-                      font=(F, 11, 'bold'), tags=('appr', 'abtn'))
-        c.tag_bind('abtn', '<Button-1>', lambda e: self.appraise_all())
         c.create_text(x0 + 4, y0 + 440, text="\u9274\u5b9a\u6309\u54c1\u8d28\u6d17\u51fa\u8bcd\u6761\uff0c\u8bcd\u6761\u503c\u968f\u56fe\u7ea7\u4e0e\u54c1\u8d28\u63d0\u5347",
                       fill='#6e6a62', anchor='w', font=(F, 9), tags=('appr',))
+        ci = getattr(self, 'appr_confirm', None)
+        if ci is not None and 0 <= ci < len(self.bag):
+            mit = self.bag[ci]
+            if not mit.get('app', False):
+                mcost = self.app_cost(mit)
+                c.create_rectangle(x0 + 220, y0 + 168, x0 + w0 - 220, y0 + 312, fill='#14100c',
+                                   outline='#a8863c', width=2, tags=('appr', 'apprmodal'))
+                c.create_text(x0 + w0 / 2, y0 + 192, text="\u9274\u5b9a\u786e\u8ba4", fill=GOLD, anchor='center',
+                              font=(F, 13, 'bold'), tags=('appr', 'apprmodal'))
+                c.create_text(x0 + w0 / 2, y0 + 222, text="%s\xb7%s Lv%d" % (QUAL[mit['q']][0],
+                              EQUIP_N[mit['slot']], mit['lv']), fill=QUAL[mit['q']][1],
+                              anchor='center', font=(F, 11, 'bold'), tags=('appr', 'apprmodal'))
+                c.create_text(x0 + w0 / 2, y0 + 250, text="\u9274\u5b9a\u6d88\u8017 %d \u4e39\u5143" % mcost, fill='#c8b478',
+                              anchor='center', font=(F, 10), tags=('appr', 'apprmodal'))
+                c.create_rectangle(x0 + 330, y0 + 276, x0 + 470, y0 + 304, fill='#2e2412',
+                                   outline='#a8863c', tags=('appr', 'approk'))
+                c.create_text(x0 + 400, y0 + 290, text="\u786e\u8ba4\u9274\u5b9a", fill='#f0d890', font=(F, 10, 'bold'),
+                              tags=('appr', 'approk'))
+                c.create_rectangle(x0 + 610, y0 + 276, x0 + 750, y0 + 304, fill='#221c16',
+                                   outline='#6a5230', tags=('appr', 'apprcancel'))
+                c.create_text(x0 + 680, y0 + 290, text="\u53d6\u6d88", fill='#d8c68a', font=(F, 10, 'bold'),
+                              tags=('appr', 'apprcancel'))
+                c.tag_bind('approk', '<Button-1>', lambda e: self.appraise_confirm_action())
+                c.tag_bind('apprcancel', '<Button-1>', lambda e: self.appraise_cancel())
         c.tag_raise('appr')
 
 
@@ -4577,6 +4598,22 @@ class Game:
         if getattr(self, 'show_appr', False):
             self.draw_appraise()
 
+    def appraise_warn(self, i):
+        if i >= len(self.bag) or self.bag[i].get('app', False):
+            return
+        self.appr_confirm = i
+        self.draw_appraise()
+
+    def appraise_confirm_action(self):
+        i = self.appr_confirm
+        self.appr_confirm = None
+        if i is not None:
+            self.identify(i)
+
+    def appraise_cancel(self):
+        self.appr_confirm = None
+        self.draw_appraise()
+
     def appraise_all(self):
         n = 0
         for i, it in enumerate(self.bag[:]):
@@ -4599,6 +4636,8 @@ class Game:
             self.bag.append(old)
         self.say("\u4f69\u6234 %s\u00b7%s +%d" % (QUAL[it['q']][0], EQUIP_N[it['slot']], it['lv']))
         self.st = self.stats()
+        self.maxhp = self.st[2]
+        self.hp = min(self.hp, self.maxhp)
         self.draw_bag()
 
     def toggle_eq(self):
@@ -4662,6 +4701,11 @@ class Game:
                           fill=DIM, anchor='e', font=(F, 9), tags=('eqp', rid))
         c.create_text(x0 + 18, y0 + h - 18, text="\u70b9\u51fb\u88c5\u5907\u884c\u5f3a\u5316\uff08+15 \u4e0a\u9650\uff0c\u6bcf\u7ea7 +6% \u5c5e\u6027\uff09",
                       fill='#6e6a62', anchor='w', font=(F, 10), tags=('eqp',))
+        c.create_rectangle(x0 + w - 396, y0 + h - 40, x0 + w - 284, y0 + h - 8,
+                           fill='#2a2016', outline='#6a5230', tags=('eqp', 'eqclear'))
+        c.create_text(x0 + w - 340, y0 + h - 24, text="\u4e00\u952e\u5378\u4e0b", fill='#e8d08a',
+                      font=(F, 10, 'bold'), tags=('eqp', 'eqclear'))
+        c.tag_bind('eqclear', '<Button-1>', lambda e: self.unequip_all())
         c.create_rectangle(x0 + w - 264, y0 + h - 40, x0 + w - 148, y0 + h - 8,
                            fill='#2a2016', outline='#6a5230', tags=('eqp', 'eqwear'))
         c.create_text(x0 + w - 206, y0 + h - 24, text="\u4e00\u952e\u7a7f\u642d", fill='#e8d08a',
@@ -4673,6 +4717,27 @@ class Game:
                       font=(F, 10, 'bold'), tags=('eqp', 'eqall'))
         c.tag_bind('eqall', '<Button-1>', lambda e: self.enh_all())
         c.tag_raise('eqp')
+
+    def unequip_all(self):
+        n = 0
+        for i, it in enumerate(self.equip):
+            if not it:
+                continue
+            if len(self.bag) >= BAG_CAP:
+                self.say("\u80cc\u5305\u5df2\u6ee1\uff0c\u65e0\u6cd5\u7ee7\u7eed\u5378\u4e0b\u88c5\u5907")
+                break
+            self.bag.append(it)
+            self.equip[i] = None
+            n += 1
+        if n:
+            self.st = self.stats()
+            self.maxhp = self.st[2]
+            self.hp = min(self.hp, self.maxhp)
+            self.save_game()
+            self.toast("\u4e00\u952e\u5378\u4e0b", "\u5378\u4e0b %d \u4ef6" % n, "\u5df2\u56de\u5230\u80cc\u5305")
+            self.say("\u4e00\u952e\u5378\u4e0b\uff1a%d \u4ef6\u88c5\u5907\u56de\u5230\u80cc\u5305" % n)
+        self.draw_eq()
+        self.draw_bag()
 
     def auto_equip(self):
         n = 0
@@ -4700,6 +4765,8 @@ class Game:
                 n += 1
         if n:
             self.st = self.stats()
+            self.maxhp = self.st[2]
+            self.hp = min(self.hp, self.maxhp)
             self.save_game()
             self.toast("\u4e00\u952e\u7a7f\u642d", "\u66f4\u6362 %d \u4ef6" % n, "\u6309\u54c1\u8d28\u4e0e\u8bcd\u6761\u62e9\u4f18")
             self.say("\u4e00\u952e\u7a7f\u642d\uff1a\u66f4\u6362 %d \u4ef6" % n)
@@ -6001,6 +6068,7 @@ class Game:
         self.synth_confirm = None
         self.appr_off = 0
         self.synth_off = 0
+        self.appr_confirm = None
         self.show_task = False
         self.show_char = False
         for tg in ('mapi', 'seap', 'bagp', 'eqp', 'appp', 'taskp', 'charp', 'setp', 'keyp', 'sysp'):
@@ -6765,8 +6833,7 @@ class Game:
                 for it in self.bag:
                     it['app'] = False
                 self.yuan = 8000
-                for k in (0, 1):
-                    self.identify(k)
+                self.appr_confirm = 0
             if self.appr_shot and self.frame == 70:
                 self.toggle_appraise()
             if self.appr_shot and self.frame >= 120:
