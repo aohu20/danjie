@@ -12,7 +12,7 @@ PILL_CAP = 300000
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.57'
+VER = 'V2.58'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -40,6 +40,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+                ("V2.58", "\u9274\u5b9a\u7ed3\u679c\u9010\u6761\u63ed\u6653\uff1b\u8bcd\u6761\u663e\u793a\u4e94\u9636\u7b49\u7ea7\u4e0e\u8be6\u7ec6\u6548\u679c\uff1b\u80cc\u5305\u5185\u4e0d\u53ef\u9274\u5b9a\uff0c\u4ec5\u9274\u5b9a\u53f0\u53ef\u9274\u5b9a\u3002"),
                 ("V2.57", "\u79fb\u9664\u9274\u5b9a\u524d\u786e\u8ba4\u73af\u8282\uff1b\u9274\u5b9a\u5b8c\u6210\u540e\u5f39\u51fa\u7ed3\u679c\u6846\u5c55\u793a\u54c1\u8d28\u4e0e\u8bcd\u6761\uff1b\u4fee\u6b63\u5f39\u7a97\u6309\u94ae\u5e03\u5c40\u3002"),
                 ("V2.56", "\u4fee\u590d\u7a7f\u6234\u4e0e\u4e00\u952e\u7a7f\u642d\u540e\u8840\u91cf\u672a\u6309\u65b0\u88c5\u5907\u4e0a\u9650\u91cd\u7f6e\uff1b\u65b0\u589e\u4e00\u952e\u5378\u4e0b\uff1b\u79fb\u9664\u4e00\u952e\u9274\u5b9a\uff0c\u5355\u4ef6\u9274\u5b9a\u6539\u4e3a\u4e13\u5c5e\u786e\u8ba4\u6846\u3002"),
     ("V2.55", "\u4e00\u952e\u5408\u6210\u5faa\u73af\u5904\u7406\u53ef\u5408\u6210\u7684\u540c\u90e8\u4f4d\u5df2\u9274\u5b9a\u88c5\u5907\uff1b\u664b\u54c1\u5408\u6210\u7ed3\u679c\u6539\u4e3a\u672a\u9274\u5b9a\uff1b\u88c5\u5907\u9762\u677f\u65b0\u589e\u4e00\u952e\u7a7f\u642d\uff0c\u6309\u54c1\u8d28\u3001\u8bcd\u6761\u4e0e\u8bc4\u5206\u62e9\u4f18\u3002"),
@@ -270,9 +271,17 @@ def clean_eq(it):
         it[k] = max(0, round(float(it.get(k, 0)), 3))
     it['app'] = bool(it.get('app', True))
     it['af'] = [x for x in it.get('af') or [] if isinstance(x, str)][:5]
+    it['afg'] = [max(1, min(5, int(x))) for x in it.get('afg') or []][:5]
+    it['afv'] = [str(x)[:40] for x in it.get('afv') or []][:5]
+    while len(it['afg']) < len(it['af']):
+        it['afg'].append(1)
+    while len(it['afv']) < len(it['af']):
+        it['afv'].append('')
     return it
 def affix_cap(q):
     return 2 + max(0, int(q))
+
+ROMAN = ['I', 'II', 'III', 'IV', 'V']
 
 MAPS = [
     {'name': "\u9752\u4e91\u5c71", 'req': 0, 'bg': '#20261f', 'grid': '#1c231b', 'dec': '#28312a',
@@ -1448,6 +1457,8 @@ class Game:
         self.appr_off = 0
         self.synth_off = 0
         self.appr_result = None
+        self.appr_reveal = 0
+        self.appr_timer = None
         self.ddone = []
         self.bdn = []
         self.chat_msgs = []
@@ -3424,12 +3435,16 @@ class Game:
                 for k2, an in enumerate(af[:6]):
                     yy = y0 + 102 + k2 * 34
                     kd = AFFIX_NAME.get(an, 'atk')
+                    ag = it.get('afg') or []
+                    av = it.get('afv') or []
+                    gr = ag[k2] if k2 < len(ag) else 1
+                    tv = av[k2] if k2 < len(av) else ''
                     rid = 'aaf%d' % k2
                     c.create_rectangle(sx - 2, yy - 12, x0 + w0 - 6, yy + 18, fill='#15110c',
                                        outline='', tags=('appr', rid))
-                    c.create_text(sx + 4, yy, text=an, fill='#9ad0a0', anchor='w',
-                                  font=(F, 9, 'bold'), tags=('appr', rid))
-                    c.create_text(sx + 70, yy, text="%s\u7c7b" % AFFIX_KD.get(kd, "\u653b\u51fb"),
+                    c.create_text(sx + 4, yy, text="%s %s +%s" % (ROMAN[gr - 1], an, tv),
+                                  fill='#9ad0a0', anchor='w', font=(F, 9, 'bold'), tags=('appr', rid))
+                    c.create_text(sx + 150, yy, text="%s\u7c7b" % AFFIX_KD.get(kd, "\u653b\u51fb"),
                                   fill='#c8b478', anchor='w', font=(F, 8), tags=('appr', rid))
                     c.create_text(sx + 4, yy + 13, text=AFFIX_DESC.get(kd, "")[:34],
                                   fill='#8f8a7e', anchor='w', font=(F, 8), tags=('appr', rid))
@@ -3448,28 +3463,43 @@ class Game:
         ri = getattr(self, 'appr_result', None)
         if ri is not None and 0 <= ri < len(self.bag):
             rit = self.bag[ri]
-            if rit.get('app', False):
+            if rit.get('app', False) and self.appr_reveal > 0:
                 mleft = x0 + 220
                 mright = x0 + w0 - 220
                 mcx = x0 + w0 / 2
-                af = "\u00b7".join(rit.get('af') or []) or "\u65e0\u8bcd\u6761"
+                af = rit.get('af') or []
+                afg = rit.get('afg') or [1] * len(af)
+                afv = rit.get('afv') or [''] * len(af)
+                show = min(len(af), max(0, self.appr_reveal - 1))
                 c.create_rectangle(mleft, y0 + 150, mright, y0 + 350, fill='#14100c',
                                    outline='#a8863c', width=2, tags=('appr', 'apprres'))
                 c.create_text(mcx, y0 + 174, text="\u9274\u5b9a\u7ed3\u679c", fill=GOLD, anchor='center',
                               font=(F, 13, 'bold'), tags=('appr', 'apprres'))
-                c.create_text(mcx, y0 + 202, text="%s\xb7%s Lv%d" % (QUAL[rit['q']][0],
+                c.create_text(mcx, y0 + 202, text="%s\u00b7%s Lv%d" % (QUAL[rit['q']][0],
                               EQUIP_N[rit['slot']], rit['lv']), fill=QUAL[rit['q']][1],
                               anchor='center', font=(F, 11, 'bold'), tags=('appr', 'apprres'))
                 c.create_text(mcx, y0 + 228, text="\u653b %d\u3000\u9632 %d\u3000\u8840 %s" % (rit['atk'], rit['df'],
                               fmtn(rit['hp'])), fill='#e0d8c4', anchor='center', font=(F, 9),
                               tags=('appr', 'apprres'))
-                c.create_text(mcx, y0 + 254, text=af[:30], fill='#9ad0a0', anchor='center',
-                              font=(F, 9), tags=('appr', 'apprres'))
-                c.create_rectangle(mcx - 75, y0 + 302, mcx + 75, y0 + 330, fill='#2e2412',
-                                   outline='#a8863c', tags=('appr', 'resok'))
-                c.create_text(mcx, y0 + 316, text="\u786e\u5b9a", fill='#f0d890', font=(F, 10, 'bold'),
-                              tags=('appr', 'resok'))
-                c.tag_bind('resok', '<Button-1>', lambda e: self.appraise_result_close())
+                if not af:
+                    c.create_text(mcx, y0 + 266, text="\u65e0\u8bcd\u6761", fill='#9ad0a0', anchor='center',
+                                  font=(F, 9), tags=('appr', 'apprres'))
+                for k2 in range(show):
+                    an = af[k2]
+                    gr = afg[k2] if k2 < len(afg) else 1
+                    tv = afv[k2] if k2 < len(afv) else ''
+                    kd = AFFIX_NAME.get(an, 'atk')
+                    kdn = AFFIX_KD.get(kd, "\u653b\u51fb")
+                    c.create_text(mcx, y0 + 256 + k2 * 22,
+                                  text="%s %s +%s\u3000%s" % (ROMAN[gr - 1], an, tv, kdn),
+                                  fill='#9ad0a0', anchor='center', font=(F, 9),
+                                  tags=('appr', 'apprres'))
+                if self.appr_reveal >= len(af) + 1:
+                    c.create_rectangle(mcx - 75, y0 + 310, mcx + 75, y0 + 336, fill='#2e2412',
+                                       outline='#a8863c', tags=('appr', 'resok'))
+                    c.create_text(mcx, y0 + 323, text="\u786e\u5b9a", fill='#f0d890', font=(F, 10, 'bold'),
+                                  tags=('appr', 'resok'))
+                    c.tag_bind('resok', '<Button-1>', lambda e: self.appraise_result_close())
         c.tag_raise('appr')
 
 
@@ -3632,6 +3662,16 @@ class Game:
                 break
             if x not in res['af']:
                 res['af'].append(x)
+        dmap = {}
+        for src_eq in (main, aux):
+            sa = src_eq.get('af') or []
+            sg = src_eq.get('afg') or []
+            sv = src_eq.get('afv') or []
+            for sj, sn in enumerate(sa):
+                if sn not in dmap:
+                    dmap[sn] = (sg[sj] if sj < len(sg) else 1, sv[sj] if sj < len(sv) else '')
+        res['afg'] = [dmap.get(n, (1, ''))[0] for n in res['af']]
+        res['afv'] = [dmap.get(n, (1, ''))[1] for n in res['af']]
         keep = [it for n, it in enumerate(self.bag) if n not in set(idxs)]
         keep.append(res)
         self.bag = keep[:BAG_CAP]
@@ -4499,17 +4539,11 @@ class Game:
                 continue
             it = self.bag[i]
             if not it.get('app', True):
-                cost = self.app_cost(it)
-                bid = 'bga%d' % i
                 c.create_text(xx + 10, yy + 21, text="%s\u672a\u9274\u5b9a \u00b7 %s" % (QUAL[it['q']][0], EQUIP_N[it['slot']]),
                               fill=QUAL[it['q']][1], anchor='w', font=(F, 9), tags=('bagp', rid))
-                c.create_rectangle(xx + 170, yy + 9, xx + 262, yy + 33, fill='#2a2016',
-                                   outline='#6a5230', tags=('bagp', rid, bid))
-                c.create_text(xx + 216, yy + 21, text="\u9274 \u5b9a %d" % cost,
-                              fill=('#e8d08a' if self.yuan >= cost else '#8a6a5a'),
-                              font=(F, 9, 'bold'), tags=('bagp', rid, bid))
-                c.tag_bind(bid, '<Button-1>', lambda e, i=i: self.identify(i))
-                c.tag_bind(rid, '<Button-1>', lambda e, i=i: self.identify(i))
+                c.create_text(xx + 216, yy + 21, text="\u9274\u5b9a\u53f0",
+                              fill='#8a8070', anchor='e', font=(F, 9, 'bold'), tags=('bagp', rid))
+                c.tag_bind(rid, '<Button-1>', lambda e, k=i: self.bag_locked_appraise(k))
                 continue
             c.tag_bind(rid, '<Button-1>', lambda e, i=i: self.equip_from_bag(i))
             lvm = 1 + it['lv'] * 0.06
@@ -4531,15 +4565,20 @@ class Game:
                                                   it['lv'], "\u3000".join(parts)),
                           fill=QUAL[it['q']][1], anchor='w', font=(F, 9),
                           tags=('bagp', rid))
-        c.create_text(x0 + 18, y0 + h - 16, text="\u672a\u9274\u5b9a\u88c5\u5907\u4e0d\u53ef\u4f69\u6234\uff0c\u70b9\u51fb\u300c\u9274\u5b9a\u300d\u82b1\u4e39\u5143\u5f00\u5149\u3000\u80cc\u5305\u5185\u6309\u4e24\u6b21 I \u9500\u6bc1\u5168\u90e8\u88c5\u5907\uff08\u56de\u6536\u4e39\u5143\uff09",
+        c.create_text(x0 + 18, y0 + h - 16, text="\u672a\u9274\u5b9a\u88c5\u5907\u4e0d\u53ef\u4f69\u6234\uff1b\u80cc\u5305\u5185\u4e0d\u53ef\u9274\u5b9a\uff0c\u8bf7\u6309 Y \u5230\u9274\u5b9a\u53f0\uff1b\u80cc\u5305\u5185\u6309\u4e24\u6b21 I \u9500\u6bc1\u5168\u90e8\u88c5\u5907\uff08\u56de\u6536\u4e39\u5143\uff09",
                       fill='#6e6a62', anchor='w', font=(F, 10), tags=('bagp',))
         c.tag_raise('bagp')
 
     def app_cost(self, it):
         return 6 + it['q'] * 10 + self.mtier() * 2
 
+    def bag_locked_appraise(self, i):
+        self.say("\u80cc\u5305\u5185\u4e0d\u53ef\u9274\u5b9a\uff0c\u8bf7\u5230 Y \u9274\u5b9a\u53f0\u5904\u7406")
+
     def roll_affix(self, it, cnt=None):
         af = it.setdefault('af', [])
+        it['afg'] = it.get('afg') or []
+        it['afv'] = it.get('afv') or []
         used = set(af)
         pool = [a for a in AFFIX if a[0] not in used]
         if cnt is None:
@@ -4555,18 +4594,26 @@ class Game:
             a = random.choice(pool)
             pool.remove(a)
             v = random.uniform(a[2], a[3]) * sc
+            lo, hi = a[2], a[3]
+            frac = 0.5 if hi <= lo else min(1.0, max(0.0, (v - lo) / (hi - lo)))
+            gr = min(5, max(1, int(frac * 5) + 1))
             if a[1] in ('crit', 'drain', 'dmg'):
                 it[a[1]] = round(it[a[1]] + v, 3)
-                got.append('%s +%.1f%%' % (a[0], v * 100))
+                tv = '%.1f%%' % (v * 100)
+                got.append('%s %s +%s' % (ROMAN[gr - 1], a[0], tv))
             elif a[1] == 'hp':
                 iv = max(1, int(v * 8))
                 it['hp'] += iv
-                got.append('%s +%s' % (a[0], fmtn(iv)))
+                tv = fmtn(iv)
+                got.append('%s %s +%s' % (ROMAN[gr - 1], a[0], tv))
             else:
                 iv = max(1, int(v))
                 it[a[1]] += iv
-                got.append('%s +%d' % (a[0], iv))
+                tv = '%d' % iv
+                got.append('%s %s +%s' % (ROMAN[gr - 1], a[0], tv))
             af.append(a[0])
+            it['afg'].append(gr)
+            it['afv'].append(tv)
         return got
 
     def identify(self, i):
@@ -4583,6 +4630,7 @@ class Game:
         self.yuan -= cost
         it['app'] = True
         self.appr_result = i
+        self.appr_reveal = 0
         self.ident_n += 1
         up = ''
         if it['q'] < len(QUAL) - 1 and random.random() < 0.12:
@@ -4598,12 +4646,42 @@ class Game:
         self.say("\u9274\u5b9a %s\u00b7%s\uff0c\u8017 %d \u4e39\u5143%s"
                  % (QUAL[it['q']][0], EQUIP_N[it['slot']], cost, up))
         self.draw_bag()
+        self.schedule_appr_reveal()
         if getattr(self, 'show_appr', False):
             self.draw_appraise()
 
     def appraise_result_close(self):
+        self.cancel_appr_timer()
         self.appr_result = None
+        self.appr_reveal = 0
         self.draw_appraise()
+
+    def cancel_appr_timer(self):
+        t = getattr(self, 'appr_timer', None)
+        if t is not None:
+            try:
+                self.root.after_cancel(t)
+            except Exception:
+                pass
+        self.appr_timer = None
+
+    def schedule_appr_reveal(self):
+        self.cancel_appr_timer()
+        self.appr_timer = self.root.after(180, self.appr_reveal_step)
+
+    def appr_reveal_step(self):
+        self.appr_timer = None
+        if not getattr(self, 'show_appr', False):
+            return
+        ri = getattr(self, 'appr_result', None)
+        if ri is None or not (0 <= ri < len(self.bag)):
+            return
+        n = len(self.bag[ri].get('af') or [])
+        if self.appr_reveal < n + 1:
+            self.appr_reveal += 1
+            self.draw_appraise()
+            if self.appr_reveal <= n + 1:
+                self.schedule_appr_reveal()
 
     def appraise_all(self):
         n = 0
@@ -6060,6 +6138,8 @@ class Game:
         self.appr_off = 0
         self.synth_off = 0
         self.appr_result = None
+        self.appr_reveal = 0
+        self.appr_timer = None
         self.show_task = False
         self.show_char = False
         for tg in ('mapi', 'seap', 'bagp', 'eqp', 'appp', 'taskp', 'charp', 'setp', 'keyp', 'sysp'):
@@ -6826,6 +6906,7 @@ class Game:
                 self.yuan = 8000
                 self.identify(0)
                 self.appr_result = 0
+                self.appr_reveal = 99
             if self.appr_shot and self.frame == 70:
                 self.toggle_appraise()
             if self.appr_shot and self.frame >= 120:
