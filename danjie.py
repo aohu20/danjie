@@ -12,7 +12,7 @@ PILL_CAP = 300000
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.65'
+VER = 'V2.66'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -40,6 +40,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+                ("V2.66", "\u4fee\u590d\u5f3a\u5316\u540e\u6c14\u8840\u4e0a\u9650\u672a\u5237\u65b0\u3001\u5f3a\u5316\u7ed3\u679c\u672a\u5b58\u6863\uff0c\u4ee5\u53ca\u88c5\u5907\u9762\u677f\u4ecd\u6309 +15 \u663e\u793a\u5f3a\u5316\u4e0a\u9650\uff1b\u88c5\u5907\u9762\u677f\u6c47\u603b\u5168\u8eab\u5f3a\u5316\u7b49\u7ea7\u4e0e\u5269\u4f59\u5f3a\u5316\u8fdb\u5ea6\uff1bHTML \u7075\u5ba0\u52a0\u6210\u6539\u4e3a\u6309\u4e3b\u7ebf\u4f5c\u7528\u4e8e\u6700\u7ec8\u653b\u9632\u8840\u3002"),
                 ("V2.65", "\u4fee\u590d\u4e00\u952e\u5378\u4e0b\u3001\u4e00\u952e\u7a7f\u642d\u4e0e\u62fe\u53d6\u6362\u88c5\u540e\u9274\u5b9a\u3001\u5408\u6210\u9762\u677f\u65e7\u9009\u62e9\u672a\u6e05\u7a7a\uff1b\u88c5\u5907\u9762\u677f\u663e\u793a\u540c\u54c1\u8d28\u5957\u88c5\u4ef6\u6570\u3001\u5f53\u524d\u52a0\u6210\u4e0e\u4e0b\u4e00\u6863\u8fdb\u5ea6\uff1b\u9762\u677f\u72b6\u6001\u968f\u88c5\u5907\u53d8\u5316\u7edf\u4e00\u91cd\u7f6e\u5237\u65b0\u3002"),
                 ("V2.64", "\u4fee\u590d\u7a7f\u6234\u3001\u5206\u89e3\u3001\u9500\u6bc1\u3001\u5408\u6210\u4e0e\u81ea\u52a8\u7a7f\u6234\u540e\u9762\u677f\u65e7\u7d22\u5f15\u548c\u5c5e\u6027\u672a\u5237\u65b0\uff1b\u8bc4\u5206\u7f13\u5b58\u5957\u88c5\u52a0\u6210\u51cf\u5c11\u91cd\u590d\u8ba1\u7b97\uff1b\u65b0\u589e\u8bc4\u5206\u6784\u6210\u4e0e\u540c\u90e8\u4f4d\u8bc4\u5206\u5dee\uff0cHTML \u540c\u6b65\u5957\u88c5\u8bc4\u5206\u4e0e\u5408\u6210\u6570\u503c\u3002"),
                 ("V2.63", "\u4fee\u590d\u80cc\u5305\u6392\u5e8f\u540e\u9274\u5b9a\u7ed3\u679c\u4e0e\u5408\u6210\u9009\u62e9\u4ecd\u5f15\u7528\u65e7\u7d22\u5f15\uff1b\u5408\u6210\u6750\u6599\u7d22\u5f15\u6309\u5347\u5e8f\u79fb\u9664\uff0c\u907f\u514d\u8bef\u5220\uff1b\u80cc\u5305\u5df2\u9274\u5b9a\u88c5\u5907\u663e\u793a\u4e0e\u5f53\u524d\u7a7f\u6234\u5bf9\u6bd4\u7684\u80dc/\u900a/\u5e73/\u7a7a\u89d2\u6807\u3002"),
@@ -4911,9 +4912,11 @@ class Game:
         c.create_text(x0 + w - 18, y0 + 26, text="T / ESC \u5173\u95ed", fill=DIM, anchor='e',
                       font=(F, 10), tags=('eqp',))
         _cnt = {}
+        _enh = 0
         for _it in self.equip:
             if _it:
                 _cnt[_it['q']] = _cnt.get(_it['q'], 0) + 1
+                _enh += _it['lv']
         _sq = max(_cnt, key=lambda k: _cnt[k]) if _cnt else -1
         _sn = _cnt.get(_sq, 0)
         if _sn >= 2:
@@ -4923,9 +4926,10 @@ class Game:
         else:
             _set_txt = "\u65e0"
         c.create_text(x0 + 18, y0 + 54,
-                      text="\u6218\u529b %s\u3000\u4e39\u5143 %s\u3000\u5957\u88c5 %s"
+                      text="\u6218\u529b %s\u3000\u4e39\u5143 %s\u3000\u5957\u88c5 %s\u3000\u5f3a\u5316 +%d/%d"
                            % (fmtn(self.power()), fmtn(self.yuan),
-                              ('+%d%%\u3000%s' % (int(self.sb * 100), _set_txt)) if self.sb else _set_txt),
+                              ('+%d%%\u3000%s' % (int(self.sb * 100), _set_txt)) if self.sb else _set_txt,
+                              _enh, ENH_CAP * 6),
                       fill='#d8c68a', anchor='w', font=(F, 11), tags=('eqp',))
         for i in range(6):
             it = self.equip[i]
@@ -4958,9 +4962,9 @@ class Game:
                                   "\u3000".join(parts), self.eq_comment(it)),
                           fill=QUAL[it['q']][1], anchor='w', font=(F, 10), tags=('eqp', rid))
             c.create_text(x0 + w - 30, yy + 20,
-                          text=("\u5f3a\u5316\u6ee1" if it['lv'] >= 15 else "\u4e39\u5143 -%d" % (6 + it['lv'] * 4)),
+                          text=("\u5f3a\u5316\u6ee1" if it['lv'] >= ENH_CAP else "\u4e39\u5143 -%d" % (6 + it['lv'] * 4)),
                           fill=DIM, anchor='e', font=(F, 9), tags=('eqp', rid))
-        c.create_text(x0 + 18, y0 + h - 18, text="\u70b9\u51fb\u88c5\u5907\u884c\u5f3a\u5316\uff08+15 \u4e0a\u9650\uff0c\u6bcf\u7ea7 +6% \u5c5e\u6027\uff09",
+        c.create_text(x0 + 18, y0 + h - 18, text="\u70b9\u51fb\u88c5\u5907\u884c\u5f3a\u5316\uff08+%d \u4e0a\u9650\uff0c\u6bcf\u7ea7 +6%% \u5c5e\u6027\uff09" % ENH_CAP,
                       fill='#6e6a62', anchor='w', font=(F, 10), tags=('eqp',))
         c.create_rectangle(x0 + w - 396, y0 + h - 40, x0 + w - 284, y0 + h - 8,
                            fill='#2a2016', outline='#6a5230', tags=('eqp', 'eqclear'))
@@ -5062,6 +5066,10 @@ class Game:
             self.say("\u4e00\u952e\u5f3a\u5316\uff1a\u4e39\u5143\u4e0d\u8db3\u6216\u5168\u8eab\u5df2 +%d" % ENH_CAP)
         else:
             self.st = self.stats()
+            self.maxhp = self.st[2]
+            self.hp = min(self.hp, self.maxhp)
+            self.refresh_bag_panels()
+            self.save_game()
             self.toast("\u4e00 \u952e \u5f3a \u5316", "\u5171 +%d \u7ea7" % n, "\u8017\u4e39\u5143 %s" % fmtn(spent))
             self.say("\u4e00\u952e\u5f3a\u5316\uff1a%d \u7ea7\u3000\u8017\u4e39\u5143 %s" % (n, fmtn(spent)))
         self.draw_eq()
@@ -5081,6 +5089,10 @@ class Game:
         self.yuan -= cost
         it['lv'] += 1
         self.st = self.stats()
+        self.maxhp = self.st[2]
+        self.hp = min(self.hp, self.maxhp)
+        self.refresh_bag_panels()
+        self.save_game()
         self.say("%s \u5f3a\u5316\u81f3 +%d" % (SLOTN[i], it['lv']))
         self.draw_eq()
 
