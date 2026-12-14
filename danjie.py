@@ -12,7 +12,7 @@ PILL_CAP = 300000
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.67'
+VER = 'V2.68'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -40,6 +40,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+                ("V2.68", "\u4fee\u590d\u6d3b\u52a8\u5b9d\u5668\u9601\u88c5\u5907\u88ab\u76f4\u63a5\u6807\u8bb0\u5df2\u9274\u5b9a\u4e14\u65e0\u8bcd\u6761\uff1a\u6539\u4e3a\u672a\u9274\u5b9a\u5165\u5305\uff0c\u9274\u5b9a\u540e\u968f\u673a\u751f\u6210\u8bcd\u6761\uff1b\u80cc\u5305\u8be6\u60c5\u663e\u793a\u672a\u9274\u5b9a\u88c5\u5907\u9884\u8ba1\u9274\u5b9a\u8d39\u7528\uff1b\u65b0\u589e\u6d3b\u52a8\u9762\u677f --lot \u56de\u5f52\u622a\u56fe\uff1bHTML \u540c\u6b65\u6d3b\u52a8\u88c5\u5907\u9274\u5b9a\u72b6\u6001\u3002"),
                 ("V2.67", "\u80cc\u5305\u5217\u8868\u4e0d\u518d\u5185\u8054\u653b\u9632\u8840\u7b49\u5c5e\u6027\uff0c\u70b9\u51fb\u88c5\u5907\u5f39\u51fa\u72ec\u7acb\u8be6\u60c5\u6846\u5e76\u53ef\u5728\u8be6\u60c5\u4e2d\u4f69\u6234\uff1b\u672a\u9274\u5b9a\u88c5\u5907\u8be6\u60c5\u4ec5\u663e\u793a\u72b6\u6001\uff1b\u4fee\u590d\u6362\u88c5\u6216\u6392\u5e8f\u540e\u80cc\u5305\u8be6\u60c5\u7d22\u5f15\u672a\u6e05\u7a7a\uff1bHTML \u540c\u6b65\u80cc\u5305\u8be6\u60c5\u4ea4\u4e92\u3002"),
                 ("V2.66", "\u4fee\u590d\u5f3a\u5316\u540e\u6c14\u8840\u4e0a\u9650\u672a\u5237\u65b0\u3001\u5f3a\u5316\u7ed3\u679c\u672a\u5b58\u6863\uff0c\u4ee5\u53ca\u88c5\u5907\u9762\u677f\u4ecd\u6309 +15 \u663e\u793a\u5f3a\u5316\u4e0a\u9650\uff1b\u88c5\u5907\u9762\u677f\u6c47\u603b\u5168\u8eab\u5f3a\u5316\u7b49\u7ea7\u4e0e\u5269\u4f59\u5f3a\u5316\u8fdb\u5ea6\uff1bHTML \u7075\u5ba0\u52a0\u6210\u6539\u4e3a\u6309\u4e3b\u7ebf\u4f5c\u7528\u4e8e\u6700\u7ec8\u653b\u9632\u8840\u3002"),
                 ("V2.65", "\u4fee\u590d\u4e00\u952e\u5378\u4e0b\u3001\u4e00\u952e\u7a7f\u642d\u4e0e\u62fe\u53d6\u6362\u88c5\u540e\u9274\u5b9a\u3001\u5408\u6210\u9762\u677f\u65e7\u9009\u62e9\u672a\u6e05\u7a7a\uff1b\u88c5\u5907\u9762\u677f\u663e\u793a\u540c\u54c1\u8d28\u5957\u88c5\u4ef6\u6570\u3001\u5f53\u524d\u52a0\u6210\u4e0e\u4e0b\u4e00\u6863\u8fdb\u5ea6\uff1b\u9762\u677f\u72b6\u6001\u968f\u88c5\u5907\u53d8\u5316\u7edf\u4e00\u91cd\u7f6e\u5237\u65b0\u3002"),
@@ -1053,6 +1054,7 @@ class Game:
         self.eq_shot = ('--eq' in sys.argv)
         self.bag_shot = ('--bag' in sys.argv)
         self.bagdetail_shot = ('--bagdetail' in sys.argv)
+        self.lot_shot = ('--lot' in sys.argv)
         self.idle_shot = ('--idle' in sys.argv)
         self.pause_shot = ('--pause' in sys.argv)
         self.net_test = ('--net' in sys.argv)
@@ -4783,7 +4785,7 @@ class Game:
                               anchor='center', font=(F, 10, 'bold'), tags=('bagp', 'bagdetail', 'bagdetail_wear'))
                 c.tag_bind('bagdetail_wear', '<Button-1>', lambda e, k=di: self.bag_detail_wear(k))
             else:
-                c.create_text(mx0 + 16, my0 + 86, text="\u672a\u9274\u5b9a\uff1a\u8bf7\u5230 Y \u9274\u5b9a\u53f0\u5904\u7406\uff0c\u80cc\u5305\u5185\u4e0d\u53ef\u9274\u5b9a", fill='#8a8070',
+                c.create_text(mx0 + 16, my0 + 86, text="\u672a\u9274\u5b9a\uff1a\u8bf7\u5230 Y \u9274\u5b9a\u53f0\u5904\u7406\uff1b\u9884\u8ba1\u9274\u5b9a\u9700 %d \u4e39\u5143" % self.app_cost(it), fill='#8a8070',
                               anchor='w', font=(F, 10), tags=('bagp', 'bagdetail'))
         c.tag_raise('bagp')
 
@@ -7099,6 +7101,10 @@ class Game:
             if self.bagdetail_shot and self.frame == 330:
                 self.toggle_bag()
                 self.bag_detail_open(0)
+            if self.lot_shot and self.frame == 300:
+                self.yuan = 9999
+            if self.lot_shot and self.frame == 330:
+                self.toggle_lot()
             if self.info_shot and self.frame == 60:
                 self.toggle_info()
             if self.info_shot and self.frame >= 120:
@@ -7259,6 +7265,10 @@ class Game:
                 return
             if self.bagdetail_shot and self.frame >= 360:
                 self.snapshot('shot_bagdetail.png')
+                self.quit()
+                return
+            if self.lot_shot and self.frame >= 360:
+                self.snapshot('shot_lot.png')
                 self.quit()
                 return
             if self.bag_shot and self.frame >= 360:
@@ -8050,7 +8060,7 @@ class Game:
         c.create_text(x0 + w0, y0 - 18, text="ESC \u5173\u95ed\u3000\u4e09\u7c7b\u6d3b\u52a8\u5404\u81ea\u5355\u62bd", fill=DIM, anchor='e',
                       font=(F, 10), tags=('lotp',))
         acts = [('pill', '\u4e39\u836f\u9601', '200 \u4e39\u5143', '\u5f15\u6c14/\u805a\u6c14/\u51dd\u5143/\u6d17\u9ad3/\u7834\u5883/\u70bc\u4f53/\u500d\u7387/\u9020\u5316/\u6df7\u5143'),
-                ('eq', '\u5b9d\u5668\u9601', '300 \u4e39\u5143', '\u968f\u673a\u54c1\u8d28\u88c5\u5907\u4e00\u4ef6\uff0c\u76f4\u63a5\u5165\u5305'),
+                ('eq', '\u5b9d\u5668\u9601', '300 \u4e39\u5143', '\u968f\u673a\u54c1\u8d28\u672a\u9274\u5b9a\u88c5\u5907\u4e00\u4ef6\uff0c\u9274\u5b9a\u540e\u968f\u673a\u51fa\u8bcd\u6761'),
                 ('pet', '\u7075\u5ba0\u9601', '250 \u4e39\u5143', '\u968f\u673a\u7075\u5ba0\uff1a\u672a\u6536\u670d\u5219\u6536\u670d\uff0c\u5df2\u62e5\u6709\u5219\u5347\u4e00\u7ea7')]
         for i, (kind, label, cost, pool) in enumerate(acts):
             yy = y0 + 42 + i * 118
@@ -8099,7 +8109,7 @@ class Game:
             self.sea_lot = getattr(self, 'sea_lot', 0) + 1
         elif kind == 'eq':
             q = random.choices([0, 1, 2, 3, 4, 5, 6], weights=[35, 28, 18, 10, 5, 3, 1])[0]
-            it = self.make_eq(q, self.mtier(), random.randrange(6), True)
+            it = self.make_eq(q, self.mtier(), random.randrange(6), False)
             self.to_bag(it)
             res = "%s\u00b7%s" % (QUAL[q][0], EQUIP_N[it['slot']])
         else:
@@ -8542,11 +8552,11 @@ if __name__ == '__main__':
     if '--help' in sys.argv:
         print('DanJie ' + VER)
         print('WASD/arrows move, F pickup, E bag, K map, J task, P pet, O char, H idle, Space pause.')
-        print('Args: --shot --bag --bagdetail --eq --map --mapi --idle --task --char --appr --synth --stat --menu --log --upd --pillf --dg')
+        print('Args: --shot --bag --bagdetail --lot --eq --map --mapi --idle --task --char --appr --synth --stat --menu --log --upd --pillf --dg')
         sys.exit(0)
     SHOT_ARGS = ('--shot', '--map', '--eq', '--bag', '--idle', '--pause', '--help', '--pillf',
                  '--net', '--mapi', '--task', '--char', '--pnum', '--bld',
-                 '--appr', '--synth', '--newmap', '--folio', '--stat', '--keys', '--dg', '--bagdetail')
+                 '--appr', '--synth', '--newmap', '--folio', '--stat', '--keys', '--dg', '--bagdetail', '--lot')
     Game(shot=any(a in sys.argv for a in SHOT_ARGS)).root.mainloop()
 
 
