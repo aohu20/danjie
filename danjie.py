@@ -12,7 +12,7 @@ PILL_CAP = 300000
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.69'
+VER = 'V2.70'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -40,6 +40,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+                ("V2.70", "\u6d3b\u52a8\u53c2\u4e0e\u6b21\u6570\u8ba1\u5165\u6c38\u4e45\u6210\u5c31\uff1a\u6d3b\u52a8\u4e09\u5341\u6b21\u5956\u4e39\u5143\uff0c\u6d3b\u52a8\u767e\u6b21\u5956\u500d\u7387\u4e39\uff1b\u4fee\u590d\u5366\u8c61\u7075\u5ba0\u7b49\u7ea7\u53ef\u80fd\u8d85\u8fc7\u4e8c\u5341\u7ea7\uff1b\u6d3b\u52a8\u6700\u8fd1\u7ed3\u679c\u5199\u5165\u5b58\u6863\u5e76\u8de8\u56de\u5408\u4fdd\u7559\u3002"),
                 ("V2.69", "\u6d3b\u52a8\u5361\u7247\u70b9\u51fb\u5c55\u5f00\u4e3a\u72ec\u7acb\u8be6\u60c5\u65b9\u6846\uff1b\u6d3b\u52a8\u6269\u5c55\u4e3a\u4e39\u836f\u3001\u5b9d\u5668\u3001\u7075\u5ba0\u3001\u5386\u7ec3\u3001\u4e39\u5143\u3001\u526f\u672c\u3001\u6dec\u4f53\u3001\u5bfb\u5b9d\u3001\u6210\u957f\u3001\u7075\u517d\u3001\u6cd5\u5b9d\u3001\u4e39\u65b9\u3001\u5366\u8c61\u517113\u9879\uff1b\u65b0\u589e\u6d3b\u52a8\u5956\u52b1\u4e0e\u5386\u53f2\u8bb0\u5f55\uff1bHTML/APK \u540c\u6b65\u6d3b\u52a8\u8be6\u60c5\u4ea4\u4e92\u3002"),
                 ("V2.68", "\u4fee\u590d\u6d3b\u52a8\u5b9d\u5668\u9601\u88c5\u5907\u88ab\u76f4\u63a5\u6807\u8bb0\u5df2\u9274\u5b9a\u4e14\u65e0\u8bcd\u6761\uff1a\u6539\u4e3a\u672a\u9274\u5b9a\u5165\u5305\uff0c\u9274\u5b9a\u540e\u968f\u673a\u751f\u6210\u8bcd\u6761\uff1b\u80cc\u5305\u8be6\u60c5\u663e\u793a\u672a\u9274\u5b9a\u88c5\u5907\u9884\u8ba1\u9274\u5b9a\u8d39\u7528\uff1b\u65b0\u589e\u6d3b\u52a8\u9762\u677f --lot \u56de\u5f52\u622a\u56fe\uff1bHTML \u540c\u6b65\u6d3b\u52a8\u88c5\u5907\u9274\u5b9a\u72b6\u6001\u3002"),
                 ("V2.67", "\u80cc\u5305\u5217\u8868\u4e0d\u518d\u5185\u8054\u653b\u9632\u8840\u7b49\u5c5e\u6027\uff0c\u70b9\u51fb\u88c5\u5907\u5f39\u51fa\u72ec\u7acb\u8be6\u60c5\u6846\u5e76\u53ef\u5728\u8be6\u60c5\u4e2d\u4f69\u6234\uff1b\u672a\u9274\u5b9a\u88c5\u5907\u8be6\u60c5\u4ec5\u663e\u793a\u72b6\u6001\uff1b\u4fee\u590d\u6362\u88c5\u6216\u6392\u5e8f\u540e\u80cc\u5305\u8be6\u60c5\u7d22\u5f15\u672a\u6e05\u7a7a\uff1bHTML \u540c\u6b65\u80cc\u5305\u8be6\u60c5\u4ea4\u4e92\u3002"),
@@ -726,7 +727,9 @@ ACH = [("\u65a9\u5996\u4e00\u4e07", 'kills', 10000, ('yuan', 3000)),
        ("\u79d8\u5883\u5341\u901a", 'dg', 10, ('pill', "\u6d17\u9ad3\u4e39", 20)),
        ("\u4e09\u5341\u56fe BOSS", 'boss', 30, ('yuan', 20000)),
        ("\u62fe\u5f97\u9996\u4e39", 'pillget', 1, ('yuan', 40)),
-       ("\u521d\u6b21\u6dec\u4f53", 'quench', 1, ('yuan', 40))]
+       ("\u521d\u6b21\u6dec\u4f53", 'quench', 1, ('yuan', 40)),
+       ("\u6d3b\u52a8\u4e09\u5341\u6b21", 'lot', 30, ('yuan', 300)),
+       ("\u6d3b\u52a8\u767e\u6b21", 'lot', 100, ('pill', "\u500d\u7387\u4e39", 3))]
 DAILY = [("\u4eca\u65e5\u65a9\u5996 60", 'kills', 60, ('yuan', 120)),
          ("\u4eca\u65e5\u7206\u4e39 30", 'drops', 30, ('yuan', 150)),
          ("\u4eca\u65e5\u9274\u5b9d 3", 'ident', 3, ('yuan', 100)),
@@ -1622,6 +1625,9 @@ class Game:
             self.ling_unlocked = bool(d.get('lu', 0)) or self.ling_on
             self.ling_use = 1 if self.ling_unlocked else 0
             self.lot_n = max(0, int(d.get('lot', 0)))
+            self.act_last = d.get('act', {}) if isinstance(d.get('act', {}), dict) else {}
+            for _m in self.act_meta():
+                self.act_last.setdefault(_m[0], [])
             self.boss_kill = set(int(v) for v in d.get('boss', []) if int(v) < len(MAPS))
             self.map_i = max(0, min(len(MAPS) - 1, int(d.get('map', 0))))
             self.bag = [clean_eq(it) for it in d.get('bag', []) if isinstance(it, dict)][:BAG_CAP]
@@ -1709,6 +1715,7 @@ class Game:
              'fh': getattr(self, 'fhp', 0), 'lg': 1 if getattr(self, 'ling_on', False) else 0,
              'lu': 1 if getattr(self, 'ling_unlocked', False) else 0,
              'lot': getattr(self, 'lot_n', 0),
+             'act': {k: list(v) for k, v in getattr(self, 'act_last', {}).items()},
              'boss': sorted(self.boss_kill), 'sea_no': self.sea_no or 0, 'sea': self.sea,
              'qn': self.quench_n, 'pg': self.pill_get, 'sop': self.sea_op, 'srk': self.sea_rk,
              'mn': self.mul_n, 'lp': self.lun_pow, 'bcp': getattr(self, 'bcp', 0), 'brk': self.break_ready,
@@ -3130,7 +3137,8 @@ class Game:
                 'tier': self.tier, 'tw': self.tw_best, 'dg': self.dg_clear,
                 'ident': self.ident_n, 'boss': len(self.boss_kill),
                 'pillget': getattr(self, 'pill_get', 0),
-                'quench': getattr(self, 'quench_n', 0)}.get(key, 0)
+                'quench': getattr(self, 'quench_n', 0),
+                'lot': getattr(self, 'lot_n', 0)}.get(key, 0)
 
     def rw_txt(self, rw):
         return ("\u4e39\u5143 +%s" % fmtn(rw[1])) if rw[0] == 'yuan' else "%s\u00d7%d" % (rw[1], rw[2])
@@ -8243,7 +8251,7 @@ class Game:
                 res = "%s\u00b7%s" % (QUAL[q][0], EQUIP_N[it['slot']])
             else:
                 p = random.choice(PETS)[0]
-                self.pets[p] = self.pets.get(p, 0) + 1
+                self.pets[p] = min(20, self.pets.get(p, 0) + 1)
                 if not self.pet:
                     self.pet = p
                 res = "%s Lv%d" % (p, self.pets[p])
@@ -8253,6 +8261,7 @@ class Game:
         for m in self.act_meta():
             self.act_last.setdefault(m[0], [])
         self.act_last[kind] = (self.act_last[kind] + [res])[-6:]
+        self.ach_check()
         self.st = self.stats()
         self.maxhp = self.st[2]
         self.hp = min(self.hp, self.maxhp)
