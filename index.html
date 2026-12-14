@@ -48,7 +48,7 @@ function setBonus(){const cnt={};state.equip.forEach(e=>{if(e)cnt[e.q]=(cnt[e.q]
 function scoreParts(e){const m=(1+e.lv*.06)*(1+setBonus());const base=Math.round((e.atk*9+e.df*7+e.hp*.45)*m);const rg=(e.afg||[]).reduce((a,b)=>a+b,0);return [base,rg*2,base+rg*2]}
 function eqScore(e){return scoreParts(e)[2]}
 function setBonusText(){const cnt={};state.equip.forEach(e=>{if(e)cnt[e.q]=(cnt[e.q]||0)+1});if(!Object.keys(cnt).length)return '无';const q=+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];return D.QUAL[q][0]+' x'+cnt[q]}
-function resetBagPanels(){clearTimeout(apprTimer);apprTimer=null;apprResult=-1;apprReveal=0;apprSummary=null;bagDetail=-1;synthWarn=''}
+function resetBagPanels(){clearTimeout(apprTimer);apprTimer=null;apprResult=-1;apprReveal=0;apprSummary=null;bagDetail=-1;actDetail=-1;synthWarn=''}
 function eqComment(e){const af=e.af||[],ag=e.afg||[];const base=(D.QUAL[e.q]?D.QUAL[e.q][2]:1)*(1+mapTier()*.55);const stat=e.atk+e.df+e.hp*.45+((e.crit||0)+(e.drain||0)+(e.dmg||0))*1000;const p=e.q*2+af.length*8+ag.reduce((a,b)=>a+b,0)*2+Math.min(15,stat/Math.max(1,base));if(p>=70)return '人上人';if(p>=52)return '夯中夯';if(p>=36)return '宝中宝';if(p>=18)return '平中平';return '凡中凡'}
 function sortBag(){resetBagPanels();state.bag.sort((a,b)=>eqScore(b)-eqScore(a)||b.q-a.q||b.lv-a.lv);save();renderPanel()}
 function equipName(e){return D.QUAL[e.q][0]+'·'+D.EQUIP_N[e.slot]+' +'+e.lv}
