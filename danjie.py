@@ -12,7 +12,7 @@ PILL_CAP = 300000
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.68'
+VER = 'V2.69'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -40,6 +40,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+                ("V2.69", "\u6d3b\u52a8\u5361\u7247\u70b9\u51fb\u5c55\u5f00\u4e3a\u72ec\u7acb\u8be6\u60c5\u65b9\u6846\uff1b\u6d3b\u52a8\u6269\u5c55\u4e3a\u4e39\u836f\u3001\u5b9d\u5668\u3001\u7075\u5ba0\u3001\u5386\u7ec3\u3001\u4e39\u5143\u3001\u526f\u672c\u3001\u6dec\u4f53\u3001\u5bfb\u5b9d\u3001\u6210\u957f\u3001\u7075\u517d\u3001\u6cd5\u5b9d\u3001\u4e39\u65b9\u3001\u5366\u8c61\u517113\u9879\uff1b\u65b0\u589e\u6d3b\u52a8\u5956\u52b1\u4e0e\u5386\u53f2\u8bb0\u5f55\uff1bHTML/APK \u540c\u6b65\u6d3b\u52a8\u8be6\u60c5\u4ea4\u4e92\u3002"),
                 ("V2.68", "\u4fee\u590d\u6d3b\u52a8\u5b9d\u5668\u9601\u88c5\u5907\u88ab\u76f4\u63a5\u6807\u8bb0\u5df2\u9274\u5b9a\u4e14\u65e0\u8bcd\u6761\uff1a\u6539\u4e3a\u672a\u9274\u5b9a\u5165\u5305\uff0c\u9274\u5b9a\u540e\u968f\u673a\u751f\u6210\u8bcd\u6761\uff1b\u80cc\u5305\u8be6\u60c5\u663e\u793a\u672a\u9274\u5b9a\u88c5\u5907\u9884\u8ba1\u9274\u5b9a\u8d39\u7528\uff1b\u65b0\u589e\u6d3b\u52a8\u9762\u677f --lot \u56de\u5f52\u622a\u56fe\uff1bHTML \u540c\u6b65\u6d3b\u52a8\u88c5\u5907\u9274\u5b9a\u72b6\u6001\u3002"),
                 ("V2.67", "\u80cc\u5305\u5217\u8868\u4e0d\u518d\u5185\u8054\u653b\u9632\u8840\u7b49\u5c5e\u6027\uff0c\u70b9\u51fb\u88c5\u5907\u5f39\u51fa\u72ec\u7acb\u8be6\u60c5\u6846\u5e76\u53ef\u5728\u8be6\u60c5\u4e2d\u4f69\u6234\uff1b\u672a\u9274\u5b9a\u88c5\u5907\u8be6\u60c5\u4ec5\u663e\u793a\u72b6\u6001\uff1b\u4fee\u590d\u6362\u88c5\u6216\u6392\u5e8f\u540e\u80cc\u5305\u8be6\u60c5\u7d22\u5f15\u672a\u6e05\u7a7a\uff1bHTML \u540c\u6b65\u80cc\u5305\u8be6\u60c5\u4ea4\u4e92\u3002"),
                 ("V2.66", "\u4fee\u590d\u5f3a\u5316\u540e\u6c14\u8840\u4e0a\u9650\u672a\u5237\u65b0\u3001\u5f3a\u5316\u7ed3\u679c\u672a\u5b58\u6863\uff0c\u4ee5\u53ca\u88c5\u5907\u9762\u677f\u4ecd\u6309 +15 \u663e\u793a\u5f3a\u5316\u4e0a\u9650\uff1b\u88c5\u5907\u9762\u677f\u6c47\u603b\u5168\u8eab\u5f3a\u5316\u7b49\u7ea7\u4e0e\u5269\u4f59\u5f3a\u5316\u8fdb\u5ea6\uff1bHTML \u7075\u5ba0\u52a0\u6210\u6539\u4e3a\u6309\u4e3b\u7ebf\u4f5c\u7528\u4e8e\u6700\u7ec8\u653b\u9632\u8840\u3002"),
@@ -1395,6 +1396,7 @@ class Game:
         self.bag = []
         self.bag_off = 0
         self.bag_detail_i = None
+        self.lot_detail_i = -1
         self.bag_open = False
         self.idle = False
         self.shake = 0.0
@@ -5346,6 +5348,9 @@ class Game:
                 self.show_ev = False
                 self.draw_events()
                 return
+            if getattr(self, 'lot_detail_i', -1) >= 0:
+                self.lot_detail_close()
+                return
             if getattr(self, 'show_lot', False):
                 self.toggle_lot()
                 return
@@ -7105,6 +7110,7 @@ class Game:
                 self.yuan = 9999
             if self.lot_shot and self.frame == 330:
                 self.toggle_lot()
+                self.lot_detail_open(0)
             if self.info_shot and self.frame == 60:
                 self.toggle_info()
             if self.info_shot and self.frame >= 120:
@@ -8045,6 +8051,34 @@ class Game:
 
     def toggle_lot(self):
         self.show_lot = not getattr(self, 'show_lot', False)
+        if not self.show_lot:
+            self.lot_detail_i = -1
+        self.draw_lot()
+
+    def act_meta(self):
+        return [
+        ("pill", "\u4e39\u836f\u9601", 200, "\u968f\u673a\u83b7\u5f97\u4e39\u836f\u6216\u4e39\u5143", "\u4e39\u836f\u62bd\u5956\u8ba1\u5165\u8d5b\u5b63\u62bd\u5956\u6b21\u6570"),
+        ("eq", "\u5b9d\u5668\u9601", 300, "\u968f\u673a\u672a\u9274\u5b9a\u88c5\u5907\u4e00\u4ef6", "\u9274\u5b9a\u540e\u968f\u673a\u751f\u6210\u8bcd\u6761"),
+        ("pet", "\u7075\u5ba0\u9601", 250, "\u6536\u670d\u7075\u5ba0\u6216\u5df2\u6709\u7075\u5ba0\u5347\u4e00\u7ea7", "\u672a\u51fa\u6218\u7075\u5ba0\u81ea\u52a8\u51fa\u6218"),
+        ("exp", "\u5386\u7ec3\u4efb\u52a1", 120, "\u83b7\u5f97\u4fee\u4e3a\uff0c\u52a9\u529b\u5883\u754c\u7a81\u7834", "\u4fee\u4e3a\u5956\u52b1\u968f\u5883\u754c\u63d0\u5347"),
+        ("yuan", "\u8d22\u6e90\u798f\u5730", 100, "\u83b7\u5f97\u4e00\u7b14\u968f\u673a\u4e39\u5143", "\u5956\u52b1\u6709\u5c0f\u5e45\u5ea6\u968f\u673a\u6ce2\u52a8"),
+        ("dun", "\u964d\u5996\u526f\u672c", 260, "\u83b7\u5f97\u4e39\u836f\u4e0e\u672a\u9274\u5b9a\u88c5\u5907", "\u526f\u672c\u5956\u52b1\u76f4\u63a5\u5165\u5305"),
+        ("body", "\u6dec\u4f53\u79d8\u5883", 220, "\u6c38\u4e45\u63d0\u5347\u653b\u51fb\u3001\u9632\u5fa1\u3001\u6c14\u8840\u57fa\u7840\u503c", "\u57fa\u7840\u5c5e\u6027\u968f\u5883\u754c\u6210\u957f"),
+        ("drop", "\u5bfb\u5b9d\u79d8\u5883", 240, "\u6389\u843d\u500d\u7387\u52a0\u4e00\u5e76\u83b7\u5f97\u4e39\u836f", "\u63d0\u5347\u540e\u7eed\u6389\u843d\u6536\u76ca"),
+        ("grow", "\u9020\u5316\u6d1e\u5929", 280, "\u6c38\u4e45\u6210\u957f\u7387 +0.10%", "\u6210\u957f\u7387\u5f71\u54cd\u57fa\u7840\u5c5e\u6027"),
+        ("pet2", "\u7075\u517d\u8bd5\u70bc", 230, "\u5df2\u6709\u7075\u5ba0\u5347\u7ea7\uff0c\u65e0\u7075\u5ba0\u5219\u968f\u673a\u6536\u670d", "\u7075\u5ba0\u7b49\u7ea7\u4e0a\u9650\u4e8c\u5341"),
+        ("eq2", "\u6cd5\u5b9d\u79d8\u5883", 320, "\u9ad8\u6982\u7387\u672a\u9274\u5b9a\u88c5\u5907\u4e00\u4ef6", "\u54c1\u8d28\u6743\u91cd\u9ad8\u4e8e\u5b9d\u5668\u9601"),
+        ("pill2", "\u4e39\u65b9\u8bd5\u70bc", 180, "\u968f\u673a\u4e39\u836f\u4e24\u679a\uff0c\u6982\u7387\u989d\u5916\u4e00\u679a", "\u4e39\u836f\u76f4\u63a5\u8fdb\u5165\u80cc\u5305"),
+        ("lot", "\u5929\u673a\u5366\u8c61", 150, "\u968f\u673a\u4fee\u4e3a\u3001\u4e39\u5143\u3001\u4e39\u836f\u3001\u88c5\u5907\u6216\u7075\u5ba0", "\u5366\u8c61\u7ed3\u679c\u7531\u7cfb\u7edf\u968f\u673a"),
+        ]
+
+    def lot_detail_open(self, i):
+        if 0 <= i < len(self.act_meta()):
+            self.lot_detail_i = i
+            self.draw_lot()
+
+    def lot_detail_close(self):
+        self.lot_detail_i = -1
         self.draw_lot()
 
     def draw_lot(self):
@@ -8052,43 +8086,62 @@ class Game:
         c.delete('lotp')
         if not getattr(self, 'show_lot', False):
             return
+        meta = self.act_meta()
+        di = getattr(self, 'lot_detail_i', -1)
+        if not (0 <= di < len(meta)):
+            di = -1
+            self.lot_detail_i = -1
         x0, y0, w0, h0 = 250, 112, 700, 470
         c.create_rectangle(x0 - 8, y0 - 36, x0 + w0 + 8, y0 + h0, fill='#0e0c09',
                            outline='#8a6b34', width=2, tags=('lotp',))
-        c.create_text(x0, y0 - 18, text="\u6d3b \u52a8 \u62bd \u5956", fill=GOLD, anchor='w',
+        c.create_text(x0, y0 - 18, text="\u6d3b \u52a8 \u5e7f \u573a", fill=GOLD, anchor='w',
                       font=(F, 13, 'bold'), tags=('lotp',))
-        c.create_text(x0 + w0, y0 - 18, text="ESC \u5173\u95ed\u3000\u4e09\u7c7b\u6d3b\u52a8\u5404\u81ea\u5355\u62bd", fill=DIM, anchor='e',
+        c.create_text(x0 + w0, y0 - 18, text="ESC \u5173\u95ed\u3000\u70b9\u51fb\u6d3b\u52a8\u5361\u7247\u5c55\u5f00\u8be6\u60c5", fill=DIM, anchor='e',
                       font=(F, 10), tags=('lotp',))
-        acts = [('pill', '\u4e39\u836f\u9601', '200 \u4e39\u5143', '\u5f15\u6c14/\u805a\u6c14/\u51dd\u5143/\u6d17\u9ad3/\u7834\u5883/\u70bc\u4f53/\u500d\u7387/\u9020\u5316/\u6df7\u5143'),
-                ('eq', '\u5b9d\u5668\u9601', '300 \u4e39\u5143', '\u968f\u673a\u54c1\u8d28\u672a\u9274\u5b9a\u88c5\u5907\u4e00\u4ef6\uff0c\u9274\u5b9a\u540e\u968f\u673a\u51fa\u8bcd\u6761'),
-                ('pet', '\u7075\u5ba0\u9601', '250 \u4e39\u5143', '\u968f\u673a\u7075\u5ba0\uff1a\u672a\u6536\u670d\u5219\u6536\u670d\uff0c\u5df2\u62e5\u6709\u5219\u5347\u4e00\u7ea7')]
-        for i, (kind, label, cost, pool) in enumerate(acts):
-            yy = y0 + 42 + i * 118
-            c.create_rectangle(x0, yy, x0 + w0, yy + 98, fill='#15110c', outline='#3a2f1c',
-                               tags=('lotp', 'lot' + kind))
-            c.create_text(x0 + 14, yy + 18, text=label, fill='#f0d890', anchor='w',
-                          font=(F, 12, 'bold'), tags=('lotp', 'lot' + kind))
-            c.create_text(x0 + 14, yy + 42, text=pool, fill='#9a9284', anchor='w',
-                          font=(F, 9), tags=('lotp', 'lot' + kind))
+        for i, (kind, label, cost, desc, rule) in enumerate(meta):
+            col = i // 7
+            row = i % 7
+            xx = x0 + col * 345
+            yy = y0 + 40 + row * 36
+            rid = 'lotrow%d' % i
+            c.create_rectangle(xx, yy, xx + 330, yy + 30, fill='#15110c', outline='#3a2f1c',
+                               tags=('lotp', rid))
+            c.create_text(xx + 10, yy + 15, text=label, fill='#f0d890', anchor='w',
+                          font=(F, 10, 'bold'), tags=('lotp', rid))
+            c.create_text(xx + 320, yy + 15, text='%d \u4e39\u5143' % cost, fill='#d8c68a', anchor='e',
+                          font=(F, 10), tags=('lotp', rid))
+            c.tag_bind(rid, '<Button-1>', lambda e, _i=i: self.lot_detail_open(_i))
+        if di >= 0:
+            kind, label, cost, desc, rule = meta[di]
+            bx0, by0, bx1, by1 = 320, 180, 680, 420
+            c.create_rectangle(bx0, by0, bx1, by1, fill='#171310', outline='#c8a452', width=2,
+                               tags=('lotp', 'lotdetail'))
+            c.create_text(bx0 + 18, by0 + 24, text=label, fill='#f0d890', anchor='w',
+                          font=(F, 13, 'bold'), tags=('lotp', 'lotdetail'))
+            c.create_text(bx0 + 18, by0 + 58, text=desc, fill='#c8beaa', anchor='w',
+                          font=(F, 10), tags=('lotp', 'lotdetail'))
+            c.create_text(bx0 + 18, by0 + 88, text=rule, fill='#9a9284', anchor='w',
+                          font=(F, 9), tags=('lotp', 'lotdetail'))
             last = '\u3001'.join(getattr(self, 'act_last', {}).get(kind, [])[-3:]) or '\u6682\u65e0\u8bb0\u5f55'
-            c.create_text(x0 + 14, yy + 68, text=last, fill='#7be0d8', anchor='w',
-                          font=(F, 9), tags=('lotp', 'lot' + kind))
-            c.create_text(x0 + w0 - 170, yy + 18, text=cost, fill='#d8c68a', anchor='e',
-                          font=(F, 10), tags=('lotp', 'lot' + kind))
-            rid = 'lotbtn' + kind
-            c.create_rectangle(x0 + w0 - 150, yy + 52, x0 + w0 - 18, yy + 84,
-                               fill='#2e2412', outline='#a8863c', tags=('lotp', rid))
-            c.create_text(x0 + w0 - 84, yy + 68, text="\u5355\u62bd", fill='#f0d890',
-                          font=(F, 11, 'bold'), tags=('lotp', rid))
-            c.tag_bind(rid, '<Button-1>', lambda e, k=kind: self.act_draw(k))
-        c.create_text(x0 + 4, y0 + h0 - 18, text="\u4e39\u836f\u62bd\u5956\u8ba1\u5165\u8d5b\u5b63\u62bd\u5956\u6b21\u6570\uff1b\u5b9d\u5668\u4e0e\u7075\u5ba0\u62bd\u5956\u4e3a\u72ec\u7acb\u6d3b\u52a8\u3002",
-                      fill='#6e6a62', anchor='w', font=(F, 9), tags=('lotp',))
+            c.create_text(bx0 + 18, by0 + 126, text=last, fill='#7be0d8', anchor='w',
+                          font=(F, 9), tags=('lotp', 'lotdetail'))
+            c.create_text(bx1 - 28, by0 + 18, text="\u5173\u95ed", fill='#e8d08a',
+                          anchor='center', font=(F, 10, 'bold'), tags=('lotp', 'lotdetail', 'lotdetail_close'))
+            c.tag_bind('lotdetail_close', '<Button-1>', lambda e: self.lot_detail_close())
+            c.create_rectangle(bx0 + 120, by1 - 52, bx1 - 120, by1 - 18, fill='#2e2412',
+                               outline='#a8863c', tags=('lotp', 'lotdetail', 'lotdetail_go'))
+            c.create_text((bx0 + bx1) // 2, by1 - 35, text="\u53c2\u4e0e\uff08%d \u4e39\u5143\uff09" % cost,
+                          fill='#f0d890', font=(F, 11, 'bold'), tags=('lotp', 'lotdetail', 'lotdetail_go'))
+            c.tag_bind('lotdetail_go', '<Button-1>', lambda e, _k=kind: self.act_draw(_k))
         c.tag_raise('lotp')
 
     def act_draw(self, kind):
-        cost = {'pill': 200, 'eq': 300, 'pet': 250}[kind]
+        meta = [x for x in self.act_meta() if x[0] == kind]
+        if not meta:
+            return
+        cost = meta[0][2]
         if self.yuan < cost:
-            self.say("\u4e39\u5143\u4e0d\u8db3\u3000%s\u9700 %d" % ({'pill': '\u4e39\u836f\u9601', 'eq': '\u5b9d\u5668\u9601', 'pet': '\u7075\u5ba0\u9601'}[kind], cost))
+            self.say("\u4e39\u5143\u4e0d\u8db3\u3000%s\u9700 %d" % (meta[0][1], cost))
             return
         res = ''
         if kind == 'pill':
@@ -8112,7 +8165,7 @@ class Game:
             it = self.make_eq(q, self.mtier(), random.randrange(6), False)
             self.to_bag(it)
             res = "%s\u00b7%s" % (QUAL[q][0], EQUIP_N[it['slot']])
-        else:
+        elif kind == 'pet':
             p = random.choice(PETS)[0]
             if p not in self.pets:
                 self.pets[p] = 1
@@ -8121,12 +8174,89 @@ class Game:
             else:
                 self.pets[p] = min(20, self.pets.get(p, 0) + 1)
             res = "%s Lv%d" % (p, self.pets[p])
+        elif kind == 'exp':
+            g = max(1, int(exp_req(self.tier) * 0.35) + self.mtier())
+            self.exp += g
+            res = "\u4fee\u4e3a +%s" % fmtn(g)
+        elif kind == 'yuan':
+            g = random.randint(80, 320)
+            self.yuan += g
+            res = "\u4e39\u5143 +%s" % fmtn(g)
+        elif kind == 'dun':
+            pn = random.choice(list(PILLS.keys()))
+            self.inv[pn] = self.inv.get(pn, 0) + 1
+            q = random.choices([1, 2, 3], weights=[45, 35, 20])[0]
+            it = self.make_eq(q, self.mtier(), random.randrange(6), False)
+            self.to_bag(it)
+            res = pn + "\u00b7\u672a\u9274\u5b9a\u88c5\u5907"
+        elif kind == 'body':
+            self.fatk += 2 + self.mtier() // 4
+            self.fdf += 2
+            self.fhp += 10 + self.mtier() // 2
+            res = "\u653b\u9632\u6cbb\u6c38\u4e45\u63d0\u5347"
+        elif kind == 'drop':
+            self.mul_n += 1
+            pn = random.choice(list(PILLS.keys()))
+            self.inv[pn] = self.inv.get(pn, 0) + 1
+            res = "\u6389\u843d\u500d\u7387 +1"
+        elif kind == 'grow':
+            self.grow += 0.001
+            res = "\u6210\u957f +0.10%"
+        elif kind == 'pet2':
+            if self.pets:
+                p = random.choice(list(self.pets.keys()))
+                self.pets[p] = min(20, self.pets.get(p, 0) + 1)
+            else:
+                p = random.choice(PETS)[0]
+                self.pets[p] = 1
+                if not self.pet:
+                    self.pet = p
+            res = "%s Lv%d" % (p, self.pets[p])
+        elif kind == 'eq2':
+            q = random.choices([2, 3, 4, 5, 6], weights=[30, 28, 22, 12, 8])[0]
+            it = self.make_eq(q, self.mtier(), random.randrange(6), False)
+            self.to_bag(it)
+            res = "%s\u00b7%s" % (QUAL[q][0], EQUIP_N[it['slot']])
+        elif kind == 'pill2':
+            pn = random.choice(list(PILLS.keys()))
+            n = 2 + (1 if random.random() < 0.25 else 0)
+            self.inv[pn] = self.inv.get(pn, 0) + n
+            res = "%s\u00d7%d" % (pn, n)
+        else:
+            lr = random.random()
+            if lr < 0.22:
+                g = max(1, int(exp_req(self.tier) * 0.35) + self.mtier())
+                self.exp += g
+                res = "\u4fee\u4e3a +%s" % fmtn(g)
+            elif lr < 0.44:
+                g = random.randint(80, 320)
+                self.yuan += g
+                res = "\u4e39\u5143 +%s" % fmtn(g)
+            elif lr < 0.66:
+                pn = random.choice(list(PILLS.keys()))
+                self.inv[pn] = self.inv.get(pn, 0) + 1
+                res = pn
+            elif lr < 0.84:
+                q = random.choices([0, 1, 2, 3, 4, 5, 6], weights=[35, 28, 18, 10, 5, 3, 1])[0]
+                it = self.make_eq(q, self.mtier(), random.randrange(6), False)
+                self.to_bag(it)
+                res = "%s\u00b7%s" % (QUAL[q][0], EQUIP_N[it['slot']])
+            else:
+                p = random.choice(PETS)[0]
+                self.pets[p] = self.pets.get(p, 0) + 1
+                if not self.pet:
+                    self.pet = p
+                res = "%s Lv%d" % (p, self.pets[p])
         self.yuan -= cost
         self.lot_n = getattr(self, 'lot_n', 0) + 1
-        self.act_last = getattr(self, 'act_last', {'pill': [], 'eq': [], 'pet': []})
+        self.act_last = getattr(self, 'act_last', {})
+        for m in self.act_meta():
+            self.act_last.setdefault(m[0], [])
         self.act_last[kind] = (self.act_last[kind] + [res])[-6:]
         self.st = self.stats()
-        self.say("%s\uff1a%s" % ({'pill': '\u4e39\u836f\u9601', 'eq': '\u5b9d\u5668\u9601', 'pet': '\u7075\u5ba0\u9601'}[kind], res))
+        self.maxhp = self.st[2]
+        self.hp = min(self.hp, self.maxhp)
+        self.say("%s\uff1a%s" % (meta[0][1], res))
         self.sfx('lot')
         self.draw_lot()
         if self.bag_open:
