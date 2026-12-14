@@ -12,7 +12,7 @@ PILL_CAP = 300000
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.73'
+VER = 'V2.74'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -40,6 +40,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+                ("V2.74", "\u4fee\u590d\u5355\u4ef6\u9274\u5b9a\u4e0e\u4e00\u952e\u9274\u5b9a\u540e\u672a\u7acb\u5373\u5b58\u6863\u7684\u95ee\u9898\uff1b\u6218\u7ee9\u65b0\u589e\u5b9d\u5149\u5347\u9636\u6b21\u6570\u5e76\u968f\u5b58\u6863\u4fdd\u7559\uff1b\u9274\u5b9a\u54c1\u8d28\u5347\u9636\u5355\u72ec\u8ba1\u6570\uff1bHTML/APK \u540c\u6b65\u7248\u672c\u3002"),
                 ("V2.73", "\u4fee\u590d\u9274\u5b9a\u53f0\u9009\u4e2d\u672a\u9274\u5b9a\u88c5\u5907\u4ecd\u663e\u793a\u8bc4\u5206\u4e0e\u8bc4\u8bed\u7684\u95ee\u9898\uff1b\u672a\u9274\u5b9a\u8bcd\u6761\u533a\u6539\u4e3a\u5f85\u9274\u5b9a\u63d0\u793a\uff1b\u80cc\u5305\u4e0e\u9274\u5b9a\u53f0\u6807\u9898\u663e\u793a\u672a\u9274\u5b9a\u6570\u91cf\uff1b\u80cc\u5305\u5bf9\u6bd4\u7f13\u5b58\u5f53\u524d\u88c5\u5907\u8bc4\u5206\u4ee5\u51cf\u5c11\u91cd\u590d\u8ba1\u5206\uff1bHTML/APK \u540c\u6b65\u7248\u672c\u3002"),
                 ("V2.72", "\u4fee\u590d\u7f3a\u5c11\u9274\u5b9a\u6807\u5fd7\u7684\u88c5\u5907\u5728\u9274\u5b9a\u53f0\u3001\u80cc\u5305\u8be6\u60c5\u3001\u4f69\u6234\u3001\u4e00\u952e\u9274\u5b9a\u3001\u5408\u6210\u4e0e\u62fe\u53d6\u4e2d\u4ecd\u6309\u5df2\u9274\u5b9a\u5904\u7406\uff1b\u672a\u9274\u5b9a\u88c5\u5907\u8be6\u60c5\u65b0\u589e\u57fa\u7840\u5c5e\u6027\u9884\u89c8\u5e76\u9690\u85cf\u8bcd\u6761\u4e0e\u8bc4\u5206\uff1b\u88c5\u5907\u5bf9\u8c61\u8865\u9f50\u8bcd\u6761\u9636\u6570\u548c\u6570\u503c\u5b57\u6bb5\uff1bHUD \u6218\u529b\u7ed3\u679c\u590d\u7528\u4e00\u6b21\u8ba1\u7b97\uff1bHTML \u540c\u6b65\u9884\u89c8\u4e0e\u7248\u672c\u3002"),
                 ("V2.71", "\u4fee\u590d\u65e7\u6863\u88c5\u5907\u7f3a\u5c11\u9274\u5b9a\u6807\u5fd7\u65f6\u88ab\u8bef\u8ba4\u4e3a\u5df2\u9274\u5b9a\uff1b\u65b0\u589e\u9274\u5b9d\u4e94\u5341\u4ef6\u6c38\u4e45\u6210\u5c31\uff1b\u6d3b\u52a8\u5143\u6570\u636e\u7f13\u5b58\uff0c\u51cf\u5c11\u9762\u677f\u5237\u65b0\u65f6\u7684\u91cd\u590d\u5206\u914d\u3002"),
@@ -1507,6 +1508,7 @@ class Game:
         self.tqd = []
         self.toasts = []
         self.ident_n = 0
+        self.shine_n = 0
         self.pill_get = 0
         self.mul_n = 0
         self.inv_by = ''
@@ -1662,6 +1664,7 @@ class Game:
             self.tw_best = max(0, int(d.get('tw', 0)))
             self.tqd = [str(v) for v in d.get('tqd', [])]
             self.ident_n = max(0, int(d.get('ident', 0)))
+            self.shine_n = max(0, int(d.get('shn', 0)))
             self.quench_n = max(0, int(d.get('qn', 0)))
             self.pill_get = max(0, int(d.get('pg', 0)))
             self.mul_n = max(0, int(d.get('mn', 0)))
@@ -1735,7 +1738,7 @@ class Game:
              'sea_pvp_kill': getattr(self, 'sea_pvp_kill', 0),
              'sea_chat': getattr(self, 'sea_chat', 0),
              'lun': getattr(self, 'lun', 0), 'lun_n': getattr(self, 'lun_n', 0),
-             'tqd': self.tqd, 'ident': self.ident_n, 'play': round(self.play_t, 1),
+             'tqd': self.tqd, 'ident': self.ident_n, 'shn': getattr(self, 'shine_n', 0), 'play': round(self.play_t, 1),
              'twf': self.tw_floor, 'achd': self.achd, 'dct': self.dct, 'ddate': self.ddate,
              'ddone': self.ddone, 'bdn': self.bdn, 'name': self.pname, 'sk': self.sv_key, 'bd': dict(self.bind),
              'inb': getattr(self, 'inv_by', ''), 'ing': getattr(self, 'inv_got', 0),
@@ -3337,6 +3340,7 @@ class Game:
                 ("\u6218\u529b", fmtn(self.power())), ("\u603b\u51fb\u6740", fmtn(self.kills)),
                 ("\u7206\u4e39", fmtn(self.drops)), ("\u670d\u4e39", fmtn(self.eaten)),
                 ("\u9274\u5b9a", fmtn(self.ident_n)),
+                ("\u5b9d\u5149\u5347\u9636", fmtn(getattr(self, 'shine_n', 0))),
                 ("BOSS \u9996\u6740", "%d / %d \u56fe" % (len(self.boss_kill), len(MAPS))),
                 ("\u6700\u9ad8\u5854\u5c42", "\u7b2c %d \u5c42" % self.tw_best),
                 ("\u5854\u5185\u8fdb\u5ea6", "\u7b2c %d \u5c42" % self.tw_floor),
@@ -4890,6 +4894,7 @@ class Game:
         up = ''
         if it['q'] < len(QUAL) - 1 and random.random() < 0.12:
             it['q'] += 1
+            self.shine_n += 1
             for k in ('atk', 'df', 'hp'):
                 it[k] = int(it[k] * 1.18)
             for k in ('crit', 'drain', 'dmg'):
@@ -4903,6 +4908,7 @@ class Game:
                      % (QUAL[it['q']][0], EQUIP_N[it['slot']], cost, up))
         self.draw_bag()
         if not bulk:
+            self.save_game()
             self.schedule_appr_reveal()
         if getattr(self, 'show_appr', False):
             self.draw_appraise()
@@ -4961,6 +4967,7 @@ class Game:
                 best = it
         if n:
             self.appr_summary = {'n': n, 'cost': spent, 'best': best, 'comments': comments}
+            self.save_game()
             self.say("\u4e00\u952e\u9274\u5b9a\u5b8c\u6210 %d \u4ef6" % n)
         else:
             self.appr_summary = None
