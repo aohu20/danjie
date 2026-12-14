@@ -12,7 +12,7 @@ PILL_CAP = 300000
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.66'
+VER = 'V2.67'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -40,6 +40,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+                ("V2.67", "\u80cc\u5305\u5217\u8868\u4e0d\u518d\u5185\u8054\u653b\u9632\u8840\u7b49\u5c5e\u6027\uff0c\u70b9\u51fb\u88c5\u5907\u5f39\u51fa\u72ec\u7acb\u8be6\u60c5\u6846\u5e76\u53ef\u5728\u8be6\u60c5\u4e2d\u4f69\u6234\uff1b\u672a\u9274\u5b9a\u88c5\u5907\u8be6\u60c5\u4ec5\u663e\u793a\u72b6\u6001\uff1b\u4fee\u590d\u6362\u88c5\u6216\u6392\u5e8f\u540e\u80cc\u5305\u8be6\u60c5\u7d22\u5f15\u672a\u6e05\u7a7a\uff1bHTML \u540c\u6b65\u80cc\u5305\u8be6\u60c5\u4ea4\u4e92\u3002"),
                 ("V2.66", "\u4fee\u590d\u5f3a\u5316\u540e\u6c14\u8840\u4e0a\u9650\u672a\u5237\u65b0\u3001\u5f3a\u5316\u7ed3\u679c\u672a\u5b58\u6863\uff0c\u4ee5\u53ca\u88c5\u5907\u9762\u677f\u4ecd\u6309 +15 \u663e\u793a\u5f3a\u5316\u4e0a\u9650\uff1b\u88c5\u5907\u9762\u677f\u6c47\u603b\u5168\u8eab\u5f3a\u5316\u7b49\u7ea7\u4e0e\u5269\u4f59\u5f3a\u5316\u8fdb\u5ea6\uff1bHTML \u7075\u5ba0\u52a0\u6210\u6539\u4e3a\u6309\u4e3b\u7ebf\u4f5c\u7528\u4e8e\u6700\u7ec8\u653b\u9632\u8840\u3002"),
                 ("V2.65", "\u4fee\u590d\u4e00\u952e\u5378\u4e0b\u3001\u4e00\u952e\u7a7f\u642d\u4e0e\u62fe\u53d6\u6362\u88c5\u540e\u9274\u5b9a\u3001\u5408\u6210\u9762\u677f\u65e7\u9009\u62e9\u672a\u6e05\u7a7a\uff1b\u88c5\u5907\u9762\u677f\u663e\u793a\u540c\u54c1\u8d28\u5957\u88c5\u4ef6\u6570\u3001\u5f53\u524d\u52a0\u6210\u4e0e\u4e0b\u4e00\u6863\u8fdb\u5ea6\uff1b\u9762\u677f\u72b6\u6001\u968f\u88c5\u5907\u53d8\u5316\u7edf\u4e00\u91cd\u7f6e\u5237\u65b0\u3002"),
                 ("V2.64", "\u4fee\u590d\u7a7f\u6234\u3001\u5206\u89e3\u3001\u9500\u6bc1\u3001\u5408\u6210\u4e0e\u81ea\u52a8\u7a7f\u6234\u540e\u9762\u677f\u65e7\u7d22\u5f15\u548c\u5c5e\u6027\u672a\u5237\u65b0\uff1b\u8bc4\u5206\u7f13\u5b58\u5957\u88c5\u52a0\u6210\u51cf\u5c11\u91cd\u590d\u8ba1\u7b97\uff1b\u65b0\u589e\u8bc4\u5206\u6784\u6210\u4e0e\u540c\u90e8\u4f4d\u8bc4\u5206\u5dee\uff0cHTML \u540c\u6b65\u5957\u88c5\u8bc4\u5206\u4e0e\u5408\u6210\u6570\u503c\u3002"),
@@ -1051,6 +1052,7 @@ class Game:
         self.map_shot = ('--map' in sys.argv)
         self.eq_shot = ('--eq' in sys.argv)
         self.bag_shot = ('--bag' in sys.argv)
+        self.bagdetail_shot = ('--bagdetail' in sys.argv)
         self.idle_shot = ('--idle' in sys.argv)
         self.pause_shot = ('--pause' in sys.argv)
         self.net_test = ('--net' in sys.argv)
@@ -1390,6 +1392,7 @@ class Game:
         self.show_map = False
         self.bag = []
         self.bag_off = 0
+        self.bag_detail_i = None
         self.bag_open = False
         self.idle = False
         self.shake = 0.0
@@ -4278,6 +4281,7 @@ class Game:
         self.appr_summary = None
         self.appr_reveal = 0
         self.appr_off = 0
+        self.bag_detail_i = None
 
     def refresh_bag_panels(self):
         if getattr(self, 'bag_open', False):
@@ -4609,6 +4613,20 @@ class Game:
         if self.bag_open:
             self.draw_bag()
 
+
+    def bag_detail_open(self, i):
+        if i >= len(self.bag) or getattr(self, 'bag_detail_i', None) is not None:
+            return
+        self.bag_detail_i = i
+        self.draw_bag()
+
+    def bag_detail_close(self):
+        self.bag_detail_i = None
+        self.draw_bag()
+
+    def bag_detail_wear(self, i):
+        self.equip_from_bag(i)
+
     def draw_bag(self):
         c = self.cv
         c.delete('bagp')
@@ -4687,9 +4705,10 @@ class Game:
                               fill=QUAL[it['q']][1], anchor='w', font=(F, 9), tags=('bagp', rid))
                 c.create_text(xx + 216, yy + 21, text="\u9274\u5b9a\u53f0",
                               fill='#8a8070', anchor='e', font=(F, 9, 'bold'), tags=('bagp', rid))
-                c.tag_bind(rid, '<Button-1>', lambda e, k=i: self.bag_locked_appraise(k))
+                c.tag_bind(rid, '<Button-1>', lambda e, k=i: self.bag_detail_open(k))
                 continue
-            c.tag_bind(rid, '<Button-1>', lambda e, i=i: self.equip_from_bag(i))
+            c.tag_bind(rid, '<Button-1>', lambda e, i=i: self.bag_detail_open(i))
+            c.tag_bind(rid, '<Button-3>', lambda e, i=i: self.equip_from_bag(i))
             _base, _rank, _bs = self.score_parts(it)
             _cmp, _gap = self.slot_gap(it, _bs)
             if _cmp == "\u7a7a":
@@ -4703,27 +4722,69 @@ class Game:
             _cmp_txt = _cmp if _gap == 0 else "%s%+d" % (_cmp, _gap)
             c.create_text(xx + 216, yy + 21, text=_cmp_txt, fill=_cmp_col, anchor='e',
                           font=(F, 10, 'bold'), tags=('bagp', rid))
-            lvm = 1 + it['lv'] * 0.06
-            parts = []
-            if it['atk']:
-                parts.append("\u653b %d" % int(it['atk'] * lvm))
-            if it['df']:
-                parts.append("\u9632 %d" % int(it['df'] * lvm))
-            if it['hp']:
-                parts.append("\u8840 %d" % int(it['hp'] * lvm))
-            if it['crit']:
-                parts.append("\u66b4 %d%%" % round(it['crit'] * 100))
-            if it['drain']:
-                parts.append("\u5438 %d%%" % round(it['drain'] * 100))
-            if it['dmg']:
-                parts.append("\u4f24 %d%%" % round(it['dmg'] * 100))
             c.create_text(xx + 10, yy + 21,
-                          text="%s\u00b7%s +%d\u3000%s" % (QUAL[it['q']][0], EQUIP_N[it['slot']],
-                                                  it['lv'], "\u3000".join(parts)),
+                          text="%s\u00b7%s +%d" % (QUAL[it['q']][0], EQUIP_N[it['slot']],
+                                                          it['lv']),
                           fill=QUAL[it['q']][1], anchor='w', font=(F, 9),
                           tags=('bagp', rid))
-        c.create_text(x0 + 18, y0 + h - 16, text="\u672a\u9274\u5b9a\u88c5\u5907\u4e0d\u53ef\u4f69\u6234\uff1b\u80cc\u5305\u5185\u4e0d\u53ef\u9274\u5b9a\uff0c\u8bf7\u6309 Y \u5230\u9274\u5b9a\u53f0\uff1b\u80cc\u5305\u5185\u6309\u4e24\u6b21 I \u9500\u6bc1\u5168\u90e8\u88c5\u5907\uff08\u56de\u6536\u4e39\u5143\uff09",
+        c.create_text(x0 + 18, y0 + h - 16, text="\u70b9\u51fb\u88c5\u5907\u67e5\u770b\u8be6\u60c5\uff1b\u53f3\u952e\u4f69\u6234\uff1b\u672a\u9274\u5b9a\u88c5\u5907\u8bf7\u5230 Y \u9274\u5b9a\u53f0\u5904\u7406\uff1b\u80cc\u5305\u5185\u6309\u4e24\u6b21 I \u9500\u6bc1\u5168\u90e8\u88c5\u5907\uff08\u56de\u6536\u4e39\u5143\uff09",
                       fill='#6e6a62', anchor='w', font=(F, 10), tags=('bagp',))
+        di = getattr(self, 'bag_detail_i', None)
+        if di is not None and not (0 <= di < len(self.bag)):
+            di = None
+            self.bag_detail_i = None
+        if di is not None:
+            it = self.bag[di]
+            mx0, my0, mw, mh = W / 2 - 210, 168, 420, 286
+            c.create_rectangle(mx0, my0, mx0 + mw, my0 + mh, fill='#100d09',
+                               outline='#c8a452', width=2, tags=('bagp', 'bagdetail'))
+            c.create_text(mx0 + 16, my0 + 22, text="\u88c5\u5907\u8be6\u60c5", fill=GOLD, anchor='w',
+                          font=(F, 13, 'bold'), tags=('bagp', 'bagdetail'))
+            c.create_rectangle(mx0 + mw - 64, my0 + 12, mx0 + mw - 16, my0 + 36,
+                               fill='#2a2016', outline='#6a5230', tags=('bagp', 'bagdetail', 'bagdetail_close'))
+            c.create_text(mx0 + mw - 40, my0 + 24, text="\u5173\u95ed", fill='#e8d08a',
+                          anchor='center', font=(F, 10, 'bold'), tags=('bagp', 'bagdetail', 'bagdetail_close'))
+            c.tag_bind('bagdetail_close', '<Button-1>', lambda e: self.bag_detail_close())
+            _done = it.get('app', True)
+            _lvm = 1 + it['lv'] * 0.06
+            c.create_text(mx0 + 16, my0 + 52,
+                          text="%s\u00b7%s +%d" % (QUAL[it['q']][0], EQUIP_N[it['slot']], it['lv']),
+                          fill=QUAL[it['q']][1], anchor='w', font=(F, 11, 'bold'), tags=('bagp', 'bagdetail'))
+            if _done:
+                _base, _rank, _total = self.score_parts(it)
+                _cmp, _gap = self.slot_gap(it, _total)
+                c.create_text(mx0 + 16, my0 + 78,
+                              text="\u653b %d\u3000\u9632 %d\u3000\u8840 %s" % (int(it['atk'] * _lvm), int(it['df'] * _lvm), fmtn(int(it['hp'] * _lvm))),
+                              fill='#e0d8c4', anchor='w', font=(F, 10), tags=('bagp', 'bagdetail'))
+                c.create_text(mx0 + 16, my0 + 100,
+                              text="\u66b4 %.1f%%\u3000\u5438 %.1f%%\u3000\u4f24 %.1f%%" % (it['crit'] * 100, it['drain'] * 100, it['dmg'] * 100),
+                              fill='#c8c2b2', anchor='w', font=(F, 10), tags=('bagp', 'bagdetail'))
+                c.create_text(mx0 + 16, my0 + 122,
+                              text="\u8bc4\u5206 %s\u3000%s\u3000\u5bf9\u6bd4 %s%+d" % (fmtn(_total), self.eq_comment(it), _cmp, _gap),
+                              fill='#d0a878', anchor='w', font=(F, 10, 'bold'), tags=('bagp', 'bagdetail'))
+                _af = it.get('af') or []
+                _afg = it.get('afg') or []
+                _afv = it.get('afv') or []
+                if not _af:
+                    c.create_text(mx0 + 16, my0 + 150, text="\u65e0\u8bcd\u6761", fill='#9ad0a0',
+                                  anchor='w', font=(F, 10), tags=('bagp', 'bagdetail'))
+                for _k2, _an in enumerate(_af[:5]):
+                    _yy = my0 + 150 + _k2 * 24
+                    _gr = _afg[_k2] if _k2 < len(_afg) else 1
+                    _tv = _afv[_k2] if _k2 < len(_afv) else ''
+                    _kd = AFFIX_NAME.get(_an, 'atk')
+                    _kdn = AFFIX_KD.get(_kd, "\u653b\u51fb")
+                    c.create_text(mx0 + 16, _yy,
+                                  text="%s %s +%s\u3000%s" % (ROMAN[_gr - 1], _an, _tv, _kdn),
+                                  fill='#9ad0a0', anchor='w', font=(F, 10), tags=('bagp', 'bagdetail'))
+                c.create_rectangle(mx0 + mw - 150, my0 + mh - 42, mx0 + mw - 16, my0 + mh - 12,
+                                   fill='#2e2412', outline='#a8863c', tags=('bagp', 'bagdetail', 'bagdetail_wear'))
+                c.create_text(mx0 + mw - 83, my0 + mh - 27, text="\u4f69\u6234", fill='#f0d890',
+                              anchor='center', font=(F, 10, 'bold'), tags=('bagp', 'bagdetail', 'bagdetail_wear'))
+                c.tag_bind('bagdetail_wear', '<Button-1>', lambda e, k=di: self.bag_detail_wear(k))
+            else:
+                c.create_text(mx0 + 16, my0 + 86, text="\u672a\u9274\u5b9a\uff1a\u8bf7\u5230 Y \u9274\u5b9a\u53f0\u5904\u7406\uff0c\u80cc\u5305\u5185\u4e0d\u53ef\u9274\u5b9a", fill='#8a8070',
+                              anchor='w', font=(F, 10), tags=('bagp', 'bagdetail'))
         c.tag_raise('bagp')
 
     def app_cost(self, it):
@@ -5309,6 +5370,9 @@ class Game:
                 return
             if self.show_appr:
                 self.toggle_appraise()
+                return
+            if getattr(self, 'bag_detail_i', None) is not None:
+                self.bag_detail_close()
                 return
             if self.bag_open:
                 self.toggle_bag()
@@ -7027,6 +7091,14 @@ class Game:
                 self.st = self.stats()
             if self.bag_shot and self.frame == 330:
                 self.toggle_bag()
+            if self.bagdetail_shot and self.frame == 300:
+                self.bag = [self.make_eq((i + 1) % 5, 10 + i, i, True) for i in range(6)]
+                for _it in self.bag:
+                    self.roll_affix(_it)
+                self.st = self.stats()
+            if self.bagdetail_shot and self.frame == 330:
+                self.toggle_bag()
+                self.bag_detail_open(0)
             if self.info_shot and self.frame == 60:
                 self.toggle_info()
             if self.info_shot and self.frame >= 120:
@@ -7183,6 +7255,10 @@ class Game:
                 self.toggle_eq()
             if self.shot and self.frame >= 600:
                 self.snapshot()
+                self.quit()
+                return
+            if self.bagdetail_shot and self.frame >= 360:
+                self.snapshot('shot_bagdetail.png')
                 self.quit()
                 return
             if self.bag_shot and self.frame >= 360:
@@ -8466,11 +8542,11 @@ if __name__ == '__main__':
     if '--help' in sys.argv:
         print('DanJie ' + VER)
         print('WASD/arrows move, F pickup, E bag, K map, J task, P pet, O char, H idle, Space pause.')
-        print('Args: --shot --bag --eq --map --mapi --idle --task --char --appr --synth --stat --menu --log --upd --pillf --dg')
+        print('Args: --shot --bag --bagdetail --eq --map --mapi --idle --task --char --appr --synth --stat --menu --log --upd --pillf --dg')
         sys.exit(0)
     SHOT_ARGS = ('--shot', '--map', '--eq', '--bag', '--idle', '--pause', '--help', '--pillf',
                  '--net', '--mapi', '--task', '--char', '--pnum', '--bld',
-                 '--appr', '--synth', '--newmap', '--folio', '--stat', '--keys', '--dg')
+                 '--appr', '--synth', '--newmap', '--folio', '--stat', '--keys', '--dg', '--bagdetail')
     Game(shot=any(a in sys.argv for a in SHOT_ARGS)).root.mainloop()
 
 
