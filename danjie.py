@@ -12,7 +12,7 @@ PILL_CAP = 300000
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.72'
+VER = 'V2.73'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -40,6 +40,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+                ("V2.73", "\u4fee\u590d\u9274\u5b9a\u53f0\u9009\u4e2d\u672a\u9274\u5b9a\u88c5\u5907\u4ecd\u663e\u793a\u8bc4\u5206\u4e0e\u8bc4\u8bed\u7684\u95ee\u9898\uff1b\u672a\u9274\u5b9a\u8bcd\u6761\u533a\u6539\u4e3a\u5f85\u9274\u5b9a\u63d0\u793a\uff1b\u80cc\u5305\u4e0e\u9274\u5b9a\u53f0\u6807\u9898\u663e\u793a\u672a\u9274\u5b9a\u6570\u91cf\uff1b\u80cc\u5305\u5bf9\u6bd4\u7f13\u5b58\u5f53\u524d\u88c5\u5907\u8bc4\u5206\u4ee5\u51cf\u5c11\u91cd\u590d\u8ba1\u5206\uff1bHTML/APK \u540c\u6b65\u7248\u672c\u3002"),
                 ("V2.72", "\u4fee\u590d\u7f3a\u5c11\u9274\u5b9a\u6807\u5fd7\u7684\u88c5\u5907\u5728\u9274\u5b9a\u53f0\u3001\u80cc\u5305\u8be6\u60c5\u3001\u4f69\u6234\u3001\u4e00\u952e\u9274\u5b9a\u3001\u5408\u6210\u4e0e\u62fe\u53d6\u4e2d\u4ecd\u6309\u5df2\u9274\u5b9a\u5904\u7406\uff1b\u672a\u9274\u5b9a\u88c5\u5907\u8be6\u60c5\u65b0\u589e\u57fa\u7840\u5c5e\u6027\u9884\u89c8\u5e76\u9690\u85cf\u8bcd\u6761\u4e0e\u8bc4\u5206\uff1b\u88c5\u5907\u5bf9\u8c61\u8865\u9f50\u8bcd\u6761\u9636\u6570\u548c\u6570\u503c\u5b57\u6bb5\uff1bHUD \u6218\u529b\u7ed3\u679c\u590d\u7528\u4e00\u6b21\u8ba1\u7b97\uff1bHTML \u540c\u6b65\u9884\u89c8\u4e0e\u7248\u672c\u3002"),
                 ("V2.71", "\u4fee\u590d\u65e7\u6863\u88c5\u5907\u7f3a\u5c11\u9274\u5b9a\u6807\u5fd7\u65f6\u88ab\u8bef\u8ba4\u4e3a\u5df2\u9274\u5b9a\uff1b\u65b0\u589e\u9274\u5b9d\u4e94\u5341\u4ef6\u6c38\u4e45\u6210\u5c31\uff1b\u6d3b\u52a8\u5143\u6570\u636e\u7f13\u5b58\uff0c\u51cf\u5c11\u9762\u677f\u5237\u65b0\u65f6\u7684\u91cd\u590d\u5206\u914d\u3002"),
                 ("V2.70", "\u6d3b\u52a8\u53c2\u4e0e\u6b21\u6570\u8ba1\u5165\u6c38\u4e45\u6210\u5c31\uff1a\u6d3b\u52a8\u4e09\u5341\u6b21\u5956\u4e39\u5143\uff0c\u6d3b\u52a8\u767e\u6b21\u5956\u500d\u7387\u4e39\uff1b\u4fee\u590d\u5366\u8c61\u7075\u5ba0\u7b49\u7ea7\u53ef\u80fd\u8d85\u8fc7\u4e8c\u5341\u7ea7\uff1b\u6d3b\u52a8\u6700\u8fd1\u7ed3\u679c\u5199\u5165\u5b58\u6863\u5e76\u8de8\u56de\u5408\u4fdd\u7559\u3002"),
@@ -3397,7 +3398,8 @@ class Game:
                           font=(F, 10), tags=('appr',))
         by = ey + 6 * 24 + 14
         c.create_line(x0, by - 8, x0 + w0, by - 8, fill='#3a2e1a', tags=('appr',))
-        c.create_text(x0 + 4, by + 4, text="\u80cc \u5305\uff08\u5168\u90e8\u80cc\u5305\uff09", fill='#d0a878', anchor='w',
+        _unid = sum(1 for _it in self.bag if not _it.get('app', False))
+        c.create_text(x0 + 4, by + 4, text="\u80cc \u5305\uff08\u5168\u90e8\u80cc\u5305\uff09\u3000\u672a\u9274 %d" % _unid, fill='#d0a878', anchor='w',
                       font=(F, 10, 'bold'), tags=('appr',))
         if not self.bag:
             c.create_text(x0 + 180, by + 4, text="\u80cc\u5305\u7a7a\u7a7a\uff0c\u5148\u53bb\u6253\u5b9d", fill='#6a6458',
@@ -3465,31 +3467,39 @@ class Game:
                 c.create_text(sx + 4, y0 + 56, text="\u66b4 %.1f%%\u3000\u5438 %.1f%%\u3000\u4f24 %.1f%%"
                               % (it['crit'] * 100, it['drain'] * 100, it['dmg'] * 100),
                               fill='#c8c2b2', anchor='w', font=(F, 9), tags=('appr',))
-                _base, _rank, _total = self.score_parts(it)
-                c.create_text(sx + 280, y0 + 12, text="\u8bc4\u5206 %s\u00b7\u57fa\u7840%s \u9636%s\u3000%s" % (fmtn(_total), fmtn(_base), fmtn(_rank), self.eq_comment(it)), fill='#d0a878', anchor='e', font=(F, 10, 'bold'), tags=('appr',))
+                _done = bool(it.get('app', False))
+                if _done:
+                    _base, _rank, _total = self.score_parts(it)
+                    c.create_text(sx + 280, y0 + 12, text="\u8bc4\u5206 %s\u00b7\u57fa\u7840%s \u9636%s\u3000%s" % (fmtn(_total), fmtn(_base), fmtn(_rank), self.eq_comment(it)), fill='#d0a878', anchor='e', font=(F, 10, 'bold'), tags=('appr',))
+                else:
+                    c.create_text(sx + 280, y0 + 12, text="\u672a\u9274\u5b9a\u3000\u8bc4\u5206\u8bc4\u8bed\u5f85\u9274\u5b9a", fill=DIM, anchor='e', font=(F, 10, 'bold'), tags=('appr',))
                 c.create_text(sx + 4, y0 + 80, text="\u8bcd\u6761\uff08\u70b9\u51fb\u770b\u6548\u679c\uff09", fill='#d0a878',
                               anchor='w', font=(F, 9, 'bold'), tags=('appr',))
-                af = it.get('af') or []
-                if not af:
+                af = it.get('af') or [] if _done else []
+                if not _done:
+                    c.create_text(sx + 4, y0 + 102, text="\u672a\u9274\u5b9a\u88c5\u5907\uff0c\u8bcd\u6761\u4e0e\u8bc4\u5206\u5f85\u9274\u5b9a\u540e\u63ed\u6653", fill='#6a6458',
+                                  anchor='w', font=(F, 9), tags=('appr',))
+                elif not af:
                     c.create_text(sx + 4, y0 + 102, text="\u65e0\u8bcd\u6761", fill='#6a6458',
                                   anchor='w', font=(F, 9), tags=('appr',))
-                for k2, an in enumerate(af[:6]):
-                    yy = y0 + 102 + k2 * 34
-                    kd = AFFIX_NAME.get(an, 'atk')
-                    ag = it.get('afg') or []
-                    av = it.get('afv') or []
-                    gr = ag[k2] if k2 < len(ag) else 1
-                    tv = av[k2] if k2 < len(av) else ''
-                    rid = 'aaf%d' % k2
-                    c.create_rectangle(sx - 2, yy - 12, x0 + w0 - 6, yy + 18, fill='#15110c',
-                                       outline='', tags=('appr', rid))
-                    c.create_text(sx + 4, yy, text="%s %s +%s" % (ROMAN[gr - 1], an, tv),
-                                  fill='#9ad0a0', anchor='w', font=(F, 9, 'bold'), tags=('appr', rid))
-                    c.create_text(sx + 150, yy, text="%s\u7c7b" % AFFIX_KD.get(kd, "\u653b\u51fb"),
-                                  fill='#c8b478', anchor='w', font=(F, 8), tags=('appr', rid))
-                    c.create_text(sx + 4, yy + 13, text=AFFIX_DESC.get(kd, "")[:34],
-                                  fill='#8f8a7e', anchor='w', font=(F, 8), tags=('appr', rid))
-                    c.tag_bind(rid, '<Button-1>', lambda e, a=an: self.appr_affix(a))
+                else:
+                    for k2, an in enumerate(af[:6]):
+                        yy = y0 + 102 + k2 * 34
+                        kd = AFFIX_NAME.get(an, 'atk')
+                        ag = it.get('afg') or []
+                        av = it.get('afv') or []
+                        gr = ag[k2] if k2 < len(ag) else 1
+                        tv = av[k2] if k2 < len(av) else ''
+                        rid = 'aaf%d' % k2
+                        c.create_rectangle(sx - 2, yy - 12, x0 + w0 - 6, yy + 18, fill='#15110c',
+                                           outline='', tags=('appr', rid))
+                        c.create_text(sx + 4, yy, text="%s %s +%s" % (ROMAN[gr - 1], an, tv),
+                                      fill='#9ad0a0', anchor='w', font=(F, 9, 'bold'), tags=('appr', rid))
+                        c.create_text(sx + 150, yy, text="%s\u7c7b" % AFFIX_KD.get(kd, "\u653b\u51fb"),
+                                      fill='#c8b478', anchor='w', font=(F, 8), tags=('appr', rid))
+                        c.create_text(sx + 4, yy + 13, text=AFFIX_DESC.get(kd, "")[:34],
+                                      fill='#8f8a7e', anchor='w', font=(F, 8), tags=('appr', rid))
+                        c.tag_bind(rid, '<Button-1>', lambda e, a=an: self.appr_affix(a))
             else:
                 c.create_text(sx + 4, y0 + 12, text="\u88c5\u5907\u5df2\u4e0d\u5728", fill=DIM, anchor='w',
                               font=(F, 9), tags=('appr',))
@@ -4316,13 +4326,15 @@ class Game:
         rank = sum(ag) if ag else 0
         return base, rank * 2, base + rank * 2
 
-    def slot_gap(self, it, bs=None):
+    def slot_gap(self, it, bs=None, cbs=None):
         cur = self.equip[it['slot']]
         if not cur:
             return '\u7a7a', 0
         if bs is None:
             bs = self.score(it)
-        d = bs - self.score(cur)
+        if cbs is None:
+            cbs = self.score(cur)
+        d = bs - cbs
         if d > 0:
             return '\u80dc', d
         if d < 0:
@@ -4660,9 +4672,10 @@ class Game:
         c.create_text(x0 + w - 72, y0 + 72, text="\u8bc4\u5206\u6392\u5e8f", fill='#f0d890',
                       font=(F, 10, 'bold'), tags=('bagp', 'bgsort'))
         c.tag_bind('bgsort', '<Button-1>', lambda e: self.sort_bag())
-        c.create_text(x0 + 18, y0 + 52, text="\u6218\u529b %s\u3000\u4e39\u5143 %s\u3000%d/%d \u4ef6"
+        _unid = sum(1 for _it in self.bag if not _it.get('app', False))
+        c.create_text(x0 + 18, y0 + 52, text="\u6218\u529b %s\u3000\u4e39\u5143 %s\u3000%d/%d \u4ef6\u3000\u672a\u9274 %d"
                                            % (fmtn(self.power()), fmtn(self.yuan),
-                                              len(self.bag), BAG_CAP),
+                                              len(self.bag), BAG_CAP, _unid),
                       fill='#d8c68a', anchor='w', font=(F, 11), tags=('bagp',))
         _pill_total = sum(self.inv.values())
         c.create_text(x0 + 18, y0 + 82, text="\u4e39\u836f %s/%s" % (fmtn(_pill_total), fmtn(PILL_CAP)),
@@ -4702,6 +4715,7 @@ class Game:
         _vis = 12
         _off = max(0, min(max(0, len(self.bag) - _vis), getattr(self, 'bag_off', 0)))
         self.bag_off = _off
+        _eq_score = [self.score(_x) if _x else -1 for _x in self.equip]
         for vi in range(_vis):
             i = _off + vi
             col = vi % 2
@@ -4726,7 +4740,7 @@ class Game:
             c.tag_bind(rid, '<Button-1>', lambda e, i=i: self.bag_detail_open(i))
             c.tag_bind(rid, '<Button-3>', lambda e, i=i: self.equip_from_bag(i))
             _base, _rank, _bs = self.score_parts(it)
-            _cmp, _gap = self.slot_gap(it, _bs)
+            _cmp, _gap = self.slot_gap(it, _bs, _eq_score[it['slot']])
             if _cmp == "\u7a7a":
                 _cmp_col = DIM
             elif _cmp == "\u80dc":
@@ -4768,7 +4782,7 @@ class Game:
                           fill=QUAL[it['q']][1], anchor='w', font=(F, 11, 'bold'), tags=('bagp', 'bagdetail'))
             if _done:
                 _base, _rank, _total = self.score_parts(it)
-                _cmp, _gap = self.slot_gap(it, _total)
+                _cmp, _gap = self.slot_gap(it, _total, _eq_score[it['slot']])
                 c.create_text(mx0 + 16, my0 + 78,
                               text="\u653b %d\u3000\u9632 %d\u3000\u8840 %s" % (int(it['atk'] * _lvm), int(it['df'] * _lvm), fmtn(int(it['hp'] * _lvm))),
                               fill='#e0d8c4', anchor='w', font=(F, 10), tags=('bagp', 'bagdetail'))
