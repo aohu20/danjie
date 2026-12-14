@@ -12,7 +12,7 @@ PILL_CAP = 300000
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.70'
+VER = 'V2.71'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -40,6 +40,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+                ("V2.71", "\u4fee\u590d\u65e7\u6863\u88c5\u5907\u7f3a\u5c11\u9274\u5b9a\u6807\u5fd7\u65f6\u88ab\u8bef\u8ba4\u4e3a\u5df2\u9274\u5b9a\uff1b\u65b0\u589e\u9274\u5b9d\u4e94\u5341\u4ef6\u6c38\u4e45\u6210\u5c31\uff1b\u6d3b\u52a8\u5143\u6570\u636e\u7f13\u5b58\uff0c\u51cf\u5c11\u9762\u677f\u5237\u65b0\u65f6\u7684\u91cd\u590d\u5206\u914d\u3002"),
                 ("V2.70", "\u6d3b\u52a8\u53c2\u4e0e\u6b21\u6570\u8ba1\u5165\u6c38\u4e45\u6210\u5c31\uff1a\u6d3b\u52a8\u4e09\u5341\u6b21\u5956\u4e39\u5143\uff0c\u6d3b\u52a8\u767e\u6b21\u5956\u500d\u7387\u4e39\uff1b\u4fee\u590d\u5366\u8c61\u7075\u5ba0\u7b49\u7ea7\u53ef\u80fd\u8d85\u8fc7\u4e8c\u5341\u7ea7\uff1b\u6d3b\u52a8\u6700\u8fd1\u7ed3\u679c\u5199\u5165\u5b58\u6863\u5e76\u8de8\u56de\u5408\u4fdd\u7559\u3002"),
                 ("V2.69", "\u6d3b\u52a8\u5361\u7247\u70b9\u51fb\u5c55\u5f00\u4e3a\u72ec\u7acb\u8be6\u60c5\u65b9\u6846\uff1b\u6d3b\u52a8\u6269\u5c55\u4e3a\u4e39\u836f\u3001\u5b9d\u5668\u3001\u7075\u5ba0\u3001\u5386\u7ec3\u3001\u4e39\u5143\u3001\u526f\u672c\u3001\u6dec\u4f53\u3001\u5bfb\u5b9d\u3001\u6210\u957f\u3001\u7075\u517d\u3001\u6cd5\u5b9d\u3001\u4e39\u65b9\u3001\u5366\u8c61\u517113\u9879\uff1b\u65b0\u589e\u6d3b\u52a8\u5956\u52b1\u4e0e\u5386\u53f2\u8bb0\u5f55\uff1bHTML/APK \u540c\u6b65\u6d3b\u52a8\u8be6\u60c5\u4ea4\u4e92\u3002"),
                 ("V2.68", "\u4fee\u590d\u6d3b\u52a8\u5b9d\u5668\u9601\u88c5\u5907\u88ab\u76f4\u63a5\u6807\u8bb0\u5df2\u9274\u5b9a\u4e14\u65e0\u8bcd\u6761\uff1a\u6539\u4e3a\u672a\u9274\u5b9a\u5165\u5305\uff0c\u9274\u5b9a\u540e\u968f\u673a\u751f\u6210\u8bcd\u6761\uff1b\u80cc\u5305\u8be6\u60c5\u663e\u793a\u672a\u9274\u5b9a\u88c5\u5907\u9884\u8ba1\u9274\u5b9a\u8d39\u7528\uff1b\u65b0\u589e\u6d3b\u52a8\u9762\u677f --lot \u56de\u5f52\u622a\u56fe\uff1bHTML \u540c\u6b65\u6d3b\u52a8\u88c5\u5907\u9274\u5b9a\u72b6\u6001\u3002"),
@@ -281,7 +282,7 @@ def clean_eq(it):
         it[k] = max(0, int(it.get(k, 0)))
     for k in ('crit', 'drain', 'dmg'):
         it[k] = max(0, round(float(it.get(k, 0)), 3))
-    it['app'] = bool(it.get('app', True))
+    it['app'] = bool(it.get('app', False))
     valid = {x[0] for x in globals().get('AFFIX', [])} if 'AFFIX' in globals() else set()
     old_af = it.get('af') or []
     old_g = it.get('afg') or []
@@ -720,6 +721,7 @@ ACH = [("\u65a9\u5996\u4e00\u4e07", 'kills', 10000, ('yuan', 3000)),
        ("\u65a9\u5996\u5341\u4e07", 'kills', 100000, ('yuan', 20000)),
        ("\u7206\u4e39\u4e00\u5343", 'drops', 1000, ('pill', "\u7834\u5883\u4e39", 5)),
        ("\u670d\u4e39\u4e94\u767e", 'eaten', 500, ('pill', "\u6dec\u4f53\u4e39", 5)),
+       ("\u9274\u5b9d\u4e94\u5341\u4ef6", 'ident', 50, ('yuan', 200)),
        ("\u9274\u5b9d\u767e\u4ef6", 'ident', 100, ('yuan', 5000)),
        ("\u5143\u5a74\u4e4b\u5883", 'tier', 20, ('yuan', 8000)),
        ("\u6e21\u52ab\u98de\u5347", 'tier', 40, ('yuan', 50000)),
@@ -8064,7 +8066,8 @@ class Game:
         self.draw_lot()
 
     def act_meta(self):
-        return [
+        if not hasattr(self, '_act_meta'):
+            self._act_meta = [
         ("pill", "\u4e39\u836f\u9601", 200, "\u968f\u673a\u83b7\u5f97\u4e39\u836f\u6216\u4e39\u5143", "\u4e39\u836f\u62bd\u5956\u8ba1\u5165\u8d5b\u5b63\u62bd\u5956\u6b21\u6570"),
         ("eq", "\u5b9d\u5668\u9601", 300, "\u968f\u673a\u672a\u9274\u5b9a\u88c5\u5907\u4e00\u4ef6", "\u9274\u5b9a\u540e\u968f\u673a\u751f\u6210\u8bcd\u6761"),
         ("pet", "\u7075\u5ba0\u9601", 250, "\u6536\u670d\u7075\u5ba0\u6216\u5df2\u6709\u7075\u5ba0\u5347\u4e00\u7ea7", "\u672a\u51fa\u6218\u7075\u5ba0\u81ea\u52a8\u51fa\u6218"),
@@ -8078,7 +8081,8 @@ class Game:
         ("eq2", "\u6cd5\u5b9d\u79d8\u5883", 320, "\u9ad8\u6982\u7387\u672a\u9274\u5b9a\u88c5\u5907\u4e00\u4ef6", "\u54c1\u8d28\u6743\u91cd\u9ad8\u4e8e\u5b9d\u5668\u9601"),
         ("pill2", "\u4e39\u65b9\u8bd5\u70bc", 180, "\u968f\u673a\u4e39\u836f\u4e24\u679a\uff0c\u6982\u7387\u989d\u5916\u4e00\u679a", "\u4e39\u836f\u76f4\u63a5\u8fdb\u5165\u80cc\u5305"),
         ("lot", "\u5929\u673a\u5366\u8c61", 150, "\u968f\u673a\u4fee\u4e3a\u3001\u4e39\u5143\u3001\u4e39\u836f\u3001\u88c5\u5907\u6216\u7075\u5ba0", "\u5366\u8c61\u7ed3\u679c\u7531\u7cfb\u7edf\u968f\u673a"),
-        ]
+                ]
+        return self._act_meta
 
     def lot_detail_open(self, i):
         if 0 <= i < len(self.act_meta()):
