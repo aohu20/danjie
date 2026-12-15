@@ -12,7 +12,7 @@ PILL_CAP = 300000
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.75'
+VER = 'V2.76'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -40,6 +40,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+                ("V2.76", "\u65b0\u589e\u88c5\u5907\u5347\u9636\uff1a\u53f3\u952e\u88c5\u5907\u884c\u6d88\u8017\u805a\u6c14\u4e39\u3001\u51dd\u5143\u4e39\u4e0e\u4e39\u5143\u63d0\u5347\u9636\u6570\uff0c\u4fdd\u7559\u5f3a\u5316\u7b49\u7ea7\uff1b\u57fa\u7840\u653b\u9632\u8840\u4e0e\u7279\u6b8a\u8bcd\u6761\u83b7\u5f97\u72ec\u7acb\u6210\u957f\uff0c\u65e7\u6863\u9636\u6570\u9ed8\u8ba4\u4e3a\u96f6\u5e76\u517c\u5bb9\uff1bHTML/APK \u540c\u6b65\u7248\u672c\u3002"),
                 ("V2.75", "\u4fee\u590d\u7075\u5ba0\u51fa\u6218\u3001\u5347\u7ea7\u4e0e\u6536\u670d\u540e\u5c5e\u6027\u548c\u6c14\u8840\u4e0a\u9650\u672a\u5373\u65f6\u5237\u65b0\uff0c\u4e14\u7075\u5ba0\u53d8\u5316\u672a\u7acb\u5373\u5b58\u6863\uff1b\u6218\u7ee9\u65b0\u589e\u7075\u5ba0\u517b\u6210\u6b21\u6570\u5e76\u968f\u5b58\u6863\u4fdd\u7559\uff1bHTML/APK \u540c\u6b65\u7248\u672c\u3002"),
                 ("V2.74", "\u4fee\u590d\u5355\u4ef6\u9274\u5b9a\u4e0e\u4e00\u952e\u9274\u5b9a\u540e\u672a\u7acb\u5373\u5b58\u6863\u7684\u95ee\u9898\uff1b\u6218\u7ee9\u65b0\u589e\u5b9d\u5149\u5347\u9636\u6b21\u6570\u5e76\u968f\u5b58\u6863\u4fdd\u7559\uff1b\u9274\u5b9a\u54c1\u8d28\u5347\u9636\u5355\u72ec\u8ba1\u6570\uff1bHTML/APK \u540c\u6b65\u7248\u672c\u3002"),
                 ("V2.73", "\u4fee\u590d\u9274\u5b9a\u53f0\u9009\u4e2d\u672a\u9274\u5b9a\u88c5\u5907\u4ecd\u663e\u793a\u8bc4\u5206\u4e0e\u8bc4\u8bed\u7684\u95ee\u9898\uff1b\u672a\u9274\u5b9a\u8bcd\u6761\u533a\u6539\u4e3a\u5f85\u9274\u5b9a\u63d0\u793a\uff1b\u80cc\u5305\u4e0e\u9274\u5b9a\u53f0\u6807\u9898\u663e\u793a\u672a\u9274\u5b9a\u6570\u91cf\uff1b\u80cc\u5305\u5bf9\u6bd4\u7f13\u5b58\u5f53\u524d\u88c5\u5907\u8bc4\u5206\u4ee5\u51cf\u5c11\u91cd\u590d\u8ba1\u5206\uff1bHTML/APK \u540c\u6b65\u7248\u672c\u3002"),
@@ -275,12 +276,14 @@ QUAL = [("\u51e1", '#cdcdcd', 1.0), ("\u7075", '#6ec878', 1.35),
         ("\u9b42", '#c0a8f0', 12.2), ("\u51a5", '#7a6bb0', 14.5), ("\u6df7\u6c8c", '#ff7ad9', 17.2),
         ("\u795e\u8bdd", '#ffffff', 20.5)]
 ENH_CAP = 100
+ASC_CAP = 5
 
 def clean_eq(it):
     if not isinstance(it, dict):
         return None
     it['q'] = max(0, min(len(QUAL) - 1, int(it.get('q', 0))))
     it['lv'] = max(0, min(ENH_CAP, int(it.get('lv', 0))))
+    it['rt'] = max(0, min(ASC_CAP, int(it.get('rt', 0))))
     it['slot'] = max(0, min(5, int(it.get('slot', 0))))
     for k in ('atk', 'df', 'hp'):
         it[k] = max(0, int(it.get(k, 0)))
@@ -4178,8 +4181,8 @@ class Game:
                 c.create_text(rx, ry, text="%s\u3000\u7a7a" % EQUIP_N[i], fill='#6a6458',
                               anchor='w', font=(F, 9), tags=('charp',))
                 continue
-            c.create_text(rx, ry, text="%s\u00b7%s Lv%d" % (QUAL[it['q']][0], EQUIP_N[it['slot']],
-                                                       it['lv']),
+            c.create_text(rx, ry, text="%s\u00b7%s +%d\u9636%s" % (QUAL[it['q']][0], EQUIP_N[it['slot']],
+                                                       it['lv'], ROMAN[int(it.get('rt', 0)) - 1] if it.get('rt', 0) else '-'),
                           fill=QUAL[it['q']][1], anchor='w', font=(F, 10, 'bold'),
                           tags=('charp',))
             c.create_text(rx + 130, ry, text=self.eq_txt(it), fill='#b9b2a2', anchor='w',
@@ -4241,13 +4244,14 @@ class Game:
         for it in self.equip:
             if not it:
                 continue
-            m = (1 + it['lv'] * 0.06) * (1 + sb)
+            rt = it.get('rt', 0)
+            m = (1 + it['lv'] * 0.06) * (1 + rt * 0.18) * (1 + sb)
             eA += it['atk'] * m
             eD += it['df'] * m
             eH += it['hp'] * m
-            crit += it['crit'] * (1 + it['lv'] * 0.05)
-            drain += it['drain'] * (1 + it['lv'] * 0.05)
-            dmg += it['dmg'] * (1 + it['lv'] * 0.05)
+            crit += it['crit'] * (1 + it['lv'] * 0.05) * (1 + rt * 0.12)
+            drain += it['drain'] * (1 + it['lv'] * 0.05) * (1 + rt * 0.12)
+            dmg += it['dmg'] * (1 + it['lv'] * 0.05) * (1 + rt * 0.12)
         g = (1 + self.grow) * (1 + getattr(self, 'sea_buff', 0.0))
         atk0 *= g
         df0 *= g
@@ -4329,7 +4333,8 @@ class Game:
         sb = getattr(self, 'sb', None)
         if sb is None:
             sb = self.set_bonus()
-        m = (1 + it['lv'] * 0.06) * (1 + sb)
+        rt = it.get('rt', 0)
+        m = (1 + it['lv'] * 0.06) * (1 + rt * 0.18) * (1 + sb)
         base = int((it['atk'] * 9 + it['df'] * 7 + it['hp'] * 0.45) * m)
         ag = it.get('afg') or [1] * len(it.get('af') or [])
         rank = sum(ag) if ag else 0
@@ -4372,7 +4377,7 @@ class Game:
 
     def make_eq(self, q, tier, slot, identified=False):
         mult = QUAL[q][2] * (1 + tier * 0.55)
-        it = {'slot': slot, 'q': q, 'lv': 0, 'atk': 0, 'df': 0, 'hp': 0,
+        it = {'slot': slot, 'q': q, 'lv': 0, 'rt': 0, 'atk': 0, 'df': 0, 'hp': 0,
               'crit': 0.0, 'drain': 0.0, 'dmg': 0.0, 'app': bool(identified), 'af': [],
               'afg': [], 'afv': []}
         if slot == 0:
@@ -4785,9 +4790,10 @@ class Game:
                           anchor='center', font=(F, 10, 'bold'), tags=('bagp', 'bagdetail', 'bagdetail_close'))
             c.tag_bind('bagdetail_close', '<Button-1>', lambda e: self.bag_detail_close())
             _done = it.get('app', False)
-            _lvm = 1 + it['lv'] * 0.06
+            _lvm = (1 + it['lv'] * 0.06) * (1 + it.get('rt', 0) * 0.18)
             c.create_text(mx0 + 16, my0 + 52,
-                          text="%s\u00b7%s +%d" % (QUAL[it['q']][0], EQUIP_N[it['slot']], it['lv']),
+                          text="%s\u00b7%s +%d\u9636%s" % (QUAL[it['q']][0], EQUIP_N[it['slot']], it['lv'],
+                                  ROMAN[int(it.get('rt', 0)) - 1] if it.get('rt', 0) else '-'),
                           fill=QUAL[it['q']][1], anchor='w', font=(F, 11, 'bold'), tags=('bagp', 'bagdetail'))
             if _done:
                 _base, _rank, _total = self.score_parts(it)
@@ -5020,10 +5026,12 @@ class Game:
                       font=(F, 10), tags=('eqp',))
         _cnt = {}
         _enh = 0
+        _asc = 0
         for _it in self.equip:
             if _it:
                 _cnt[_it['q']] = _cnt.get(_it['q'], 0) + 1
                 _enh += _it['lv']
+                _asc += int(_it.get('rt', 0))
         _sq = max(_cnt, key=lambda k: _cnt[k]) if _cnt else -1
         _sn = _cnt.get(_sq, 0)
         if _sn >= 2:
@@ -5033,10 +5041,10 @@ class Game:
         else:
             _set_txt = "\u65e0"
         c.create_text(x0 + 18, y0 + 54,
-                      text="\u6218\u529b %s\u3000\u4e39\u5143 %s\u3000\u5957\u88c5 %s\u3000\u5f3a\u5316 +%d/%d"
+                      text="\u6218\u529b %s\u3000\u4e39\u5143 %s\u3000\u5957\u88c5 %s\u3000\u5f3a\u5316 +%d/%d\u3000\u5347\u9636 +%d/%d"
                            % (fmtn(self.power()), fmtn(self.yuan),
                               ('+%d%%\u3000%s' % (int(self.sb * 100), _set_txt)) if self.sb else _set_txt,
-                              _enh, ENH_CAP * 6),
+                              _enh, ENH_CAP * 6, _asc, ASC_CAP * 6),
                       fill='#d8c68a', anchor='w', font=(F, 11), tags=('eqp',))
         for i in range(6):
             it = self.equip[i]
@@ -5045,11 +5053,12 @@ class Game:
             c.create_rectangle(x0 + 16, yy, x0 + w - 16, yy + 40, fill='#17140f',
                                outline='#3a2e1a', tags=('eqp', rid))
             c.tag_bind(rid, '<Button-1>', lambda e, i=i: self.enh(i))
+            c.tag_bind(rid, '<Button-3>', lambda e, i=i: self.asc(i))
             if it is None:
                 c.create_text(x0 + 28, yy + 20, text=SLOTN[i] + "\u3000\u2014\u2014 \u672a\u88c5\u5907", fill='#5e5a54',
                               anchor='w', font=(F, 11), tags=('eqp', rid))
                 continue
-            lvm = 1 + it['lv'] * 0.06
+            lvm = (1 + it['lv'] * 0.06) * (1 + it.get('rt', 0) * 0.18)
             parts = []
             if it['atk']:
                 parts.append("\u653b %d" % int(it['atk'] * lvm))
@@ -5064,14 +5073,15 @@ class Game:
             if it['dmg']:
                 parts.append("\u4f24 %d%%" % round(it['dmg'] * 100))
             c.create_text(x0 + 28, yy + 20,
-                          text="%s\u3000%s\u00b7%s +%d\u3000%s\u3000[%s]"
+                          text="%s\u3000%s\u00b7%s +%d\u9636%s\u3000%s\u3000[%s]"
                                % (SLOTN[i], QUAL[it['q']][0], EQUIP_N[i], it['lv'],
+                                  ROMAN[int(it.get('rt', 0)) - 1] if it.get('rt', 0) else '-',
                                   "\u3000".join(parts), self.eq_comment(it)),
                           fill=QUAL[it['q']][1], anchor='w', font=(F, 10), tags=('eqp', rid))
             c.create_text(x0 + w - 30, yy + 20,
                           text=("\u5f3a\u5316\u6ee1" if it['lv'] >= ENH_CAP else "\u4e39\u5143 -%d" % (6 + it['lv'] * 4)),
                           fill=DIM, anchor='e', font=(F, 9), tags=('eqp', rid))
-        c.create_text(x0 + 18, y0 + h - 18, text="\u70b9\u51fb\u88c5\u5907\u884c\u5f3a\u5316\uff08+%d \u4e0a\u9650\uff0c\u6bcf\u7ea7 +6%% \u5c5e\u6027\uff09" % ENH_CAP,
+        c.create_text(x0 + 18, y0 + h - 18, text="\u5de6\u952e\u5f3a\u5316\uff08+%d \u4e0a\u9650\uff09\u3001\u53f3\u952e\u5347\u9636\uff08%d \u9636\u4e0a\u9650\uff09" % (ENH_CAP, ASC_CAP),
                       fill='#6e6a62', anchor='w', font=(F, 10), tags=('eqp',))
         c.create_rectangle(x0 + w - 396, y0 + h - 40, x0 + w - 284, y0 + h - 8,
                            fill='#2a2016', outline='#6a5230', tags=('eqp', 'eqclear'))
@@ -5201,6 +5211,40 @@ class Game:
         self.refresh_bag_panels()
         self.save_game()
         self.say("%s \u5f3a\u5316\u81f3 +%d" % (SLOTN[i], it['lv']))
+        self.draw_eq()
+
+    def asc(self, i):
+        it = self.equip[i]
+        if not it:
+            self.say("%s \u8fd8\u6ca1\u88c5\u5907" % SLOTN[i])
+            return
+        rt = int(it.get('rt', 0))
+        if rt >= ASC_CAP:
+            self.say("%s \u5df2\u5347\u9636\u81f3\u9636%d" % (SLOTN[i], ASC_CAP))
+            return
+        cost = 30 + rt * 25 + it['q'] * 8
+        need_q = 2 + rt * 2
+        need_n = 1 + rt
+        if self.yuan < cost:
+            self.say("\u4e39\u5143\u4e0d\u8db3\uff0c\u5347\u9636 %s \u9700 %d" % (SLOTN[i], cost))
+            return
+        qnm = "\u805a\u6c14\u4e39"
+        nnm = "\u51dd\u5143\u4e39"
+        if self.inv.get(qnm, 0) < need_q or self.inv.get(nnm, 0) < need_n:
+            self.say("\u6750\u6599\u4e0d\u8db3\uff1a%s\u00d7%d\u3001%s\u00d7%d" % (qnm, need_q, nnm, need_n))
+            return
+        self.yuan -= cost
+        for nm, need in ((qnm, need_q), (nnm, need_n)):
+            self.inv[nm] -= need
+            if self.inv[nm] <= 0:
+                self.inv.pop(nm, None)
+        it['rt'] = rt + 1
+        self.st = self.stats()
+        self.maxhp = self.st[2]
+        self.hp = min(self.hp, self.maxhp)
+        self.refresh_bag_panels()
+        self.save_game()
+        self.say("%s \u5347\u9636\u81f3\u9636%d\uff0c\u4fdd\u7559 +%d \u5f3a\u5316" % (SLOTN[i], it['rt'], it['lv']))
         self.draw_eq()
 
     def toggle_map(self):
