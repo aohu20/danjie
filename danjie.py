@@ -12,7 +12,7 @@ PILL_CAP = 300000
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.79'
+VER = 'V2.80'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -39,6 +39,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+                ("V2.80", "\u8865\u4e01\uff1a\u4fee\u590d\u4e39\u5143\u62bd\u5956\u6b21\u6570\u672a\u968f\u5b58\u6863\u4fdd\u7559\uff0c\u6d3b\u52a8\u53c2\u4e0e\u540e\u7acb\u5373\u5b58\u6863\uff1b\u6218\u7ee9\u65b0\u589e\u62bd\u5956\u4e0e\u6d3b\u52a8\u53c2\u4e0e\u6b21\u6570\u7edf\u8ba1\u3002"),
                 ("V2.79", "\u8865\u4e01\uff1a\u4fee\u590d\u80cc\u5305\u6392\u5e8f\u540e\u672a\u7acb\u5373\u5b58\u6863\uff1b\u88c5\u5907\u8be6\u60c5\u8865\u5145\u57fa\u7840\u8bc4\u5206\u4e0e\u8bcd\u6761\u8bc4\u5206\u62c6\u5206\u9884\u89c8\uff0c\u5e76\u540c\u6b65\u5347\u9636\u653b\u9632\u8840\u6298\u7b97\u3002"),
                 ("V2.78", "\u8865\u4e01\uff1a\u4fee\u590d\u7a7f\u6234\u88c5\u5907\u672a\u7acb\u5373\u5b58\u6863\uff1b\u88c5\u5907\u9762\u677f\u8865\u5145\u4e0b\u4e00\u9636\u4e39\u5143\u3001\u805a\u6c14\u4e39\u4e0e\u51dd\u5143\u4e39\u9884\u89c8\uff0c\u5347\u9636\u6761\u4ef6\u66f4\u76f4\u89c2\u3002"),
                 ("V2.77", "\u8865\u4e01\uff1a\u4e0b\u7ebf\u5b98\u7f51\u5e76\u79fb\u9664\u6e38\u620f\u5185\u5b98\u7f51\u6309\u94ae\u3001\u94fe\u63a5\u4e0e\u5b98\u7f51\u4e0b\u8f7d\u63d0\u793a\uff1b\u4e0b\u8f7d\u4e0e\u66f4\u65b0\u5165\u53e3\u4ee5 GitHub Release\u3001ntfy \u6e05\u5355\u548c\u955c\u50cf\u4e3a\u51c6\u3002"),
@@ -1647,6 +1648,7 @@ class Game:
             self.sea_bld = max(0, int(d.get('sea_bld', 0)))
             self.sea_lun = max(0, int(d.get('sea_lun', 0)))
             self.sea_lun_use = max(0, int(d.get('sea_lun_use', 0)))
+            self.sea_lot = max(0, int(d.get('slot', 0)))
             self.sea_zao = max(0, int(d.get('sea_zao', 0)))
             self.sea_pvp = max(0, int(d.get('sea_pvp', 0)))
             self.sea_pvp_kill = max(0, int(d.get('sea_pvp_kill', 0)))
@@ -1720,6 +1722,7 @@ class Game:
              'fh': getattr(self, 'fhp', 0), 'lg': 1 if getattr(self, 'ling_on', False) else 0,
              'lu': 1 if getattr(self, 'ling_unlocked', False) else 0,
              'lot': getattr(self, 'lot_n', 0),
+             'slot': getattr(self, 'sea_lot', 0),
              'act': {k: list(v) for k, v in getattr(self, 'act_last', {}).items()},
              'boss': sorted(self.boss_kill), 'sea_no': self.sea_no or 0, 'sea': self.sea,
              'qn': self.quench_n, 'pg': self.pill_get, 'sop': self.sea_op, 'srk': self.sea_rk,
@@ -7892,6 +7895,8 @@ class Game:
             ("\u6389\u843d\u4e39\u836f", fmtn(self.drops)),
             ("\u670d\u4e39\u603b\u6570", fmtn(self.pill_get)),
             ("\u500d\u7387\u4e39", str(self.mul_n)),
+            ("\u62bd\u5956\u6b21\u6570", str(getattr(self, 'sea_lot', 0))),
+            ("\u6d3b\u52a8\u53c2\u4e0e", str(self.lot_n)),
             ("\u6dec\u4f53\u6b21\u6570", str(self.quench_n)),
             ("\u8f6e\u56de\u6b21\u6570", "%d / %d" % (self.lun_n, LUN_MAX)),
             ("\u8f6e\u56de\u70b9", fmtn(self.lun)),
@@ -8361,6 +8366,7 @@ class Game:
         self.st = self.stats()
         self.maxhp = self.st[2]
         self.hp = min(self.hp, self.maxhp)
+        self.save_game()
         self.say("%s\uff1a%s" % (meta[0][1], res))
         self.sfx('lot')
         self.draw_lot()
