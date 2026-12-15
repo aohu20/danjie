@@ -12,7 +12,7 @@ PILL_CAP = 300000
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.80'
+VER = 'V2.81'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -39,6 +39,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+                ("V2.81", "\u8865\u4e01\uff1a\u4fee\u590d\u7075\u5149\u52a9\u6218\u4e0e\u672c\u5b63\u670d\u4e39\u8ba1\u6570\u672a\u968f\u5b58\u6863\u4fdd\u7559\uff0c\u8d5b\u5b63\u5207\u6362\u672a\u6e05\u96f6\uff1b\u7075\u5149\u5f00\u542f\u671f\u95f4\u65a9\u5996\u8ba1\u5165\u7075\u5149\u6218\u7ee9\uff1b\u89d2\u8272\u9762\u677f\u65b0\u589e\u7075\u5149\u52a9\u6218\u4e0e\u672c\u5b63\u670d\u4e39\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65\u7248\u672c\u3002"),
                 ("V2.80", "\u8865\u4e01\uff1a\u4fee\u590d\u4e39\u5143\u62bd\u5956\u6b21\u6570\u672a\u968f\u5b58\u6863\u4fdd\u7559\uff0c\u6d3b\u52a8\u53c2\u4e0e\u540e\u7acb\u5373\u5b58\u6863\uff1b\u6218\u7ee9\u65b0\u589e\u62bd\u5956\u4e0e\u6d3b\u52a8\u53c2\u4e0e\u6b21\u6570\u7edf\u8ba1\u3002"),
                 ("V2.79", "\u8865\u4e01\uff1a\u4fee\u590d\u80cc\u5305\u6392\u5e8f\u540e\u672a\u7acb\u5373\u5b58\u6863\uff1b\u88c5\u5907\u8be6\u60c5\u8865\u5145\u57fa\u7840\u8bc4\u5206\u4e0e\u8bcd\u6761\u8bc4\u5206\u62c6\u5206\u9884\u89c8\uff0c\u5e76\u540c\u6b65\u5347\u9636\u653b\u9632\u8840\u6298\u7b97\u3002"),
                 ("V2.78", "\u8865\u4e01\uff1a\u4fee\u590d\u7a7f\u6234\u88c5\u5907\u672a\u7acb\u5373\u5b58\u6863\uff1b\u88c5\u5907\u9762\u677f\u8865\u5145\u4e0b\u4e00\u9636\u4e39\u5143\u3001\u805a\u6c14\u4e39\u4e0e\u51dd\u5143\u4e39\u9884\u89c8\uff0c\u5347\u9636\u6761\u4ef6\u66f4\u76f4\u89c2\u3002"),
@@ -1649,6 +1650,8 @@ class Game:
             self.sea_lun = max(0, int(d.get('sea_lun', 0)))
             self.sea_lun_use = max(0, int(d.get('sea_lun_use', 0)))
             self.sea_lot = max(0, int(d.get('slot', 0)))
+            self.sea_ling = max(0, int(d.get('slg', 0)))
+            self.sea_eat = max(0, int(d.get('seat', 0)))
             self.sea_zao = max(0, int(d.get('sea_zao', 0)))
             self.sea_pvp = max(0, int(d.get('sea_pvp', 0)))
             self.sea_pvp_kill = max(0, int(d.get('sea_pvp_kill', 0)))
@@ -1723,6 +1726,7 @@ class Game:
              'lu': 1 if getattr(self, 'ling_unlocked', False) else 0,
              'lot': getattr(self, 'lot_n', 0),
              'slot': getattr(self, 'sea_lot', 0),
+             'slg': getattr(self, 'sea_ling', 0), 'seat': getattr(self, 'sea_eat', 0),
              'act': {k: list(v) for k, v in getattr(self, 'act_last', {}).items()},
              'boss': sorted(self.boss_kill), 'sea_no': self.sea_no or 0, 'sea': self.sea,
              'qn': self.quench_n, 'pg': self.pill_get, 'sop': self.sea_op, 'srk': self.sea_rk,
@@ -4154,6 +4158,7 @@ class Game:
                 ("\u5f53\u524d\u8d5b\u5b63", "%s\u3000\u4f59 %d \u5929" % (self.sea_nm or season_info()[1], self.sea_days)),
                 ("\u7075\u5ba0", pet_txt),
                 ("\u4efb\u52a1\u8fdb\u5ea6", '%d / %d' % (len(self.tqd), len(TASKS))),
+                ("\u7075\u5149\u52a9\u6218", "\u65a9\u5996 %d\u3000\u672c\u5b63\u670d\u4e39 %d" % (self.sea_ling, self.sea_eat)),
                 ("\u6218\u7ee9", "\u65a9%s\u00b7\u7206%s" % (fmtn(self.kills), fmtn(self.drops))),
                 ("\u6700\u9ad8\u5854\u5c42", "\u7b2c %d \u5c42" % self.tw_best),
                 ("\u5b58\u7eed\u65f6\u957f", self.play_txt())]
@@ -6246,6 +6251,8 @@ class Game:
             self.kills += 1
             self.mk_add(e.get('name'))
             self.sea_kill += 1
+            if getattr(self, 'ling_on', False):
+                self.sea_ling += 1
             self.sea += 1
             if e.get('inst'):
                 if e.get('iboss'):
@@ -6456,6 +6463,8 @@ class Game:
             self.sea_lun = 0
             self.sea_lun_use = 0
             self.sea_zao = 0
+            self.sea_ling = 0
+            self.sea_eat = 0
             self.sea_pvp = 0
             self.sea_pvp_kill = 0
             self.sea_chat = 0
