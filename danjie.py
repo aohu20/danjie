@@ -12,7 +12,7 @@ PILL_CAP = 300000
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.78'
+VER = 'V2.79'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -39,6 +39,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+                ("V2.79", "\u8865\u4e01\uff1a\u4fee\u590d\u80cc\u5305\u6392\u5e8f\u540e\u672a\u7acb\u5373\u5b58\u6863\uff1b\u88c5\u5907\u8be6\u60c5\u8865\u5145\u57fa\u7840\u8bc4\u5206\u4e0e\u8bcd\u6761\u8bc4\u5206\u62c6\u5206\u9884\u89c8\uff0c\u5e76\u540c\u6b65\u5347\u9636\u653b\u9632\u8840\u6298\u7b97\u3002"),
                 ("V2.78", "\u8865\u4e01\uff1a\u4fee\u590d\u7a7f\u6234\u88c5\u5907\u672a\u7acb\u5373\u5b58\u6863\uff1b\u88c5\u5907\u9762\u677f\u8865\u5145\u4e0b\u4e00\u9636\u4e39\u5143\u3001\u805a\u6c14\u4e39\u4e0e\u51dd\u5143\u4e39\u9884\u89c8\uff0c\u5347\u9636\u6761\u4ef6\u66f4\u76f4\u89c2\u3002"),
                 ("V2.77", "\u8865\u4e01\uff1a\u4e0b\u7ebf\u5b98\u7f51\u5e76\u79fb\u9664\u6e38\u620f\u5185\u5b98\u7f51\u6309\u94ae\u3001\u94fe\u63a5\u4e0e\u5b98\u7f51\u4e0b\u8f7d\u63d0\u793a\uff1b\u4e0b\u8f7d\u4e0e\u66f4\u65b0\u5165\u53e3\u4ee5 GitHub Release\u3001ntfy \u6e05\u5355\u548c\u955c\u50cf\u4e3a\u51c6\u3002"),
                 ("V2.76", "\u65b0\u589e\u88c5\u5907\u5347\u9636\uff1a\u53f3\u952e\u88c5\u5907\u884c\u6d88\u8017\u805a\u6c14\u4e39\u3001\u51dd\u5143\u4e39\u4e0e\u4e39\u5143\u63d0\u5347\u9636\u6570\uff0c\u4fdd\u7559\u5f3a\u5316\u7b49\u7ea7\uff1b\u57fa\u7840\u653b\u9632\u8840\u4e0e\u7279\u6b8a\u8bcd\u6761\u83b7\u5f97\u72ec\u7acb\u6210\u957f\uff0c\u65e7\u6863\u9636\u6570\u9ed8\u8ba4\u4e3a\u96f6\u5e76\u517c\u5bb9\uff1bHTML/APK \u540c\u6b65\u7248\u672c\u3002"),
@@ -4619,6 +4620,7 @@ class Game:
         self.bag.sort(key=lambda it: (-self.score(it), -it['q'], -it['lv']))
         self.reset_bag_panels()
         self.refresh_bag_panels()
+        self.save_game()
 
     def toggle_bag(self):
         if not self.bag_open and self.eq_open:
@@ -4796,7 +4798,8 @@ class Game:
                               text="\u66b4 %.1f%%\u3000\u5438 %.1f%%\u3000\u4f24 %.1f%%" % (it['crit'] * 100, it['drain'] * 100, it['dmg'] * 100),
                               fill='#c8c2b2', anchor='w', font=(F, 10), tags=('bagp', 'bagdetail'))
                 c.create_text(mx0 + 16, my0 + 122,
-                              text="\u8bc4\u5206 %s\u3000%s\u3000\u5bf9\u6bd4 %s%+d" % (fmtn(_total), self.eq_comment(it), _cmp, _gap),
+                              text="\u8bc4\u5206 %s\uff08\u57fa\u7840%s \u8bcd\u6761%s\uff09\u3000%s\u3000\u5bf9\u6bd4 %s%+d"
+                                   % (fmtn(_total), fmtn(_base), fmtn(_rank), self.eq_comment(it), _cmp, _gap),
                               fill='#d0a878', anchor='w', font=(F, 10, 'bold'), tags=('bagp', 'bagdetail'))
                 _af = it.get('af') or []
                 _afg = it.get('afg') or []
