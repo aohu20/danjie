@@ -12,7 +12,7 @@ PILL_CAP = 300000
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.77'
+VER = 'V2.78'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -39,6 +39,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+                ("V2.78", "\u8865\u4e01\uff1a\u4fee\u590d\u7a7f\u6234\u88c5\u5907\u672a\u7acb\u5373\u5b58\u6863\uff1b\u88c5\u5907\u9762\u677f\u8865\u5145\u4e0b\u4e00\u9636\u4e39\u5143\u3001\u805a\u6c14\u4e39\u4e0e\u51dd\u5143\u4e39\u9884\u89c8\uff0c\u5347\u9636\u6761\u4ef6\u66f4\u76f4\u89c2\u3002"),
                 ("V2.77", "\u8865\u4e01\uff1a\u4e0b\u7ebf\u5b98\u7f51\u5e76\u79fb\u9664\u6e38\u620f\u5185\u5b98\u7f51\u6309\u94ae\u3001\u94fe\u63a5\u4e0e\u5b98\u7f51\u4e0b\u8f7d\u63d0\u793a\uff1b\u4e0b\u8f7d\u4e0e\u66f4\u65b0\u5165\u53e3\u4ee5 GitHub Release\u3001ntfy \u6e05\u5355\u548c\u955c\u50cf\u4e3a\u51c6\u3002"),
                 ("V2.76", "\u65b0\u589e\u88c5\u5907\u5347\u9636\uff1a\u53f3\u952e\u88c5\u5907\u884c\u6d88\u8017\u805a\u6c14\u4e39\u3001\u51dd\u5143\u4e39\u4e0e\u4e39\u5143\u63d0\u5347\u9636\u6570\uff0c\u4fdd\u7559\u5f3a\u5316\u7b49\u7ea7\uff1b\u57fa\u7840\u653b\u9632\u8840\u4e0e\u7279\u6b8a\u8bcd\u6761\u83b7\u5f97\u72ec\u7acb\u6210\u957f\uff0c\u65e7\u6863\u9636\u6570\u9ed8\u8ba4\u4e3a\u96f6\u5e76\u517c\u5bb9\uff1bHTML/APK \u540c\u6b65\u7248\u672c\u3002"),
                 ("V2.75", "\u4fee\u590d\u7075\u5ba0\u51fa\u6218\u3001\u5347\u7ea7\u4e0e\u6536\u670d\u540e\u5c5e\u6027\u548c\u6c14\u8840\u4e0a\u9650\u672a\u5373\u65f6\u5237\u65b0\uff0c\u4e14\u7075\u5ba0\u53d8\u5316\u672a\u7acb\u5373\u5b58\u6863\uff1b\u6218\u7ee9\u65b0\u589e\u7075\u5ba0\u517b\u6210\u6b21\u6570\u5e76\u968f\u5b58\u6863\u4fdd\u7559\uff1bHTML/APK \u540c\u6b65\u7248\u672c\u3002"),
@@ -4992,6 +4993,7 @@ class Game:
         self.hp = min(self.hp, self.maxhp)
         self.reset_bag_panels()
         self.refresh_bag_panels()
+        self.save_game()
 
     def toggle_eq(self):
         if not self.eq_open and self.bag_open:
@@ -5068,9 +5070,11 @@ class Game:
                                   ROMAN[int(it.get('rt', 0)) - 1] if it.get('rt', 0) else '-',
                                   "\u3000".join(parts), self.eq_comment(it)),
                           fill=QUAL[it['q']][1], anchor='w', font=(F, 10), tags=('eqp', rid))
-            c.create_text(x0 + w - 30, yy + 20,
-                          text=("\u5f3a\u5316\u6ee1" if it['lv'] >= ENH_CAP else "\u4e39\u5143 -%d" % (6 + it['lv'] * 4)),
-                          fill=DIM, anchor='e', font=(F, 9), tags=('eqp', rid))
+            _cost, _aq, _an = self.asc_cost(it)
+            _enh_txt = "\u5f3a\u5316\u6ee1" if it['lv'] >= ENH_CAP else "\u5f3a -%d" % (6 + it['lv'] * 4)
+            _asc_txt = "\u9636\u6ee1" if int(it.get('rt', 0)) >= ASC_CAP else "\u9636\u5143%d \u805a%d\u51dd%d" % (_cost, _aq, _an)
+            c.create_text(x0 + w - 30, yy + 11, text=_enh_txt, fill=DIM, anchor='e', font=(F, 9), tags=('eqp', rid))
+            c.create_text(x0 + w - 30, yy + 29, text=_asc_txt, fill='#b9a672', anchor='e', font=(F, 9), tags=('eqp', rid))
         c.create_text(x0 + 18, y0 + h - 18, text="\u5de6\u952e\u5f3a\u5316\uff08+%d \u4e0a\u9650\uff09\u3001\u53f3\u952e\u5347\u9636\uff08%d \u9636\u4e0a\u9650\uff09" % (ENH_CAP, ASC_CAP),
                       fill='#6e6a62', anchor='w', font=(F, 10), tags=('eqp',))
         c.create_rectangle(x0 + w - 396, y0 + h - 40, x0 + w - 284, y0 + h - 8,
@@ -5203,6 +5207,10 @@ class Game:
         self.say("%s \u5f3a\u5316\u81f3 +%d" % (SLOTN[i], it['lv']))
         self.draw_eq()
 
+    def asc_cost(self, it):
+        rt = int(it.get('rt', 0))
+        return 30 + rt * 25 + it['q'] * 8, 2 + rt * 2, 1 + rt
+
     def asc(self, i):
         it = self.equip[i]
         if not it:
@@ -5212,9 +5220,7 @@ class Game:
         if rt >= ASC_CAP:
             self.say("%s \u5df2\u5347\u9636\u81f3\u9636%d" % (SLOTN[i], ASC_CAP))
             return
-        cost = 30 + rt * 25 + it['q'] * 8
-        need_q = 2 + rt * 2
-        need_n = 1 + rt
+        cost, need_q, need_n = self.asc_cost(it)
         if self.yuan < cost:
             self.say("\u4e39\u5143\u4e0d\u8db3\uff0c\u5347\u9636 %s \u9700 %d" % (SLOTN[i], cost))
             return
