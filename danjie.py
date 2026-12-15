@@ -12,12 +12,11 @@ PILL_CAP = 300000
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.76'
+VER = 'V2.77'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT2 = 'https://ntfy.sh/danjie_v/json?poll=1&since=all'
-SITE_URL = 'https://4mq8hzvgdf155.doubao.link/app/app_17ksr9bwzct'
 MIRRORS = ['https://github.com/aohu20/danjie/releases/latest/download/danjie.py',
            'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/danjie.py',
            'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/danjie.py']
@@ -40,6 +39,7 @@ BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i 
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
 CHANGELOG = [
+                ("V2.77", "\u8865\u4e01\uff1a\u4e0b\u7ebf\u5b98\u7f51\u5e76\u79fb\u9664\u6e38\u620f\u5185\u5b98\u7f51\u6309\u94ae\u3001\u94fe\u63a5\u4e0e\u5b98\u7f51\u4e0b\u8f7d\u63d0\u793a\uff1b\u4e0b\u8f7d\u4e0e\u66f4\u65b0\u5165\u53e3\u4ee5 GitHub Release\u3001ntfy \u6e05\u5355\u548c\u955c\u50cf\u4e3a\u51c6\u3002"),
                 ("V2.76", "\u65b0\u589e\u88c5\u5907\u5347\u9636\uff1a\u53f3\u952e\u88c5\u5907\u884c\u6d88\u8017\u805a\u6c14\u4e39\u3001\u51dd\u5143\u4e39\u4e0e\u4e39\u5143\u63d0\u5347\u9636\u6570\uff0c\u4fdd\u7559\u5f3a\u5316\u7b49\u7ea7\uff1b\u57fa\u7840\u653b\u9632\u8840\u4e0e\u7279\u6b8a\u8bcd\u6761\u83b7\u5f97\u72ec\u7acb\u6210\u957f\uff0c\u65e7\u6863\u9636\u6570\u9ed8\u8ba4\u4e3a\u96f6\u5e76\u517c\u5bb9\uff1bHTML/APK \u540c\u6b65\u7248\u672c\u3002"),
                 ("V2.75", "\u4fee\u590d\u7075\u5ba0\u51fa\u6218\u3001\u5347\u7ea7\u4e0e\u6536\u670d\u540e\u5c5e\u6027\u548c\u6c14\u8840\u4e0a\u9650\u672a\u5373\u65f6\u5237\u65b0\uff0c\u4e14\u7075\u5ba0\u53d8\u5316\u672a\u7acb\u5373\u5b58\u6863\uff1b\u6218\u7ee9\u65b0\u589e\u7075\u5ba0\u517b\u6210\u6b21\u6570\u5e76\u968f\u5b58\u6863\u4fdd\u7559\uff1bHTML/APK \u540c\u6b65\u7248\u672c\u3002"),
                 ("V2.74", "\u4fee\u590d\u5355\u4ef6\u9274\u5b9a\u4e0e\u4e00\u952e\u9274\u5b9a\u540e\u672a\u7acb\u5373\u5b58\u6863\u7684\u95ee\u9898\uff1b\u6218\u7ee9\u65b0\u589e\u5b9d\u5149\u5347\u9636\u6b21\u6570\u5e76\u968f\u5b58\u6863\u4fdd\u7559\uff1b\u9274\u5b9a\u54c1\u8d28\u5347\u9636\u5355\u72ec\u8ba1\u6570\uff1bHTML/APK \u540c\u6b65\u7248\u672c\u3002"),
@@ -1154,7 +1154,6 @@ class Game:
 
         self.mkbtn(W / 2 - 110, 396, 220, 42, "\u5f00\u59cb\u6e38\u620f", 'btn_new', self.cmd_new)
         self.mkbtn(W / 2 - 110, 444, 220, 34, "\u68c0\u6d4b\u66f4\u65b0", 'btn_upd', self.check_update)
-        self.mkbtn(W / 2 - 110, 484, 220, 34, "\u8fdb\u5165\u5b98\u7f51", 'btn_site', self.open_site)
         self.mkbtn(W / 2 - 110, 524, 220, 34, "\u66f4\u65b0\u65e5\u5fd7", 'btn_log', self.build_log)
         self.mkbtn(W / 2 - 110, 564, 220, 34, "\u9000\u51fa\u6e38\u620f", 'btn_exit', self.quit)
         self.mstat = c.create_text(W / 2, 614, text="\u5f53\u524d " + VER + "\u3000\u53ef\u68c0\u6d4b\u4e91\u7aef\u7248\u672c",
@@ -1170,15 +1169,6 @@ class Game:
         except Exception:
             self.mstat = c.create_text(W / 2, 606, text=txt, fill=color,
                                        font=(F, 10), tags=('menu',))
-
-    def open_site(self):
-        self.menu_stat("\u6b63\u5728\u6253\u5f00\u5b98\u7f51\u2026", '#c9a24a')
-        try:
-            import webbrowser
-            webbrowser.open(SITE_URL)
-            self.menu_stat("\u5df2\u5728\u6d4f\u89c8\u5668\u6253\u5f00\u5b98\u7f51", '#7fae94')
-        except Exception:
-            self.menu_stat("\u5b98\u7f51\uff1a" + SITE_URL, '#c9a24a')
 
     def check_update(self):
         self.menu_stat("\u6b63\u5728\u8fde\u63a5\u4e91\u7aef\u2026", '#c9a24a')
@@ -1237,7 +1227,7 @@ class Game:
                 except Exception as ex:
                     err = ex
                     time.sleep(1.0)
-        msg = "\u5b89\u88c5\u5931\u8d25\uff1a" + str(err)[:32] + "\uff0c\u8bf7\u5230\u5b98\u7f51\u624b\u52a8\u4e0b\u8f7d"
+        msg = "\u5b89\u88c5\u5931\u8d25\uff1a" + str(err)[:32] + "\uff0c\u8bf7\u5230 GitHub Release \u624b\u52a8\u4e0b\u8f7d"
         self.root.after(0, lambda: self.menu_stat(msg, '#c86464'))
 
     def _restart(self):
