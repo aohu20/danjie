@@ -13,7 +13,7 @@ MAP_VIEW = 1600
 FROZEN = bool(getattr(sys, 'frozen', False))
 BASE = os.path.dirname(os.path.abspath(sys.executable if FROZEN else __file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.87'
+VER = 'V2.88'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -39,7 +39,9 @@ BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm0.wav')
 BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i in range(3)]
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
-CHANGELOG = [('V2.87', '\u4fee\u590d\u6302\u673a\u65f6\u957f\u88ab\u4e39\u5143\u6536\u76ca\u8ba1\u65f6\u8986\u76d6\u4e14\u6302\u673a\u6536\u76ca\u672a\u5b58\u6863\uff1b\u65b0\u589e\u6302\u673a\u4e39\u5143\u4e0e\u4e39\u836f\u7d2f\u8ba1\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.87\u3002'),
+CHANGELOG = [('V2.88', '\u4fee\u590d\u8d5b\u5b63\u7075\u5149\u6210\u5c31\u6cbf\u7528\u6c38\u4e45\u89e3\u9501\u6807\u8bb0\u5bfc\u81f4\u8de8\u8d5b\u5b63\u91cd\u590d\u8fbe\u6210\uff1b\u65b0\u589e\u7075\u5149\u5f00\u542f\u6b21\u6570\u7d2f\u8ba1\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.88\u3002'),
+
+                ('V2.87', '\u4fee\u590d\u6302\u673a\u65f6\u957f\u88ab\u4e39\u5143\u6536\u76ca\u8ba1\u65f6\u8986\u76d6\u4e14\u6302\u673a\u6536\u76ca\u672a\u5b58\u6863\uff1b\u65b0\u589e\u6302\u673a\u4e39\u5143\u4e0e\u4e39\u836f\u7d2f\u8ba1\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.87\u3002'),
 
                 ('V2.86', '\u4fee\u590d\u8d5b\u5b63\u500d\u7387\u4e39\u6210\u5c31\u8de8\u8d5b\u5b63\u7528\u7d2f\u8ba1\u6b21\u6570\uff1b\u65b0\u589e PVP \u6700\u9ad8\u8fde\u80dc\u8bb0\u5f55\u5e76\u5728\u6218\u7ee9\u9762\u677f\u5c55\u793a\uff1bHTML/APK \u540c\u6b65 V2.86\u3002'),
 
@@ -699,7 +701,7 @@ SEA_ACH = [("\u65a9\u5996\u4e09\u5341", 30, 'sea_kill', ('yuan', 40)),
            ("\u526f\u672c\u901a\u5173 5 \u6b21", 5, 'sea_dg', ('pill', "\u7834\u5883\u4e39", 2)),
            ("\u8f6e\u56de\u5341\u6b21", 10, 'sea_lun', ('pill', "\u500d\u7387\u4e39", 3)),
            ("\u8f6e\u56de\u4e09\u5341\u6b21", 30, 'sea_lun', ('pill', "\u6df7\u5143\u4e39", 2)),
-           ("\u7075\u5149\u521d\u542f", 1, 'ling_use', ('yuan', 200)),
+           ("\u7075\u5149\u521d\u542f", 1, 'sea_ling_use', ('yuan', 200)),
            ("\u7075\u5149\u8361\u5996\u4e8c\u767e", 200, 'sea_ling', ('pill', "\u51dd\u5143\u4e39", 3)),
            ("\u4e39\u5143\u62bd\u5956\u4e8c\u5341\u6b21", 20, 'sea_lot', ('pill', "\u500d\u7387\u4e39", 1)),
            ("\u672c\u5b63\u670d\u4e39\u4e94\u767e", 500, 'sea_eat', ('pill', "\u6df7\u5143\u4e39", 1))]
@@ -1459,6 +1461,8 @@ class Game:
         self.sea_ling = 0
         self.sea_eat = 0
         self.ling_use = 0
+        self.sea_ling_use = 0
+        self.ling_n = 0
         self.sea_pill = 1.0
         self.weak = 0.0
         self.boss_kill = set()
@@ -1648,6 +1652,8 @@ class Game:
             self.ling_on = bool(d.get('lg', 0))
             self.ling_unlocked = bool(d.get('lu', 0)) or self.ling_on
             self.ling_use = 1 if self.ling_unlocked else 0
+            self.sea_ling_use = max(0, int(d.get('slu', 0)))
+            self.ling_n = max(0, int(d.get('ln', 0)))
             self.lot_n = max(0, int(d.get('lot', 0)))
             self.act_last = d.get('act', {}) if isinstance(d.get('act', {}), dict) else {}
             for _m in self.act_meta():
@@ -1766,7 +1772,7 @@ class Game:
              'sea_bld': getattr(self, 'sea_bld', 0),
              'sea_lun': getattr(self, 'sea_lun', 0),
              'sea_lun_use': getattr(self, 'sea_lun_use', 0),
-             'smn': getattr(self, 'sea_mul_n', 0),
+             'smn': getattr(self, 'sea_mul_n', 0), 'slu': getattr(self, 'sea_ling_use', 0), 'ln': getattr(self, 'ling_n', 0),
              'sea_zao': getattr(self, 'sea_zao', 0),
              'sea_pvp': getattr(self, 'sea_pvp', 0),
              'sea_pvp_kill': getattr(self, 'sea_pvp_kill', 0),
@@ -4656,14 +4662,22 @@ class Game:
             self.yuan -= cost
             self.ling_unlocked = True
             self.ling_use = 1
+            self.sea_ling_use = getattr(self, 'sea_ling_use', 0) + 1
+            self.ling_n = getattr(self, 'ling_n', 0) + 1
             self.ling_on = True
             self.ling_cd = 0.0
             self.say("\u7075\u5149\u5df2\u89e3\u9501\uff1a\u4e0d\u518d\u653b\u51fb\u5996\u517d\uff0c\u670d\u4e39\u6536\u76ca +25%\uff1b\u5f00\u542f/\u5173\u95ed\u53ea\u5f71\u54cd\u670d\u4e39\u6536\u76ca\u3002")
             self.sfx('ling')
             self.spark(self.px, self.py, 16, '#7be0d8')
             return
-        self.ling_on = not self.ling_on
-        self.say("\u7075\u5149 " + ("\u5f00" if self.ling_on else "\u5173"))
+        if not self.ling_on:
+            self.ling_on = True
+            self.sea_ling_use = getattr(self, 'sea_ling_use', 0) + 1
+            self.ling_n = getattr(self, 'ling_n', 0) + 1
+            self.say("\u7075\u5149 \u5f00")
+        else:
+            self.ling_on = False
+            self.say("\u7075\u5149 \u5173")
 
     def ling_burst(self):
         return
@@ -6511,6 +6525,7 @@ class Game:
             self.sea_bld = 0
             self.sea_lun = 0
             self.sea_lun_use = 0
+            self.sea_ling_use = 0
             self.sea_mul_n = 0
             self.sea_zao = 0
             self.sea_lot = 0
@@ -7321,6 +7336,7 @@ class Game:
                 self.idle_t = 1234.0
                 self.idle_yuan = 87
                 self.idle_pill = 12
+                self.ling_n = 4
                 self.yuan = 18880
                 self.toggle_stat()
             if self.stat_shot and self.frame >= 110:
@@ -7973,6 +7989,7 @@ class Game:
             ("\u6302\u673a\u65f6\u957f", self._dur(getattr(self, 'idle_t', 0))),
             ("\u6302\u673a\u4e39\u5143", fmtn(getattr(self, 'idle_yuan', 0))),
             ("\u6302\u673a\u4e39\u836f", str(getattr(self, 'idle_pill', 0))),
+            ("\u7075\u5149\u5f00\u542f", str(getattr(self, 'ling_n', 0))),
             ("\u4e39\u5143", fmtn(self.yuan)),
         ]
         x0, y0, w0 = 400, 128, 400
