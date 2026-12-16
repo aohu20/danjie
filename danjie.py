@@ -13,7 +13,7 @@ MAP_VIEW = 1600
 FROZEN = bool(getattr(sys, 'frozen', False))
 BASE = os.path.dirname(os.path.abspath(sys.executable if FROZEN else __file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.84'
+VER = 'V2.85'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -39,7 +39,9 @@ BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm0.wav')
 BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i in range(3)]
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
-CHANGELOG = [('V2.84', '\u6253\u5305\u4fee\u590d\uff1aPyInstaller frozen \u6a21\u5f0f\u4e0b\u5b58\u6863\u653e\u5230 EXE \u540c\u76ee\u5f55\u3001\u91cd\u542f\u76f4\u63a5\u542f\u52a8 EXE\u3001\u4e0d\u518d\u8986\u76d6\u4e34\u65f6\u6e90\u7801\uff1bRelease \u65b0\u589e Windows EXE \u4e0b\u8f7d\uff1bHTML/APK \u540c\u6b65 V2.84\u3002'),
+CHANGELOG = [('V2.85', '\u4fee\u590d\u8d5b\u5b63\u91cd\u7f6e\u672a\u6e05\u96f6\u672c\u5b63\u62bd\u5956\u6b21\u6570\uff0c\u907f\u514d\u8d5b\u5b63\u6210\u5c31\u8de8\u8d5b\u5b63\u7d2f\u8ba1\uff1b\u65b0\u589e PVP \u8fde\u80dc\u8ba1\u6570\u5e76\u5728\u6218\u7ee9\u9762\u677f\u5c55\u793a\uff1bHTML/APK \u540c\u6b65 V2.85\u3002'),
+
+                ('V2.84', '\u6253\u5305\u4fee\u590d\uff1aPyInstaller frozen \u6a21\u5f0f\u4e0b\u5b58\u6863\u653e\u5230 EXE \u540c\u76ee\u5f55\u3001\u91cd\u542f\u76f4\u63a5\u542f\u52a8 EXE\u3001\u4e0d\u518d\u8986\u76d6\u4e34\u65f6\u6e90\u7801\uff1bRelease \u65b0\u589e Windows EXE \u4e0b\u8f7d\uff1bHTML/APK \u540c\u6b65 V2.84\u3002'),
 
                 ('V2.83', '\u8865\u4e01\uff1a\u4fee\u590d\u51fb\u5012\u5bf9\u624b\u4f46\u5bf9\u65b9\u65e0\u4e39\u53ef\u7206\u65f6\u4e0d\u8ba1 PVP \u51fb\u6740\u4e0e\u8d5b\u5b63\u6597\u6cd5\u6210\u5c31\u8fdb\u5ea6\uff1b\u6218\u7ee9\u9762\u677f\u8865\u5165 PVP \u51fb\u6740\u3001\u9635\u4ea1\u4e0e\u80dc\u7387\uff1bHTML/APK \u540c\u6b65\u7248\u672c\u3002'),
 
@@ -1507,6 +1509,7 @@ class Game:
         self.pvp_cd = 0.0
         self.pvp_kill = 0
         self.pvp_dead = 0
+        self.pvp_streak = 0
         self.sea_pvp = 0
         self.sea_pvp_kill = 0
         self.sea_chat = 0
@@ -1667,6 +1670,7 @@ class Game:
             self.sea_chat = max(0, int(d.get('sea_chat', 0)))
             self.pvp_kill = max(0, int(d.get('pk', 0)))
             self.pvp_dead = max(0, int(d.get('pd', 0)))
+            self.pvp_streak = max(0, int(d.get('ps', 0)))
             self.lun = max(0, int(d.get('lun', 0)))
             self.lun_n = max(0, int(d.get('lun_n', 0)))
             self.sea_claim = [int(v) for v in d.get('sea_claim', [])]
@@ -1754,6 +1758,7 @@ class Game:
              'sea_pvp_kill': getattr(self, 'sea_pvp_kill', 0),
              'sea_chat': getattr(self, 'sea_chat', 0),
              'pk': getattr(self, 'pvp_kill', 0), 'pd': getattr(self, 'pvp_dead', 0),
+             'ps': getattr(self, 'pvp_streak', 0),
              'lun': getattr(self, 'lun', 0), 'lun_n': getattr(self, 'lun_n', 0),
              'tqd': self.tqd, 'ident': self.ident_n, 'shn': getattr(self, 'shine_n', 0),
              'pun': getattr(self, 'pet_up_n', 0), 'play': round(self.play_t, 1),
@@ -2048,6 +2053,7 @@ class Game:
                     self.inv[k] = self.inv.get(k, 0) + n
                     got += n
             self.pvp_kill += 1
+            self.pvp_streak += 1
             self.sea_pvp_kill += 1
             if got > 0:
                 self.toast("\u6597 \u6cd5 \u5f97 \u80dc", "%s \u7684\u4e39\u836f\u5f52\u4f60" % str(d.get('n', '\u540c\u4fee'))[:8],
@@ -2083,6 +2089,7 @@ class Game:
         self.weak = 6.0
         self.inv_t = 1.6
         self.pvp_dead += 1
+        self.pvp_streak = 0
         try:
             self.outq.append((json.dumps({'dead': getattr(self, 'pid', ''), 'by': kid,
                                           'n': self.pname, 'loot': loot}).encode(), PVP_URL))
@@ -3370,6 +3377,7 @@ class Game:
                 ("\u79d8\u5883\u901a\u5173", "%d \u6b21" % self.dg_clear), ("\u5b58\u7eed\u65f6\u957f", self.play_txt()),
                 ("\u8d5b\u5b63\u70b9\u6570", fmtn(self.sea)),
                 ("PVP \u51fb\u6740", str(self.pvp_kill)),
+                ("PVP \u8fde\u80dc", str(getattr(self, 'pvp_streak', 0))),
                 ("PVP \u9635\u4ea1", str(self.pvp_dead)),
                 ("PVP \u80dc\u7387", "0%" if self.pvp_kill + self.pvp_dead == 0 else "%d%%" % int(round(100.0 * self.pvp_kill / (self.pvp_kill + self.pvp_dead))))]
         for i, (k, v) in enumerate(rows):
@@ -6482,6 +6490,7 @@ class Game:
             self.sea_lun = 0
             self.sea_lun_use = 0
             self.sea_zao = 0
+            self.sea_lot = 0
             self.sea_ling = 0
             self.sea_eat = 0
             self.sea_pvp = 0
@@ -7932,6 +7941,7 @@ class Game:
             ("\u8f6e\u56de\u70b9", fmtn(self.lun)),
             ("PVP \u51fa\u624b", str(self.sea_pvp)),
             ("PVP \u51fb\u6740", str(self.pvp_kill)),
+                ("PVP \u8fde\u80dc", str(getattr(self, 'pvp_streak', 0))),
             ("\u88ab\u51fb\u5012", str(self.pvp_dead)),
             ("\u574a\u5e02\u4e92\u52a8", str(self.sea_bld)),
             ("\u5728\u7ebf\u65f6\u957f", self._dur(time.time() - self.t0)),
