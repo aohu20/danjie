@@ -3387,8 +3387,7 @@ class Game:
                 ("\u79d8\u5883\u901a\u5173", "%d \u6b21" % self.dg_clear), ("\u5b58\u7eed\u65f6\u957f", self.play_txt()),
                 ("\u8d5b\u5b63\u70b9\u6570", fmtn(self.sea)),
                 ("PVP \u51fb\u6740", str(self.pvp_kill)),
-                ("PVP \u8fde\u80dc", str(getattr(self, 'pvp_streak', 0))),
-                ("PVP \u6700\u9ad8\u8fde\u80dc", str(getattr(self, 'pvp_best', 0))),
+                ("PVP \u8fde\u80dc/\u6700\u9ad8", str(getattr(self, 'pvp_streak', 0)) + " / " + str(getattr(self, 'pvp_best', 0))),
                 ("PVP \u9635\u4ea1", str(self.pvp_dead)),
                 ("PVP \u80dc\u7387", "0%" if self.pvp_kill + self.pvp_dead == 0 else "%d%%" % int(round(100.0 * self.pvp_kill / (self.pvp_kill + self.pvp_dead))))]
         for i, (k, v) in enumerate(rows):
@@ -7954,8 +7953,7 @@ class Game:
             ("\u8f6e\u56de\u70b9", fmtn(self.lun)),
             ("PVP \u51fa\u624b", str(self.sea_pvp)),
             ("PVP \u51fb\u6740", str(self.pvp_kill)),
-                ("PVP \u8fde\u80dc", str(getattr(self, 'pvp_streak', 0))),
-                ("PVP \u6700\u9ad8\u8fde\u80dc", str(getattr(self, 'pvp_best', 0))),
+                ("PVP \u8fde\u80dc/\u6700\u9ad8", str(getattr(self, 'pvp_streak', 0)) + " / " + str(getattr(self, 'pvp_best', 0))),
             ("\u88ab\u51fb\u5012", str(self.pvp_dead)),
             ("\u574a\u5e02\u4e92\u52a8", str(self.sea_bld)),
             ("\u5728\u7ebf\u65f6\u957f", self._dur(time.time() - self.t0)),
