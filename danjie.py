@@ -10,9 +10,10 @@ WORLD_W, WORLD_H = 3200, 2400
 BAG_CAP = 100
 PILL_CAP = 300000
 MAP_VIEW = 1600
-BASE = os.path.dirname(os.path.abspath(__file__))
+FROZEN = bool(getattr(sys, 'frozen', False))
+BASE = os.path.dirname(os.path.abspath(sys.executable if FROZEN else __file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.83'
+VER = 'V2.84'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -38,7 +39,9 @@ BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm0.wav')
 BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i in range(3)]
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
-CHANGELOG = [('V2.83', '\u8865\u4e01\uff1a\u4fee\u590d\u51fb\u5012\u5bf9\u624b\u4f46\u5bf9\u65b9\u65e0\u4e39\u53ef\u7206\u65f6\u4e0d\u8ba1 PVP \u51fb\u6740\u4e0e\u8d5b\u5b63\u6597\u6cd5\u6210\u5c31\u8fdb\u5ea6\uff1b\u6218\u7ee9\u9762\u677f\u8865\u5165 PVP \u51fb\u6740\u3001\u9635\u4ea1\u4e0e\u80dc\u7387\uff1bHTML/APK \u540c\u6b65\u7248\u672c\u3002'),
+CHANGELOG = [('V2.84', '\u6253\u5305\u4fee\u590d\uff1aPyInstaller frozen \u6a21\u5f0f\u4e0b\u5b58\u6863\u653e\u5230 EXE \u540c\u76ee\u5f55\u3001\u91cd\u542f\u76f4\u63a5\u542f\u52a8 EXE\u3001\u4e0d\u518d\u8986\u76d6\u4e34\u65f6\u6e90\u7801\uff1bRelease \u65b0\u589e Windows EXE \u4e0b\u8f7d\uff1bHTML/APK \u540c\u6b65 V2.84\u3002'),
+
+                ('V2.83', '\u8865\u4e01\uff1a\u4fee\u590d\u51fb\u5012\u5bf9\u624b\u4f46\u5bf9\u65b9\u65e0\u4e39\u53ef\u7206\u65f6\u4e0d\u8ba1 PVP \u51fb\u6740\u4e0e\u8d5b\u5b63\u6597\u6cd5\u6210\u5c31\u8fdb\u5ea6\uff1b\u6218\u7ee9\u9762\u677f\u8865\u5165 PVP \u51fb\u6740\u3001\u9635\u4ea1\u4e0e\u80dc\u7387\uff1bHTML/APK \u540c\u6b65\u7248\u672c\u3002'),
 
                 ("V2.82", "\u8865\u4e01\uff1a\u4fee\u590d PVP \u51fb\u6740\u4e0e\u88ab\u51fb\u5012\u6b21\u6570\u672a\u5b58\u6863\u3001\u8d5b\u5b63\u5f00\u542f/\u4e0a\u699c\u6807\u8bb0\u672a\u968f\u8d5b\u5b63\u6e05\u96f6\uff1bPVP \u80dc\u8d1f\u4e0e\u7206\u4e39\u540e\u7acb\u5373\u5b58\u6863\uff1b\u6218\u7ee9\u65b0\u589e PVP \u51fb\u6740\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65\u7248\u672c\u3002"),
                 ("V2.81", "\u8865\u4e01\uff1a\u4fee\u590d\u7075\u5149\u52a9\u6218\u4e0e\u672c\u5b63\u670d\u4e39\u8ba1\u6570\u672a\u968f\u5b58\u6863\u4fdd\u7559\uff0c\u8d5b\u5b63\u5207\u6362\u672a\u6e05\u96f6\uff1b\u7075\u5149\u5f00\u542f\u671f\u95f4\u65a9\u5996\u8ba1\u5165\u7075\u5149\u6218\u7ee9\uff1b\u89d2\u8272\u9762\u677f\u65b0\u589e\u7075\u5149\u52a9\u6218\u4e0e\u672c\u5b63\u670d\u4e39\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65\u7248\u672c\u3002"),
@@ -1101,7 +1104,7 @@ class Game:
         if '--install' in sys.argv:
             try:
                 m = fetch_manifest()
-                if vkey(m.get('ver', '')) > vkey(VER):
+                if vkey(m.get('ver', '')) > vkey(VER) and not FROZEN:
                     data = None
                     for _u in list(m.get('mirrors') or []) + MIRRORS + [m['url']]:
                         try:
@@ -1206,6 +1209,10 @@ class Game:
 
     def _install_bg(self, m):
         urls = list(m.get('mirrors') or []) + MIRRORS + [m.get('url', '')]
+        if FROZEN:
+            msg = 'frozen EXE: download latest release manually'
+            self.root.after(0, lambda: self.menu_stat(msg, '#c86464'))
+            return
         dst = os.path.abspath(__file__)
         err = None
         for u in urls:
@@ -1241,7 +1248,7 @@ class Game:
         self.root.update()
         time.sleep(0.4)
         try:
-            subprocess.Popen([sys.executable, os.path.abspath(__file__)], cwd=BASE)
+            subprocess.Popen([sys.executable] if FROZEN else [sys.executable, os.path.abspath(__file__)], cwd=BASE)
         except Exception:
             pass
         self.quit()
