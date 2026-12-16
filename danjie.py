@@ -13,7 +13,7 @@ MAP_VIEW = 1600
 FROZEN = bool(getattr(sys, 'frozen', False))
 BASE = os.path.dirname(os.path.abspath(sys.executable if FROZEN else __file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.86'
+VER = 'V2.87'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -39,7 +39,9 @@ BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm0.wav')
 BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i in range(3)]
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
-CHANGELOG = [('V2.86', '\u4fee\u590d\u8d5b\u5b63\u500d\u7387\u4e39\u6210\u5c31\u8de8\u8d5b\u5b63\u7528\u7d2f\u8ba1\u6b21\u6570\uff1b\u65b0\u589e PVP \u6700\u9ad8\u8fde\u80dc\u8bb0\u5f55\u5e76\u5728\u6218\u7ee9\u9762\u677f\u5c55\u793a\uff1bHTML/APK \u540c\u6b65 V2.86\u3002'),
+CHANGELOG = [('V2.87', '\u4fee\u590d\u6302\u673a\u65f6\u957f\u88ab\u4e39\u5143\u6536\u76ca\u8ba1\u65f6\u8986\u76d6\u4e14\u6302\u673a\u6536\u76ca\u672a\u5b58\u6863\uff1b\u65b0\u589e\u6302\u673a\u4e39\u5143\u4e0e\u4e39\u836f\u7d2f\u8ba1\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.87\u3002'),
+
+                ('V2.86', '\u4fee\u590d\u8d5b\u5b63\u500d\u7387\u4e39\u6210\u5c31\u8de8\u8d5b\u5b63\u7528\u7d2f\u8ba1\u6b21\u6570\uff1b\u65b0\u589e PVP \u6700\u9ad8\u8fde\u80dc\u8bb0\u5f55\u5e76\u5728\u6218\u7ee9\u9762\u677f\u5c55\u793a\uff1bHTML/APK \u540c\u6b65 V2.86\u3002'),
 
                 ('V2.85', '\u4fee\u590d\u8d5b\u5b63\u91cd\u7f6e\u672a\u6e05\u96f6\u672c\u5b63\u62bd\u5956\u6b21\u6570\uff0c\u907f\u514d\u8d5b\u5b63\u6210\u5c31\u8de8\u8d5b\u5b63\u7d2f\u8ba1\uff1b\u65b0\u589e PVP \u8fde\u80dc\u8ba1\u6570\u5e76\u5728\u6218\u7ee9\u9762\u677f\u5c55\u793a\uff1bHTML/APK \u540c\u6b65 V2.85\u3002'),
 
@@ -1425,6 +1427,7 @@ class Game:
         self.dmg_flash = 0.0
         self.act_t = 0.0
         self.idle_t = 0.0
+        self.idle_yuan_t = 0.0
         self.idle_p = 0.0
         self.idle_yuan = 0
         self.idle_pill = 0
@@ -1704,6 +1707,10 @@ class Game:
             self.sea_op = max(0, int(d.get('sop', 0)))
             self.sea_rk = max(0, int(d.get('srk', 0)))
             self.play_t = max(0.0, float(d.get('play', 0)))
+            self.idle_t = max(0.0, float(d.get('it', 0)))
+            self.idle_yuan = max(0, int(d.get('iy', 0)))
+            self.idle_pill = max(0, int(d.get('ip', 0)))
+            self.idle_yuan_t = 0.0
             self.tw_floor = max(0, int(d.get('twf', 0)))
             self.achd = [str(v) for v in d.get('achd', [])]
             self.mk = {str(k): max(0, int(v)) for k, v in (d.get('mk') or {}).items()
@@ -1770,6 +1777,7 @@ class Game:
              'lun': getattr(self, 'lun', 0), 'lun_n': getattr(self, 'lun_n', 0),
              'tqd': self.tqd, 'ident': self.ident_n, 'shn': getattr(self, 'shine_n', 0),
              'pun': getattr(self, 'pet_up_n', 0), 'play': round(self.play_t, 1),
+             'it': round(getattr(self, 'idle_t', 0), 1), 'iy': getattr(self, 'idle_yuan', 0), 'ip': getattr(self, 'idle_pill', 0),
              'twf': self.tw_floor, 'achd': self.achd, 'dct': self.dct, 'ddate': self.ddate,
              'ddone': self.ddone, 'bdn': self.bdn, 'name': self.pname, 'sk': self.sv_key, 'bd': dict(self.bind),
              'inb': getattr(self, 'inv_by', ''), 'ing': getattr(self, 'inv_got', 0),
@@ -4556,7 +4564,7 @@ class Game:
                 self.wv_left = self.wv_n
                 self.wv_acc = 0.32
                 self.mark_spring(True)
-            self.idle_t = 0.0
+            self.idle_yuan_t = 0.0
             self.idle_p = 0.0
             self.say("\u5f00\u59cb\u6302\u673a\uff1a\u81ea\u52a8\u56de\u6c60\u3001\u81ea\u52a8\u51fb\u6740\u4e0e\u5f97\u4e39")
         else:
@@ -5825,6 +5833,8 @@ class Game:
                 return
             self.inv[it['name']] = self.inv.get(it['name'], 0) + n
             self.pill_get += 1
+            if getattr(self, 'idle', False):
+                self.idle_pill = getattr(self, 'idle_pill', 0) + n
             self.say("\u7206\u4e39\uff1a\u83b7\u5f97\u3010%s\u3011%s%s" % (it['name'], ('x%d' % n) if n > 1 else '',
                                             "\u3000\u672a\u670d\u7528\u4e0d\u52a0\u500d\u7387" if it['name'] == "\u500d\u7387\u4e39" else ''))
             if self.bag_open:
@@ -6034,8 +6044,9 @@ class Game:
                 self.say("\u6302\u673a\u6dec\u4f53\u3000\u57fa\u7840\u5c5e\u6027 +%.2f%%\uff08%s\uff0c\u7d2f\u8ba1 +%.2f%%\uff09"
                          % (step * 100, MAPS[self.map_i]['name'], self.grow * 100))
             self.idle_t += dt
-            if self.idle_t >= 2.0:
-                self.idle_t -= 2.0
+            self.idle_yuan_t += dt
+            if self.idle_yuan_t >= 2.0:
+                self.idle_yuan_t -= 2.0
                 gain = 1 + self.mtier() // 10
                 self.yuan += gain
                 self.idle_yuan += gain
@@ -7308,6 +7319,8 @@ class Game:
                 self.pvp_dead = 2
                 self.sea_bld = 21
                 self.idle_t = 1234.0
+                self.idle_yuan = 87
+                self.idle_pill = 12
                 self.yuan = 18880
                 self.toggle_stat()
             if self.stat_shot and self.frame >= 110:
@@ -7957,7 +7970,9 @@ class Game:
             ("\u88ab\u51fb\u5012", str(self.pvp_dead)),
             ("\u574a\u5e02\u4e92\u52a8", str(self.sea_bld)),
             ("\u5728\u7ebf\u65f6\u957f", self._dur(time.time() - self.t0)),
-            ("\u6302\u673a\u65f6\u957f", self._dur(self.idle_t)),
+            ("\u6302\u673a\u65f6\u957f", self._dur(getattr(self, 'idle_t', 0))),
+            ("\u6302\u673a\u4e39\u5143", fmtn(getattr(self, 'idle_yuan', 0))),
+            ("\u6302\u673a\u4e39\u836f", str(getattr(self, 'idle_pill', 0))),
             ("\u4e39\u5143", fmtn(self.yuan)),
         ]
         x0, y0, w0 = 400, 128, 400
