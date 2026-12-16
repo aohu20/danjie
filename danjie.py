@@ -12,7 +12,7 @@ PILL_CAP = 300000
 MAP_VIEW = 1600
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.82'
+VER = 'V2.83'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -38,7 +38,8 @@ BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm0.wav')
 BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i in range(3)]
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
-CHANGELOG = [
+CHANGELOG = [('V2.83', '\u8865\u4e01\uff1a\u4fee\u590d\u51fb\u5012\u5bf9\u624b\u4f46\u5bf9\u65b9\u65e0\u4e39\u53ef\u7206\u65f6\u4e0d\u8ba1 PVP \u51fb\u6740\u4e0e\u8d5b\u5b63\u6597\u6cd5\u6210\u5c31\u8fdb\u5ea6\uff1b\u6218\u7ee9\u9762\u677f\u8865\u5165 PVP \u51fb\u6740\u3001\u9635\u4ea1\u4e0e\u80dc\u7387\uff1bHTML/APK \u540c\u6b65\u7248\u672c\u3002'),
+
                 ("V2.82", "\u8865\u4e01\uff1a\u4fee\u590d PVP \u51fb\u6740\u4e0e\u88ab\u51fb\u5012\u6b21\u6570\u672a\u5b58\u6863\u3001\u8d5b\u5b63\u5f00\u542f/\u4e0a\u699c\u6807\u8bb0\u672a\u968f\u8d5b\u5b63\u6e05\u96f6\uff1bPVP \u80dc\u8d1f\u4e0e\u7206\u4e39\u540e\u7acb\u5373\u5b58\u6863\uff1b\u6218\u7ee9\u65b0\u589e PVP \u51fb\u6740\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65\u7248\u672c\u3002"),
                 ("V2.81", "\u8865\u4e01\uff1a\u4fee\u590d\u7075\u5149\u52a9\u6218\u4e0e\u672c\u5b63\u670d\u4e39\u8ba1\u6570\u672a\u968f\u5b58\u6863\u4fdd\u7559\uff0c\u8d5b\u5b63\u5207\u6362\u672a\u6e05\u96f6\uff1b\u7075\u5149\u5f00\u542f\u671f\u95f4\u65a9\u5996\u8ba1\u5165\u7075\u5149\u6218\u7ee9\uff1b\u89d2\u8272\u9762\u677f\u65b0\u589e\u7075\u5149\u52a9\u6218\u4e0e\u672c\u5b63\u670d\u4e39\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65\u7248\u672c\u3002"),
                 ("V2.80", "\u8865\u4e01\uff1a\u4fee\u590d\u4e39\u5143\u62bd\u5956\u6b21\u6570\u672a\u968f\u5b58\u6863\u4fdd\u7559\uff0c\u6d3b\u52a8\u53c2\u4e0e\u540e\u7acb\u5373\u5b58\u6863\uff1b\u6218\u7ee9\u65b0\u589e\u62bd\u5956\u4e0e\u6d3b\u52a8\u53c2\u4e0e\u6b21\u6570\u7edf\u8ba1\u3002"),
@@ -2039,13 +2040,15 @@ class Game:
                 if n > 0 and k in PILLS:
                     self.inv[k] = self.inv.get(k, 0) + n
                     got += n
+            self.pvp_kill += 1
+            self.sea_pvp_kill += 1
             if got > 0:
-                self.pvp_kill += 1
-                self.sea_pvp_kill += 1
                 self.toast("\u6597 \u6cd5 \u5f97 \u80dc", "%s \u7684\u4e39\u836f\u5f52\u4f60" % str(d.get('n', '\u540c\u4fee'))[:8],
                            "\u5171 %d \u9897" % got)
                 self.say("\u6253\u5012 %s\u3000\u6536\u8d70\u4e39\u836f %d \u9897" % (str(d.get('n', '\u540c\u4fee'))[:8], got))
-                self.save_game()
+            else:
+                self.say("\u6253\u5012 %s\u3000\u5bf9\u65b9\u65e0\u4e39\u53ef\u7206" % str(d.get('n', '\u540c\u4fee'))[:8])
+            self.save_game()
 
     def pvp_hurt(self, d):
         if self.hp <= 0 or getattr(self, 'weak', 0) > 4:
@@ -3358,7 +3361,10 @@ class Game:
                 ("\u6700\u9ad8\u5854\u5c42", "\u7b2c %d \u5c42" % self.tw_best),
                 ("\u5854\u5185\u8fdb\u5ea6", "\u7b2c %d \u5c42" % self.tw_floor),
                 ("\u79d8\u5883\u901a\u5173", "%d \u6b21" % self.dg_clear), ("\u5b58\u7eed\u65f6\u957f", self.play_txt()),
-                ("\u8d5b\u5b63\u70b9\u6570", fmtn(self.sea))]
+                ("\u8d5b\u5b63\u70b9\u6570", fmtn(self.sea)),
+                ("PVP \u51fb\u6740", str(self.pvp_kill)),
+                ("PVP \u9635\u4ea1", str(self.pvp_dead)),
+                ("PVP \u80dc\u7387", "0%" if self.pvp_kill + self.pvp_dead == 0 else "%d%%" % int(round(100.0 * self.pvp_kill / (self.pvp_kill + self.pvp_dead))))]
         for i, (k, v) in enumerate(rows):
             cx = x0 + 4 + (i % 4) * 240
             cy = sy + 26 + (i // 4) * 22
