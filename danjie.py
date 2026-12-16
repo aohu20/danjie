@@ -13,7 +13,7 @@ MAP_VIEW = 1600
 FROZEN = bool(getattr(sys, 'frozen', False))
 BASE = os.path.dirname(os.path.abspath(sys.executable if FROZEN else __file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.88'
+VER = 'V2.89'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -39,7 +39,8 @@ BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm0.wav')
 BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i in range(3)]
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
-CHANGELOG = [('V2.88', '\u4fee\u590d\u8d5b\u5b63\u7075\u5149\u6210\u5c31\u6cbf\u7528\u6c38\u4e45\u89e3\u9501\u6807\u8bb0\u5bfc\u81f4\u8de8\u8d5b\u5b63\u91cd\u590d\u8fbe\u6210\uff1b\u65b0\u589e\u7075\u5149\u5f00\u542f\u6b21\u6570\u7d2f\u8ba1\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.88\u3002'),
+CHANGELOG = [('V2.89', '\u4fee\u590d\u8d5b\u5b63\u6d1e\u5929\u6210\u5c31\u6cbf\u7528\u6c38\u4e45\u901a\u5173\u6b21\u6570\u5bfc\u81f4\u8de8\u8d5b\u5b63\u91cd\u590d\u8fbe\u6210\uff1b\u65b0\u589e\u7075\u5149\u52a9\u6218\u65a9\u5996\u7d2f\u8ba1\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.89\u3002'),
+           ('V2.88', '\u4fee\u590d\u8d5b\u5b63\u7075\u5149\u6210\u5c31\u6cbf\u7528\u6c38\u4e45\u89e3\u9501\u6807\u8bb0\u5bfc\u81f4\u8de8\u8d5b\u5b63\u91cd\u590d\u8fbe\u6210\uff1b\u65b0\u589e\u7075\u5149\u5f00\u542f\u6b21\u6570\u7d2f\u8ba1\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.88\u3002'),
 
                 ('V2.87', '\u4fee\u590d\u6302\u673a\u65f6\u957f\u88ab\u4e39\u5143\u6536\u76ca\u8ba1\u65f6\u8986\u76d6\u4e14\u6302\u673a\u6536\u76ca\u672a\u5b58\u6863\uff1b\u65b0\u589e\u6302\u673a\u4e39\u5143\u4e0e\u4e39\u836f\u7d2f\u8ba1\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.87\u3002'),
 
@@ -1445,6 +1446,7 @@ class Game:
         self.ling_unlocked = False
         self.ling_cd = 0.0
         self.ling_n = 0
+        self.ling_kill_n = 0
         self.pet_sk = 0.0
         self.crit_buff = 0.0
         self.crit_t = 0.0
@@ -1463,6 +1465,7 @@ class Game:
         self.ling_use = 0
         self.sea_ling_use = 0
         self.ling_n = 0
+        self.ling_kill_n = 0
         self.sea_pill = 1.0
         self.weak = 0.0
         self.boss_kill = set()
@@ -1550,6 +1553,7 @@ class Game:
         self.sea_mn = 0
         self.sea_rate = 10
         self.sea_dg3 = 0
+        self.sea_dg_n = 0
         self.play_t = 0.0
         self.hsum = 0.0
         self.hsum_t = 0.0
@@ -1654,6 +1658,7 @@ class Game:
             self.ling_use = 1 if self.ling_unlocked else 0
             self.sea_ling_use = max(0, int(d.get('slu', 0)))
             self.ling_n = max(0, int(d.get('ln', 0)))
+            self.ling_kill_n = max(0, int(d.get('lkn', 0)))
             self.lot_n = max(0, int(d.get('lot', 0)))
             self.act_last = d.get('act', {}) if isinstance(d.get('act', {}), dict) else {}
             for _m in self.act_meta():
@@ -1679,6 +1684,7 @@ class Game:
             self.sea_ling = max(0, int(d.get('slg', 0)))
             self.sea_eat = max(0, int(d.get('seat', 0)))
             self.sea_zao = max(0, int(d.get('sea_zao', 0)))
+            self.sea_dg_n = max(0, int(d.get('sdn', 0)))
             self.sea_pvp = max(0, int(d.get('sea_pvp', 0)))
             self.sea_pvp_kill = max(0, int(d.get('sea_pvp_kill', 0)))
             self.sea_chat = max(0, int(d.get('sea_chat', 0)))
@@ -1773,6 +1779,7 @@ class Game:
              'sea_lun': getattr(self, 'sea_lun', 0),
              'sea_lun_use': getattr(self, 'sea_lun_use', 0),
              'smn': getattr(self, 'sea_mul_n', 0), 'slu': getattr(self, 'sea_ling_use', 0), 'ln': getattr(self, 'ling_n', 0),
+             'lkn': getattr(self, 'ling_kill_n', 0), 'sdn': getattr(self, 'sea_dg_n', 0),
              'sea_zao': getattr(self, 'sea_zao', 0),
              'sea_pvp': getattr(self, 'sea_pvp', 0),
              'sea_pvp_kill': getattr(self, 'sea_pvp_kill', 0),
@@ -6316,11 +6323,14 @@ class Game:
             self.sea_kill += 1
             if getattr(self, 'ling_on', False):
                 self.sea_ling += 1
+                self.ling_kill_n = getattr(self, 'ling_kill_n', 0) + 1
             self.sea += 1
             if e.get('inst'):
                 if e.get('iboss'):
                     self.dg_clear += 1
                     self.sea_dg += 1
+                    self.sea_dg_n = getattr(self, 'sea_dg_n', 0) + 1
+                    self.sea_dg3 = min(3, self.sea_dg_n)
                     self.sea += 40
                     self.yuan += int(80 * self.sea_mul)
                     self.pet_gain()
@@ -6527,6 +6537,7 @@ class Game:
             self.sea_lun_use = 0
             self.sea_ling_use = 0
             self.sea_mul_n = 0
+            self.sea_dg_n = 0
             self.sea_zao = 0
             self.sea_lot = 0
             self.sea_ling = 0
@@ -6549,7 +6560,7 @@ class Game:
         self.sea_pill = 1.2
         self.sea_mn = getattr(self, 'sea_mul_n', 0)
         self.sea_rate = int(round(self.rate() * 10))
-        self.sea_dg3 = min(3, getattr(self, 'dg_clear', 0))
+        self.sea_dg3 = min(3, getattr(self, 'sea_dg_n', 0))
         b = min(0.5, (self.sea // 100) * 0.01)
         if b != self.sea_buff:
             self.sea_buff = b
@@ -7337,6 +7348,9 @@ class Game:
                 self.idle_yuan = 87
                 self.idle_pill = 12
                 self.ling_n = 4
+                self.ling_kill_n = 18
+                self.sea_dg_n = 3
+                self.sea_dg3 = 3
                 self.yuan = 18880
                 self.toggle_stat()
             if self.stat_shot and self.frame >= 110:
@@ -7990,6 +8004,7 @@ class Game:
             ("\u6302\u673a\u4e39\u5143", fmtn(getattr(self, 'idle_yuan', 0))),
             ("\u6302\u673a\u4e39\u836f", str(getattr(self, 'idle_pill', 0))),
             ("\u7075\u5149\u5f00\u542f", str(getattr(self, 'ling_n', 0))),
+            ("\u7075\u5149\u65a9\u5996", str(getattr(self, 'ling_kill_n', 0))),
             ("\u4e39\u5143", fmtn(self.yuan)),
         ]
         x0, y0, w0 = 400, 128, 400
