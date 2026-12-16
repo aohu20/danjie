@@ -1,0 +1,20 @@
+name: build-windows-exe
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          architecture: x64
+      - run: pip install pyinstaller
+      - run: pyinstaller --noconfirm --onefile --windowed --name Danjie --distpath dist --workpath build danjie.py
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload ${{ github.event.release.tag_name }} dist/Danjie.exe --clobber
