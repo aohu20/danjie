@@ -13,7 +13,7 @@ MAP_VIEW = 1600
 FROZEN = bool(getattr(sys, 'frozen', False))
 BASE = os.path.dirname(os.path.abspath(sys.executable if FROZEN else __file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.90'
+VER = 'V2.91'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -39,7 +39,8 @@ BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm0.wav')
 BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i in range(3)]
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
-CHANGELOG = [('V2.90', '\u4fee\u590d\u8d5b\u5b63\u500d\u7387\u6210\u5c31\u6cbf\u7528\u6c38\u4e45\u500d\u7387\u5bfc\u81f4\u8de8\u8d5b\u5b63\u91cd\u590d\u8fbe\u6210\uff1b\u65b0\u589e\u6210\u5c31\u7d2f\u8ba1\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.90\u3002'),
+CHANGELOG = [('V2.91', '\u4fee\u590d\u8d5b\u5b63\u5854\u6210\u5c31\u6cbf\u7528\u6c38\u4e45\u5854\u8fdb\u5ea6\u5bfc\u81f4\u8de8\u8d5b\u5b63\u91cd\u590d\u8fbe\u6210\uff1b\u65b0\u589e\u767b\u5854\u6b21\u6570\u7d2f\u8ba1\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.91\u3002'),
+           ('V2.90', '\u4fee\u590d\u8d5b\u5b63\u500d\u7387\u6210\u5c31\u6cbf\u7528\u6c38\u4e45\u500d\u7387\u5bfc\u81f4\u8de8\u8d5b\u5b63\u91cd\u590d\u8fbe\u6210\uff1b\u65b0\u589e\u6210\u5c31\u7d2f\u8ba1\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.90\u3002'),
            ('V2.89', '\u4fee\u590d\u8d5b\u5b63\u6d1e\u5929\u6210\u5c31\u6cbf\u7528\u6c38\u4e45\u901a\u5173\u6b21\u6570\u5bfc\u81f4\u8de8\u8d5b\u5b63\u91cd\u590d\u8fbe\u6210\uff1b\u65b0\u589e\u7075\u5149\u52a9\u6218\u65a9\u5996\u7d2f\u8ba1\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.89\u3002'),
            ('V2.88', '\u4fee\u590d\u8d5b\u5b63\u7075\u5149\u6210\u5c31\u6cbf\u7528\u6c38\u4e45\u89e3\u9501\u6807\u8bb0\u5bfc\u81f4\u8de8\u8d5b\u5b63\u91cd\u590d\u8fbe\u6210\uff1b\u65b0\u589e\u7075\u5149\u5f00\u542f\u6b21\u6570\u7d2f\u8ba1\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.88\u3002'),
 
@@ -1557,6 +1558,8 @@ class Game:
         self.sea_rate = 10
         self.sea_dg3 = 0
         self.sea_dg_n = 0
+        self.sea_tw_n = 0
+        self.tw_clear_n = 0
         self.play_t = 0.0
         self.hsum = 0.0
         self.hsum_t = 0.0
@@ -1689,6 +1692,8 @@ class Game:
             self.sea_eat = max(0, int(d.get('seat', 0)))
             self.sea_zao = max(0, int(d.get('sea_zao', 0)))
             self.sea_dg_n = max(0, int(d.get('sdn', 0)))
+            self.sea_tw_n = max(0, int(d.get('stn', 0)))
+            self.tw_clear_n = max(0, int(d.get('tcn', 0)))
             self.sea_pvp = max(0, int(d.get('sea_pvp', 0)))
             self.sea_pvp_kill = max(0, int(d.get('sea_pvp_kill', 0)))
             self.sea_chat = max(0, int(d.get('sea_chat', 0)))
@@ -1784,6 +1789,7 @@ class Game:
              'sea_lun_use': getattr(self, 'sea_lun_use', 0),
              'smn': getattr(self, 'sea_mul_n', 0), 'slu': getattr(self, 'sea_ling_use', 0), 'ln': getattr(self, 'ling_n', 0),
              'lkn': getattr(self, 'ling_kill_n', 0), 'sdn': getattr(self, 'sea_dg_n', 0),
+             'stn': getattr(self, 'sea_tw_n', 0), 'tcn': getattr(self, 'tw_clear_n', 0),
              'an': getattr(self, 'ach_n', 0),
              'sea_zao': getattr(self, 'sea_zao', 0),
              'sea_pvp': getattr(self, 'sea_pvp', 0),
@@ -3409,7 +3415,7 @@ class Game:
                 ("\u5b9d\u5149\u5347\u9636", fmtn(getattr(self, 'shine_n', 0))),
                 ("\u7075\u5ba0\u517b\u6210", fmtn(getattr(self, 'pet_up_n', 0))),
                 ("BOSS \u9996\u6740", "%d / %d \u56fe" % (len(self.boss_kill), len(MAPS))),
-                ("\u6700\u9ad8\u5854\u5c42", "\u7b2c %d \u5c42" % self.tw_best),
+                ("\u6700\u9ad8\u5854\u5c42", "\u7b2c %d \u5c42 \u00b7 \u767b\u5854 %d \u6b21" % (self.tw_best, getattr(self, 'tw_clear_n', 0))),
                 ("\u5854\u5185\u8fdb\u5ea6", "\u7b2c %d \u5c42" % self.tw_floor),
                 ("\u79d8\u5883\u901a\u5173", "%d \u6b21" % self.dg_clear), ("\u5b58\u7eed\u65f6\u957f", self.play_txt()),
                 ("\u8d5b\u5b63\u70b9\u6570", fmtn(self.sea)),
@@ -4224,7 +4230,7 @@ class Game:
                 ("\u4efb\u52a1\u8fdb\u5ea6", '%d / %d' % (len(self.tqd), len(TASKS))),
                 ("\u7075\u5149\u52a9\u6218", "\u65a9\u5996 %d\u3000\u672c\u5b63\u670d\u4e39 %d" % (self.sea_ling, self.sea_eat)),
                 ("\u6218\u7ee9", "\u65a9%s\u00b7\u7206%s" % (fmtn(self.kills), fmtn(self.drops))),
-                ("\u6700\u9ad8\u5854\u5c42", "\u7b2c %d \u5c42" % self.tw_best),
+                ("\u6700\u9ad8\u5854\u5c42", "\u7b2c %d \u5c42 \u00b7 \u767b\u5854 %d \u6b21" % (self.tw_best, getattr(self, 'tw_clear_n', 0))),
                 ("\u5b58\u7eed\u65f6\u957f", self.play_txt())]
         half = (len(rows) + 1) // 2
         for i, (k, v) in enumerate(rows):
@@ -6350,7 +6356,9 @@ class Game:
                 else:
                     self.tw_floor += 1
                     self.tw_best = max(self.tw_best, self.tw_floor)
-                    self.sea_tw = max(self.sea_tw, self.tw_floor)
+                    self.sea_tw_n = getattr(self, 'sea_tw_n', 0) + 1
+                    self.tw_clear_n = getattr(self, 'tw_clear_n', 0) + 1
+                    self.sea_tw = self.sea_tw_n
                     self.sea += 15
                     gain = int((8 + self.tw_floor * 3) * self.sea_mul)
                     self.yuan += gain
@@ -6544,6 +6552,7 @@ class Game:
             self.sea_ling_use = 0
             self.sea_mul_n = 0
             self.sea_dg_n = 0
+            self.sea_tw_n = 0
             self.sea_zao = 0
             self.sea_lot = 0
             self.sea_ling = 0
@@ -7361,6 +7370,8 @@ class Game:
                 self.ling_kill_n = 18
                 self.ach_n = 26
                 self.sea_dg_n = 3
+                self.sea_tw_n = 3
+                self.tw_clear_n = 12
                 self.sea_dg3 = 3
                 self.yuan = 18880
                 self.toggle_stat()
