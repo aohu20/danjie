@@ -13,7 +13,7 @@ MAP_VIEW = 1600
 FROZEN = bool(getattr(sys, 'frozen', False))
 BASE = os.path.dirname(os.path.abspath(sys.executable if FROZEN else __file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.89'
+VER = 'V2.90'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -39,7 +39,8 @@ BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm0.wav')
 BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i in range(3)]
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
-CHANGELOG = [('V2.89', '\u4fee\u590d\u8d5b\u5b63\u6d1e\u5929\u6210\u5c31\u6cbf\u7528\u6c38\u4e45\u901a\u5173\u6b21\u6570\u5bfc\u81f4\u8de8\u8d5b\u5b63\u91cd\u590d\u8fbe\u6210\uff1b\u65b0\u589e\u7075\u5149\u52a9\u6218\u65a9\u5996\u7d2f\u8ba1\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.89\u3002'),
+CHANGELOG = [('V2.90', '\u4fee\u590d\u8d5b\u5b63\u500d\u7387\u6210\u5c31\u6cbf\u7528\u6c38\u4e45\u500d\u7387\u5bfc\u81f4\u8de8\u8d5b\u5b63\u91cd\u590d\u8fbe\u6210\uff1b\u65b0\u589e\u6210\u5c31\u7d2f\u8ba1\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.90\u3002'),
+           ('V2.89', '\u4fee\u590d\u8d5b\u5b63\u6d1e\u5929\u6210\u5c31\u6cbf\u7528\u6c38\u4e45\u901a\u5173\u6b21\u6570\u5bfc\u81f4\u8de8\u8d5b\u5b63\u91cd\u590d\u8fbe\u6210\uff1b\u65b0\u589e\u7075\u5149\u52a9\u6218\u65a9\u5996\u7d2f\u8ba1\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.89\u3002'),
            ('V2.88', '\u4fee\u590d\u8d5b\u5b63\u7075\u5149\u6210\u5c31\u6cbf\u7528\u6c38\u4e45\u89e3\u9501\u6807\u8bb0\u5bfc\u81f4\u8de8\u8d5b\u5b63\u91cd\u590d\u8fbe\u6210\uff1b\u65b0\u589e\u7075\u5149\u5f00\u542f\u6b21\u6570\u7d2f\u8ba1\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.88\u3002'),
 
                 ('V2.87', '\u4fee\u590d\u6302\u673a\u65f6\u957f\u88ab\u4e39\u5143\u6536\u76ca\u8ba1\u65f6\u8986\u76d6\u4e14\u6302\u673a\u6536\u76ca\u672a\u5b58\u6863\uff1b\u65b0\u589e\u6302\u673a\u4e39\u5143\u4e0e\u4e39\u836f\u7d2f\u8ba1\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.87\u3002'),
@@ -1447,6 +1448,7 @@ class Game:
         self.ling_cd = 0.0
         self.ling_n = 0
         self.ling_kill_n = 0
+        self.ach_n = 0
         self.pet_sk = 0.0
         self.crit_buff = 0.0
         self.crit_t = 0.0
@@ -1466,6 +1468,7 @@ class Game:
         self.sea_ling_use = 0
         self.ling_n = 0
         self.ling_kill_n = 0
+        self.ach_n = 0
         self.sea_pill = 1.0
         self.weak = 0.0
         self.boss_kill = set()
@@ -1659,6 +1662,7 @@ class Game:
             self.sea_ling_use = max(0, int(d.get('slu', 0)))
             self.ling_n = max(0, int(d.get('ln', 0)))
             self.ling_kill_n = max(0, int(d.get('lkn', 0)))
+            self.ach_n = max(0, int(d.get('an', 0)))
             self.lot_n = max(0, int(d.get('lot', 0)))
             self.act_last = d.get('act', {}) if isinstance(d.get('act', {}), dict) else {}
             for _m in self.act_meta():
@@ -1780,6 +1784,7 @@ class Game:
              'sea_lun_use': getattr(self, 'sea_lun_use', 0),
              'smn': getattr(self, 'sea_mul_n', 0), 'slu': getattr(self, 'sea_ling_use', 0), 'ln': getattr(self, 'ling_n', 0),
              'lkn': getattr(self, 'ling_kill_n', 0), 'sdn': getattr(self, 'sea_dg_n', 0),
+             'an': getattr(self, 'ach_n', 0),
              'sea_zao': getattr(self, 'sea_zao', 0),
              'sea_pvp': getattr(self, 'sea_pvp', 0),
              'sea_pvp_kill': getattr(self, 'sea_pvp_kill', 0),
@@ -3293,6 +3298,7 @@ class Game:
             if nm in self.achd or self.tval(key) < need:
                 continue
             self.achd.append(nm)
+            self.ach_n = getattr(self, 'ach_n', 0) + 1
             sub = self.grant(rw)
             self.toast("\u6210 \u5c31 \u8fbe \u6210", nm, sub)
             self.say("\u6210\u5c31\u8fbe\u6210\u3010%s\u3011%s" % (nm, sub))
@@ -6559,7 +6565,10 @@ class Game:
             self.sea_mul += 0.2
         self.sea_pill = 1.2
         self.sea_mn = getattr(self, 'sea_mul_n', 0)
-        self.sea_rate = int(round(self.rate() * 10))
+        sr = 1.0 + 1.0 * getattr(self, 'sea_mul_n', 0)
+        if days >= 27:
+            sr += 0.2
+        self.sea_rate = int(round(sr * 10))
         self.sea_dg3 = min(3, getattr(self, 'sea_dg_n', 0))
         b = min(0.5, (self.sea // 100) * 0.01)
         if b != self.sea_buff:
@@ -6569,6 +6578,7 @@ class Game:
             if i in self.sea_claim or getattr(self, key) < need:
                 continue
             self.sea_claim.append(i)
+            self.ach_n = getattr(self, 'ach_n', 0) + 1
             if kind[0] == 'yuan':
                 self.yuan += kind[1]
                 self.say("\u8d5b\u5b63\u6210\u5c31\u3010%s\u3011\u8fbe\u6210\u3000\u4e39\u5143 +%d" % (nm2, kind[1]))
@@ -7349,6 +7359,7 @@ class Game:
                 self.idle_pill = 12
                 self.ling_n = 4
                 self.ling_kill_n = 18
+                self.ach_n = 26
                 self.sea_dg_n = 3
                 self.sea_dg3 = 3
                 self.yuan = 18880
@@ -8005,6 +8016,7 @@ class Game:
             ("\u6302\u673a\u4e39\u836f", str(getattr(self, 'idle_pill', 0))),
             ("\u7075\u5149\u5f00\u542f", str(getattr(self, 'ling_n', 0))),
             ("\u7075\u5149\u65a9\u5996", str(getattr(self, 'ling_kill_n', 0))),
+            ("\u6210\u5c31\u7d2f\u8ba1", str(getattr(self, 'ach_n', 0))),
             ("\u4e39\u5143", fmtn(self.yuan)),
         ]
         x0, y0, w0 = 400, 128, 400
