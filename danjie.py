@@ -13,7 +13,7 @@ MAP_VIEW = 1600
 FROZEN = bool(getattr(sys, 'frozen', False))
 BASE = os.path.dirname(os.path.abspath(sys.executable if FROZEN else __file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.93'
+VER = 'V2.94'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -39,7 +39,8 @@ BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm0.wav')
 BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i in range(3)]
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
-CHANGELOG = [('V2.93', '\u4FEE\u590D\u8D5B\u5B63\u4E09\u500D\u500D\u7387\u6210\u5C31\u6070\u597D\u4E09\u500D\u65F6\u672A\u8FBE\u6210\uFF1B\u8D5B\u5B63\u9762\u677F\u663E\u793A\u6700\u63A5\u8FD1\u672A\u9886\u53D6\u6210\u5C31\u8FDB\u5EA6\uFF1BHTML/APK \u540C\u6B65 V2.93\u3002'),
+CHANGELOG = [('V2.94', '\u4fee\u590d\u65e7\u5b58\u6863\u7f3a\u5c11\u8d5b\u5b63\u79d8\u5883/\u5854\u65b0\u8ba1\u6570\u5b57\u6bb5\u65f6\u65e7\u8fdb\u5ea6\u88ab\u6e05\u96f6\uff1b\u6218\u7ee9\u9762\u677f\u65b0\u589e\u8d5b\u5b63\u672a\u9886\u6210\u5c31\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.94\u3002'),
+           ('V2.93', '\u4FEE\u590D\u8D5B\u5B63\u4E09\u500D\u500D\u7387\u6210\u5C31\u6070\u597D\u4E09\u500D\u65F6\u672A\u8FBE\u6210\uFF1B\u8D5B\u5B63\u9762\u677F\u663E\u793A\u6700\u63A5\u8FD1\u672A\u9886\u53D6\u6210\u5C31\u8FDB\u5EA6\uFF1BHTML/APK \u540C\u6B65 V2.93\u3002'),
            ('V2.92', '\u4fee\u590d\u5b58\u6863\u540e\u8d5b\u5b63\u79d8\u5883\u4e0e\u5854\u6210\u5c31\u8fdb\u5ea6\u6cbf\u7528\u65e7\u5feb\u7167\uff1b\u8d5b\u5b63\u9762\u677f\u663e\u793a\u6210\u5c31\u5df2\u9886\u8fdb\u5ea6\uff1bHTML/APK \u540c\u6b65 V2.92\u3002'),
            ('V2.91', '\u4fee\u590d\u8d5b\u5b63\u5854\u6210\u5c31\u6cbf\u7528\u6c38\u4e45\u5854\u8fdb\u5ea6\u5bfc\u81f4\u8de8\u8d5b\u5b63\u91cd\u590d\u8fbe\u6210\uff1b\u65b0\u589e\u767b\u5854\u6b21\u6570\u7d2f\u8ba1\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.91\u3002'),
            ('V2.90', '\u4fee\u590d\u8d5b\u5b63\u500d\u7387\u6210\u5c31\u6cbf\u7528\u6c38\u4e45\u500d\u7387\u5bfc\u81f4\u8de8\u8d5b\u5b63\u91cd\u590d\u8fbe\u6210\uff1b\u65b0\u589e\u6210\u5c31\u7d2f\u8ba1\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.90\u3002'),
@@ -1693,8 +1694,10 @@ class Game:
             self.sea_ling = max(0, int(d.get('slg', 0)))
             self.sea_eat = max(0, int(d.get('seat', 0)))
             self.sea_zao = max(0, int(d.get('sea_zao', 0)))
-            self.sea_dg_n = max(0, int(d.get('sdn', 0)))
-            self.sea_tw_n = max(0, int(d.get('stn', 0)))
+            _sdn = d.get('sdn', None)
+            self.sea_dg_n = max(0, int(_sdn if _sdn is not None else d.get('sea_dg', 0)))
+            _stn = d.get('stn', None)
+            self.sea_tw_n = max(0, int(_stn if _stn is not None else d.get('sea_tw', 0)))
             self.sea_dg = self.sea_dg_n
             self.sea_tw = self.sea_tw_n
             self.tw_clear_n = max(0, int(d.get('tcn', 0)))
@@ -6600,6 +6603,7 @@ class Game:
                 self.inv[kind[1]] = self.inv.get(kind[1], 0) + kind[2]
                 self.say("\u8d5b\u5b63\u6210\u5c31\u3010%s\u3011\u8fbe\u6210\u3000%s\u00d7%d" % (nm2, kind[1], kind[2]))
             self.sea += 20
+        self.sea_pending = len(SEA_ACH) - len(self.sea_claim)
         if getattr(self, 'world_ready', False) and MAPS[self.map_i].get('season') \
                 and MAPS[self.map_i]['season'] != nm:
             self.sea_evict()
@@ -8033,6 +8037,7 @@ class Game:
             ("\u7075\u5149\u5f00\u542f", str(getattr(self, 'ling_n', 0))),
             ("\u7075\u5149\u65a9\u5996", str(getattr(self, 'ling_kill_n', 0))),
             ("\u6210\u5c31\u7d2f\u8ba1", str(getattr(self, 'ach_n', 0))),
+            ("\u8d5b\u5b63\u672a\u9886\u6210\u5c31", str(getattr(self, 'sea_pending', 0))),
             ("\u4e39\u5143", fmtn(self.yuan)),
         ]
         x0, y0, w0 = 400, 128, 400
