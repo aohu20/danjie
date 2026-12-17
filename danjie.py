@@ -13,7 +13,7 @@ MAP_VIEW = 1600
 FROZEN = bool(getattr(sys, 'frozen', False))
 BASE = os.path.dirname(os.path.abspath(sys.executable if FROZEN else __file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.92'
+VER = 'V2.93'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -39,7 +39,8 @@ BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm0.wav')
 BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i in range(3)]
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
-CHANGELOG = [('V2.92', '\u4fee\u590d\u5b58\u6863\u540e\u8d5b\u5b63\u79d8\u5883\u4e0e\u5854\u6210\u5c31\u8fdb\u5ea6\u6cbf\u7528\u65e7\u5feb\u7167\uff1b\u8d5b\u5b63\u9762\u677f\u663e\u793a\u6210\u5c31\u5df2\u9886\u8fdb\u5ea6\uff1bHTML/APK \u540c\u6b65 V2.92\u3002'),
+CHANGELOG = [('V2.93', '\u4FEE\u590D\u8D5B\u5B63\u4E09\u500D\u500D\u7387\u6210\u5C31\u6070\u597D\u4E09\u500D\u65F6\u672A\u8FBE\u6210\uFF1B\u8D5B\u5B63\u9762\u677F\u663E\u793A\u6700\u63A5\u8FD1\u672A\u9886\u53D6\u6210\u5C31\u8FDB\u5EA6\uFF1BHTML/APK \u540C\u6B65 V2.93\u3002'),
+           ('V2.92', '\u4fee\u590d\u5b58\u6863\u540e\u8d5b\u5b63\u79d8\u5883\u4e0e\u5854\u6210\u5c31\u8fdb\u5ea6\u6cbf\u7528\u65e7\u5feb\u7167\uff1b\u8d5b\u5b63\u9762\u677f\u663e\u793a\u6210\u5c31\u5df2\u9886\u8fdb\u5ea6\uff1bHTML/APK \u540c\u6b65 V2.92\u3002'),
            ('V2.91', '\u4fee\u590d\u8d5b\u5b63\u5854\u6210\u5c31\u6cbf\u7528\u6c38\u4e45\u5854\u8fdb\u5ea6\u5bfc\u81f4\u8de8\u8d5b\u5b63\u91cd\u590d\u8fbe\u6210\uff1b\u65b0\u589e\u767b\u5854\u6b21\u6570\u7d2f\u8ba1\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.91\u3002'),
            ('V2.90', '\u4fee\u590d\u8d5b\u5b63\u500d\u7387\u6210\u5c31\u6cbf\u7528\u6c38\u4e45\u500d\u7387\u5bfc\u81f4\u8de8\u8d5b\u5b63\u91cd\u590d\u8fbe\u6210\uff1b\u65b0\u589e\u6210\u5c31\u7d2f\u8ba1\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.90\u3002'),
            ('V2.89', '\u4fee\u590d\u8d5b\u5b63\u6d1e\u5929\u6210\u5c31\u6cbf\u7528\u6c38\u4e45\u901a\u5173\u6b21\u6570\u5bfc\u81f4\u8de8\u8d5b\u5b63\u91cd\u590d\u8fbe\u6210\uff1b\u65b0\u589e\u7075\u5149\u52a9\u6218\u65a9\u5996\u7d2f\u8ba1\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.89\u3002'),
@@ -690,7 +691,7 @@ SEA_ACH = [("\u65a9\u5996\u4e09\u5341", 30, 'sea_kill', ('yuan', 40)),
            ("\u9650\u5b9a\u56fe\u65a9\u5996 40", 40, 'sea_lim', ('yuan', 150)),
            ("\u9650\u5b9a\u56fe\u9547 BOSS", 1, 'sea_lb', ('pill', "\u7834\u5883\u4e39", 3)),
            ("\u500d\u7387\u4e39\u5341\u9897", 10, 'sea_mn', ('pill', "\u500d\u7387\u4e39", 3)),
-           ("\u500d\u7387\u5230\u4e09\u500d", 31, 'sea_rate', ('yuan', 300)),
+           ("\u500d\u7387\u5230\u4e09\u500d", 30, 'sea_rate', ('yuan', 300)),
            ("\u6d1e\u5929\u4e09\u5c42\u901a\u5173", 3, 'sea_dg3', ('pill', "\u7834\u5883\u4e39", 3)),
            ("\u5f00\u5b63\u8fdb\u9650\u5b9a\u56fe", 1, 'sea_op', ('yuan', 200)),
            ("\u699c\u4e0a\u6709\u540d", 1, 'sea_rk', ('pill', "\u51dd\u5143\u4e39", 5)),
@@ -6586,8 +6587,9 @@ class Game:
         if b != self.sea_buff:
             self.sea_buff = b
             self.st = self.stats()
+        claimed = set(self.sea_claim)
         for i, (nm2, need, key, kind) in enumerate(SEA_ACH):
-            if i in self.sea_claim or getattr(self, key) < need:
+            if i in claimed or getattr(self, key) < need:
                 continue
             self.sea_claim.append(i)
             self.ach_n = getattr(self, 'ach_n', 0) + 1
@@ -8063,6 +8065,18 @@ class Game:
         x0, y0, w0, h0 = 250, 96, 700, 506
         vis = 14
         n = len(SEA_ACH)
+        claimed = set(self.sea_claim)
+        near = None
+        for i, (nm2, need, key, _kind) in enumerate(SEA_ACH):
+            if i in claimed:
+                continue
+            have = min(need, getattr(self, key, 0))
+            if have >= need:
+                continue
+            ratio = have / need
+            if near is None or ratio > near[0]:
+                near = (ratio, have, need, nm2)
+        near_txt = '' if near is None else ('\u3000\u6700\u8FD1\u672A\u9886\uFF1A%s %d/%d' % (near[3], near[1], near[2]))
         self.sea_off = max(0, min(max(0, n - vis), getattr(self, 'sea_off', 0)))
         c.create_rectangle(x0 - 8, y0 - 36, x0 + w0 + 8, y0 + h0, fill='#0e0c09',
                            outline='#8a6b34', width=2, tags=('seap',))
@@ -8076,7 +8090,7 @@ class Game:
         c.create_text(x0, y0 + 30, text="\u8d5b\u5b63\u6d3b\u52a8\uff1a\u70bc\u4f53\u5b63\u3000\u670d\u4e39\u6536\u76ca \u00d7%.1f\u3000\u6597\u6cd5\u6389\u843d \u00d7%.1f\u3000\u9650\u5b9a\u56fe\u6389\u843d\u7ffb\u500d"
                       % (getattr(self, 'sea_pill', 1.2), self.sea_mul), fill='#d8c68a',
                       anchor='w', font=(F, 10), tags=('seap',))
-        c.create_text(x0, y0 + 52, text="\u8d5b\u5b63\u9650\u5b9a\u5730\u56fe\uff1a\u672c\u5468\u76ee\u5f00\u653e\u3000\u6362\u5b63\u81ea\u52a8\u8f6e\u6362\uff0c\u9501\u5b9a\u540e\u4e0d\u53ef\u5165",
+        c.create_text(x0, y0 + 52, text='\u8D5B\u5B63\u9650\u5B9A\u5730\u56FE\uFF1A\u6362\u5B63\u8F6E\u6362\uFF0C\u9501\u5B9A\u540E\u4E0D\u53EF\u5165%s' % near_txt,
                       fill='#c8b478', anchor='w', font=(F, 9), tags=('seap',))
         c.create_text(x0, y0 + 76, text="\u8d5b\u5b63\u6210\u5c31\uff08\u8fbe\u6210\u5373\u81ea\u52a8\u53d1\u653e\uff09\u3000\u6eda\u8f6e / \u53f3\u4fa7\u7bad\u5934\u7ffb\u9875",
                       fill='#d0a878', anchor='w', font=(F, 11, 'bold'), tags=('seap',))
@@ -8087,7 +8101,7 @@ class Game:
             nm, need, key, kind = SEA_ACH[i]
             yy = y0 + 104 + k * 27
             have = getattr(self, key, 0)
-            done = i in self.sea_claim
+            done = i in claimed
             col = '#7fae94' if done else (INK if have >= need else '#8a8070')
             c.create_text(x0 + 6, yy, text=nm, fill=col, anchor='w', font=(F, 11), tags=('seap',))
             c.create_text(x0 + 220, yy, text='%d / %d' % (min(have, need), need), fill=col,
