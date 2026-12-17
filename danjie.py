@@ -13,7 +13,7 @@ MAP_VIEW = 1600
 FROZEN = bool(getattr(sys, 'frozen', False))
 BASE = os.path.dirname(os.path.abspath(sys.executable if FROZEN else __file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.91'
+VER = 'V2.92'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -39,7 +39,8 @@ BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm0.wav')
 BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i in range(3)]
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
-CHANGELOG = [('V2.91', '\u4fee\u590d\u8d5b\u5b63\u5854\u6210\u5c31\u6cbf\u7528\u6c38\u4e45\u5854\u8fdb\u5ea6\u5bfc\u81f4\u8de8\u8d5b\u5b63\u91cd\u590d\u8fbe\u6210\uff1b\u65b0\u589e\u767b\u5854\u6b21\u6570\u7d2f\u8ba1\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.91\u3002'),
+CHANGELOG = [('V2.92', '\u4fee\u590d\u5b58\u6863\u540e\u8d5b\u5b63\u79d8\u5883\u4e0e\u5854\u6210\u5c31\u8fdb\u5ea6\u6cbf\u7528\u65e7\u5feb\u7167\uff1b\u8d5b\u5b63\u9762\u677f\u663e\u793a\u6210\u5c31\u5df2\u9886\u8fdb\u5ea6\uff1bHTML/APK \u540c\u6b65 V2.92\u3002'),
+           ('V2.91', '\u4fee\u590d\u8d5b\u5b63\u5854\u6210\u5c31\u6cbf\u7528\u6c38\u4e45\u5854\u8fdb\u5ea6\u5bfc\u81f4\u8de8\u8d5b\u5b63\u91cd\u590d\u8fbe\u6210\uff1b\u65b0\u589e\u767b\u5854\u6b21\u6570\u7d2f\u8ba1\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.91\u3002'),
            ('V2.90', '\u4fee\u590d\u8d5b\u5b63\u500d\u7387\u6210\u5c31\u6cbf\u7528\u6c38\u4e45\u500d\u7387\u5bfc\u81f4\u8de8\u8d5b\u5b63\u91cd\u590d\u8fbe\u6210\uff1b\u65b0\u589e\u6210\u5c31\u7d2f\u8ba1\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.90\u3002'),
            ('V2.89', '\u4fee\u590d\u8d5b\u5b63\u6d1e\u5929\u6210\u5c31\u6cbf\u7528\u6c38\u4e45\u901a\u5173\u6b21\u6570\u5bfc\u81f4\u8de8\u8d5b\u5b63\u91cd\u590d\u8fbe\u6210\uff1b\u65b0\u589e\u7075\u5149\u52a9\u6218\u65a9\u5996\u7d2f\u8ba1\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.89\u3002'),
            ('V2.88', '\u4fee\u590d\u8d5b\u5b63\u7075\u5149\u6210\u5c31\u6cbf\u7528\u6c38\u4e45\u89e3\u9501\u6807\u8bb0\u5bfc\u81f4\u8de8\u8d5b\u5b63\u91cd\u590d\u8fbe\u6210\uff1b\u65b0\u589e\u7075\u5149\u5f00\u542f\u6b21\u6570\u7d2f\u8ba1\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.88\u3002'),
@@ -1693,6 +1694,8 @@ class Game:
             self.sea_zao = max(0, int(d.get('sea_zao', 0)))
             self.sea_dg_n = max(0, int(d.get('sdn', 0)))
             self.sea_tw_n = max(0, int(d.get('stn', 0)))
+            self.sea_dg = self.sea_dg_n
+            self.sea_tw = self.sea_tw_n
             self.tw_clear_n = max(0, int(d.get('tcn', 0)))
             self.sea_pvp = max(0, int(d.get('sea_pvp', 0)))
             self.sea_pvp_kill = max(0, int(d.get('sea_pvp_kill', 0)))
@@ -6340,8 +6343,8 @@ class Game:
             if e.get('inst'):
                 if e.get('iboss'):
                     self.dg_clear += 1
-                    self.sea_dg += 1
                     self.sea_dg_n = getattr(self, 'sea_dg_n', 0) + 1
+                    self.sea_dg = self.sea_dg_n
                     self.sea_dg3 = min(3, self.sea_dg_n)
                     self.sea += 40
                     self.yuan += int(80 * self.sea_mul)
@@ -8067,8 +8070,8 @@ class Game:
                       fill=GOLD, anchor='w', font=(F, 13, 'bold'), tags=('seap',))
         c.create_text(x0 + w0, y0 - 18, text="N \u5173\u95ed", fill=DIM, anchor='e',
                       font=(F, 10), tags=('seap',))
-        c.create_text(x0, y0 + 6, text="\u5269\u4f59 %d \u5929\u3000\u8d5b\u5b63\u70b9\u6570 %d\u3000\u5168\u5c5e\u6027 +%d%%"
-                      % (self.sea_days, self.sea, int(self.sea_buff * 100)),
+        c.create_text(x0, y0 + 6, text="\u5269\u4f59 %d \u5929\u3000\u8d5b\u5b63\u70b9\u6570 %d\u3000\u5168\u5c5e\u6027 +%d%%\u3000\u6210\u5c31 %d/%d"
+                      % (self.sea_days, self.sea, int(self.sea_buff * 100), len(self.sea_claim), n),
                       fill=INK, anchor='w', font=(F, 11), tags=('seap',))
         c.create_text(x0, y0 + 30, text="\u8d5b\u5b63\u6d3b\u52a8\uff1a\u70bc\u4f53\u5b63\u3000\u670d\u4e39\u6536\u76ca \u00d7%.1f\u3000\u6597\u6cd5\u6389\u843d \u00d7%.1f\u3000\u9650\u5b9a\u56fe\u6389\u843d\u7ffb\u500d"
                       % (getattr(self, 'sea_pill', 1.2), self.sea_mul), fill='#d8c68a',
