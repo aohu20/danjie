@@ -13,7 +13,7 @@ MAP_VIEW = 1600
 FROZEN = bool(getattr(sys, 'frozen', False))
 BASE = os.path.dirname(os.path.abspath(sys.executable if FROZEN else __file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.95'
+VER = 'V2.96'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -39,7 +39,8 @@ BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm0.wav')
 BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i in range(3)]
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
-CHANGELOG = [('V2.95', '\u6e05\u7406\u91cd\u590d/\u8d8a\u754c\u7684\u8d5b\u5b63\u6210\u5c31\u9886\u53d6\u8bb0\u5f55\uff0c\u4fee\u590d\u672a\u9886\u7edf\u8ba1\u4e0e\u8fdb\u5ea6\u504f\u5dee\uff1b\u6218\u7ee9\u9762\u677f\u65b0\u589e\u8d5b\u5b63\u6210\u5c31\u5b8c\u6210\u6570\uff1bHTML/APK \u540c\u6b65 V2.95\u3002'),
+CHANGELOG = [('V2.96', '\u6e05\u6d17\u6d3b\u52a8\u5956\u52b1\u8bb0\u5f55\u7c7b\u578b\u5e76\u5ffd\u7565\u65e0\u6548\u5730\u56fe\u51fb\u6740/\u89e3\u9501\u7d22\u5f15\uff0c\u907f\u514d\u574f\u5b58\u6863\u89e6\u53d1\u52a0\u8f7d\u4e2d\u65ad\uff1b\u4fee\u590d\u8d5b\u5b63\u6210\u5c31\u8fbe\u6210\u540e\u672a\u9886\u7edf\u8ba1\u6ede\u540e\uff1b\u8d5b\u5b63\u9762\u677f\u663e\u793a\u5f85\u9886\u6210\u5c31\u6570\uff1bHTML/APK \u540c\u6b65 V2.96\u3002'),
+           ('V2.95', '\u6e05\u7406\u91cd\u590d/\u8d8a\u754c\u7684\u8d5b\u5b63\u6210\u5c31\u9886\u53d6\u8bb0\u5f55\uff0c\u4fee\u590d\u672a\u9886\u7edf\u8ba1\u4e0e\u8fdb\u5ea6\u504f\u5dee\uff1b\u6218\u7ee9\u9762\u677f\u65b0\u589e\u8d5b\u5b63\u6210\u5c31\u5b8c\u6210\u6570\uff1bHTML/APK \u540c\u6b65 V2.95\u3002'),
            ('V2.94', '\u4fee\u590d\u65e7\u5b58\u6863\u7f3a\u5c11\u8d5b\u5b63\u79d8\u5883/\u5854\u65b0\u8ba1\u6570\u5b57\u6bb5\u65f6\u65e7\u8fdb\u5ea6\u88ab\u6e05\u96f6\uff1b\u6218\u7ee9\u9762\u677f\u65b0\u589e\u8d5b\u5b63\u672a\u9886\u6210\u5c31\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.94\u3002'),
            ('V2.93', '\u4FEE\u590D\u8D5B\u5B63\u4E09\u500D\u500D\u7387\u6210\u5C31\u6070\u597D\u4E09\u500D\u65F6\u672A\u8FBE\u6210\uFF1B\u8D5B\u5B63\u9762\u677F\u663E\u793A\u6700\u63A5\u8FD1\u672A\u9886\u53D6\u6210\u5C31\u8FDB\u5EA6\uFF1BHTML/APK \u540C\u6B65 V2.93\u3002'),
            ('V2.92', '\u4fee\u590d\u5b58\u6863\u540e\u8d5b\u5b63\u79d8\u5883\u4e0e\u5854\u6210\u5c31\u8fdb\u5ea6\u6cbf\u7528\u65e7\u5feb\u7167\uff1b\u8d5b\u5b63\u9762\u677f\u663e\u793a\u6210\u5c31\u5df2\u9886\u8fdb\u5ea6\uff1bHTML/APK \u540c\u6b65 V2.92\u3002'),
@@ -328,6 +329,17 @@ def clean_eq(it):
     it['afg'] = keep_g[:5]
     it['afv'] = keep_v[:5]
     return it
+def clean_ids(vals, cap):
+    out = []
+    if isinstance(vals, list):
+        for v in vals:
+            try:
+                iv = int(v)
+            except Exception:
+                continue
+            if 0 <= iv < cap:
+                out.append(iv)
+    return sorted(set(out))
 def affix_cap(q):
     return 2 + max(0, int(q))
 
@@ -1671,10 +1683,16 @@ class Game:
             self.ling_kill_n = max(0, int(d.get('lkn', 0)))
             self.ach_n = max(0, int(d.get('an', 0)))
             self.lot_n = max(0, int(d.get('lot', 0)))
-            self.act_last = d.get('act', {}) if isinstance(d.get('act', {}), dict) else {}
+            self.act_last = {}
             for _m in self.act_meta():
-                self.act_last.setdefault(_m[0], [])
-            self.boss_kill = set(int(v) for v in d.get('boss', []) if int(v) < len(MAPS))
+                self.act_last[_m[0]] = []
+            _raw_act = d.get('act')
+            if isinstance(_raw_act, dict):
+                for _m in self.act_meta():
+                    _av = _raw_act.get(_m[0])
+                    if isinstance(_av, list):
+                        self.act_last[_m[0]] = [str(_x)[:80] for _x in _av if _x is not None][-6:]
+            self.boss_kill = set(clean_ids(d.get('boss'), len(MAPS)))
             self.map_i = max(0, min(len(MAPS) - 1, int(d.get('map', 0))))
             self.bag = [clean_eq(it) for it in d.get('bag', []) if isinstance(it, dict)][:BAG_CAP]
             eq = [clean_eq(it) if isinstance(it, dict) else None for it in d.get('equip', [])]
@@ -1750,7 +1768,7 @@ class Game:
             self.dct = {k: max(0, int(v)) for k, v in d.get('dct', {}).items()}
             self.ddate = str(d.get('ddate', ''))
             self.ddone = [str(v) for v in d.get('ddone', [])]
-            self.bdn = [int(v) for v in d.get('bdn', []) if int(v) < len(MAPS)]
+            self.bdn = clean_ids(d.get('bdn'), len(MAPS))
             cfg = d.get('cfg')
             if isinstance(cfg, list) and len(cfg) >= 3:
                 self.music_on = bool(cfg[0])
@@ -6598,6 +6616,7 @@ class Game:
             if i in claimed or getattr(self, key) < need:
                 continue
             self.sea_claim.append(i)
+            claimed.add(i)
             self.ach_n = getattr(self, 'ach_n', 0) + 1
             if kind[0] == 'yuan':
                 self.yuan += kind[1]
@@ -8093,8 +8112,8 @@ class Game:
                       fill=GOLD, anchor='w', font=(F, 13, 'bold'), tags=('seap',))
         c.create_text(x0 + w0, y0 - 18, text="N \u5173\u95ed", fill=DIM, anchor='e',
                       font=(F, 10), tags=('seap',))
-        c.create_text(x0, y0 + 6, text="\u5269\u4f59 %d \u5929\u3000\u8d5b\u5b63\u70b9\u6570 %d\u3000\u5168\u5c5e\u6027 +%d%%\u3000\u6210\u5c31 %d/%d"
-                      % (self.sea_days, self.sea, int(self.sea_buff * 100), len(self.sea_claim), n),
+        c.create_text(x0, y0 + 6, text="\u5269\u4f59 %d \u5929\u3000\u8d5b\u5b63\u70b9\u6570 %d\u3000\u5168\u5c5e\u6027 +%d%%\u3000\u6210\u5c31 %d/%d\u3000\u5f85\u9886 %d"
+                      % (self.sea_days, self.sea, int(self.sea_buff * 100), len(self.sea_claim), n, getattr(self, 'sea_pending', 0)),
                       fill=INK, anchor='w', font=(F, 11), tags=('seap',))
         c.create_text(x0, y0 + 30, text="\u8d5b\u5b63\u6d3b\u52a8\uff1a\u70bc\u4f53\u5b63\u3000\u670d\u4e39\u6536\u76ca \u00d7%.1f\u3000\u6597\u6cd5\u6389\u843d \u00d7%.1f\u3000\u9650\u5b9a\u56fe\u6389\u843d\u7ffb\u500d"
                       % (getattr(self, 'sea_pill', 1.2), self.sea_mul), fill='#d8c68a',
