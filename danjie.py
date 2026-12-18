@@ -13,7 +13,7 @@ MAP_VIEW = 1600
 FROZEN = bool(getattr(sys, 'frozen', False))
 BASE = os.path.dirname(os.path.abspath(sys.executable if FROZEN else __file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.98'
+VER = 'V2.99'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -39,7 +39,8 @@ BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm0.wav')
 BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i in range(3)]
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
-CHANGELOG = [('V2.98', '\u635f\u574f\u5b58\u6863\u4e2d\u7684\u975e\u6570\u503c\u6210\u957f\u3001\u8d5b\u5b63\u4e0e\u8ba1\u65f6\u5b57\u6bb5\u6539\u4e3a\u5b89\u5168\u89e3\u6790\uff0c\u907f\u514d\u975e\u6cd5\u503c\u4e2d\u65ad\u540e\u7eed\u6062\u590d\uff1b\u4e39\u836f\u56fe\u9274\u65b0\u589e\u5df2\u670d\u4e39\u836f\u603b\u6570\uff1bHTML/APK \u540c\u6b65 V2.98\u3002'),
+CHANGELOG = [('V2.99', '\u635f\u574f\u5b58\u6863\u4e2d\u7684 NaN/Inf \u6d6e\u70b9\u503c\u6539\u4e3a\u62d2\u7edd\u5e76\u56de\u9000\u9ed8\u8ba4\uff0c\u907f\u514d\u6302\u673a\u65f6\u957f\u7b49\u7edf\u8ba1\u9762\u677f\u5f02\u5e38\uff1b\u5996\u8c31\u4e0b\u4e00\u6863\u5956\u52b1\u663e\u793a\u4e39\u5143\uff1bHTML/APK \u540c\u6b65 V2.99\u3002'),
+    ('V2.98', '\u635f\u574f\u5b58\u6863\u4e2d\u7684\u975e\u6570\u503c\u6210\u957f\u3001\u8d5b\u5b63\u4e0e\u8ba1\u65f6\u5b57\u6bb5\u6539\u4e3a\u5b89\u5168\u89e3\u6790\uff0c\u907f\u514d\u975e\u6cd5\u503c\u4e2d\u65ad\u540e\u7eed\u6062\u590d\uff1b\u4e39\u836f\u56fe\u9274\u65b0\u589e\u5df2\u670d\u4e39\u836f\u603b\u6570\uff1bHTML/APK \u540c\u6b65 V2.98\u3002'),
            ('V2.97', '\u6e05\u6d17\u635f\u574f\u5b58\u6863\u4e2d\u7684\u4e39\u836f\u3001\u7075\u5ba0\u3001\u56fe\u9274\u4e0e\u88c5\u5907\u5b57\u6bb5\uff0c\u5ffd\u7565\u975e\u6cd5\u6570\u503c\u548c\u975e\u5217\u8868\u8bb0\u5f55\uff0c\u907f\u514d\u574f\u5b58\u6863\u4e2d\u65ad\u540e\u7eed\u6062\u590d\uff1b\u5996\u8c31\u9762\u677f\u65b0\u589e\u7d2f\u8ba1\u65a9\u5996\u603b\u6570\uff1bHTML/APK \u540c\u6b65 V2.97\u3002'),
            ('V2.96', '\u6e05\u6d17\u6d3b\u52a8\u5956\u52b1\u8bb0\u5f55\u7c7b\u578b\u5e76\u5ffd\u7565\u65e0\u6548\u5730\u56fe\u51fb\u6740/\u89e3\u9501\u7d22\u5f15\uff0c\u907f\u514d\u574f\u5b58\u6863\u89e6\u53d1\u52a0\u8f7d\u4e2d\u65ad\uff1b\u4fee\u590d\u8d5b\u5b63\u6210\u5c31\u8fbe\u6210\u540e\u672a\u9886\u7edf\u8ba1\u6ede\u540e\uff1b\u8d5b\u5b63\u9762\u677f\u663e\u793a\u5f85\u9886\u6210\u5c31\u6570\uff1bHTML/APK \u540c\u6b65 V2.96\u3002'),
            ('V2.95', '\u6e05\u7406\u91cd\u590d/\u8d8a\u754c\u7684\u8d5b\u5b63\u6210\u5c31\u9886\u53d6\u8bb0\u5f55\uff0c\u4fee\u590d\u672a\u9886\u7edf\u8ba1\u4e0e\u8fdb\u5ea6\u504f\u5dee\uff1b\u6218\u7ee9\u9762\u677f\u65b0\u589e\u8d5b\u5b63\u6210\u5c31\u5b8c\u6210\u6570\uff1bHTML/APK \u540c\u6b65 V2.95\u3002'),
@@ -320,6 +321,8 @@ def safe_float(v, default=0.0, lo=None, hi=None):
     try:
         x = float(v)
     except Exception:
+        return default
+    if not math.isfinite(x):
         return default
     if lo is not None:
         x = max(lo, x)
@@ -4154,9 +4157,11 @@ class Game:
                 got += 1
             yy = y0 + 24 + i * 29
             nxt = 0
+            nxt_yuan = 0
             for need, yuan in MK_MS:
                 if cnt < need:
                     nxt = need
+                    nxt_yuan = yuan
                     break
             c.create_text(x0 + 10, yy, text=nm, fill=('#e0d6bc' if cnt else '#6a6458'),
                           anchor='w', font=(F, 10, 'bold'), tags=('folp',))
@@ -4168,7 +4173,7 @@ class Game:
             if frac > 0:
                 c.create_rectangle(x0 + 240, yy - 5, x0 + 240 + 300 * frac, yy + 5,
                                    fill='#8a6b34', outline='', tags=('folp',))
-            c.create_text(x0 + 556, yy, text=("\u5df2\u6ee1" if not nxt else "\u4e0b\u4e00\u6863 %d" % nxt),
+            c.create_text(x0 + 556, yy, text=("\u5df2\u6ee1" if not nxt else "\u4e0b\u4e00\u6863 %d \u5956 %d" % (nxt, nxt_yuan)),
                           fill=('#7fae94' if not nxt else '#9a9080'), anchor='w',
                           font=(F, 9), tags=('folp',))
         c.create_text(x0 + 10, y0 + h0 - 24,
