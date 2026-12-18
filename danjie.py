@@ -13,7 +13,7 @@ MAP_VIEW = 1600
 FROZEN = bool(getattr(sys, 'frozen', False))
 BASE = os.path.dirname(os.path.abspath(sys.executable if FROZEN else __file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.97'
+VER = 'V2.98'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -39,7 +39,8 @@ BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm0.wav')
 BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i in range(3)]
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
-CHANGELOG = [('V2.97', '\u6e05\u6d17\u635f\u574f\u5b58\u6863\u4e2d\u7684\u4e39\u836f\u3001\u7075\u5ba0\u3001\u56fe\u9274\u4e0e\u88c5\u5907\u5b57\u6bb5\uff0c\u5ffd\u7565\u975e\u6cd5\u6570\u503c\u548c\u975e\u5217\u8868\u8bb0\u5f55\uff0c\u907f\u514d\u574f\u5b58\u6863\u4e2d\u65ad\u540e\u7eed\u6062\u590d\uff1b\u5996\u8c31\u9762\u677f\u65b0\u589e\u7d2f\u8ba1\u65a9\u5996\u603b\u6570\uff1bHTML/APK \u540c\u6b65 V2.97\u3002'),
+CHANGELOG = [('V2.98', '\u635f\u574f\u5b58\u6863\u4e2d\u7684\u975e\u6570\u503c\u6210\u957f\u3001\u8d5b\u5b63\u4e0e\u8ba1\u65f6\u5b57\u6bb5\u6539\u4e3a\u5b89\u5168\u89e3\u6790\uff0c\u907f\u514d\u975e\u6cd5\u503c\u4e2d\u65ad\u540e\u7eed\u6062\u590d\uff1b\u4e39\u836f\u56fe\u9274\u65b0\u589e\u5df2\u670d\u4e39\u836f\u603b\u6570\uff1bHTML/APK \u540c\u6b65 V2.98\u3002'),
+           ('V2.97', '\u6e05\u6d17\u635f\u574f\u5b58\u6863\u4e2d\u7684\u4e39\u836f\u3001\u7075\u5ba0\u3001\u56fe\u9274\u4e0e\u88c5\u5907\u5b57\u6bb5\uff0c\u5ffd\u7565\u975e\u6cd5\u6570\u503c\u548c\u975e\u5217\u8868\u8bb0\u5f55\uff0c\u907f\u514d\u574f\u5b58\u6863\u4e2d\u65ad\u540e\u7eed\u6062\u590d\uff1b\u5996\u8c31\u9762\u677f\u65b0\u589e\u7d2f\u8ba1\u65a9\u5996\u603b\u6570\uff1bHTML/APK \u540c\u6b65 V2.97\u3002'),
            ('V2.96', '\u6e05\u6d17\u6d3b\u52a8\u5956\u52b1\u8bb0\u5f55\u7c7b\u578b\u5e76\u5ffd\u7565\u65e0\u6548\u5730\u56fe\u51fb\u6740/\u89e3\u9501\u7d22\u5f15\uff0c\u907f\u514d\u574f\u5b58\u6863\u89e6\u53d1\u52a0\u8f7d\u4e2d\u65ad\uff1b\u4fee\u590d\u8d5b\u5b63\u6210\u5c31\u8fbe\u6210\u540e\u672a\u9886\u7edf\u8ba1\u6ede\u540e\uff1b\u8d5b\u5b63\u9762\u677f\u663e\u793a\u5f85\u9886\u6210\u5c31\u6570\uff1bHTML/APK \u540c\u6b65 V2.96\u3002'),
            ('V2.95', '\u6e05\u7406\u91cd\u590d/\u8d8a\u754c\u7684\u8d5b\u5b63\u6210\u5c31\u9886\u53d6\u8bb0\u5f55\uff0c\u4fee\u590d\u672a\u9886\u7edf\u8ba1\u4e0e\u8fdb\u5ea6\u504f\u5dee\uff1b\u6218\u7ee9\u9762\u677f\u65b0\u589e\u8d5b\u5b63\u6210\u5c31\u5b8c\u6210\u6570\uff1bHTML/APK \u540c\u6b65 V2.95\u3002'),
            ('V2.94', '\u4fee\u590d\u65e7\u5b58\u6863\u7f3a\u5c11\u8d5b\u5b63\u79d8\u5883/\u5854\u65b0\u8ba1\u6570\u5b57\u6bb5\u65f6\u65e7\u8fdb\u5ea6\u88ab\u6e05\u96f6\uff1b\u6218\u7ee9\u9762\u677f\u65b0\u589e\u8d5b\u5b63\u672a\u9886\u6210\u5c31\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.94\u3002'),
@@ -307,6 +308,17 @@ ASC_CAP = 5
 def safe_int(v, default=0, lo=0, hi=None):
     try:
         x = int(v)
+    except Exception:
+        return default
+    if lo is not None:
+        x = max(lo, x)
+    if hi is not None:
+        x = min(hi, x)
+    return x
+
+def safe_float(v, default=0.0, lo=None, hi=None):
+    try:
+        x = float(v)
     except Exception:
         return default
     if lo is not None:
@@ -1664,20 +1676,20 @@ class Game:
         d = None if fresh else getattr(self, 'pending_cloud', None)
         if not isinstance(d, dict):
             d = loc
-        elif isinstance(loc, dict) and float(loc.get('ts', 0)) > float(d.get('ts', 0)):
+        elif isinstance(loc, dict) and safe_float(loc.get('ts', 0)) > safe_float(d.get('ts', 0)):
             d = loc
         if not isinstance(d, dict):
             return
         try:
-            self.tier = max(0, min(len(REALM) - 1, int(d.get('tier', 0))))
+            self.tier = max(0, min(len(REALM) - 1, safe_int(d.get('tier', 0))))
             self.pname = str(d.get('name') or "\u65e0\u540d\u6563\u4fee")[:8]
             try:
-                gap0 = time.time() - float(d.get('ts') or 0)
+                gap0 = time.time() - safe_float(d.get('ts') or 0)
             except Exception:
                 gap0 = 0.0
             if gap0 > 180:
                 gap0 = min(gap0, 8 * 3600)
-                lvl = max(0, min(len(MAPS) - 1, int(d.get('map') or 0)))
+                lvl = max(0, min(len(MAPS) - 1, safe_int(d.get('map') or 0)))
                 pn = min(40, int(gap0 / 300))
                 pills = {}
                 for _k in range(pn):
@@ -1689,8 +1701,8 @@ class Game:
                                  'txt': "%d\u65f6%d\u5206" % (gap0 // 3600, (gap0 % 3600) // 60)}
             if d.get('sk'):
                 self.sv_key = str(d.get('sk'))[:16]
-            self.exp = max(0, int(d.get('exp', 0)))
-            self.poison = max(0, int(d.get('poison', 0)))
+            self.exp = max(0, safe_int(d.get('exp', 0)))
+            self.poison = max(0, safe_int(d.get('poison', 0)))
             self.inv = {}
             if isinstance(d.get('inv'), dict):
                 for k, v in d['inv'].items():
@@ -1708,18 +1720,18 @@ class Game:
             self.kills = safe_int(d.get('kills', 0), 0, 0)
             self.drops = safe_int(d.get('drops', 0), 0, 0)
             self.eaten = safe_int(d.get('eaten', 0), 0, 0)
-            self.grow = max(0.0, float(d.get('grow', 0)))
-            self.fatk = max(0, int(d.get('fa', 0)))
-            self.fdf = max(0, int(d.get('fd', 0)))
-            self.fhp = max(0, int(d.get('fh', 0)))
+            self.grow = max(0.0, safe_float(d.get('grow', 0)))
+            self.fatk = max(0, safe_int(d.get('fa', 0)))
+            self.fdf = max(0, safe_int(d.get('fd', 0)))
+            self.fhp = max(0, safe_int(d.get('fh', 0)))
             self.ling_on = bool(d.get('lg', 0))
             self.ling_unlocked = bool(d.get('lu', 0)) or self.ling_on
             self.ling_use = 1 if self.ling_unlocked else 0
-            self.sea_ling_use = max(0, int(d.get('slu', 0)))
-            self.ling_n = max(0, int(d.get('ln', 0)))
-            self.ling_kill_n = max(0, int(d.get('lkn', 0)))
-            self.ach_n = max(0, int(d.get('an', 0)))
-            self.lot_n = max(0, int(d.get('lot', 0)))
+            self.sea_ling_use = max(0, safe_int(d.get('slu', 0)))
+            self.ling_n = max(0, safe_int(d.get('ln', 0)))
+            self.ling_kill_n = max(0, safe_int(d.get('lkn', 0)))
+            self.ach_n = max(0, safe_int(d.get('an', 0)))
+            self.lot_n = max(0, safe_int(d.get('lot', 0)))
             self.act_last = {}
             for _m in self.act_meta():
                 self.act_last[_m[0]] = []
@@ -1730,42 +1742,42 @@ class Game:
                     if isinstance(_av, list):
                         self.act_last[_m[0]] = [str(_x)[:80] for _x in _av if _x is not None][-6:]
             self.boss_kill = set(clean_ids(d.get('boss'), len(MAPS)))
-            self.map_i = max(0, min(len(MAPS) - 1, int(d.get('map', 0))))
+            self.map_i = max(0, min(len(MAPS) - 1, safe_int(d.get('map', 0))))
             self.bag = [clean_eq(it) for it in d.get('bag', []) if isinstance(it, dict)][:BAG_CAP]
             eq = [clean_eq(it) if isinstance(it, dict) else None for it in d.get('equip', [])]
             self.equip = (eq + [None] * 6)[:6]
-            self.sea_no = int(d.get('sea_no', 0)) or season_info()[0]
-            self.sea = max(0, int(d.get('sea', 0)))
-            self.sea_kill = max(0, int(d.get('sea_kill', 0)))
-            self.sea_boss = max(0, int(d.get('sea_boss', 0)))
-            self.sea_dg = max(0, int(d.get('sea_dg', 0)))
-            self.sea_tw = max(0, int(d.get('sea_tw', 0)))
-            self.sea_lim = max(0, int(d.get('sea_lim', 0)))
-            self.sea_lb = max(0, int(d.get('sea_lb', 0)))
-            self.sea_bld = max(0, int(d.get('sea_bld', 0)))
-            self.sea_lun = max(0, int(d.get('sea_lun', 0)))
-            self.sea_lun_use = max(0, int(d.get('sea_lun_use', 0)))
-            self.sea_mul_n = max(0, int(d.get('smn', 0)))
-            self.sea_lot = max(0, int(d.get('slot', 0)))
-            self.sea_ling = max(0, int(d.get('slg', 0)))
-            self.sea_eat = max(0, int(d.get('seat', 0)))
-            self.sea_zao = max(0, int(d.get('sea_zao', 0)))
+            self.sea_no = safe_int(d.get('sea_no', 0)) or season_info()[0]
+            self.sea = max(0, safe_int(d.get('sea', 0)))
+            self.sea_kill = max(0, safe_int(d.get('sea_kill', 0)))
+            self.sea_boss = max(0, safe_int(d.get('sea_boss', 0)))
+            self.sea_dg = max(0, safe_int(d.get('sea_dg', 0)))
+            self.sea_tw = max(0, safe_int(d.get('sea_tw', 0)))
+            self.sea_lim = max(0, safe_int(d.get('sea_lim', 0)))
+            self.sea_lb = max(0, safe_int(d.get('sea_lb', 0)))
+            self.sea_bld = max(0, safe_int(d.get('sea_bld', 0)))
+            self.sea_lun = max(0, safe_int(d.get('sea_lun', 0)))
+            self.sea_lun_use = max(0, safe_int(d.get('sea_lun_use', 0)))
+            self.sea_mul_n = max(0, safe_int(d.get('smn', 0)))
+            self.sea_lot = max(0, safe_int(d.get('slot', 0)))
+            self.sea_ling = max(0, safe_int(d.get('slg', 0)))
+            self.sea_eat = max(0, safe_int(d.get('seat', 0)))
+            self.sea_zao = max(0, safe_int(d.get('sea_zao', 0)))
             _sdn = d.get('sdn', None)
-            self.sea_dg_n = max(0, int(_sdn if _sdn is not None else d.get('sea_dg', 0)))
+            self.sea_dg_n = max(0, safe_int(_sdn if _sdn is not None else d.get('sea_dg', 0)))
             _stn = d.get('stn', None)
-            self.sea_tw_n = max(0, int(_stn if _stn is not None else d.get('sea_tw', 0)))
+            self.sea_tw_n = max(0, safe_int(_stn if _stn is not None else d.get('sea_tw', 0)))
             self.sea_dg = self.sea_dg_n
             self.sea_tw = self.sea_tw_n
-            self.tw_clear_n = max(0, int(d.get('tcn', 0)))
-            self.sea_pvp = max(0, int(d.get('sea_pvp', 0)))
-            self.sea_pvp_kill = max(0, int(d.get('sea_pvp_kill', 0)))
-            self.sea_chat = max(0, int(d.get('sea_chat', 0)))
-            self.pvp_kill = max(0, int(d.get('pk', 0)))
-            self.pvp_dead = max(0, int(d.get('pd', 0)))
-            self.pvp_streak = max(0, int(d.get('ps', 0)))
-            self.pvp_best = max(0, int(d.get('pb', 0)))
-            self.lun = max(0, int(d.get('lun', 0)))
-            self.lun_n = max(0, int(d.get('lun_n', 0)))
+            self.tw_clear_n = max(0, safe_int(d.get('tcn', 0)))
+            self.sea_pvp = max(0, safe_int(d.get('sea_pvp', 0)))
+            self.sea_pvp_kill = max(0, safe_int(d.get('sea_pvp_kill', 0)))
+            self.sea_chat = max(0, safe_int(d.get('sea_chat', 0)))
+            self.pvp_kill = max(0, safe_int(d.get('pk', 0)))
+            self.pvp_dead = max(0, safe_int(d.get('pd', 0)))
+            self.pvp_streak = max(0, safe_int(d.get('ps', 0)))
+            self.pvp_best = max(0, safe_int(d.get('pb', 0)))
+            self.lun = max(0, safe_int(d.get('lun', 0)))
+            self.lun_n = max(0, safe_int(d.get('lun_n', 0)))
             self.sea_claim = clean_ids(d.get('sea_claim'), len(SEA_ACH))
             self.pets = {}
             _pv = d.get('pets')
@@ -1774,32 +1786,32 @@ class Game:
                     if k in [x[0] for x in PETS]:
                         self.pets[k] = safe_int(v, 1, 1, 20)
             self.pet = d.get('pet') if d.get('pet') in self.pets else (list(self.pets)[0] if self.pets else None)
-            self.dg_clear = max(0, int(d.get('dgc', 0)))
-            self.tw_best = max(0, int(d.get('tw', 0)))
+            self.dg_clear = max(0, safe_int(d.get('dgc', 0)))
+            self.tw_best = max(0, safe_int(d.get('tw', 0)))
             self.tqd = clean_str_list(d.get('tqd'), 64)
             self.ident_n = safe_int(d.get('ident', 0), 0, 0)
-            self.shine_n = max(0, int(d.get('shn', 0)))
-            self.pet_up_n = max(0, int(d.get('pun', 0)))
-            self.quench_n = max(0, int(d.get('qn', 0)))
-            self.pill_get = max(0, int(d.get('pg', 0)))
-            self.mul_n = max(0, int(d.get('mn', 0)))
+            self.shine_n = max(0, safe_int(d.get('shn', 0)))
+            self.pet_up_n = max(0, safe_int(d.get('pun', 0)))
+            self.quench_n = max(0, safe_int(d.get('qn', 0)))
+            self.pill_get = max(0, safe_int(d.get('pg', 0)))
+            self.mul_n = max(0, safe_int(d.get('mn', 0)))
             self.inv_by = str(d.get('inb') or '')[:8]
-            self.inv_got = max(0, int(d.get('ing', 0)))
+            self.inv_got = max(0, safe_int(d.get('ing', 0)))
             try:
-                _lp = int(d.get('lp', 50000) or 50000)
+                _lp = safe_int(d.get('lp', 50000) or 50000)
             except Exception:
                 _lp = 50000
             self.lun_pow = max(50000, _lp)
-            self.bcp = max(0, int(d.get('bcp', 0) or 0))
-            self.break_ready = max(0, min(5, int(d.get('brk', 0))))
-            self.sea_op = max(0, int(d.get('sop', 0)))
-            self.sea_rk = max(0, int(d.get('srk', 0)))
-            self.play_t = max(0.0, float(d.get('play', 0)))
-            self.idle_t = max(0.0, float(d.get('it', 0)))
-            self.idle_yuan = max(0, int(d.get('iy', 0)))
-            self.idle_pill = max(0, int(d.get('ip', 0)))
+            self.bcp = max(0, safe_int(d.get('bcp', 0) or 0))
+            self.break_ready = max(0, min(5, safe_int(d.get('brk', 0))))
+            self.sea_op = max(0, safe_int(d.get('sop', 0)))
+            self.sea_rk = max(0, safe_int(d.get('srk', 0)))
+            self.play_t = max(0.0, safe_float(d.get('play', 0)))
+            self.idle_t = max(0.0, safe_float(d.get('it', 0)))
+            self.idle_yuan = max(0, safe_int(d.get('iy', 0)))
+            self.idle_pill = max(0, safe_int(d.get('ip', 0)))
             self.idle_yuan_t = 0.0
-            self.tw_floor = max(0, int(d.get('twf', 0)))
+            self.tw_floor = max(0, safe_int(d.get('twf', 0)))
             self.achd = clean_str_list(d.get('achd'), 32)
             self.mk = clean_count_map(d.get('mk'), True)
             self.mkc = clean_str_list(d.get('mkc'), 32)
@@ -4082,8 +4094,9 @@ class Game:
                           tags=('pillfp',))
             c.create_text(x0 + 380, yy, text=desc, fill='#9fb8a2', anchor='w', font=(F, 10),
                           tags=('pillfp',))
+        _held = sum(r[2] for r in rows)
         c.create_text(x0 + 10, y0 + h0 - 24,
-                      text="\u56fe\u9274 %d \u79cd  \u6301\u6709 %d \u9897" % (len(rows), sum(r[2] for r in rows)),
+                      text="\u56fe\u9274 %d \u79cd  \u6301\u6709 %d \u9897  \u5df2\u670d %d \u9897" % (len(rows), _held, getattr(self, 'eaten', 0)),
                       fill='#c8b478', anchor='w', font=(F, 10), tags=('pillfp',))
         c.tag_raise('pillfp')
 
