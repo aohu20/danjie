@@ -13,7 +13,7 @@ MAP_VIEW = 1600
 FROZEN = bool(getattr(sys, 'frozen', False))
 BASE = os.path.dirname(os.path.abspath(sys.executable if FROZEN else __file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.100'
+VER = 'V2.101'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -39,7 +39,8 @@ BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm0.wav')
 BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i in range(3)]
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
-CHANGELOG = [('V2.100', '\u635f\u574f\u88c5\u5907\u4e2d\u7684 NaN/Inf \u66b4\u51fb\u3001\u5438\u8840\u3001\u589e\u4f24\u6539\u4e3a\u62d2\u7edd\u5e76\u56de\u9000 0\uff1b\u7075\u5ba0\u9762\u677f\u663e\u793a\u603b\u7b49\u7ea7\uff1bHTML/APK \u540c\u6b65 V2.100\u3002'),
+CHANGELOG = [('V2.101', '\u52a0\u8f7d\u5b58\u6863\u65f6\u5c06\u4e2d\u6bd2\u503c\u4e0e\u4e39\u836f\u6570\u91cf\u9650\u5236\u5728\u5408\u6cd5\u4e0a\u9650\u5185\uff0c\u4fee\u590d\u88c5\u5907\u4f4d\u7f6e\u9519\u4f4d\u56de\u6536\uff1b\u5c5e\u6027\u5feb\u7167\u9694\u5e27\u590d\u7528\uff0c\u51cf\u5c11\u91cd\u590d\u8ba1\u7b97\uff1b\u89d2\u8272\u9762\u677f\u663e\u793a\u4e39\u836f\u5e93\u5b58\u4e0e\u4e0a\u9650\uff1bHTML/APK \u540c\u6b65 V2.101\u3002'),
+    ('V2.100', '\u635f\u574f\u88c5\u5907\u4e2d\u7684 NaN/Inf \u66b4\u51fb\u3001\u5438\u8840\u3001\u589e\u4f24\u6539\u4e3a\u62d2\u7edd\u5e76\u56de\u9000 0\uff1b\u7075\u5ba0\u9762\u677f\u663e\u793a\u603b\u7b49\u7ea7\uff1bHTML/APK \u540c\u6b65 V2.100\u3002'),
     ('V2.99', '\u635f\u574f\u5b58\u6863\u4e2d\u7684 NaN/Inf \u6d6e\u70b9\u503c\u6539\u4e3a\u62d2\u7edd\u5e76\u56de\u9000\u9ed8\u8ba4\uff0c\u907f\u514d\u6302\u673a\u65f6\u957f\u7b49\u7edf\u8ba1\u9762\u677f\u5f02\u5e38\uff1b\u5996\u8c31\u4e0b\u4e00\u6863\u5956\u52b1\u663e\u793a\u4e39\u5143\uff1bHTML/APK \u540c\u6b65 V2.99\u3002'),
     ('V2.98', '\u635f\u574f\u5b58\u6863\u4e2d\u7684\u975e\u6570\u503c\u6210\u957f\u3001\u8d5b\u5b63\u4e0e\u8ba1\u65f6\u5b57\u6bb5\u6539\u4e3a\u5b89\u5168\u89e3\u6790\uff0c\u907f\u514d\u975e\u6cd5\u503c\u4e2d\u65ad\u540e\u7eed\u6062\u590d\uff1b\u4e39\u836f\u56fe\u9274\u65b0\u589e\u5df2\u670d\u4e39\u836f\u603b\u6570\uff1bHTML/APK \u540c\u6b65 V2.98\u3002'),
            ('V2.97', '\u6e05\u6d17\u635f\u574f\u5b58\u6863\u4e2d\u7684\u4e39\u836f\u3001\u7075\u5ba0\u3001\u56fe\u9274\u4e0e\u88c5\u5907\u5b57\u6bb5\uff0c\u5ffd\u7565\u975e\u6cd5\u6570\u503c\u548c\u975e\u5217\u8868\u8bb0\u5f55\uff0c\u907f\u514d\u574f\u5b58\u6863\u4e2d\u65ad\u540e\u7eed\u6062\u590d\uff1b\u5996\u8c31\u9762\u677f\u65b0\u589e\u7d2f\u8ba1\u65a9\u5996\u603b\u6570\uff1bHTML/APK \u540c\u6b65 V2.97\u3002'),
@@ -1703,12 +1704,12 @@ class Game:
             if d.get('sk'):
                 self.sv_key = str(d.get('sk'))[:16]
             self.exp = max(0, safe_int(d.get('exp', 0)))
-            self.poison = max(0, safe_int(d.get('poison', 0)))
+            self.poison = max(0, min(poison_cap(self.tier), safe_int(d.get('poison', 0))))
             self.inv = {}
             if isinstance(d.get('inv'), dict):
                 for k, v in d['inv'].items():
                     if k in PILLS or k == "\u6dec\u4f53\u4e39":
-                        iv = safe_int(v, 0, 0)
+                        iv = min(PILL_CAP, safe_int(v, 0, 0))
                         if iv > 0:
                             self.inv[k] = iv
             bd = d.get('bd')
@@ -1747,6 +1748,14 @@ class Game:
             self.bag = [clean_eq(it) for it in d.get('bag', []) if isinstance(it, dict)][:BAG_CAP]
             eq = [clean_eq(it) if isinstance(it, dict) else None for it in d.get('equip', [])]
             self.equip = (eq + [None] * 6)[:6]
+            for _ei, _it in enumerate(self.equip):
+                if _it and _it.get('slot') != _ei:
+                    _ej = _it['slot']
+                    if self.equip[_ej] is None:
+                        self.equip[_ej] = _it
+                        self.equip[_ei] = None
+                    else:
+                        _it['slot'] = _ei
             self.sea_no = safe_int(d.get('sea_no', 0)) or season_info()[0]
             self.sea = max(0, safe_int(d.get('sea', 0)))
             self.sea_kill = max(0, safe_int(d.get('sea_kill', 0)))
@@ -4292,7 +4301,8 @@ class Game:
                     break
         rows = [("\u653b\u51fb", fmtn(atk)), ("\u9632\u5fa1", fmtn(df)), ("\u66b4\u51fb\u7387", '%.1f%%' % (self.crit * 100)),
                 ("\u5438\u8840", '%.1f%%' % (self.drain * 100)), ("\u4f24\u5bb3\u52a0\u6210", '+%.1f%%' % (self.dmgk * 100)),
-                ("\u4e39\u5143", fmtn(self.yuan)), ("\u6dec\u4f53\u52a0\u6210", '+%.2f%%' % (self.grow * 100)),
+                ("\u4e39\u5143", fmtn(self.yuan)), ("\u4e39\u836f\u5e93\u5b58", "%s / %s" % (fmtn(sum(self.inv.values())), fmtn(PILL_CAP))),
+                ("\u6dec\u4f53\u52a0\u6210", '+%.2f%%' % (self.grow * 100)),
                 ("\u8d5b\u5b63\u52a0\u6210", '+%.1f%%' % (self.sea_buff * 100)),
                 ("\u6389\u843d\u500d\u7387", "x%.1f\u3000\u670d%d\u3000\u5305%d"
                  % (self.rate(), self.mul_n, self.inv.get("\u500d\u7387\u4e39", 0))),
@@ -6241,9 +6251,12 @@ class Game:
             sx, sy = MAPS[self.map_i]['spawn_pt']
             self.mark_spring(not MAPS[self.map_i].get('tower')
                              and math.hypot(self.px - sx, self.py - sy) < 820)
-        atk, df, mh, pr = self.stats()
-        self.st = (atk, df, mh, pr)
-        self.maxhp = mh
+        if self.frame % 2 == 0:
+            atk, df, mh, pr = self.stats()
+            self.st = (atk, df, mh, pr)
+            self.maxhp = mh
+        else:
+            atk, df, mh, pr = self.st
         if self.frame % 4 == 0:
             self.sync_realm()
         if self.weak > 0:
