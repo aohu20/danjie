@@ -13,7 +13,7 @@ MAP_VIEW = 1600
 FROZEN = bool(getattr(sys, 'frozen', False))
 BASE = os.path.dirname(os.path.abspath(sys.executable if FROZEN else __file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.96'
+VER = 'V2.97'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -39,7 +39,8 @@ BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm0.wav')
 BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i in range(3)]
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
-CHANGELOG = [('V2.96', '\u6e05\u6d17\u6d3b\u52a8\u5956\u52b1\u8bb0\u5f55\u7c7b\u578b\u5e76\u5ffd\u7565\u65e0\u6548\u5730\u56fe\u51fb\u6740/\u89e3\u9501\u7d22\u5f15\uff0c\u907f\u514d\u574f\u5b58\u6863\u89e6\u53d1\u52a0\u8f7d\u4e2d\u65ad\uff1b\u4fee\u590d\u8d5b\u5b63\u6210\u5c31\u8fbe\u6210\u540e\u672a\u9886\u7edf\u8ba1\u6ede\u540e\uff1b\u8d5b\u5b63\u9762\u677f\u663e\u793a\u5f85\u9886\u6210\u5c31\u6570\uff1bHTML/APK \u540c\u6b65 V2.96\u3002'),
+CHANGELOG = [('V2.97', '\u6e05\u6d17\u635f\u574f\u5b58\u6863\u4e2d\u7684\u4e39\u836f\u3001\u7075\u5ba0\u3001\u56fe\u9274\u4e0e\u88c5\u5907\u5b57\u6bb5\uff0c\u5ffd\u7565\u975e\u6cd5\u6570\u503c\u548c\u975e\u5217\u8868\u8bb0\u5f55\uff0c\u907f\u514d\u574f\u5b58\u6863\u4e2d\u65ad\u540e\u7eed\u6062\u590d\uff1b\u5996\u8c31\u9762\u677f\u65b0\u589e\u7d2f\u8ba1\u65a9\u5996\u603b\u6570\uff1bHTML/APK \u540c\u6b65 V2.97\u3002'),
+           ('V2.96', '\u6e05\u6d17\u6d3b\u52a8\u5956\u52b1\u8bb0\u5f55\u7c7b\u578b\u5e76\u5ffd\u7565\u65e0\u6548\u5730\u56fe\u51fb\u6740/\u89e3\u9501\u7d22\u5f15\uff0c\u907f\u514d\u574f\u5b58\u6863\u89e6\u53d1\u52a0\u8f7d\u4e2d\u65ad\uff1b\u4fee\u590d\u8d5b\u5b63\u6210\u5c31\u8fbe\u6210\u540e\u672a\u9886\u7edf\u8ba1\u6ede\u540e\uff1b\u8d5b\u5b63\u9762\u677f\u663e\u793a\u5f85\u9886\u6210\u5c31\u6570\uff1bHTML/APK \u540c\u6b65 V2.96\u3002'),
            ('V2.95', '\u6e05\u7406\u91cd\u590d/\u8d8a\u754c\u7684\u8d5b\u5b63\u6210\u5c31\u9886\u53d6\u8bb0\u5f55\uff0c\u4fee\u590d\u672a\u9886\u7edf\u8ba1\u4e0e\u8fdb\u5ea6\u504f\u5dee\uff1b\u6218\u7ee9\u9762\u677f\u65b0\u589e\u8d5b\u5b63\u6210\u5c31\u5b8c\u6210\u6570\uff1bHTML/APK \u540c\u6b65 V2.95\u3002'),
            ('V2.94', '\u4fee\u590d\u65e7\u5b58\u6863\u7f3a\u5c11\u8d5b\u5b63\u79d8\u5883/\u5854\u65b0\u8ba1\u6570\u5b57\u6bb5\u65f6\u65e7\u8fdb\u5ea6\u88ab\u6e05\u96f6\uff1b\u6218\u7ee9\u9762\u677f\u65b0\u589e\u8d5b\u5b63\u672a\u9886\u6210\u5c31\u7edf\u8ba1\uff1bHTML/APK \u540c\u6b65 V2.94\u3002'),
            ('V2.93', '\u4FEE\u590D\u8D5B\u5B63\u4E09\u500D\u500D\u7387\u6210\u5C31\u6070\u597D\u4E09\u500D\u65F6\u672A\u8FBE\u6210\uFF1B\u8D5B\u5B63\u9762\u677F\u663E\u793A\u6700\u63A5\u8FD1\u672A\u9886\u53D6\u6210\u5C31\u8FDB\u5EA6\uFF1BHTML/APK \u540C\u6B65 V2.93\u3002'),
@@ -303,41 +304,72 @@ QUAL = [("\u51e1", '#cdcdcd', 1.0), ("\u7075", '#6ec878', 1.35),
 ENH_CAP = 100
 ASC_CAP = 5
 
+def safe_int(v, default=0, lo=0, hi=None):
+    try:
+        x = int(v)
+    except Exception:
+        return default
+    if lo is not None:
+        x = max(lo, x)
+    if hi is not None:
+        x = min(hi, x)
+    return x
+
+def clean_str_list(vals, cap=64):
+    out = []
+    if isinstance(vals, list):
+        for v in vals:
+            sv = str(v)[:80]
+            if sv and sv not in out:
+                out.append(sv)
+            if len(out) >= cap:
+                break
+    return out
+
+def clean_count_map(obj, positive=False):
+    out = {}
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            x = safe_int(v, 0, 0)
+            if not positive or x > 0:
+                out[str(k)[:32]] = x
+    return out
+
 def clean_eq(it):
     if not isinstance(it, dict):
         return None
-    it['q'] = max(0, min(len(QUAL) - 1, int(it.get('q', 0))))
-    it['lv'] = max(0, min(ENH_CAP, int(it.get('lv', 0))))
-    it['rt'] = max(0, min(ASC_CAP, int(it.get('rt', 0))))
-    it['slot'] = max(0, min(5, int(it.get('slot', 0))))
+    for k, dft, lo, hi in (('q', 0, 0, len(QUAL) - 1), ('lv', 0, 0, ENH_CAP),
+                           ('rt', 0, 0, ASC_CAP), ('slot', 0, 0, 5)):
+        it[k] = safe_int(it.get(k, dft), dft, lo, hi)
     for k in ('atk', 'df', 'hp'):
-        it[k] = max(0, int(it.get(k, 0)))
+        it[k] = safe_int(it.get(k, 0), 0, 0)
     for k in ('crit', 'drain', 'dmg'):
-        it[k] = max(0, round(float(it.get(k, 0)), 3))
+        try:
+            it[k] = max(0, round(float(it.get(k, 0)), 3))
+        except Exception:
+            it[k] = 0.0
     it['app'] = bool(it.get('app', False))
     valid = {x[0] for x in globals().get('AFFIX', [])} if 'AFFIX' in globals() else set()
-    old_af = it.get('af') or []
-    old_g = it.get('afg') or []
-    old_v = it.get('afv') or []
+    old_af = it.get('af') if isinstance(it.get('af'), list) else []
+    old_g = it.get('afg') if isinstance(it.get('afg'), list) else []
+    old_v = it.get('afv') if isinstance(it.get('afv'), list) else []
     keep_af, keep_g, keep_v = [], [], []
     for j, n in enumerate(old_af):
         if isinstance(n, str) and (not valid or n in valid):
             keep_af.append(n)
-            keep_g.append(max(1, min(5, int(old_g[j]) if j < len(old_g) else 1)))
-            keep_v.append(str(old_v[j])[:40] if j < len(old_v) else '')
+            keep_g.append(safe_int(old_g[j], 1, 1, 5) if j < len(old_g) else 1)
+            keep_v.append(str(old_v[j])[:40] if j < len(old_v) and old_v[j] is not None else '')
     it['af'] = keep_af[:5]
     it['afg'] = keep_g[:5]
     it['afv'] = keep_v[:5]
     return it
+
 def clean_ids(vals, cap):
     out = []
     if isinstance(vals, list):
         for v in vals:
-            try:
-                iv = int(v)
-            except Exception:
-                continue
-            if 0 <= iv < cap:
+            iv = safe_int(v, None, 0, cap - 1)
+            if iv is not None and 0 <= iv < cap:
                 out.append(iv)
     return sorted(set(out))
 def affix_cap(q):
@@ -1659,18 +1691,23 @@ class Game:
                 self.sv_key = str(d.get('sk'))[:16]
             self.exp = max(0, int(d.get('exp', 0)))
             self.poison = max(0, int(d.get('poison', 0)))
-            self.inv = {k: int(v) for k, v in d.get('inv', {}).items()
-                        if (k in PILLS or k == "\u6dec\u4f53\u4e39") and int(v) > 0}
+            self.inv = {}
+            if isinstance(d.get('inv'), dict):
+                for k, v in d['inv'].items():
+                    if k in PILLS or k == "\u6dec\u4f53\u4e39":
+                        iv = safe_int(v, 0, 0)
+                        if iv > 0:
+                            self.inv[k] = iv
             bd = d.get('bd')
             if isinstance(bd, dict):
                 for a in DEFAULT_BIND:
                     v = bd.get(a)
                     if isinstance(v, str) and len(v) == 1 and v.isalnum():
                         self.bind[a] = v.lower()
-            self.yuan = max(0, int(d.get('yuan', 0)))
-            self.kills = int(d.get('kills', 0))
-            self.drops = int(d.get('drops', 0))
-            self.eaten = int(d.get('eaten', 0))
+            self.yuan = max(0, safe_int(d.get('yuan', 0), 0, 0))
+            self.kills = safe_int(d.get('kills', 0), 0, 0)
+            self.drops = safe_int(d.get('drops', 0), 0, 0)
+            self.eaten = safe_int(d.get('eaten', 0), 0, 0)
             self.grow = max(0.0, float(d.get('grow', 0)))
             self.fatk = max(0, int(d.get('fa', 0)))
             self.fdf = max(0, int(d.get('fd', 0)))
@@ -1729,16 +1766,18 @@ class Game:
             self.pvp_best = max(0, int(d.get('pb', 0)))
             self.lun = max(0, int(d.get('lun', 0)))
             self.lun_n = max(0, int(d.get('lun_n', 0)))
-            _raw_claim = d.get('sea_claim') if isinstance(d.get('sea_claim'), list) else []
-            self.sea_claim = sorted(set(int(v) for v in _raw_claim
-                                        if isinstance(v, int) and 0 <= int(v) < len(SEA_ACH)))
-            self.pets = {k: max(1, min(20, int(v))) for k, v in d.get('pets', {}).items()
-                         if k in [x[0] for x in PETS]}
+            self.sea_claim = clean_ids(d.get('sea_claim'), len(SEA_ACH))
+            self.pets = {}
+            _pv = d.get('pets')
+            if isinstance(_pv, dict):
+                for k, v in _pv.items():
+                    if k in [x[0] for x in PETS]:
+                        self.pets[k] = safe_int(v, 1, 1, 20)
             self.pet = d.get('pet') if d.get('pet') in self.pets else (list(self.pets)[0] if self.pets else None)
             self.dg_clear = max(0, int(d.get('dgc', 0)))
             self.tw_best = max(0, int(d.get('tw', 0)))
-            self.tqd = [str(v) for v in d.get('tqd', [])]
-            self.ident_n = max(0, int(d.get('ident', 0)))
+            self.tqd = clean_str_list(d.get('tqd'), 64)
+            self.ident_n = safe_int(d.get('ident', 0), 0, 0)
             self.shine_n = max(0, int(d.get('shn', 0)))
             self.pet_up_n = max(0, int(d.get('pun', 0)))
             self.quench_n = max(0, int(d.get('qn', 0)))
@@ -1761,13 +1800,12 @@ class Game:
             self.idle_pill = max(0, int(d.get('ip', 0)))
             self.idle_yuan_t = 0.0
             self.tw_floor = max(0, int(d.get('twf', 0)))
-            self.achd = [str(v) for v in d.get('achd', [])]
-            self.mk = {str(k): max(0, int(v)) for k, v in (d.get('mk') or {}).items()
-                       if int(v) > 0}
-            self.mkc = [str(v) for v in d.get('mkc', [])]
-            self.dct = {k: max(0, int(v)) for k, v in d.get('dct', {}).items()}
+            self.achd = clean_str_list(d.get('achd'), 32)
+            self.mk = clean_count_map(d.get('mk'), True)
+            self.mkc = clean_str_list(d.get('mkc'), 32)
+            self.dct = clean_count_map(d.get('dct'), False)
             self.ddate = str(d.get('ddate', ''))
-            self.ddone = [str(v) for v in d.get('ddone', [])]
+            self.ddone = clean_str_list(d.get('ddone'), 32)
             self.bdn = clean_ids(d.get('bdn'), len(MAPS))
             cfg = d.get('cfg')
             if isinstance(cfg, list) and len(cfg) >= 3:
@@ -4094,6 +4132,7 @@ class Game:
         off = max(0, min(getattr(self, 'fol_off', 0), max(0, len(rows) - vis)))
         self.fol_off = off
         got = 0
+        total_kill = sum(cnt for _nm, cnt in rows)
         for i in range(vis):
             if off + i >= len(rows):
                 break
@@ -4120,7 +4159,7 @@ class Game:
                           fill=('#7fae94' if not nxt else '#9a9080'), anchor='w',
                           font=(F, 9), tags=('folp',))
         c.create_text(x0 + 10, y0 + h0 - 24,
-                      text="\u56fe\u9274 %d/%d\u3000\u6bcf\u65a9\u6ee1\u4e00\u6863\u5f97\u4e39\u5143\uff0c\u65a9\u6ee1 800 \u989d\u5916\u6dec\u4f53" % (got, len(rows)),
+                      text="\u56fe\u9274 %d/%d\u3000\u603b\u65a9 %s\u3000\u6bcf\u65a9\u6ee1\u4e00\u6863\u5f97\u4e39\u5143\uff0c\u65a9\u6ee1 800 \u989d\u5916\u6dec\u4f53" % (got, len(rows), fmtn(total_kill)),
                       fill='#c8b478', anchor='w', font=(F, 10), tags=('folp',))
         c.tag_raise('folp')
 
