@@ -13,7 +13,7 @@ MAP_VIEW = 1600
 FROZEN = bool(getattr(sys, 'frozen', False))
 BASE = os.path.dirname(os.path.abspath(sys.executable if FROZEN else __file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.105'
+VER = 'V2.106'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -39,7 +39,8 @@ BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm0.wav')
 BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i in range(3)]
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
-CHANGELOG = [('V2.105', '\u4fee\u590d\u7075\u5ba0\u62a4\u4f53\u51cf\u4f24\u672a\u751f\u6548\uff1b\u8f6e\u56de\u540e\u6e05\u7406\u6b8b\u7559\u4e34\u65f6\u589e\u76ca\uff1b\u6218\u7ee9\u65b0\u589e\u8fde\u65a9\u589e\u76ca\uff1b\u5c5e\u6027\u5237\u65b0\u53bb\u91cd\uff1b\u540c\u6b65 HTML/APK\u3002'),
+CHANGELOG = [('V2.106', '\u4fee\u590d\u7194\u4e39\u3001\u5206\u89e3\u3001\u9500\u6bc1\u88c5\u5907\u540e\u672a\u7acb\u5373\u5b58\u6863\uff1b\u79fb\u9664\u542f\u52a8\u65f6\u91cd\u590d\u5c5e\u6027\u5237\u65b0\uff1b\u6218\u7ee9\u65b0\u589e\u7075\u5ba0\u6536\u5f55\u4e0e\u51fa\u6218\u663e\u793a\uff1b\u540c\u6b65 HTML/APK\u3002'),
+    ('V2.105', '\u4fee\u590d\u7075\u5ba0\u62a4\u4f53\u51cf\u4f24\u672a\u751f\u6548\uff1b\u8f6e\u56de\u540e\u6e05\u7406\u6b8b\u7559\u4e34\u65f6\u589e\u76ca\uff1b\u6218\u7ee9\u65b0\u589e\u8fde\u65a9\u589e\u76ca\uff1b\u5c5e\u6027\u5237\u65b0\u53bb\u91cd\uff1b\u540c\u6b65 HTML/APK\u3002'),
     ('V2.104', '\u4fee\u590d\u6700\u9ad8\u8fde\u65a9\u672a\u5199\u5165\u5b58\u6863\u3001\u91cd\u5f00\u6e05\u96f6\uff1b\u6218\u7ee9\u65b0\u589e\u4e94\u8fde\u65a9\u573a\u6b21\uff1b\u8fde\u65a9\u7a81\u7834\u4e94\u8fde\u65f6\u8ba1\u6570\uff1b\u5c5e\u6027\u5237\u65b0\u53bb\u91cd\uff1b\u540c\u6b65 HTML/APK\u3002'),
     ('V2.103', '\u4fee\u590d\u624b\u52a8\u6dec\u4f53\u3001\u609f\u9053\u3001\u5996\u8c31\u6210\u5c31\u3001\u4e39\u836f\u6210\u957f\u4e0e\u8d5b\u5b63\u52a0\u6210\u540e\u5c5e\u6027\u5feb\u7167\u672a\u540c\u6b65\u6700\u5927\u751f\u547d\uff1b\u6218\u7ee9\u65b0\u589e\u6700\u9ad8\u8fde\u65a9\uff1b\u89d2\u8272\u9762\u677f\u663e\u793a\u672a\u9274\u5b9a\u88c5\u5907\u6570\uff1b\u5c5e\u6027\u5237\u65b0\u590d\u7528\u7edf\u4e00\u5feb\u7167\uff1bHTML/APK \u540c\u6b65 V2.103\u3002'),
     ('V2.102', '\u4fee\u590d\u6302\u673a\u6210\u957f\u4e0e\u66b4\u51fb\u7ed3\u675f\u540e\u5c5e\u6027\u5feb\u7167\u5237\u65b0\u65f6\u6700\u5927\u751f\u547d\u672a\u540c\u6b65\uff1b\u89d2\u8272\u9762\u677f\u663e\u793a\u884c\u56ca\u4e0e\u88c5\u5907\u69fd\u5360\u7528\uff1b\u5c5e\u6027\u5237\u65b0\u5408\u5e76\u4e3a\u7edf\u4e00\u5feb\u7167\u65b9\u6cd5\uff1bHTML/APK \u540c\u6b65 V2.102\u3002'),
@@ -1433,7 +1434,6 @@ class Game:
             self.say("\u5b58\u6863\u6240\u5728\u5730\u56fe\u6761\u4ef6\u4e0d\u8db3\u3000\u5df2\u9000\u56de\u53ef\u8fdb\u5165\u7684\u6700\u9ad8\u56fe\uff1a%s"
                      % MAPS[self.map_i]['name'])
         self.world_ready = True
-        self.refresh_stats()
         self.bkey = None
         self.scene = 'play'
         self.last = time.time()
@@ -4738,6 +4738,8 @@ class Game:
         self.yuan += y
         self.reset_bag_panels()
         self.refresh_bag_panels()
+        if n:
+            self.save_game()
         self.say("\u5206\u89e3\u5f31\u88c5 %d \u4ef6\u3000\u4e39\u5143 +%d" % (n, y))
 
     def wipe_bag(self):
@@ -4757,6 +4759,7 @@ class Game:
                 self.bag_open = False
                 self.toggle_bag()
             self.refresh_bag_panels()
+            self.save_game()
             self.say("\u9500\u6bc1 %d \u4ef6\u88c5\u5907\u3000\u4e39\u5143 +%s" % (n, fmtn(gain)))
             return
         self.wipe_t = now
@@ -6146,6 +6149,7 @@ class Game:
         sub = "\u3000".join("%s\u00d7%d" % (k, v) for k, v in made.items())
         self.toast("\u4e00 \u952e \u7194 \u4e39", "\u5171\u7194\u6210 %d \u9897" % n, sub)
         self.say("\u4e00\u952e\u7194\u4e39\uff1a%s" % sub)
+        self.save_game()
 
     def update(self, dt):
         if getattr(self, 'inbox', None):
@@ -8146,6 +8150,8 @@ class Game:
             ("\u6302\u673a\u4e39\u836f", str(getattr(self, 'idle_pill', 0))),
             ("\u7075\u5149\u5f00\u542f", str(getattr(self, 'ling_n', 0))),
             ("\u7075\u5149\u65a9\u5996", str(getattr(self, 'ling_kill_n', 0))),
+            ("\u7075\u5ba0\u6536\u5f55", "%d/%d" % (len(self.pets), len(PETS))),
+            ("\u51fa\u6218\u7075\u5ba0", self.pet or "\u672a\u51fa\u6218"),
             ("\u6210\u5c31\u7d2f\u8ba1", str(getattr(self, 'ach_n', 0))),
             ("\u8d5b\u5b63\u6210\u5c31", "%d/%d" % (len(self.sea_claim), len(SEA_ACH))),
             ("\u8d5b\u5b63\u672a\u9886\u6210\u5c31", str(getattr(self, 'sea_pending', 0))),
