@@ -13,7 +13,7 @@ MAP_VIEW = 1600
 FROZEN = bool(getattr(sys, 'frozen', False))
 BASE = os.path.dirname(os.path.abspath(sys.executable if FROZEN else __file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.103'
+VER = 'V2.104'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -39,7 +39,8 @@ BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm0.wav')
 BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i in range(3)]
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
-CHANGELOG = [('V2.103', '\u4fee\u590d\u624b\u52a8\u6dec\u4f53\u3001\u609f\u9053\u3001\u5996\u8c31\u6210\u5c31\u3001\u4e39\u836f\u6210\u957f\u4e0e\u8d5b\u5b63\u52a0\u6210\u540e\u5c5e\u6027\u5feb\u7167\u672a\u540c\u6b65\u6700\u5927\u751f\u547d\uff1b\u6218\u7ee9\u65b0\u589e\u6700\u9ad8\u8fde\u65a9\uff1b\u89d2\u8272\u9762\u677f\u663e\u793a\u672a\u9274\u5b9a\u88c5\u5907\u6570\uff1b\u5c5e\u6027\u5237\u65b0\u590d\u7528\u7edf\u4e00\u5feb\u7167\uff1bHTML/APK \u540c\u6b65 V2.103\u3002'),
+CHANGELOG = [('V2.104', '\u4fee\u590d\u6700\u9ad8\u8fde\u65a9\u672a\u5199\u5165\u5b58\u6863\u3001\u91cd\u5f00\u6e05\u96f6\uff1b\u6218\u7ee9\u65b0\u589e\u4e94\u8fde\u65a9\u573a\u6b21\uff1b\u8fde\u65a9\u7a81\u7834\u4e94\u8fde\u65f6\u8ba1\u6570\uff1b\u5c5e\u6027\u5237\u65b0\u53bb\u91cd\uff1b\u540c\u6b65 HTML/APK\u3002'),
+    ('V2.103', '\u4fee\u590d\u624b\u52a8\u6dec\u4f53\u3001\u609f\u9053\u3001\u5996\u8c31\u6210\u5c31\u3001\u4e39\u836f\u6210\u957f\u4e0e\u8d5b\u5b63\u52a0\u6210\u540e\u5c5e\u6027\u5feb\u7167\u672a\u540c\u6b65\u6700\u5927\u751f\u547d\uff1b\u6218\u7ee9\u65b0\u589e\u6700\u9ad8\u8fde\u65a9\uff1b\u89d2\u8272\u9762\u677f\u663e\u793a\u672a\u9274\u5b9a\u88c5\u5907\u6570\uff1b\u5c5e\u6027\u5237\u65b0\u590d\u7528\u7edf\u4e00\u5feb\u7167\uff1bHTML/APK \u540c\u6b65 V2.103\u3002'),
     ('V2.102', '\u4fee\u590d\u6302\u673a\u6210\u957f\u4e0e\u66b4\u51fb\u7ed3\u675f\u540e\u5c5e\u6027\u5feb\u7167\u5237\u65b0\u65f6\u6700\u5927\u751f\u547d\u672a\u540c\u6b65\uff1b\u89d2\u8272\u9762\u677f\u663e\u793a\u884c\u56ca\u4e0e\u88c5\u5907\u69fd\u5360\u7528\uff1b\u5c5e\u6027\u5237\u65b0\u5408\u5e76\u4e3a\u7edf\u4e00\u5feb\u7167\u65b9\u6cd5\uff1bHTML/APK \u540c\u6b65 V2.102\u3002'),
     ('V2.101', '\u52a0\u8f7d\u5b58\u6863\u65f6\u5c06\u4e2d\u6bd2\u503c\u4e0e\u4e39\u836f\u6570\u91cf\u9650\u5236\u5728\u5408\u6cd5\u4e0a\u9650\u5185\uff0c\u4fee\u590d\u88c5\u5907\u4f4d\u7f6e\u9519\u4f4d\u56de\u6536\uff1b\u5c5e\u6027\u5feb\u7167\u9694\u5e27\u590d\u7528\uff0c\u51cf\u5c11\u91cd\u590d\u8ba1\u7b97\uff1b\u89d2\u8272\u9762\u677f\u663e\u793a\u4e39\u836f\u5e93\u5b58\u4e0e\u4e0a\u9650\uff1bHTML/APK \u540c\u6b65 V2.101\u3002'),
     ('V2.100', '\u635f\u574f\u88c5\u5907\u4e2d\u7684 NaN/Inf \u66b4\u51fb\u3001\u5438\u8840\u3001\u589e\u4f24\u6539\u4e3a\u62d2\u7edd\u5e76\u56de\u9000 0\uff1b\u7075\u5ba0\u9762\u677f\u663e\u793a\u603b\u7b49\u7ea7\uff1bHTML/APK \u540c\u6b65 V2.100\u3002'),
@@ -1482,6 +1483,7 @@ class Game:
         self.combo = 0
         self.combo_t = 0.0
         self.combo_max = 0
+        self.combo_win = 0
         self.show_map = False
         self.bag = []
         self.bag_off = 0
@@ -1801,6 +1803,8 @@ class Game:
             self.dg_clear = max(0, safe_int(d.get('dgc', 0)))
             self.tw_best = max(0, safe_int(d.get('tw', 0)))
             self.tqd = clean_str_list(d.get('tqd'), 64)
+            self.combo_max = max(0, safe_int(d.get('cm', 0), 0, 0))
+            self.combo_win = max(0, safe_int(d.get('cw', 0), 0, 0))
             self.ident_n = safe_int(d.get('ident', 0), 0, 0)
             self.shine_n = max(0, safe_int(d.get('shn', 0)))
             self.pet_up_n = max(0, safe_int(d.get('pun', 0)))
@@ -1890,6 +1894,7 @@ class Game:
              'pb': getattr(self, 'pvp_best', 0),
              'lun': getattr(self, 'lun', 0), 'lun_n': getattr(self, 'lun_n', 0),
              'tqd': self.tqd, 'ident': self.ident_n, 'shn': getattr(self, 'shine_n', 0),
+             'cm': getattr(self, 'combo_max', 0), 'cw': getattr(self, 'combo_win', 0),
              'pun': getattr(self, 'pet_up_n', 0), 'play': round(self.play_t, 1),
              'it': round(getattr(self, 'idle_t', 0), 1), 'iy': getattr(self, 'idle_yuan', 0), 'ip': getattr(self, 'idle_pill', 0),
              'twf': self.tw_floor, 'achd': self.achd, 'dct': self.dct, 'ddate': self.ddate,
@@ -5180,7 +5185,6 @@ class Game:
             self.bag.append(old)
         self.say("\u4f69\u6234 %s\u00b7%s +%d" % (QUAL[it['q']][0], EQUIP_N[it['slot']], it['lv']))
         self.refresh_stats()
-        self.maxhp = self.st[2]
         self.hp = min(self.hp, self.maxhp)
         self.reset_bag_panels()
         self.refresh_bag_panels()
@@ -5391,7 +5395,6 @@ class Game:
         self.yuan -= cost
         it['lv'] += 1
         self.refresh_stats()
-        self.maxhp = self.st[2]
         self.hp = min(self.hp, self.maxhp)
         self.refresh_bag_panels()
         self.save_game()
@@ -5427,7 +5430,6 @@ class Game:
                 self.inv.pop(nm, None)
         it['rt'] = rt + 1
         self.refresh_stats()
-        self.maxhp = self.st[2]
         self.hp = min(self.hp, self.maxhp)
         self.refresh_bag_panels()
         self.save_game()
@@ -6515,6 +6517,8 @@ class Game:
                 self.drop(e['x'] + 14, e['y'] - 10, e['tier'], e['name'])
             self.combo += 1
             self.combo_t = 3.2
+            if self.combo == 5:
+                self.combo_win += 1
             if self.combo > self.combo_max:
                 self.combo_max = self.combo
             self.drop(e['x'], e['y'], e['tier'], e['name'])
@@ -6771,7 +6775,6 @@ class Game:
             self.pet_up_n = getattr(self, 'pet_up_n', 0) + 1
             self.say("\u7075\u5ba0\u3010%s\u3011\u5347\u81f3 %d \u7ea7" % (nm, self.pets[nm]))
         self.refresh_stats()
-        self.maxhp = self.st[2]
         self.hp = min(self.hp, self.maxhp)
         self.save_game()
 
@@ -8115,6 +8118,7 @@ class Game:
         rows = [
             ("\u51fb\u6740\u5996\u517d", fmtn(self.kills)),
             ("\u6700\u9ad8\u8fde\u65a9", str(getattr(self, 'combo_max', 0))),
+            ("\u4e94\u8fde\u65a9\u573a\u6b21", str(getattr(self, 'combo_win', 0))),
             ("\u6389\u843d\u4e39\u836f", fmtn(self.drops)),
             ("\u670d\u4e39\u603b\u6570", fmtn(self.pill_get)),
             ("\u500d\u7387\u4e39", str(self.mul_n)),
@@ -8308,7 +8312,6 @@ class Game:
         self.cv.itemconfigure(self.pet_id, fill=PETS[i][1], state='normal')
         self.cv.itemconfigure(self.pet_tid, text=nm, fill=PETS[i][1], state='normal')
         self.refresh_stats()
-        self.maxhp = self.st[2]
         self.hp = min(self.hp, self.maxhp)
         self.say("\u7075\u5ba0\u51fa\u6218\uff1a" + nm)
         self.save_game()
@@ -8331,7 +8334,6 @@ class Game:
         self.pets[nm] = lv + 1
         self.pet_up_n = getattr(self, 'pet_up_n', 0) + 1
         self.refresh_stats()
-        self.maxhp = self.st[2]
         self.hp = min(self.hp, self.maxhp)
         self.say("%s \u5347\u81f3 %d \u7ea7" % (nm, lv + 1))
         self.save_game()
@@ -8608,7 +8610,6 @@ class Game:
         self.act_last[kind] = (self.act_last[kind] + [res])[-6:]
         self.ach_check()
         self.refresh_stats()
-        self.maxhp = self.st[2]
         self.hp = min(self.hp, self.maxhp)
         self.save_game()
         self.say("%s\uff1a%s" % (meta[0][1], res))
@@ -8910,7 +8911,6 @@ class Game:
         self.code_close()
         self.load_save()
         self.refresh_stats()
-        self.maxhp = self.st[2]
         self.hp = min(self.hp, self.maxhp)
         self.fix_map()
         self.save_game()
