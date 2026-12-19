@@ -13,7 +13,7 @@ MAP_VIEW = 1600
 FROZEN = bool(getattr(sys, 'frozen', False))
 BASE = os.path.dirname(os.path.abspath(sys.executable if FROZEN else __file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.102'
+VER = 'V2.103'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -39,7 +39,8 @@ BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm0.wav')
 BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i in range(3)]
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
-CHANGELOG = [('V2.102', '\u4fee\u590d\u6302\u673a\u6210\u957f\u4e0e\u66b4\u51fb\u7ed3\u675f\u540e\u5c5e\u6027\u5feb\u7167\u5237\u65b0\u65f6\u6700\u5927\u751f\u547d\u672a\u540c\u6b65\uff1b\u89d2\u8272\u9762\u677f\u663e\u793a\u884c\u56ca\u4e0e\u88c5\u5907\u69fd\u5360\u7528\uff1b\u5c5e\u6027\u5237\u65b0\u5408\u5e76\u4e3a\u7edf\u4e00\u5feb\u7167\u65b9\u6cd5\uff1bHTML/APK \u540c\u6b65 V2.102\u3002'),
+CHANGELOG = [('V2.103', '\u4fee\u590d\u624b\u52a8\u6dec\u4f53\u3001\u609f\u9053\u3001\u5996\u8c31\u6210\u5c31\u3001\u4e39\u836f\u6210\u957f\u4e0e\u8d5b\u5b63\u52a0\u6210\u540e\u5c5e\u6027\u5feb\u7167\u672a\u540c\u6b65\u6700\u5927\u751f\u547d\uff1b\u6218\u7ee9\u65b0\u589e\u6700\u9ad8\u8fde\u65a9\uff1b\u89d2\u8272\u9762\u677f\u663e\u793a\u672a\u9274\u5b9a\u88c5\u5907\u6570\uff1b\u5c5e\u6027\u5237\u65b0\u590d\u7528\u7edf\u4e00\u5feb\u7167\uff1bHTML/APK \u540c\u6b65 V2.103\u3002'),
+    ('V2.102', '\u4fee\u590d\u6302\u673a\u6210\u957f\u4e0e\u66b4\u51fb\u7ed3\u675f\u540e\u5c5e\u6027\u5feb\u7167\u5237\u65b0\u65f6\u6700\u5927\u751f\u547d\u672a\u540c\u6b65\uff1b\u89d2\u8272\u9762\u677f\u663e\u793a\u884c\u56ca\u4e0e\u88c5\u5907\u69fd\u5360\u7528\uff1b\u5c5e\u6027\u5237\u65b0\u5408\u5e76\u4e3a\u7edf\u4e00\u5feb\u7167\u65b9\u6cd5\uff1bHTML/APK \u540c\u6b65 V2.102\u3002'),
     ('V2.101', '\u52a0\u8f7d\u5b58\u6863\u65f6\u5c06\u4e2d\u6bd2\u503c\u4e0e\u4e39\u836f\u6570\u91cf\u9650\u5236\u5728\u5408\u6cd5\u4e0a\u9650\u5185\uff0c\u4fee\u590d\u88c5\u5907\u4f4d\u7f6e\u9519\u4f4d\u56de\u6536\uff1b\u5c5e\u6027\u5feb\u7167\u9694\u5e27\u590d\u7528\uff0c\u51cf\u5c11\u91cd\u590d\u8ba1\u7b97\uff1b\u89d2\u8272\u9762\u677f\u663e\u793a\u4e39\u836f\u5e93\u5b58\u4e0e\u4e0a\u9650\uff1bHTML/APK \u540c\u6b65 V2.101\u3002'),
     ('V2.100', '\u635f\u574f\u88c5\u5907\u4e2d\u7684 NaN/Inf \u66b4\u51fb\u3001\u5438\u8840\u3001\u589e\u4f24\u6539\u4e3a\u62d2\u7edd\u5e76\u56de\u9000 0\uff1b\u7075\u5ba0\u9762\u677f\u663e\u793a\u603b\u7b49\u7ea7\uff1bHTML/APK \u540c\u6b65 V2.100\u3002'),
     ('V2.99', '\u635f\u574f\u5b58\u6863\u4e2d\u7684 NaN/Inf \u6d6e\u70b9\u503c\u6539\u4e3a\u62d2\u7edd\u5e76\u56de\u9000\u9ed8\u8ba4\uff0c\u907f\u514d\u6302\u673a\u65f6\u957f\u7b49\u7edf\u8ba1\u9762\u677f\u5f02\u5e38\uff1b\u5996\u8c31\u4e0b\u4e00\u6863\u5956\u52b1\u663e\u793a\u4e39\u5143\uff1bHTML/APK \u540c\u6b65 V2.99\u3002'),
@@ -1419,7 +1420,7 @@ class Game:
             for nm2, n2 in o['pills'].items():
                 self.inv[nm2] = self.inv.get(nm2, 0) + n2
             self.grow += o['grow']
-            self.st = self.stats()
+            self.refresh_stats()
             self.toast("\u79bb \u7ebf \u6536 \u76ca", "\u4e39\u5143 +%s" % fmtn(o['yuan']),
                        "\u79bb\u7ebf %s\u3000\u4e39\u836f %d \u9897" % (o['txt'], sum(o['pills'].values())))
             self.say("\u79bb\u7ebf %s\u3000\u4e39\u5143 +%s\u3000\u4e39\u836f %d \u9897\u3000\u6dec\u4f53 +%.2f%%"
@@ -1430,13 +1431,13 @@ class Game:
             self.say("\u5b58\u6863\u6240\u5728\u5730\u56fe\u6761\u4ef6\u4e0d\u8db3\u3000\u5df2\u9000\u56de\u53ef\u8fdb\u5165\u7684\u6700\u9ad8\u56fe\uff1a%s"
                      % MAPS[self.map_i]['name'])
         self.world_ready = True
-        self.st = self.stats()
+        self.refresh_stats()
         self.bkey = None
         self.scene = 'play'
         self.last = time.time()
         self.t0 = time.time()
         apply_lun_scale(self.lun_n)
-        self.st = self.stats()
+        self.refresh_stats()
         self.net_start()
         if not self.shot:
             threading.Thread(target=self.play_ping, daemon=True).start()
@@ -1845,7 +1846,7 @@ class Game:
                 self.map_i = 0
             self.map_fixed = 1 if self.fix_map() else 0
             self.sea_tick()
-            self.maxhp = self.stats()[2]
+            self.refresh_stats()
             self.hp = self.maxhp
             m = MAPS[self.map_i]
             self.px, self.py = m['pool']
@@ -2867,7 +2868,7 @@ class Game:
         if kd == 'stat':
             g = 0.0015
             self.grow += g
-            self.st = self.stats()
+            self.refresh_stats()
             self.bld_cd[nm] = 45.0
             self.bld_use()
             self.say("%s\u3000\u53c2\u609f\uff1a\u57fa\u7840\u5c5e\u6027 +%.2f%%" % (nm, g * 100))
@@ -3044,12 +3045,12 @@ class Game:
         for _it in self.equip:
             if _it:
                 _it['dmg'] = 0.0
-        self.st = self.stats()
+        self.refresh_stats()
         self.lun_fx()
-        self.maxhp = self.stats()[2]
+        self.refresh_stats()
         self.hp = self.maxhp
         self.bld_cd[nm] = 10.0
-        self.st = self.stats()
+        self.refresh_stats()
         if self.fix_map():
             self.say("\u8f6e\u56de\u540e\u6218\u529b\u4e0d\u8db3\u539f\u56fe\u3000\u5df2\u9000\u56de\uff1a%s" % MAPS[self.map_i]['name'])
             if self.map_i != keep:
@@ -3183,7 +3184,7 @@ class Game:
                 return
             self.yuan -= 30
             self.grow += 0.001
-            self.st = self.stats()
+            self.refresh_stats()
             self.bld_cd[nm] = 20.0
             self.say("\u708e\u6c60\u6dec\u4f53\uff1a\u57fa\u7840\u5c5e\u6027 +0.1%%\u3000\u7d2f\u8ba1 +%.2f%%" % (self.grow * 100))
         elif "\u8bd5\u70bc\u53f0" in nm:
@@ -3220,7 +3221,7 @@ class Game:
                 return
             self.yuan -= 30
             self.grow += 0.001
-            self.st = self.stats()
+            self.refresh_stats()
             self.bld_cd[nm] = 60.0
             self.bld_use()
             self.say("\u529f\u6cd5\u7891\u53c2\u609f\uff1a\u57fa\u7840\u5c5e\u6027 +0.1%%\u3000\u7d2f\u8ba1 +%.2f%%" % (self.grow * 100))
@@ -3967,7 +3968,7 @@ class Game:
         self.bag = keep[:BAG_CAP]
         self.yuan -= cost
         self.reset_bag_panels()
-        self.st = self.stats()
+        self.refresh_stats()
         self.save_game()
         self.refresh_bag_panels()
         self.say("\u5408\u6210\u5b8c\u6210\uff1a%s\u00b7%s +%d\uff0c\u8017 %d \u4e39\u5143"
@@ -4022,7 +4023,7 @@ class Game:
             if need >= 800:
                 self.grow += 0.005
                 sub += "\u3000\u6dec\u4f53 +0.50%"
-                self.st = self.stats()
+                self.refresh_stats()
             self.toast("\u5996 \u8c31", "%s \u65a9 %d" % (nm, need), sub)
             self.say("\u5996\u8c31\u3010%s\u3011\u65a9 %d\u3000%s" % (nm, need, sub))
         if getattr(self, 'show_folio', False):
@@ -4304,6 +4305,7 @@ class Game:
                 ("\u5438\u8840", '%.1f%%' % (self.drain * 100)), ("\u4f24\u5bb3\u52a0\u6210", '+%.1f%%' % (self.dmgk * 100)),
                 ("\u4e39\u5143", fmtn(self.yuan)), ("\u4e39\u836f\u5e93\u5b58", "%s / %s" % (fmtn(sum(self.inv.values())), fmtn(PILL_CAP))),
                 ("\u884c\u56ca", "%d / %d\u3000\u88c5\u5907 %d / 6" % (len(self.bag), BAG_CAP, sum(1 for x in self.equip if x))),
+                ("\u672a\u9274\u5b9a", str(sum(1 for x in self.bag if not x.get('app', False)))),
                 ("\u6dec\u4f53\u52a0\u6210", '+%.2f%%' % (self.grow * 100)),
                 ("\u8d5b\u5b63\u52a0\u6210", '+%.1f%%' % (self.sea_buff * 100)),
                 ("\u6389\u843d\u500d\u7387", "x%.1f\u3000\u670d%d\u3000\u5305%d"
@@ -4595,7 +4597,7 @@ class Game:
         return ''
 
     def fix_map(self):
-        self.st = self.stats()
+        self.refresh_stats()
         if not self.map_gate(self.map_i):
             return False
         best = 0
@@ -4606,14 +4608,14 @@ class Game:
                 best = k
         self.map_i = best
         self.px, self.py = WORLD_W // 2, WORLD_H // 2
-        self.maxhp = self.stats()[2]
+        self.refresh_stats()
         self.hp = min(self.hp, self.maxhp)
         return True
 
     def goto_map(self, i):
         if i == self.map_i:
             return
-        self.st = self.stats()
+        self.refresh_stats()
         m = MAPS[i]
         bad = self.map_gate(i)
         if bad:
@@ -4647,7 +4649,7 @@ class Game:
         self.boss_t = 5.0
         self.paused = False
         self.cv.delete('all')
-        self.st = self.stats()
+        self.refresh_stats()
         self.bkey = None
         self.build_world()
         self.say("\u8fdb\u5165 " + m['name'])
@@ -4814,7 +4816,7 @@ class Game:
             self.cv.delete('eqp')
         self.bag_open = not self.bag_open
         if self.bag_open and not hasattr(self, 'st'):
-            self.st = self.stats()
+            self.refresh_stats()
         self.draw_bag()
 
     def appr_scroll(self, dv):
@@ -5177,7 +5179,7 @@ class Game:
         if old:
             self.bag.append(old)
         self.say("\u4f69\u6234 %s\u00b7%s +%d" % (QUAL[it['q']][0], EQUIP_N[it['slot']], it['lv']))
-        self.st = self.stats()
+        self.refresh_stats()
         self.maxhp = self.st[2]
         self.hp = min(self.hp, self.maxhp)
         self.reset_bag_panels()
@@ -5190,7 +5192,7 @@ class Game:
             self.cv.delete('bagp')
         self.eq_open = not self.eq_open
         if not hasattr(self, 'st'):
-            self.st = self.stats()
+            self.refresh_stats()
         self.draw_eq()
 
     def draw_eq(self):
@@ -5295,7 +5297,7 @@ class Game:
             self.equip[i] = None
             n += 1
         if n:
-            self.st = self.stats()
+            self.refresh_stats()
             self.maxhp = self.st[2]
             self.hp = min(self.hp, self.maxhp)
             self.reset_bag_panels()
@@ -5331,7 +5333,7 @@ class Game:
                     self.bag.append(oldcur)
                 n += 1
         if n:
-            self.st = self.stats()
+            self.refresh_stats()
             self.maxhp = self.st[2]
             self.hp = min(self.hp, self.maxhp)
             self.reset_bag_panels()
@@ -5365,7 +5367,7 @@ class Game:
         if not n:
             self.say("\u4e00\u952e\u5f3a\u5316\uff1a\u4e39\u5143\u4e0d\u8db3\u6216\u5168\u8eab\u5df2 +%d" % ENH_CAP)
         else:
-            self.st = self.stats()
+            self.refresh_stats()
             self.maxhp = self.st[2]
             self.hp = min(self.hp, self.maxhp)
             self.refresh_bag_panels()
@@ -5388,7 +5390,7 @@ class Game:
             return
         self.yuan -= cost
         it['lv'] += 1
-        self.st = self.stats()
+        self.refresh_stats()
         self.maxhp = self.st[2]
         self.hp = min(self.hp, self.maxhp)
         self.refresh_bag_panels()
@@ -5424,7 +5426,7 @@ class Game:
             if self.inv[nm] <= 0:
                 self.inv.pop(nm, None)
         it['rt'] = rt + 1
-        self.st = self.stats()
+        self.refresh_stats()
         self.maxhp = self.st[2]
         self.hp = min(self.hp, self.maxhp)
         self.refresh_bag_panels()
@@ -5939,7 +5941,7 @@ class Game:
         elif kind == 'crit':
             self.crit_buff = val + 0.01 * lv
             self.crit_t = 8.0
-            self.st = self.stats()
+            self.refresh_stats()
             self.spark(self.px, self.py, 12, '#ffe28a')
             self.say("\u7075\u5ba0\u00b7%s\u3000\u66b4\u51fb +%.1f%% \u6301\u7eed 8 \u79d2" % (nm, (val + 0.01 * lv) * 100))
         elif kind == 'yuan':
@@ -5983,7 +5985,7 @@ class Game:
                 self.say("\u62fe\u53d6 %s\u00b7%s\uff0c\u5df2\u7a7f\u6234" % (QUAL[eq['q']][0], EQUIP_N[eq['slot']]))
                 if cur:
                     self.to_bag(cur)
-                self.st = self.stats()
+                self.refresh_stats()
                 self.maxhp = self.st[2]
                 self.hp = min(self.hp, self.maxhp)
                 self.reset_bag_panels()
@@ -6014,14 +6016,14 @@ class Game:
         if name == "\u500d\u7387\u4e39":
             self.mul_n += 1
             self.sea_mul_n = getattr(self, 'sea_mul_n', 0) + 1
-            self.st = self.stats()
+            self.refresh_stats()
             if not getattr(self, '_silent', False):
                 self.toast("\u500d \u7387 \u4e39", "\u6389\u843d\u500d\u7387 +1", "\u5f53\u524d x%.0f" % self.rate())
                 self.say("\u670d\u4e0b\u500d\u7387\u4e39\u3000\u6389\u843d\u500d\u7387 +1\u3000\u5f53\u524d x%.0f" % self.rate())
             return True
         if name == "\u6d17\u9ad3\u4e39":
             self.poison = max(0, self.poison - int(45 * lm * mult))
-            self.st = self.stats()
+            self.refresh_stats()
             if not getattr(self, '_silent', False):
                 self.say("\u670d\u4e0b\u6d17\u9ad3\u4e39\u3000\u4e39\u6bd2 -%d" % int(45 * lm * mult))
             return True
@@ -6034,7 +6036,7 @@ class Game:
             elif name not in (WUJI, SHEN_PILL):
                 self.quench_n += 1
             self.bcp = getattr(self, 'bcp', 0) + 1
-            self.st = self.stats()
+            self.refresh_stats()
             if not getattr(self, '_silent', False):
                 self.toast(name, "\u6c38\u4e45\u57fa\u7840\u5c5e\u6027 +%.2f%%" % (g * 100),
                            "\u8f6e\u56de\u52a0\u6210 +%d%%\u3000\u57fa\u7840\u5c5e\u6027\u4e0a\u9650 +2%%" % int((lm - 1) * 100))
@@ -6054,7 +6056,7 @@ class Game:
         p = PILLS[name][1]
         self.poison = max(0, min(poison_cap(self.tier), self.poison + p))
         self.yuan += YUAN.get(name, 1)
-        self.st = self.stats()
+        self.refresh_stats()
         if not getattr(self, '_silent', False):
             tid = self.cv.create_text(0, 0, text=name, fill=PILLS[name][2],
                                       font=(F, 10, 'bold'), tags=('game',))
@@ -6088,7 +6090,7 @@ class Game:
         while self.tier < len(REALM) - 1 and self.power() >= realm_floor(self.tier + 1) \
                 and moved < 6:
             self.tier += 1
-            self.st = self.stats()
+            self.refresh_stats()
             self.maxhp = self.st[2]
             self.hp = self.maxhp
             moved += 1
@@ -6683,7 +6685,7 @@ class Game:
         b = min(0.5, (self.sea // 100) * 0.01)
         if b != self.sea_buff:
             self.sea_buff = b
-            self.st = self.stats()
+            self.refresh_stats()
         claimed = set(self.sea_claim)
         for i, (nm2, need, key, kind) in enumerate(SEA_ACH):
             if i in claimed or getattr(self, key) < need:
@@ -6744,7 +6746,7 @@ class Game:
         self.pet_x, self.pet_y = self.px, self.py
         self.cv.delete('all')
         self.bkey = None
-        self.st = self.stats()
+        self.refresh_stats()
         self.build_world()
         self.toast("\u8d5b \u5b63 \u8f6e \u6362", "%s \u5df2\u5173\u95ed" % old, "\u5df2\u9001\u56de %s" % MAPS[self.map_i]['name'])
         self.say("\u8d5b\u5b63\u8f6e\u6362\uff1a%s \u5df2\u5173\u95ed\u3000\u672c\u8f6e\u9650\u5b9a\u56fe\u4e3a %s \u7cfb" % (old, season_info()[1]))
@@ -6757,7 +6759,7 @@ class Game:
                     self.pet = nm
                     self.cv.itemconfigure(self.pet_id, fill=col, state='normal')
                     self.cv.itemconfigure(self.pet_tid, text=nm, fill=col, state='normal')
-                self.st = self.stats()
+                self.refresh_stats()
                 self.maxhp = self.st[2]
                 self.hp = min(self.hp, self.maxhp)
                 self.say("\u6536\u670d\u7075\u5ba0\u3010%s\u3011" % nm)
@@ -6768,7 +6770,7 @@ class Game:
             self.pets[nm] = min(20, self.pets.get(nm, 0) + 1)
             self.pet_up_n = getattr(self, 'pet_up_n', 0) + 1
             self.say("\u7075\u5ba0\u3010%s\u3011\u5347\u81f3 %d \u7ea7" % (nm, self.pets[nm]))
-        self.st = self.stats()
+        self.refresh_stats()
         self.maxhp = self.st[2]
         self.hp = min(self.hp, self.maxhp)
         self.save_game()
@@ -6847,7 +6849,7 @@ class Game:
     def render(self):
         c = self.cv
         if not hasattr(self, 'st'):
-            self.st = self.stats()
+            self.refresh_stats()
         offx = W // 2 - self.px
         offy = CY - self.py
         ox0, oy0 = offx, offy
@@ -7404,14 +7406,14 @@ class Game:
             if self.bag_shot and self.frame == 300:
                 for i in range(6):
                     self.bag.append(self.make_eq((i + 1) % 5, 1, i))
-                self.st = self.stats()
+                self.refresh_stats()
             if self.bag_shot and self.frame == 330:
                 self.toggle_bag()
             if self.bagdetail_shot and self.frame == 300:
                 self.bag = [self.make_eq((i + 1) % 5, 10 + i, i, True) for i in range(6)]
                 for _it in self.bag:
                     self.roll_affix(_it)
-                self.st = self.stats()
+                self.refresh_stats()
             if self.bagdetail_shot and self.frame == 330:
                 self.toggle_bag()
                 self.bag_detail_open(0)
@@ -7548,7 +7550,7 @@ class Game:
                 self.items = []
                 self.texts = []
                 self.build_world()
-                self.st = self.stats()
+                self.refresh_stats()
                 self.mark_spring(True)
             if self.newmap_shot and self.frame >= 110:
                 self.snapshot('shot_newmap.png')
@@ -7580,7 +7582,7 @@ class Game:
                     if self.equip[i] is None:
                         self.equip[i] = self.make_eq(q, 1, i, True)
                 self.yuan = 40
-                self.st = self.stats()
+                self.refresh_stats()
             if self.eq_shot and self.frame == 330:
                 self.toggle_eq()
             if self.shot and self.frame >= 600:
@@ -8112,6 +8114,7 @@ class Game:
             return
         rows = [
             ("\u51fb\u6740\u5996\u517d", fmtn(self.kills)),
+            ("\u6700\u9ad8\u8fde\u65a9", str(getattr(self, 'combo_max', 0))),
             ("\u6389\u843d\u4e39\u836f", fmtn(self.drops)),
             ("\u670d\u4e39\u603b\u6570", fmtn(self.pill_get)),
             ("\u500d\u7387\u4e39", str(self.mul_n)),
@@ -8304,7 +8307,7 @@ class Game:
         self.pet = nm
         self.cv.itemconfigure(self.pet_id, fill=PETS[i][1], state='normal')
         self.cv.itemconfigure(self.pet_tid, text=nm, fill=PETS[i][1], state='normal')
-        self.st = self.stats()
+        self.refresh_stats()
         self.maxhp = self.st[2]
         self.hp = min(self.hp, self.maxhp)
         self.say("\u7075\u5ba0\u51fa\u6218\uff1a" + nm)
@@ -8327,7 +8330,7 @@ class Game:
         self.yuan -= cost
         self.pets[nm] = lv + 1
         self.pet_up_n = getattr(self, 'pet_up_n', 0) + 1
-        self.st = self.stats()
+        self.refresh_stats()
         self.maxhp = self.st[2]
         self.hp = min(self.hp, self.maxhp)
         self.say("%s \u5347\u81f3 %d \u7ea7" % (nm, lv + 1))
@@ -8604,7 +8607,7 @@ class Game:
             self.act_last.setdefault(m[0], [])
         self.act_last[kind] = (self.act_last[kind] + [res])[-6:]
         self.ach_check()
-        self.st = self.stats()
+        self.refresh_stats()
         self.maxhp = self.st[2]
         self.hp = min(self.hp, self.maxhp)
         self.save_game()
@@ -8906,7 +8909,7 @@ class Game:
         self.sv_key = v
         self.code_close()
         self.load_save()
-        self.st = self.stats()
+        self.refresh_stats()
         self.maxhp = self.st[2]
         self.hp = min(self.hp, self.maxhp)
         self.fix_map()
@@ -8959,7 +8962,7 @@ class Game:
         self.inv_busy = False
         self.inv_by = v
         self.inv['\u500d\u7387\u4e39'] = self.inv.get('\u500d\u7387\u4e39', 0) + 1
-        self.st = self.stats()
+        self.refresh_stats()
         self.code_close()
         self.toast("\u9080 \u8bf7 \u5df2 \u7ed1 \u5b9a", "\u53cc\u65b9\u5404\u5f97\u500d\u7387\u4e39 \u00d71", "\u62db\u4f60\u7684\u4eba\u80fd\u9886\u5230\u5956\u52b1")
         self.say("\u5df2\u7ed1\u5b9a\u9080\u8bf7\u7801 %s\u3000\u83b7\u5f97\u500d\u7387\u4e39 \u00d71" % v)
@@ -8999,7 +9002,7 @@ class Game:
             self.say("\u6682\u65e0\u53ef\u9886\u7684\u9080\u8bf7\u5956\u52b1\u3000\u5df2\u9886 %d \u4eba" % got)
             return
         self.inv['\u500d\u7387\u4e39'] = self.inv.get('\u500d\u7387\u4e39', 0) + add
-        self.st = self.stats()
+        self.refresh_stats()
         self.toast("\u9080 \u8bf7 \u5956 \u52b1", "\u500d\u7387\u4e39 \u00d7%d" % add, "\u7d2f\u8ba1\u62db\u6765 %d \u4eba" % n)
         self.say("\u9886\u5230\u9080\u8bf7\u5956\u52b1\uff1a\u500d\u7387\u4e39 \u00d7%d\u3000\u7d2f\u8ba1 %d \u4eba" % (add, n))
         self.save_game()
