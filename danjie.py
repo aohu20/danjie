@@ -13,7 +13,7 @@ MAP_VIEW = 1600
 FROZEN = bool(getattr(sys, 'frozen', False))
 BASE = os.path.dirname(os.path.abspath(sys.executable if FROZEN else __file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.101'
+VER = 'V2.102'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -39,7 +39,8 @@ BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm0.wav')
 BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i in range(3)]
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
-CHANGELOG = [('V2.101', '\u52a0\u8f7d\u5b58\u6863\u65f6\u5c06\u4e2d\u6bd2\u503c\u4e0e\u4e39\u836f\u6570\u91cf\u9650\u5236\u5728\u5408\u6cd5\u4e0a\u9650\u5185\uff0c\u4fee\u590d\u88c5\u5907\u4f4d\u7f6e\u9519\u4f4d\u56de\u6536\uff1b\u5c5e\u6027\u5feb\u7167\u9694\u5e27\u590d\u7528\uff0c\u51cf\u5c11\u91cd\u590d\u8ba1\u7b97\uff1b\u89d2\u8272\u9762\u677f\u663e\u793a\u4e39\u836f\u5e93\u5b58\u4e0e\u4e0a\u9650\uff1bHTML/APK \u540c\u6b65 V2.101\u3002'),
+CHANGELOG = [('V2.102', '\u4fee\u590d\u6302\u673a\u6210\u957f\u4e0e\u66b4\u51fb\u7ed3\u675f\u540e\u5c5e\u6027\u5feb\u7167\u5237\u65b0\u65f6\u6700\u5927\u751f\u547d\u672a\u540c\u6b65\uff1b\u89d2\u8272\u9762\u677f\u663e\u793a\u884c\u56ca\u4e0e\u88c5\u5907\u69fd\u5360\u7528\uff1b\u5c5e\u6027\u5237\u65b0\u5408\u5e76\u4e3a\u7edf\u4e00\u5feb\u7167\u65b9\u6cd5\uff1bHTML/APK \u540c\u6b65 V2.102\u3002'),
+    ('V2.101', '\u52a0\u8f7d\u5b58\u6863\u65f6\u5c06\u4e2d\u6bd2\u503c\u4e0e\u4e39\u836f\u6570\u91cf\u9650\u5236\u5728\u5408\u6cd5\u4e0a\u9650\u5185\uff0c\u4fee\u590d\u88c5\u5907\u4f4d\u7f6e\u9519\u4f4d\u56de\u6536\uff1b\u5c5e\u6027\u5feb\u7167\u9694\u5e27\u590d\u7528\uff0c\u51cf\u5c11\u91cd\u590d\u8ba1\u7b97\uff1b\u89d2\u8272\u9762\u677f\u663e\u793a\u4e39\u836f\u5e93\u5b58\u4e0e\u4e0a\u9650\uff1bHTML/APK \u540c\u6b65 V2.101\u3002'),
     ('V2.100', '\u635f\u574f\u88c5\u5907\u4e2d\u7684 NaN/Inf \u66b4\u51fb\u3001\u5438\u8840\u3001\u589e\u4f24\u6539\u4e3a\u62d2\u7edd\u5e76\u56de\u9000 0\uff1b\u7075\u5ba0\u9762\u677f\u663e\u793a\u603b\u7b49\u7ea7\uff1bHTML/APK \u540c\u6b65 V2.100\u3002'),
     ('V2.99', '\u635f\u574f\u5b58\u6863\u4e2d\u7684 NaN/Inf \u6d6e\u70b9\u503c\u6539\u4e3a\u62d2\u7edd\u5e76\u56de\u9000\u9ed8\u8ba4\uff0c\u907f\u514d\u6302\u673a\u65f6\u957f\u7b49\u7edf\u8ba1\u9762\u677f\u5f02\u5e38\uff1b\u5996\u8c31\u4e0b\u4e00\u6863\u5956\u52b1\u663e\u793a\u4e39\u5143\uff1bHTML/APK \u540c\u6b65 V2.99\u3002'),
     ('V2.98', '\u635f\u574f\u5b58\u6863\u4e2d\u7684\u975e\u6570\u503c\u6210\u957f\u3001\u8d5b\u5b63\u4e0e\u8ba1\u65f6\u5b57\u6bb5\u6539\u4e3a\u5b89\u5168\u89e3\u6790\uff0c\u907f\u514d\u975e\u6cd5\u503c\u4e2d\u65ad\u540e\u7eed\u6062\u590d\uff1b\u4e39\u836f\u56fe\u9274\u65b0\u589e\u5df2\u670d\u4e39\u836f\u603b\u6570\uff1bHTML/APK \u540c\u6b65 V2.98\u3002'),
@@ -4302,6 +4303,7 @@ class Game:
         rows = [("\u653b\u51fb", fmtn(atk)), ("\u9632\u5fa1", fmtn(df)), ("\u66b4\u51fb\u7387", '%.1f%%' % (self.crit * 100)),
                 ("\u5438\u8840", '%.1f%%' % (self.drain * 100)), ("\u4f24\u5bb3\u52a0\u6210", '+%.1f%%' % (self.dmgk * 100)),
                 ("\u4e39\u5143", fmtn(self.yuan)), ("\u4e39\u836f\u5e93\u5b58", "%s / %s" % (fmtn(sum(self.inv.values())), fmtn(PILL_CAP))),
+                ("\u884c\u56ca", "%d / %d\u3000\u88c5\u5907 %d / 6" % (len(self.bag), BAG_CAP, sum(1 for x in self.equip if x))),
                 ("\u6dec\u4f53\u52a0\u6210", '+%.2f%%' % (self.grow * 100)),
                 ("\u8d5b\u5b63\u52a0\u6210", '+%.1f%%' % (self.sea_buff * 100)),
                 ("\u6389\u843d\u500d\u7387", "x%.1f\u3000\u670d%d\u3000\u5305%d"
@@ -4461,6 +4463,11 @@ class Game:
         self.drain = min(0.5, drain)
         self.dmgk = dmg
         return int(atk), int(df), int(hp), p
+
+    def refresh_stats(self):
+        self.st = self.stats()
+        self.maxhp = self.st[2]
+        return self.st
 
     def base_cap(self):
         lp = int(getattr(self, 'lun_pow', 50000))
@@ -6166,7 +6173,7 @@ class Game:
                 self.grow_t -= 5.0
                 step = 0.0010 + 0.0002 * self.mtier()
                 self.grow += step
-                self.st = self.stats()
+                self.refresh_stats()
                 self.say("\u6302\u673a\u6dec\u4f53\u3000\u57fa\u7840\u5c5e\u6027 +%.2f%%\uff08%s\uff0c\u7d2f\u8ba1 +%.2f%%\uff09"
                          % (step * 100, MAPS[self.map_i]['name'], self.grow * 100))
             self.idle_t += dt
@@ -6252,9 +6259,7 @@ class Game:
             self.mark_spring(not MAPS[self.map_i].get('tower')
                              and math.hypot(self.px - sx, self.py - sy) < 820)
         if self.frame % 2 == 0:
-            atk, df, mh, pr = self.stats()
-            self.st = (atk, df, mh, pr)
-            self.maxhp = mh
+            atk, df, mh, pr = self.refresh_stats()
         else:
             atk, df, mh, pr = self.st
         if self.frame % 4 == 0:
@@ -6351,7 +6356,7 @@ class Game:
         if getattr(self, 'crit_t', 0.0) > 0:
             self.crit_t = max(0.0, self.crit_t - dt)
             if self.crit_t == 0:
-                self.st = self.stats()
+                self.refresh_stats()
         if getattr(self, 'guard_t', 0.0) > 0:
             self.guard_t = max(0.0, self.guard_t - dt)
 
