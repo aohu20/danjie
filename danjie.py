@@ -13,7 +13,7 @@ MAP_VIEW = 1600
 FROZEN = bool(getattr(sys, 'frozen', False))
 BASE = os.path.dirname(os.path.abspath(sys.executable if FROZEN else __file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.106'
+VER = 'V2.107'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -39,7 +39,8 @@ BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm0.wav')
 BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i in range(3)]
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
-CHANGELOG = [('V2.106', '\u4fee\u590d\u7194\u4e39\u3001\u5206\u89e3\u3001\u9500\u6bc1\u88c5\u5907\u540e\u672a\u7acb\u5373\u5b58\u6863\uff1b\u79fb\u9664\u542f\u52a8\u65f6\u91cd\u590d\u5c5e\u6027\u5237\u65b0\uff1b\u6218\u7ee9\u65b0\u589e\u7075\u5ba0\u6536\u5f55\u4e0e\u51fa\u6218\u663e\u793a\uff1b\u540c\u6b65 HTML/APK\u3002'),
+CHANGELOG = [('V2.107', '\u4fee\u590d\u6210\u5c31\u3001\u4efb\u52a1\u3001\u65e5\u5e38\u5956\u52b1\u8fbe\u6210\u540e\u672a\u5373\u65f6\u5b58\u6863\uff1b\u7075\u5ba0\u5c5e\u6027\u6539\u7528\u67e5\u8868\u51cf\u5c11\u91cd\u590d\u904d\u5386\uff1b\u6218\u7ee9\u65b0\u589e\u7075\u5ba0\u6700\u9ad8\u7b49\u7ea7\uff1b\u540c\u6b65 HTML/APK\u3002'),
+    ('V2.106', '\u4fee\u590d\u7194\u4e39\u3001\u5206\u89e3\u3001\u9500\u6bc1\u88c5\u5907\u540e\u672a\u7acb\u5373\u5b58\u6863\uff1b\u79fb\u9664\u542f\u52a8\u65f6\u91cd\u590d\u5c5e\u6027\u5237\u65b0\uff1b\u6218\u7ee9\u65b0\u589e\u7075\u5ba0\u6536\u5f55\u4e0e\u51fa\u6218\u663e\u793a\uff1b\u540c\u6b65 HTML/APK\u3002'),
     ('V2.105', '\u4fee\u590d\u7075\u5ba0\u62a4\u4f53\u51cf\u4f24\u672a\u751f\u6548\uff1b\u8f6e\u56de\u540e\u6e05\u7406\u6b8b\u7559\u4e34\u65f6\u589e\u76ca\uff1b\u6218\u7ee9\u65b0\u589e\u8fde\u65a9\u589e\u76ca\uff1b\u5c5e\u6027\u5237\u65b0\u53bb\u91cd\uff1b\u540c\u6b65 HTML/APK\u3002'),
     ('V2.104', '\u4fee\u590d\u6700\u9ad8\u8fde\u65a9\u672a\u5199\u5165\u5b58\u6863\u3001\u91cd\u5f00\u6e05\u96f6\uff1b\u6218\u7ee9\u65b0\u589e\u4e94\u8fde\u65a9\u573a\u6b21\uff1b\u8fde\u65a9\u7a81\u7834\u4e94\u8fde\u65f6\u8ba1\u6570\uff1b\u5c5e\u6027\u5237\u65b0\u53bb\u91cd\uff1b\u540c\u6b65 HTML/APK\u3002'),
     ('V2.103', '\u4fee\u590d\u624b\u52a8\u6dec\u4f53\u3001\u609f\u9053\u3001\u5996\u8c31\u6210\u5c31\u3001\u4e39\u836f\u6210\u957f\u4e0e\u8d5b\u5b63\u52a0\u6210\u540e\u5c5e\u6027\u5feb\u7167\u672a\u540c\u6b65\u6700\u5927\u751f\u547d\uff1b\u6218\u7ee9\u65b0\u589e\u6700\u9ad8\u8fde\u65a9\uff1b\u89d2\u8272\u9762\u677f\u663e\u793a\u672a\u9274\u5b9a\u88c5\u5907\u6570\uff1b\u5c5e\u6027\u5237\u65b0\u590d\u7528\u7edf\u4e00\u5feb\u7167\uff1bHTML/APK \u540c\u6b65 V2.103\u3002'),
@@ -725,6 +726,7 @@ PETS = [("\u7075\u72d0", '#e8a0c0', 'crit', 0.02), ("\u7384\u9f9f", '#6ec878', '
         ("\u9e92\u9e9f", '#e8c060', 'crit', 0.035), ("\u9955\u992e", '#b07aa8', 'dmg', 0.03),
         ("\u91d1\u87fe", '#f0d060', 'drain', 0.03), ("\u7384\u72d0", '#8a7ad0', 'df', 0.045),
         ("\u8d64\u9f99", '#e05a4a', 'atk', 0.05), ("\u767d\u9e64", '#e8e8e0', 'crit', 0.024)]
+PET_MAP = {x[0]: x for x in PETS}
 PET_SKILL = {
     "\u7075\u72d0": ("\u9b45\u5f71\u88ad", 'nuke', 3.0, 8.0, "\u6251\u5411\u6700\u8fd1\u5996\u7269\u9020\u6210\u4e09\u500d\u653b\u51fb\u4f24\u5bb3"),
     "\u7384\u9f9f": ("\u9f9f\u606f", 'heal', 0.12, 10.0, "\u56de\u590d\u4e00\u6210\u4e8c\u6c14\u8840"),
@@ -3405,32 +3407,44 @@ class Game:
         return max(0, self.tval(key) - self.dct.get(key, 0))
 
     def ach_check(self):
+        awarded = False
         for nm, key, need, rw in ACH:
             if nm in self.achd or self.tval(key) < need:
                 continue
             self.achd.append(nm)
             self.ach_n = getattr(self, 'ach_n', 0) + 1
             sub = self.grant(rw)
+            awarded = True
             self.toast("\u6210 \u5c31 \u8fbe \u6210", nm, sub)
             self.say("\u6210\u5c31\u8fbe\u6210\u3010%s\u3011%s" % (nm, sub))
+        if awarded:
+            self.save_game()
 
     def daily_check(self):
+        awarded = False
         for nm, key, need, rw in DAILY:
             if nm in self.ddone or self.dval(key) < need:
                 continue
             self.ddone.append(nm)
             sub = self.grant(rw)
+            awarded = True
             self.toast("\u6bcf \u65e5 \u5b8c \u6210", nm, sub)
             self.say("\u6bcf\u65e5\u4efb\u52a1\u3010%s\u3011%s" % (nm, sub))
+        if awarded:
+            self.save_game()
 
     def check_tasks(self):
+        awarded = False
         for tid, nm, key, need, rw in TASKS:
             if tid in self.tqd or self.tval(key) < need:
                 continue
             self.tqd.append(tid)
             sub = self.grant(rw)
+            awarded = True
             self.toast("\u4efb \u52a1 \u8fbe \u6210", nm, sub)
             self.say("\u4efb\u52a1\u8fbe\u6210\u3010%s\u3011%s" % (nm, sub))
+        if awarded:
+            self.save_game()
 
     def toggle_task(self):
         self.show_task = not self.show_task
@@ -4455,9 +4469,9 @@ class Game:
             atk *= 0.9
         if self.pet and self.pets.get(self.pet):
             lv = self.pets[self.pet]
-            for pn, pc, pk, pp in PETS:
-                if pn != self.pet:
-                    continue
+            _pd = PET_MAP.get(self.pet)
+            if _pd:
+                _, _, pk, pp = _pd
                 b = min(0.6, pp * lv)
                 if pk == 'atk':
                     atk *= 1 + b
@@ -4471,7 +4485,6 @@ class Game:
                     drain += b
                 elif pk == 'dmg':
                     dmg += b
-                break
         p = self.poison / poison_cap(self.tier)
         if p >= 0.7:
             atk *= 0.85
@@ -8151,6 +8164,7 @@ class Game:
             ("\u7075\u5149\u5f00\u542f", str(getattr(self, 'ling_n', 0))),
             ("\u7075\u5149\u65a9\u5996", str(getattr(self, 'ling_kill_n', 0))),
             ("\u7075\u5ba0\u6536\u5f55", "%d/%d" % (len(self.pets), len(PETS))),
+            ("\u7075\u5ba0\u6700\u9ad8\u7b49\u7ea7", str(max(self.pets.values()) if self.pets else 0)),
             ("\u51fa\u6218\u7075\u5ba0", self.pet or "\u672a\u51fa\u6218"),
             ("\u6210\u5c31\u7d2f\u8ba1", str(getattr(self, 'ach_n', 0))),
             ("\u8d5b\u5b63\u6210\u5c31", "%d/%d" % (len(self.sea_claim), len(SEA_ACH))),
