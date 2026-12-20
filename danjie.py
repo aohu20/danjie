@@ -13,7 +13,7 @@ MAP_VIEW = 1600
 FROZEN = bool(getattr(sys, 'frozen', False))
 BASE = os.path.dirname(os.path.abspath(sys.executable if FROZEN else __file__))
 SHOT_PATH = os.path.join(BASE, 'shot_tk.png')
-VER = 'V2.107'
+VER = 'V2.108'
 UPDATE_URL = 'https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT = 'https://ghfast.top/https://github.com/aohu20/danjie/releases/latest/download/update.json'
 UPDATE_URL_ALT3 = 'https://gh-proxy.com/https://github.com/aohu20/danjie/releases/latest/download/update.json'
@@ -39,7 +39,8 @@ BGM_PATH = os.path.join(tempfile.gettempdir(), 'danjie_bgm0.wav')
 BGM_TRACKS = [os.path.join(tempfile.gettempdir(), 'danjie_bgm%d.wav' % i) for i in range(3)]
 SFX_PATH = os.path.join(tempfile.gettempdir(), 'danjie_sfx_%s.wav')
 
-CHANGELOG = [('V2.107', '\u4fee\u590d\u6210\u5c31\u3001\u4efb\u52a1\u3001\u65e5\u5e38\u5956\u52b1\u8fbe\u6210\u540e\u672a\u5373\u65f6\u5b58\u6863\uff1b\u7075\u5ba0\u5c5e\u6027\u6539\u7528\u67e5\u8868\u51cf\u5c11\u91cd\u590d\u904d\u5386\uff1b\u6218\u7ee9\u65b0\u589e\u7075\u5ba0\u6700\u9ad8\u7b49\u7ea7\uff1b\u540c\u6b65 HTML/APK\u3002'),
+CHANGELOG = [('V2.108', '\u4fee\u590d\u8d5b\u5b63\u6210\u5c31\u4e0e\u7075\u5149\u89e3\u9501\u5956\u52b1\u672a\u5373\u65f6\u5b58\u6863\uff1b\u88c5\u5907\u5957\u88c5\u52a0\u6210\u5e76\u5165\u5355\u6b21\u5c5e\u6027\u8ba1\u7b97\uff1b\u6218\u7ee9\u65b0\u589e\u79d8\u5883\u901a\u5173\u6b21\u6570\uff1b\u540c\u6b65 HTML/APK\u3002'),
+             ('V2.107', '\u4fee\u590d\u6210\u5c31\u3001\u4efb\u52a1\u3001\u65e5\u5e38\u5956\u52b1\u8fbe\u6210\u540e\u672a\u5373\u65f6\u5b58\u6863\uff1b\u7075\u5ba0\u5c5e\u6027\u6539\u7528\u67e5\u8868\u51cf\u5c11\u91cd\u590d\u904d\u5386\uff1b\u6218\u7ee9\u65b0\u589e\u7075\u5ba0\u6700\u9ad8\u7b49\u7ea7\uff1b\u540c\u6b65 HTML/APK\u3002'),
     ('V2.106', '\u4fee\u590d\u7194\u4e39\u3001\u5206\u89e3\u3001\u9500\u6bc1\u88c5\u5907\u540e\u672a\u7acb\u5373\u5b58\u6863\uff1b\u79fb\u9664\u542f\u52a8\u65f6\u91cd\u590d\u5c5e\u6027\u5237\u65b0\uff1b\u6218\u7ee9\u65b0\u589e\u7075\u5ba0\u6536\u5f55\u4e0e\u51fa\u6218\u663e\u793a\uff1b\u540c\u6b65 HTML/APK\u3002'),
     ('V2.105', '\u4fee\u590d\u7075\u5ba0\u62a4\u4f53\u51cf\u4f24\u672a\u751f\u6548\uff1b\u8f6e\u56de\u540e\u6e05\u7406\u6b8b\u7559\u4e34\u65f6\u589e\u76ca\uff1b\u6218\u7ee9\u65b0\u589e\u8fde\u65a9\u589e\u76ca\uff1b\u5c5e\u6027\u5237\u65b0\u53bb\u91cd\uff1b\u540c\u6b65 HTML/APK\u3002'),
     ('V2.104', '\u4fee\u590d\u6700\u9ad8\u8fde\u65a9\u672a\u5199\u5165\u5b58\u6863\u3001\u91cd\u5f00\u6e05\u96f6\uff1b\u6218\u7ee9\u65b0\u589e\u4e94\u8fde\u65a9\u573a\u6b21\uff1b\u8fde\u65a9\u7a81\u7834\u4e94\u8fde\u65f6\u8ba1\u6570\uff1b\u5c5e\u6027\u5237\u65b0\u53bb\u91cd\uff1b\u540c\u6b65 HTML/APK\u3002'),
@@ -4421,7 +4422,8 @@ class Game:
         return b
 
     def stats(self):
-        sb = self.set_bonus()
+        cnt = {}
+        sb = 0.0
         t = self.tier
         if t <= 16:
             batk, bdf, bhp = 12 + t * 2.0, 3 + t * 1.0, 100 + t * 45.0
@@ -4440,6 +4442,7 @@ class Game:
         for it in self.equip:
             if not it:
                 continue
+            cnt[it['q']] = cnt.get(it['q'], 0) + 1
             rt = it.get('rt', 0)
             m = (1 + it['lv'] * 0.06) * (1 + rt * 0.18) * (1 + sb)
             eA += it['atk'] * m
@@ -4448,6 +4451,11 @@ class Game:
             crit += it['crit'] * (1 + it['lv'] * 0.05) * (1 + rt * 0.12)
             drain += it['drain'] * (1 + it['lv'] * 0.05) * (1 + rt * 0.12)
             dmg += it['dmg'] * (1 + it['lv'] * 0.05) * (1 + rt * 0.12)
+        for _q, _n in cnt.items():
+            if _n >= 4:
+                sb = max(sb, 0.12)
+            elif _n >= 2:
+                sb = max(sb, 0.06)
         g = (1 + self.grow) * (1 + getattr(self, 'sea_buff', 0.0))
         atk0 *= g
         df0 *= g
@@ -4821,6 +4829,7 @@ class Game:
             self.say("\u7075\u5149\u5df2\u89e3\u9501\uff1a\u4e0d\u518d\u653b\u51fb\u5996\u517d\uff0c\u670d\u4e39\u6536\u76ca +25%\uff1b\u5f00\u542f/\u5173\u95ed\u53ea\u5f71\u54cd\u670d\u4e39\u6536\u76ca\u3002")
             self.sfx('ling')
             self.spark(self.px, self.py, 16, '#7be0d8')
+            self.save_game()
             return
         if not self.ling_on:
             self.ling_on = True
@@ -6716,6 +6725,7 @@ class Game:
             self.sea_buff = b
             self.refresh_stats()
         claimed = set(self.sea_claim)
+        awarded = False
         for i, (nm2, need, key, kind) in enumerate(SEA_ACH):
             if i in claimed or getattr(self, key) < need:
                 continue
@@ -6729,6 +6739,9 @@ class Game:
                 self.inv[kind[1]] = self.inv.get(kind[1], 0) + kind[2]
                 self.say("\u8d5b\u5b63\u6210\u5c31\u3010%s\u3011\u8fbe\u6210\u3000%s\u00d7%d" % (nm2, kind[1], kind[2]))
             self.sea += 20
+            awarded = True
+        if awarded:
+            self.save_game()
         self.sea_pending = len(SEA_ACH) - len(claimed)
         if getattr(self, 'world_ready', False) and MAPS[self.map_i].get('season') \
                 and MAPS[self.map_i]['season'] != nm:
@@ -8165,6 +8178,7 @@ class Game:
             ("\u7075\u5149\u65a9\u5996", str(getattr(self, 'ling_kill_n', 0))),
             ("\u7075\u5ba0\u6536\u5f55", "%d/%d" % (len(self.pets), len(PETS))),
             ("\u7075\u5ba0\u6700\u9ad8\u7b49\u7ea7", str(max(self.pets.values()) if self.pets else 0)),
+            ("\u79d8\u5883\u901a\u5173", fmtn(self.dg_clear)),
             ("\u51fa\u6218\u7075\u5ba0", self.pet or "\u672a\u51fa\u6218"),
             ("\u6210\u5c31\u7d2f\u8ba1", str(getattr(self, 'ach_n', 0))),
             ("\u8d5b\u5b63\u6210\u5c31", "%d/%d" % (len(self.sea_claim), len(SEA_ACH))),
